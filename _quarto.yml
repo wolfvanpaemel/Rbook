@@ -1,0 +1,22 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Introduction to R: Basics"
+  author: "Wolf Vanpaemel"
+  chapters:
+    - index.qmd
+    - introR_book_forgithub.Rmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true
+    code-copy: true
+    css: css/style.css
+
+execute:
+   warning: false
+   enabled: false
