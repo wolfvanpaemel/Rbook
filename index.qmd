@@ -1,3 +1,4 @@
-\# Introduction to R: Basics
+title: "Welcome"
+Welcome to Introduction to R: Basics.
 
-Welcome to \*Introduction to R: Basics\*.
+Use the navigation menu to start reading the book.
