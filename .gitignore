@@ -5,3 +5,5 @@
 archive/
 *.knit.md
 *.utf8.md
+/.quarto/
+**/*.quarto_ipynb

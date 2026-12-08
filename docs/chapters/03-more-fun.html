@@ -528,7 +528,7 @@ square root of "hello").--></p>
 </section>
 <section id="stosimplelog" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="stosimplelog"><span class="header-section-number">3.3.2</span> Storing logical data (single element)</h3>
-<p>Up to this point, I’ve introduced <em>numeric data</em> (in Sections <a href="#sec-assign" class="quarto-xref"><span class="quarto-unresolved-ref">sec-assign</span></a> and <a href="#sec-vectors" class="quarto-xref"><span class="quarto-unresolved-ref">sec-vectors</span></a>) and <em>character data</em> (in Section <a href="#sec-text" class="quarto-xref"><span class="quarto-unresolved-ref">sec-text</span></a>). So you might not be surprised to discover that these <code>TRUE</code> and <code>FALSE</code> values that R has been producing are actually a third kind of data, called <em>logical data</em>. That is, when I asked R if <code>2 + 2 == 5</code> and it said <code>[1] FALSE</code> in reply, it was actually producing information that we can store in variables. For instance, I could create a variable called <code>is.the.Party.correct</code>, which would store R’s opinion:</p>
+<p>Up to this point, I’ve introduced <em>numeric data</em> (in Sections <a href="02-getting-started.html#sec-assign" class="quarto-xref"><span>Section 2.3.1</span></a> and <a href="02-getting-started.html#sec-vectors" class="quarto-xref"><span>Section 2.4</span></a>) and <em>character data</em> (in Section <a href="#sec-text" class="quarto-xref"><span>Section 3.2</span></a>). So you might not be surprised to discover that these <code>TRUE</code> and <code>FALSE</code> values that R has been producing are actually a third kind of data, called <em>logical data</em>. That is, when I asked R if <code>2 + 2 == 5</code> and it said <code>[1] FALSE</code> in reply, it was actually producing information that we can store in variables. For instance, I could create a variable called <code>is.the.Party.correct</code>, which would store R’s opinion:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>is.the.Party.correct <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">==</span> <span class="dv">5</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>is.the.Party.correct</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -566,7 +566,7 @@ square root of "hello").--></p>
 </section>
 <section id="stosimplelog2" class="level3" data-number="3.3.3">
 <h3 data-number="3.3.3" class="anchored" data-anchor-id="stosimplelog2"><span class="header-section-number">3.3.3</span> Storing logical data (vector)</h3>
-<p>The next thing to mention is that you can store vectors of logical values in exactly the same way that you can store vectors of numbers (<a href="#sec-vectors" class="quarto-xref"><span class="quarto-unresolved-ref">sec-vectors</span></a>) and vectors of text data (<a href="#sec-text" class="quarto-xref"><span class="quarto-unresolved-ref">sec-text</span></a>). Again, we can define them directly via the <code>c()</code> function, like this:</p>
+<p>The next thing to mention is that you can store vectors of logical values in exactly the same way that you can store vectors of numbers (<a href="02-getting-started.html#sec-vectors" class="quarto-xref"><span>Section 2.4</span></a>) and vectors of text data (<a href="#sec-text" class="quarto-xref"><span>Section 3.2</span></a>). Again, we can define them directly via the <code>c()</code> function, like this:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)</span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -671,7 +671,7 @@ mean(no.sales.this.month)
 :::
 
 -->
-<p>Later, in <a href="#sec-mova" class="quarto-xref"><span class="quarto-unresolved-ref">sec-mova</span></a>, I’ll show you why these logical operations and logical vectors are so handy. <!--For now, let's see what stuff we can do to them.--></p>
+<p>Later, in <a href="06-variables.html" class="quarto-xref"><span>Chapter 6</span></a>, I’ll show you why these logical operations and logical vectors are so handy. <!--For now, let's see what stuff we can do to them.--></p>
 </section>
 <section id="more-logical-operations" class="level3" data-number="3.3.5">
 <h3 data-number="3.3.5" class="anchored" data-anchor-id="more-logical-operations"><span class="header-section-number">3.3.5</span> More logical operations</h3>
@@ -689,7 +689,7 @@ mean(no.sales.this.month)
 <pre><code>[1] TRUE</code></pre>
 </div>
 </div>
-<p>Not only that, but as <a href="#tbl-logicals" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-logicals</span></a> illustrates, there are several other logical operators that you can use, corresponding to some basic mathematical concepts.</p>
+<p>Not only that, but as <a href="#tbl-logicals" class="quarto-xref">Table&nbsp;<span>3.1</span></a> illustrates, there are several other logical operators that you can use, corresponding to some basic mathematical concepts.</p>
 <div class="cell">
 <div id="tbl-logicals" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -791,7 +791,7 @@ Table&nbsp;3.1: Some logical operators. Technically I should be calling these �
 </section>
 <section id="even-more-logical-operations" class="level3" data-number="3.3.6">
 <h3 data-number="3.3.6" class="anchored" data-anchor-id="even-more-logical-operations"><span class="header-section-number">3.3.6</span> Even more logical operations</h3>
-<p>We’re not quite done yet. There are three more logical operations that are worth knowing about, listed in <a href="#tbl-logicals2" class="quarto-xref">Table&nbsp;<span class="quarto-unresolved-ref">tbl-logicals2</span></a>.</p>
+<p>We’re not quite done yet. There are three more logical operations that are worth knowing about, listed in <a href="#tbl-logicals2" class="quarto-xref">Table&nbsp;<span>3.2</span></a>.</p>
 <div class="cell">
 <div id="tbl-logicals2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -1183,7 +1183,7 @@ xxx but this time at least you can see how those concepts are related to data an
 </section>
 <section id="formulas" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="formulas"><span class="header-section-number">3.4</span> Formulas</h2>
-<p>Another kind of variable that I want to introduce <!--before finally being able to start talking about statistics--> is the <strong><em>formula</em></strong>. Formulas were originally introduced into R as a convenient way to specify a particular type of statistical model (see <a href="#sec-infstats" class="quarto-xref"><span class="quarto-unresolved-ref">sec-infstats</span></a>) xxx gebruik ik dat xxx, but they’re such handy things that they’ve spread. Formulas are now used in a lot of different contexts, so it makes sense to introduce them early.</p>
+<p>Another kind of variable that I want to introduce <!--before finally being able to start talking about statistics--> is the <strong><em>formula</em></strong>. Formulas were originally introduced into R as a convenient way to specify a particular type of statistical model (see <a href="12-inferential-statistics.html" class="quarto-xref"><span>Chapter 12</span></a>) xxx gebruik ik dat xxx, but they’re such handy things that they’ve spread. Formulas are now used in a lot of different contexts, so it makes sense to introduce them early.</p>
 <p>xxx en ook bij aggregate denk ik xxx</p>
 <p>Stated simply, a formula object is a variable, but it’s a special type of variable that specifies a relationship between other variables. A formula is specified using the “tilde operator” <code>~</code>. A very simple example of a formula is shown below:<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <div class="cell">
@@ -1237,7 +1237,7 @@ To that end, let’s look at the help documentation for the `load()` function.--
 Regardless, at some point you’ll ﬁnd yourself looking at an actual help ﬁle. And when you do, you’ll see there’s a quite a lot of stuff written down there, and it comes in a pretty standardised format. So let’s go through it slowly, using the "`load`" topic as our example. Firstly, at the very top we see some stuff.
 -->
 <!--
-```hlthwbwt type='rmdnote'
+```puanpiks type='rmdnote'
 
 <table class="caption-top" data-quarto-postprocess="true" width="100%" data-summary="page for load {base}">
 <tbody>
@@ -1273,7 +1273,7 @@ Regardless, at some point you’ll ﬁnd yourself looking at an actual help ﬁl
 <p>One of the main selling points for R is that there are thousands of packages that have been written for it, and these are all available online. So whereabouts online are these packages to be found, and how do we download and install them? There is a big repository of packages called the “Comprehensive R Archive Network” (CRAN).</p>
 <!--However, before we get started,-->
 <p>There’s a critical distinction that you need to understand, which is the difference between having a package <strong><em>installed</em></strong> on your computer, and having a package <strong><em>loaded</em></strong> in R. As of this writing, there are just over 5000 R packages freely available “out there” on the internet.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> When you install R on your computer, you don’t get all of them: only about 30 or so come bundled with the basic R installation. So right now there are about 30 packages “installed” on your computer, and another 5000 or so that are not installed. So that’s what installed means: it means “it’s on your computer somewhere”. The critical thing to remember is that just because something is on your computer doesn’t mean R can use it. In order for R to be able to <em>use</em> one of your 30 or so installed packages, that package must also be “loaded”. Generally, when you open up R, only a few of these packages (about 7 or 8) are actually loaded.</p>
-<p>So there are two things you need to remember about packages: <!--Basically what it boils down to is this:--> 1) A package must be installed before it can be loaded. 2) A package must be loaded before it can be used. This two-step process might seem a little odd at first, but the designers of R had very good reasons to do it this way. Basically, the reason is that there are 5000 packages, and probably about 4000 authors of packages, and no-one really knows what all of them do. Keeping the installation separate from the loading minimizes the chances that two packages will interact with each other in a nasty way. But don’t worry, you get the hang of it pretty quickly. We will talk about the specifics of installing and loading packages in <a href="#sec-RStudio" class="quarto-xref"><span class="quarto-unresolved-ref">sec-RStudio</span></a>.</p>
+<p>So there are two things you need to remember about packages: <!--Basically what it boils down to is this:--> 1) A package must be installed before it can be loaded. 2) A package must be loaded before it can be used. This two-step process might seem a little odd at first, but the designers of R had very good reasons to do it this way. Basically, the reason is that there are 5000 packages, and probably about 4000 authors of packages, and no-one really knows what all of them do. Keeping the installation separate from the loading minimizes the chances that two packages will interact with each other in a nasty way. But don’t worry, you get the hang of it pretty quickly. We will talk about the specifics of installing and loading packages in <a href="05-rstudio.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
 </section>
 <section id="go-out-and-play" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="go-out-and-play"><span class="header-section-number">3.7</span> Go out and play</h2>
@@ -1284,7 +1284,7 @@ Regardless, at some point you’ll ﬁnd yourself looking at an actual help ﬁl
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p>Note that this is a very different operator to the assignment operator <code>=</code> that I talked about in <a href="#sec-assign" class="quarto-xref"><span class="quarto-unresolved-ref">sec-assign</span></a>. A common typo that people make when trying to write logical commands in R (or other languages, since the “<code>=</code> versus <code>==</code>” distinction is important in most programming languages) is to accidentally type <code>=</code> when you really mean <code>==</code>. Be especially cautious with this – I’ve been programming in various languages since I was a teenager, and I <em>still</em> screw this up a lot. Hm. I think I see why I wasn’t cool as a teenager. And why I’m still not cool.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Note that this is a very different operator to the assignment operator <code>=</code> that I talked about in <a href="02-getting-started.html#sec-assign" class="quarto-xref"><span>Section 2.3.1</span></a>. A common typo that people make when trying to write logical commands in R (or other languages, since the “<code>=</code> versus <code>==</code>” distinction is important in most programming languages) is to accidentally type <code>=</code> when you really mean <code>==</code>. Be especially cautious with this – I’ve been programming in various languages since I was a teenager, and I <em>still</em> screw this up a lot. Hm. I think I see why I wasn’t cool as a teenager. And why I’m still not cool.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn2"><p>It’s also worth checking out the <code>match()</code> function<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Note that, when I write out the formula, R doesn’t check to see if the <code>out</code> and <code>pred</code> variables actually exist: it’s only later on when you try to use the formula for something that this happens.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>I will be using a few words that will totally sound gibberish to your ears, but that’s ok for the point I want to make. So don’t fret.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>

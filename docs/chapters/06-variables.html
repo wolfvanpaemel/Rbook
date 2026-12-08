@@ -531,7 +531,7 @@ In various different places in this chapter, I've made reference to an R data st
 </section>
 <section id="creating-a-matrix-using-rbind-and-cbind" class="level3" data-number="6.2.2">
 <h3 data-number="6.2.2" class="anchored" data-anchor-id="creating-a-matrix-using-rbind-and-cbind"><span class="header-section-number">6.2.2</span> Creating a matrix using <code>rbind()</code> and <code>cbind()</code></h3>
-<p>A not-uncommon task that you might find yourself needing to undertake is to combine several vectors. A <em>matrix</em> is one way of doing it (we will discuss data frames as another in <a href="#sec-dataframes" class="quarto-xref"><span class="quarto-unresolved-ref">sec-dataframes</span></a>). A matrix is basically a big rectangular table of data. <!--, and in fact, there are quite a few similarities between the two. However, there are also some key differences, so it's important to talk about matrices in a little detail. xxx klopt dat xxx--></p>
+<p>A not-uncommon task that you might find yourself needing to undertake is to combine several vectors. A <em>matrix</em> is one way of doing it (we will discuss data frames as another in <a href="#sec-dataframes" class="quarto-xref"><span>Section 6.4</span></a>). A matrix is basically a big rectangular table of data. <!--, and in fact, there are quite a few similarities between the two. However, there are also some key differences, so it's important to talk about matrices in a little detail. xxx klopt dat xxx--></p>
 <p>Let’s suppose we have the following two numeric vectors:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>cake<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">80</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
@@ -800,7 +800,7 @@ cake.mat6
 
 -->
 <!--### Indexing a matrix-->
-<p>R can be annoying sometimes, so to restore <a href="https://www.youtube.com/watch?v=HRRLlXl4Pyc&amp;list=PLMQRjg3FWnu2adIU0wWsm2XYRE0xUzqaQ&amp;index=4" target="_blank">karma</a>, you can annoy the R once in a while. This is such a moment. Let’s ask R to put the 10 values about our cakes in a —insert diabolical laughter— matrix with 3 columns! You might even understand how he escapes our trap: It creates a matrix with 12 empty spots, of which it can easily fill the spots with the 10 cake values we provide. For the remaining 2 spots, it just starts over, and takes the first 2 values of the set of 10 we provided. Yep, that’s the recycling rule (see <a href="#sec-recycling" class="quarto-xref"><span class="quarto-unresolved-ref">sec-recycling</span></a>).</p>
+<p>R can be annoying sometimes, so to restore <a href="https://www.youtube.com/watch?v=HRRLlXl4Pyc&amp;list=PLMQRjg3FWnu2adIU0wWsm2XYRE0xUzqaQ&amp;index=4" target="_blank">karma</a>, you can annoy the R once in a while. This is such a moment. Let’s ask R to put the 10 values about our cakes in a —insert diabolical laughter— matrix with 3 columns! You might even understand how he escapes our trap: It creates a matrix with 12 empty spots, of which it can easily fill the spots with the 10 cake values we provide. For the remaining 2 spots, it just starts over, and takes the first 2 values of the set of 10 we provided. Yep, that’s the recycling rule (see <a href="02-getting-started.html#sec-recycling" class="quarto-xref"><span>Section 2.4.3.3</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>cake.matHAHAHA <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(cake<span class="fl">.1</span>, cake<span class="fl">.2</span>), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>cake.matHAHAHA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -822,7 +822,7 @@ cake.mat6
 <div class="question">
 <p><strong>Exercise</strong>: Do try!</p>
 </div>
-<p>We will talk more about this in <a href="#sec-mindexing" class="quarto-xref"><span class="quarto-unresolved-ref">sec-mindexing</span></a>.</p>
+<p>We will talk more about this in <a href="07-data-handling.html#sec-mindexing" class="quarto-xref"><span>Section 7.3</span></a>.</p>
 </section>
 <section id="altering-the-elements-of-a-matrix" class="level4" data-number="6.2.4.2">
 <h4 data-number="6.2.4.2" class="anchored" data-anchor-id="altering-the-elements-of-a-matrix"><span class="header-section-number">6.2.4.2</span> Altering the elements of a matrix</h4>
@@ -1440,7 +1440,7 @@ Levels: 1 2 3</code></pre>
 <pre><code>[1] NA NA NA NA NA NA NA NA NA</code></pre>
 </div>
 </div>
-<p>This time even R is smart enough to know that I’m being an idiot, so it tells me off and then produces a vector of missing values (i.e., <code>NA</code>: see <a href="#sec-specials" class="quarto-xref"><span class="quarto-unresolved-ref">sec-specials</span></a>), together with a strongly worded warning. So not much to see here!</p>
+<p>This time even R is smart enough to know that I’m being an idiot, so it tells me off and then produces a vector of missing values (i.e., <code>NA</code>: see <a href="#sec-specials" class="quarto-xref"><span>Section 6.1.2</span></a>), together with a strongly worded warning. So not much to see here!</p>
 </section>
 <section id="labelling-the-factor-levels" class="level3" data-number="6.3.5">
 <h3 data-number="6.3.5" class="anchored" data-anchor-id="labelling-the-factor-levels"><span class="header-section-number">6.3.5</span> Labelling the factor levels</h3>
@@ -1539,7 +1539,7 @@ Levels: male X female</code></pre>
 </section>
 <section id="moving-on" class="level3" data-number="6.3.6">
 <h3 data-number="6.3.6" class="anchored" data-anchor-id="moving-on"><span class="header-section-number">6.3.6</span> Moving on…</h3>
-<p>Factors are very useful things <!--, and we'll use them a lot in this book later -->: they’re <em>the</em> main way to represent a nominal scale variable. And there are lots of nominal scale variables out there. I’ll talk more about factors in <a href="#sec-orderedfactors" class="quarto-xref"><span class="quarto-unresolved-ref">sec-orderedfactors</span></a> xxx ja??? xxx, but for now, you know enough to be able to get started.</p>
+<p>Factors are very useful things <!--, and we'll use them a lot in this book later -->: they’re <em>the</em> main way to represent a nominal scale variable. And there are lots of nominal scale variables out there. I’ll talk more about factors in <span class="quarto-unresolved-ref">?sec-orderedfactors</span> xxx ja??? xxx, but for now, you know enough to be able to get started.</p>
 </section>
 </section>
 <section id="sec-dataframes" class="level2" data-number="6.4">
@@ -1559,7 +1559,7 @@ xxx later transposing data frame xxx
 :::
 
 -->
-<p>In order to understand why R has created this funny thing called a data frame, it helps to try to see what problem it solves. So let’s go back to the little scenario that I used when introducing factors in Section <a href="#sec-factors" class="quarto-xref"><span class="quarto-unresolved-ref">sec-factors</span></a>. In that section, I recorded the <code>group.f</code> and <code>gender</code> for all 9 participants in my study. Let’s also suppose I recorded their <code>age</code>s and their <code>score</code> on “My Terribly Exciting Psychological Test”:</p>
+<p>In order to understand why R has created this funny thing called a data frame, it helps to try to see what problem it solves. So let’s go back to the little scenario that I used when introducing factors in Section <a href="#sec-factors" class="quarto-xref"><span>Section 6.3</span></a>. In that section, I recorded the <code>group.f</code> and <code>gender</code> for all 9 participants in my study. Let’s also suppose I recorded their <code>age</code>s and their <code>score</code> on “My Terribly Exciting Psychological Test”:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb160"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb160-1"><a href="#cb160-1" aria-hidden="true" tabindex="-1"></a>age <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">17</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">37</span>, <span class="dv">18</span>, <span class="dv">19</span>, <span class="dv">47</span>, <span class="dv">18</span>, <span class="dv">19</span>)</span>
 <span id="cb160-2"><a href="#cb160-2" aria-hidden="true" tabindex="-1"></a>score <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">14</span>, <span class="dv">25</span>, <span class="dv">21</span>, <span class="dv">29</span>)</span>
@@ -1892,7 +1892,7 @@ expt[,"zzz"]
 :::
 
 -->
-<p>We will talk a bit more about this in <a href="#sec-subsetdataframe" class="quarto-xref"><span class="quarto-unresolved-ref">sec-subsetdataframe</span></a>.</p>
+<p>We will talk a bit more about this in <a href="07-data-handling.html#sec-subsetdataframe" class="quarto-xref"><span>Section 7.4</span></a>.</p>
 </section>
 <section id="altering-the-content-of-a-data-frame" class="level4" data-number="6.4.3.2">
 <h4 data-number="6.4.3.2" class="anchored" data-anchor-id="altering-the-content-of-a-data-frame"><span class="header-section-number">6.4.3.2</span> Altering the content of a data frame</h4>
@@ -1979,7 +1979,7 @@ expt[,"zzz"]
 <section id="docaldf" class="level3" data-number="6.4.4">
 <h3 data-number="6.4.4" class="anchored" data-anchor-id="docaldf"><span class="header-section-number">6.4.4</span> Doing calculations using data frames</h3>
 <!--You are, once more, in terrible luck this year. I ran out of time and energy to explain all this, so there's nothing here for you to study in this section.-->
-<p>One thing I want to share is that the <code>apply()</code> function when encountered with matrices (see <a href="#sec-appmat" class="quarto-xref"><span class="quarto-unresolved-ref">sec-appmat</span></a>) also applies to data frames, in the exact same way.</p>
+<p>One thing I want to share is that the <code>apply()</code> function when encountered with matrices (see <a href="#sec-appmat" class="quarto-xref"><span>Section 6.2.5.2</span></a>) also applies to data frames, in the exact same way.</p>
 <p>For example:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb208"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb208-1"><a href="#cb208-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apply</span>(expt, <span class="at">MARGIN =</span> <span class="dv">2</span>, head)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2260,7 +2260,7 @@ cake.df
 <!--#expt2 <- data.frame ( age, gender, group.f, score, collection ) 
 #print(expt2)
 -->
-<p>The fact that the new variables has only 2 elements, whereas the others have 9, lead to a mere warning when being put together into a matrix. (Note the use of the recycling rule explained in <a href="#sec-recycling" class="quarto-xref"><span class="quarto-unresolved-ref">sec-recycling</span></a>). When trying to add this odd-one-out variable into a data frame, R balks and produces an error, so nothing is changed to the <code>expt</code> data frame (i.e., the additional <code>season</code> variable we asked for has not been added to the data frame). No can do. As we we’ll soon see, lists will solve this rather restrictive behavior.</p>
+<p>The fact that the new variables has only 2 elements, whereas the others have 9, lead to a mere warning when being put together into a matrix. (Note the use of the recycling rule explained in <a href="02-getting-started.html#sec-recycling" class="quarto-xref"><span>Section 2.4.3.3</span></a>). When trying to add this odd-one-out variable into a data frame, R balks and produces an error, so nothing is changed to the <code>expt</code> data frame (i.e., the additional <code>season</code> variable we asked for has not been added to the data frame). No can do. As we we’ll soon see, lists will solve this rather restrictive behavior.</p>
 <p>Overall, by comparing the matrix and the data frame output, I guess most of you will appreciate that the data frame looks more neat and is easier to interpret. So we will mostly be using that, especially when doing statistical analyses.</p>
 <!--
 xxx this also means they don't need to be of equal length xxx like matrix? xxx recycling rule
@@ -2322,7 +2322,7 @@ xxx this also means they don't need to be of equal length xxx like matrix? xxx r
 </div>
 <section id="looking-for-more-on-data-frames" class="level3" data-number="6.5.1">
 <h3 data-number="6.5.1" class="anchored" data-anchor-id="looking-for-more-on-data-frames"><span class="header-section-number">6.5.1</span> Looking for more on data frames?</h3>
-<p>There’s a lot more that can be said about data frames: they’re fairly complicated beasts, and the longer you use R the more important it is to make sure you really understand them. We’ll talk a bit more about them in Chapter <a href="#sec-datahandling" class="quarto-xref"><span class="quarto-unresolved-ref">sec-datahandling</span></a>.</p>
+<p>There’s a lot more that can be said about data frames: they’re fairly complicated beasts, and the longer you use R the more important it is to make sure you really understand them. We’ll talk a bit more about them in Chapter <a href="07-data-handling.html" class="quarto-xref"><span>Chapter 7</span></a>.</p>
 </section>
 </section>
 <section id="sec-lists" class="level2" data-number="6.6">
