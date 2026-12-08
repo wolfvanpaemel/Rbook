@@ -7,8 +7,19 @@ book:
   author: "Wolf Vanpaemel"
   chapters:
     - index.qmd
-    - introR_book_forgithub.Rmd
-
+    - chapters/02-getting-started.qmd
+    - chapters/03-more-fun.qmd
+    - chapters/04-functions.qmd
+    - chapters/05-rstudio.qmd
+    - chapters/06-variables.qmd
+    - chapters/07-data-handling.qmd
+    - chapters/08-more-data-handling.qmd
+    - chapters/09-basic-programming.qmd
+    - chapters/10-drawing-graphs.qmd
+    - chapters/11-statistics.qmd
+    - chapters/12-inferential-statistics.qmd
+    - chapters/13-goodbye.qmd
+  
 format:
   html:
     theme: cosmo
@@ -19,4 +30,4 @@ format:
 
 execute:
    warning: false
-   enabled: false
+   message: false

@@ -1,0 +1,1697 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# Data handling {#sec-datahandling}
+
+<!--
+> *The garden of life never seems to confine itself to the plots
+> philosophers have laid out for its convenience. Maybe a few more
+> tractors would do the trick.*
+>
+> --Roger Zelazny[^33]
+
+[^33]: The quote comes from *Home is the Hangman*, published in 1975.
+-->
+
+```{r, include=FALSE}
+# specify path to root folder in platform independent way.
+# later on, use: file.path(projecthome,"subfolder","filename")
+#projecthome <- getwd()
+```
+
+This is a somewhat strange chapter, even by my standards. My goal in
+this chapter is to talk a bit more honestly about the realities of
+working with data than you'll see anywhere else in the book. The problem
+with real-world data sets is that they are lola young-esque *messy*. Very often the data
+file that you start out with doesn't have the variables stored in the
+right format for the analysis you want to do. It's not uncommon in
+real-world data analysis to find that one of your variables isn't quite
+equivalent to the variable that you really want. For instance, you may
+need to convert a numeric variable into a different numeric variable
+(e.g., you may want to analyse at the absolute value of the original
+variable). At other times, it's often convenient to take a
+continuous-valued variable (e.g., age) and break it up into a smallish
+number of categories (e.g., younger, middle, older). Sometimes you only
+want to analyse a subset of the data.
+<!--Sometimes there might be a lot of missing values in your data set.-->
+Et cetera.
+
+In other words, there's a lot of ***data manipulation*** that you need
+to do, just to get all your data set into the format that you need it.
+The purpose of this chapter is to provide a basic introduction to
+<!--all--> some of these pragmatic topics.
+<!--In this section, I'll describe a few key tricks that you can make use of to do this.-->
+Although the chapter is motivated by the kinds of practical issues that
+arise when manipulating real data, I'll stick with the practice that
+I've adopted through most of the book and rely on very small, toy data
+sets that illustrate the underlying issue.
+
+```{=html}
+<!--Because this chapter is essentially a collection of "tricks" and doesn't tell a single coherent story, it may be useful to start with a list of topics:
+- xxx
+- @sec-freqtables. Tabulating data.
+- @sec-transform. Transforming or recoding a variable.
+- @sec-mathfunc. Some useful mathematical functions.
+- Section \@ref(subset). Extracting a subset of a vector.
+- @sec-subsetdataframe. Extracting a subset of a data frame.
+- @sec-sort. Sorting, flipping or merging data sets.
+- @sec-reshape. Reshaping a data frame.
+- @sec-textprocessing. Manipulating text.
+- Section \@ref(importing). Opening data from different file types.
+- @sec-coercion. Coercing data from one type to another.
+- @sec-datastructures. Other important data types.
+- Section \@ref(miscdatahandling). Miscellaneous topics.
+As you can see, the -->
+```
+
+Let's introduce these data sets.
+
+As matrix, we'll use `exptM` from earlier: <!--- later: of parenthood--->
+```{r dfsx}
+exptM <- cbind( age, gender, group.f, score ) #put everything in a matrix 
+exptM #show matrix
+```
+
+For the data frame, let's start with a simple example. As the father of a small child, I
+naturally spend a lot of time watching TV shows like *In the Night
+Garden*. <!--In the `nightgarden.Rdata` file,--> I've transcribed a
+short section of the dialogue. <!--The file contains--> There are two
+variables of interest, `speaker` and `utterance`, which are both simple vectors. 
+When we take a look at the data, it becomes very clear what happened to my sanity.
+
+<!--
+```{r warning=FALSE, include=FALSE}
+ #library(lsr)
+ #projecthome <- getwd()
+ #load(file.path(projecthome,"data","nightgarden.Rdata"))
+ #who()
+```
+-->
+
+```{r nightgarden}
+speaker <- c("upsydaisy", "upsydaisy", "upsydaisy", "upsydaisy", "tombliboo", "tombliboo", "makkapakka", "makkapakka", "makkapakka", "makkapakka")
+utterance <- c("pip", "pip", "onk", "onk", "ee", "oo", "pip", "pip", "onk", "onk")
+```
+
+```{r}
+speaker 
+utterance
+```
+
+<!--
+To illustrate how to create tables from data frames, it is always nice
+to have a data frame. So let's create one:
+-->
+
+Let's put all this into a nice <!--good matrix.
+```{r}
+itngM <- cbind(speaker, utterance)
+itngM
+```
+Also, we'll need a 
+-->
+data frame to demonstrate stuff, so let's make one. Remember I need the `print()` function to make things look nice.
+
+
+
+````{=html}
+<!--
+Most of the time your data are stored in a data frame, not kept as separate variables in the workspace.
+<div class = "question"> </ul> 
+**Exercise**: Create a data frame called `itng`, containing the variables `speaker` and `utterance`. Print the data frame to see if it's correct.
+</ul> </div>
+
+```{r dataframe_table, exercise = TRUE, exercise.setup = "alldata"}
+
+```
+
+```{xr dataframe_table-hint-1}
+Remember how to create a dataframe?
+```
+
+```{xr dataframe_table-hint-2}
+itng <- data.frame(... , ...)
+```
+
+```{xr dataframe_table-solution}
+itng <- data.frame(speaker, utterance)
+itng
+```
+
+```{xr include=FALSE}
+itng <- data.frame(speaker, utterance)
+```
+-->
+````
+
+```{r}
+itng <- data.frame(speaker, utterance)
+print(itng)
+```
+
+I'll also use a slightly different data set, namely the `garden` data
+frame. It extends the `itng` data frame with a third variable,
+reflecting the mood of the character when speaking the utterance, on a 1-3 scale. <!--, and adds row names.-->
+
+<!--As you can see, the `garden` data frame contains 3 variables and 5 cases. xxx-->
+<!--that is stored in the `"nightgarden2.Rdata"` file. xxx nodig xxx kan dat niet met itng? of zeggen dat dit een stukje van itng is xxx-->
+
+```{r warning=FALSE, include=FALSE}
+#load(file.path(projecthome,"data","nightgarden2.Rdata"))
+```
+
+````{=html}
+<!--
+```{r nightgarden2x, include=F, eval=F}
+line <- c(1, 2, 5, 7, 9)
+speaker <- c("upsydaisy", "upsydaisy", "tombliboo", "makkapakka", "makkapakka")
+utterance <- c("pip", "pip","ee", "pip", "onk")
+garden <- data.frame(speaker, utterance, line)
+rownames(garden) <- c("case.1", "case.2", "case.3", "case.4", "case.5")
+```
+-->
+````
+
+```{r, include=T}
+garden <- itng 
+garden$mymood <- c(2, 1, 1, 3, 2, 2, 1, 1, 2, 3) #mood, on a 1-3 scale 
+```
+
+<!--
+rownames(garden) <- c("case.1", "case.2", "case.3", "case.4", "case.5", "case.6", "case.7", 
+                      "case.8", "case.9", "case.10")
+-->
+
+```{r, include=T}
+print(garden)
+```
+
+## The naming game {#names}
+
+Since having a proper name for things can dramatically simplify data
+handling, it is only fitting I start the data handling section with an
+explanation of how to name things. I generally prefer having meaningful
+names attached to my variables.
+
+<!--
+### Getting information about a data frame 
+-->
+
+### Naming variables in a vector
+
+We have briefly seen the `names()` function as a way to get R to show the names stored in a data frame. In true R fashion, it can do more than that: it
+can also be used for assigning names to, for example, vector elements.
+
+One thing that is sometimes a little unsatisfying about the way that R
+prints out a vector is that the elements come out unlabelled. Here's
+what I mean. Suppose I've got data reporting the quarterly profits for
+some company. If I just create a no-frills vector, I have to rely on
+memory to know which element corresponds to which event. That is:
+
+<!--- later doe dit for sales.by.month ipv profit en gebruik het dan in de using names section-->
+
+```{r}
+profit <- c( 3.1, 0.1, -1.4, 1.1 )
+profit
+```
+
+You can probably guess that the first element corresponds to the first
+quarter, the second element to the second quarter, and so on, but that's
+only because I've told you the back story and because this happens to be
+a very simple example. In general, it can be quite difficult. This is
+where it can be helpful to assign `names` to each of the elements.
+Here's how you do it:
+
+```{r}
+names(profit) <- c("Q1","Q2","Q3","Q4")
+profit
+```
+
+This is a slightly odd-looking command, admittedly, but it's not too
+difficult to follow. All we're doing is assigning a vector of labels
+(character strings) to `names(profit)`.
+<!--You can always delete the names again by using the command `names(profit) <- NULL`. -->
+
+It's also worth noting that you don't have to do this as a two-stage
+process. You can get the same result with this command:
+
+```{r}
+profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
+profit
+```
+
+The important things to notice are that (a) this does make things much
+easier to read, but (b) the names at the top aren't the "real" data. The
+*value* of `profit[1]` is still `3.1`; all I've done is added a *name*
+to `profit[1]` as well.
+
+We could delete these if we wanted by typing
+
+```{r}
+names(profit)<-NULL
+profit
+```
+
+But let's give them back, for future exercises:
+
+```{r}
+profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
+```
+
+### Naming variables in a matrix
+
+What about naming matrices, you ask? First, let's create one
+
+```{r}
+row.1 <- c( 2,3,1 )         # create data for row 1
+row.2 <- c( 5,6,7 )         # create data for row 2
+M <- rbind( row.1, row.2 )  # row bind them into a matrix
+M                   # and print it out...
+```
+
+Notice that, when we bound the two vectors together, R retained the
+names of the original variables as row names. In fact, let's also add
+some highly unimaginative column names as well:
+
+```{r mtje}
+colnames(M) <- c( "col.1", "col.2", "col.3" )
+M
+```
+
+If we want to change the row names, we could of course use something
+like this:
+
+```{r mtje2}
+rownames(M) <- c( "bettername.1", "bettername.2")
+print(M)
+```
+
+```{=html}
+<!--
+xxx and this time around I've used the `rownames()` function to attach slightly verbose labels to each of the cases. xxx 
+-->
+```
+So, you can add names to a matrix by using the `rownames()` and
+`colnames()` functions. 
+
+Let's admire the result of our hard work:
+```{r mtje33}
+rownames(M) 
+colnames(M) 
+dimnames(M) 
+names(M) #doesn't work 
+```
+
+
+<!-- met wat df xxx later -->
+
+<!--### Naming variables in a vector-->
+
+### Naming variables in a data frame
+
+We can do just like with a matrix:
+
+```{r gx}
+rownames(garden) <- c("case.1", "case.2", "case.3", "case.4", "case.5", "case.6", "case.7", 
+                      "case.8", "case.9", "case.10")
+colnames(garden)[3] <- "mood"
+```
+
+Let's check in awe:
+```{r gx2}
+rownames(garden) 
+colnames(garden) 
+dimnames(garden) 
+names(garden) #same as colnames 
+```
+
+
+
+## Extracting a subset of a vector {#vindexing}
+
+<!--Indexing vectors-->
+
+One very important kind of data handling is being able to extract a
+particular subset of the data. For instance, you might be interested
+only in analysing the data from one experimental condition, or you may
+want to look closely at the data from people over 50 years in age. To do
+this, the first step is getting R to extract the subset of the data
+corresponding to the observations that you're interested in.
+
+<!-- klopt dat later 
+So far, whenever I've had to get information out of a vector, all I've
+done is typed something like `sales.by.month[4]`; and when I do this R
+prints out the fourth element of the `sales.by.month` vector. This works
+fine, but is rather limited. In this section, I'll show you some
+additional tricks for getting information of interest out of the vector.
+-->
+
+<!--One last thing to add before finishing up this chapter.-->
+
+### Using numeric indexing
+
+```{=html}
+<!--
+### Extracting multiple elements from a vector
+-->
+```
+One very useful thing we can do is pull out more than one element at a
+time. <!--In the previous example, we only used a single number (i.e., `4`)
+to indicate which element we wanted. Alternatively, we can use a vector.-->
+To refresh your memory, this is what the `sales.by.month` vector looks
+like:
+
+```{r}
+sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+```
+
+So, suppose I wanted the data for February, March and April. What I
+could do is use the vector `c(2,3,4)` to indicate which elements I want
+R to pull out. That is, I'd type this:
+
+```{r}
+sales.by.month[ c(2,3,4) ]
+```
+
+Notice that the order matters here. If I asked for the data in the
+reverse order (i.e., April first, then March, then February) by using
+the vector `c(4,3,2)`, then R outputs the data in the reverse order:
+
+```{r}
+sales.by.month[ c(4,3,2) ]
+```
+
+A second thing to be reminded (see @sec-sh) of is that R provides you with handy
+shortcuts for very common situations. For instance, suppose that I
+wanted to extract everything from the 2nd month through to the 8th
+month. One way to do this is to do the same thing I did above, and use
+the vector `c(2,3,4,5,6,7,8)` to indicate the elements that I want. 
+
+```{r}
+sales.by.month[ c(2,3,4,5,6,7,8) ]
+```
+
+That
+works just fine, but it's kind of a lot of typing. To help make this easier, R lets you
+use `2:8` as shorthand for `c(2,3,4,5,6,7,8)`, which makes things a lot
+simpler (see Section \@ref(xxx)).
+<!--First, let's just check that this is true:
+```{r}
+2:8
+```
+--> Let's check that we can use the `2:8` shorthand as a way to pull out
+the 2nd through 8th elements of `sales.by.month`:
+
+```{r}
+sales.by.month[2:8]
+```
+
+So that's kind of neat.
+
+### Using names
+
+Remember from Section \@ref(xxx) how we added names to vector elements? Names
+aren't purely cosmetic, since R allows you to pull out particular
+elements of the vector by referring to their names:
+
+```{r, include=F}
+stock.levels <- c("high", "high", "low", "out", "out", "high",
+                "high", "high", "high", "high", "high", "high")
+
+profit <- c( 3.1, 0.1, -1.4, 1.1 )
+names(profit) <- c("Q1","Q2","Q3","Q4")
+months <- c("January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", 
+            "December")
+
+```
+
+```{r}
+profit["Q1"]
+```
+
+Also note I (well, you; well, R) needs the quotation marks:
+```{r, error = T}
+profit[Q1]
+```
+
+
+::: question
+
+**Exercise**: Pull out the names by typing the command `names(profit)`.
+
+:::
+
+```{r names_profit}
+profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
+```
+
+```{r names, exercise = TRUE, exercise.setup = "names_profit"}
+
+```
+
+Perhaps unsurprisingly, you can use names to extract multiple elements
+from a vector.
+
+```{r}
+profit[c("Q1","Q4")]
+```
+
+### Using logical indexing
+
+At this point, I can introduce an extremely useful tool called
+***logical indexing***. What I'd like to do is to have R select the
+names of the `months` for which I sold any books.
+<!--One way to do is to the look at the `sales.by.month` variable, write down the positions of the elements which are not zero, and then xxx-->
+This is where logical indexing is handy. Here's how it can be done. 
+
+Remember that earlier on, I created a vector `sales.by.months` that contained the number of books I sold each month, and a vector `months` that contains the names of each
+of the months. 
+
+```{r}
+sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+months <- c("January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", 
+            "December")
+```
+
+We will use these to answer my question.
+
+The first step is to create a logical vector `any.sales.this.month`, whose
+elements are `TRUE` for any month in which I sold at least one book, and
+`FALSE` for all the others.
+<!--However, that big long list of `TRUE`s and `FALSE`s is a little bit hard to read.-->
+```{r}
+any.sales.this.month <- sales.by.month > 0 
+any.sales.this.month
+```
+
+So, `any.sales.this.month` is a logical vector whose elements are `TRUE` only if the corresponding element of `sales.by.month` is greater than zero. For instance, since I sold zero books in January, the first element is FALSE.
+
+<!--I can use that the create a vector telling me, for each month of the year, whether I actually sold a book in that month:-->
+
+In the second step, I use the logical vector `any.sales.this.month` to selects those elements out of the `month`
+variable for which any sales were made. It looks like this: 
+<!-- What I need to do is this:-->
+
+
+```{r}
+months[any.sales.this.month]
+```
+
+To figure out which elements of `months` to include in the output, what
+R does is look to see if the corresponding element in
+`any.sales.this.month` is `TRUE`. Thus, since element 1 of
+`any.sales.this.month` is `FALSE`, R does not include `"January"` as
+part of the output; but since element 2 of `any.sales.this.month` is
+`TRUE`, R does include `"February"` in the output. So there you have it: the list of months in which I sold at least one book.
+
+I showed you how to do it step by step, but in fact, I could have just
+done this, using a single line, and would have gotten exactly the same
+result:
+
+```{r}
+months[sales.by.month > 0]
+```
+
+Note that the `sales.by.month > 0` is the same logical expression that
+we used to create the `any.sales.this.month` vector.
+<!--in the last section xxx.-->
+
+There's no reason why I can't use the same approach to find the actual
+sales numbers for those months. The command to do that would just be
+this:
+
+```{r}
+sales.by.month [sales.by.month > 0]
+```
+
+In fact, we can take the same approach with text. Here's an example. Suppose
+I want to know the months for which the bookshop was out of my book, I
+could apply the logical indexing approach, but with the character vector
+`stock.levels` we defined earlier. Let's refresh first:
+
+```{r}
+stock.levels <- c("high", "high", "low", "out", "out", "high",
+                "high", "high", "high", "high", "high", "high")
+stock.levels
+```
+
+It could look something like this:
+
+```{r}
+out.of.stock <- stock.levels == "out"
+out.of.stock
+months[out.of.stock]
+```
+
+or, if you want to do everything in one go:
+
+```{r}
+months[stock.levels == "out"]
+```
+
+Alternatively, if I want to know when the bookshop was *either* low on
+copies *or* out of copies, I could do this:
+
+```{r}
+months[stock.levels == "out" | stock.levels == "low"]
+```
+
+or, equivalently,
+
+```{r}
+months[stock.levels != "high"]
+```
+
+or, equivalently,
+
+```{r}
+months[stock.levels %in% c("out","low")]
+```
+
+<!--Of course, you can also use the %in% operator for logical indexing. xxx later expand xxx-->
+
+````{=html}
+<!--
+<div class = "question"> </ul> 
+**Exercise**: Get a list all those instances of characters speaking either of these two words: `"pip"` or `"oo"`. Use both logical indexing as well as `%in%`.
+</ul> </div>
+
+```{xr in, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{xr in-hint-1}
+speaker[ ... ]
+```
+
+```{xr in-hint-2}
+utterance %in% c("pip","oo")
+```
+
+```{xr in-solution}
+speaker[ utterance %in% c("pip","oo") ]
+```
+-->
+````
+
+Either way, I get the answer I want.
+
+
+<!--
+What would happen when the vector doing the indexing is not of the same
+length as the other? Let's see:
+
+```{r, include=T}
+print(profit)
+print(months)
+months[profit > 0]
+```
+
+Yep. That's another instantiation of the the recycling rule (Section \@ref(xxx)).
+-->
+
+At this point, I hope you can see why logical indexing is such a useful
+thing. It's a very basic, yet very powerful way to manipulate data.
+
+```{=html}
+<!--
+We'll talk a lot more about how to manipulate data in Chapter @sec-datahandling, since it's a critical skill for real-world research that is often overlooked in introductory research methods classes (or at least, that's been my experience).-->
+```
+It does take a bit of practice to become completely comfortable using
+logical indexing.
+
+One final thing to note is how `NA` (see Section XXX) works when indexing:
+
+```{r, include=T}
+x <- c(1, 2, 3)
+q <- c(TRUE, FALSE, NA)
+x[q]
+```
+
+### Dropping elements from a vector using negative indices
+
+Before moving on, there's a nice trick worth mentioning: to
+<!--couple of other tricks worth mentioning. The first of these is to-->
+use negative values as indices.
+<!--Recall from Section @ref(indexing) that--> As explained above, we
+can use a vector of numbers to extract a set of elements that we would
+like to keep. For instance, suppose I want to keep only elements 2 and 3
+from `sales.by.month`. I could do so like this:
+
+```{r}
+sales.by.month[2:3]
+```
+
+But suppose, on the other hand, that I have discovered that observations
+2 and 3 are untrustworthy, and I want to keep everything *except* those
+two elements. To that end, R lets you use negative numbers to remove
+specific values, like so:
+
+```{r}
+sales.by.month[ -(2:3) ]
+```
+
+The output here corresponds to element 1 of the original vector,
+followed by elements 4, 5, and so on. When all you want to do is remove
+a few cases, this is a very handy convention.
+
+<div class = "question"> </ul> 
+**Exercise**: Remove the 1st and 3th element of the vector `profit`. Print the complete `profit` vector as well to check your answer.
+</ul> </div>
+
+```{r negIndices, exercise=TRUE, exercise.setup="names_profit"}
+
+```
+
+```{r negIndices-solution}
+profit[ -c(1,3) ]
+```
+
+<!-- laterxxx also using names todo-->
+
+Of course, you can also drop elements using logical indexing. For example, if you only want to see the sales which were non-zero, you can drop the depressing zeros as follows:
+
+
+```{r}
+sales.by.month[ sales.by.month != 0 ]
+```
+
+
+Can you use names for that? You wish
+
+```{r negIndicesN, error = T}
+profit[ -c("Q1","Q3") ]
+```
+
+If you want to use names to drop elements from a vector, you need to do something nifty like this:
+
+```{r negIndicesN2}
+profit[ !names(profit) %in% c("Q1", "Q3") ]
+```
+
+
+## Extracting a subset of a matrix {#sec-mindexing}
+
+<!-- laterxxx use names as well todo xxx
+
+xxx zoals bij vector xxx todo xxx
+
+xxx todo M[1,]=1 
+
+M[2,3]
+
+M[c(2,3), 3]
+-->
+
+### Using square brackets and numeric indexing
+
+<!--: I. Rows and columns-->
+
+So far, whenever I've been subsetting a vector, I've
+tended to use the square brackets `[]` to do so. <!--Given there are similarities between data frames and matrices, you--> You might be wondering whether it is possible to use the square brackets to subset a matrix. The
+answer, of course, is yes. Not only *can* you use square brackets for
+this purpose, as you become more familiar with R you'll find that this
+is actually very useful. 
+
+Let's assume that what we want to do is to pick out rows 2, 6 and 9 and columns 1 and 2 (variables
+`age` and `gender`) from the `exptM` matrix. How shall we do this? Since a
+matrix is basically a table, every element in the matrix has a
+row number and a column number. So, if we want to pick out a single
+element, we have to specify the row number *and* a column number within
+the square brackets. By convention, the row number comes first.
+
+This means that, for a matrix which has, say, 5 rows and 3 columns, the
+numerical indexing scheme looks like this:
+
+<!--
+```{r, include=T, echo=FALSE}
+knitr::kable(data.frame(stringsAsFactors=FALSE, row = c("1","2","3", "4", "5"), col1 = c("[1,1]", "[2,1]", "[3,1]", "[4,1]", "[5,1]"), col2 = c("[1,2]", "[2,2]", "[3,2]", "[4,2]", "[5,2]"), col3 = c("[1,3]", "[2,3]", "[3,3]", "[4,3]", "[5,3]")))
+```
+-->
+
+```{r matrixindexXss, echo=FALSE}
+knitr::kable(data.frame(stringsAsFactors=FALSE,
+         Row = c("Row 1", "Row 2"),
+       Col.1 = c("[1,1]", "[2,1]"),
+       Col.2 = c("[1,2]", "[2,2]"),
+       Col.3 = c("[1,3]", "[2,3]")
+), caption = "The row and column version")
+```
+
+Let's now aim to pull out three rows
+(2, 6 and 9) and two columns (age and gender). This is fairly simple to do since R
+allows us to specify multiple rows and multiple columns.
+
+```{r }
+exptM[ c(2,6,9), 1:2]
+```
+
+Note that if I only select one column R will not print is as a column anymore:
+```{r}
+exptM[ c(2,6,9), 2 ]
+```
+R has printed the
+results horizontally, not vertically. The reason for this relates to how
+matrices <!--(and arrays generally; see below)--> are implemented. The
+original matrix `exptM` is treated as a two-dimensional object, containing 2
+rows and 3 columns. However, whenever you pull out a single row or a
+single column, the result is considered to be one-dimensional. As far as
+R is concerned there's no real reason to distinguish between a
+one-dimensional object printed vertically (a column) and a
+one-dimensional object printed horizontally (a row), and it prints them
+all out horizontally.<!--[^20]-->
+
+
+
+### Using square brackets and names
+
+A second way to do the same thing is to use the names of the rows and
+columns. That is, instead of using the row numbers and column numbers,
+you use the character strings that are used as the labels for the rows
+and columns. To apply this idea to our `exptM` data frame, we would use
+a command like this:
+
+```{r}
+exptM[ c(2,6,9), c("age", "gender") ]
+```
+
+Once again, this produces exactly the same output.
+Note that, although this version is more annoying to *type* than the previous version, it's a bit easier to *read*, because it's often more meaningful to refer to the
+elements by their names rather than their numbers.
+If we had assigned names to our rows, we could have used those as well.
+
+Also note I (well, you; well, R) needs the quotation marks:
+```{r}
+exptM[ c(2,6,9), "age" ]
+```
+select the columns called age, whereas this does not
+
+```{r, error = T}
+exptM[ c(2,6,9), age ]
+```
+
+The reason is that in the second case, R is looking for (and when found, using) the *object* called `age`, whereas in the first it knows it just needs to look for the *name* `age`.
+
+### Using square brackets and logical indexing
+
+Finally, both the rows and columns can be indexed using logical vectors
+as well. For example, although I *claimed* earlier that my goal was to
+extract rows 2, 6 and 9, what I really wanted to
+do was select the 19 year olds. So what I could
+have done is create a logical vector that indicates which rows
+correspond to 19yos:
+
+```{r}
+is.19yo <- exptM[,1]==19 
+is.19yo
+```
+
+Okay, I must admit I have lost some sleep over this. To understand what is going on, you actually should have read @sec-mgobl first. But moving the current section after that section kind of break the elegance of the composition. So I am leaving it here, but you might want to revisit it after having read @sec-mgobl.   
+
+As you can see, the 2nd, 6th and 9th elements of this vector are `TRUE` while
+the others are `FALSE`. Now that I've constructed this "indicator"
+variable, what I can do is use this vector to select the rows that I
+want to keep:
+
+```{r}
+exptM[ is.19yo, c("age", "gender") ]
+```
+
+And of course, the output is, yet again, the same.
+
+```{=html}
+<!--
+### Using square brackets: II. Some elaborations
+-->
+```
+
+### Going blank {#sec-mgobl}
+
+What if you want to keep all of the rows, or all of the columns? This is a prime example of less is more: By giving less numbers as input, you get more output. To do this, all we have to do is leave the corresponding entry
+blank, but it is crucial to remember to *keep the comma*! In particular, `exptM[2,]` pulls out the entire 2nd row, and `exptM[,3]` pulls out the entire 3rd column. Just watch.
+
+<!--For instance,
+suppose I want to keep all the rows in the `exptM` data, but I only
+want to retain the first two columns. The easiest way to do this is to
+use a command like this 
+-->
+
+```{r}
+exptM[ 2 ,  ]
+```
+
+```{r}
+exptM[ , 3  ]
+```
+
+You can pull out more than a single column or row at once:
+
+```{r}
+exptM[ , 1:2 ]
+```
+
+Alternatively, if I want to keep all the columns but only want the last
+two rows, I use the same trick, but this time I leave the second index
+blank.
+
+For example, to select the 5th and 6th row of `exptM`, while keeping all
+the columns, you could do as follows
+
+```{r}
+exptM[5:6, ]
+```
+
+<!--
+Just like you can get more than one element out of a vector by providing several values, you can get more than one column of row out of a matrix by providing several values. To see this with your own eyes, try `exptM[, c(1,3)]`. And `exptM[c(1,3), ]`.
+
+::: question
+
+**Exercise**: Do try!
+
+:::
+
+```{r manC, exercise = TRUE, exercise.setup="mtjeX"}
+
+```
+-->
+
+<!--
+xxx  `exptM[, c(1,3)]` gives the 1st and 3rd column and `exptM[c(1,3), ]`--> <!--would have given--> <!--the 1st and 3rd row.--> <!--, but that is impossible, given there are only two rows. xxx-->
+
+<!--Note that I still consider this to be an example of the double index approach, since both elements (one before the comma and one after the comma) are relevant here.--> Don't be mistaken: the fact that one element is empty does not mean it does not do anything. Quite to the contrary: it does a lot, by signaling a whole row or column is selected.
+
+
+### Dropping elements from a matrix using negative indices
+
+I feel I should note is that it's still okay to use
+negative indexes as a way of telling R to delete certain rows or
+columns, just like I told you when discussing subsetting vectors. For
+instance, if I want to delete the 3rd column, then I use this command:
+
+```{r}
+exptM[ , -3 ] 
+```
+
+whereas if I want to delete the 3rd and 5th row, then I'd use this one:
+
+```{r}
+exptM[ -c(3,5),  ] 
+```
+
+So that's nice.
+
+```{=html}
+<!--
+### Using square brackets: III. Understanding "dropping" {#sec-dropping}
+-->
+```
+
+<!--
+[^20]: This has some interesting implications for how matrix algebra is
+    implemented in R (which I'll admit I initially found odd), but
+    that's a little beyond the scope of this book. However, since there
+    will be a small proportion of readers that do care, I'll quickly
+    outline the basic thing you need to get used to: when multiplying a
+    matrix by a vector (or one-dimensional array) using the `\%*\%`
+    operator R will attempt to interpret the vector (or 1D array) as
+    either a row-vector or column-vector, depending on whichever one
+    makes the multiplication work. That is, suppose $M$ is the
+    $2\times3$ matrix, and $v$ is a $1 \times 3$ row vector. It is
+    impossible to multiply $Mv$, since the dimensions don't conform, but
+    you *can* multiply by the corresponding column vector, $Mv^t$. So,
+    if I set `v <- M[2,]` and then try to calculate `M \%*\% v`, which
+    you'd think would fail, it actually works because R treats the
+    one-dimensional array as if it were a column vector for the purposes
+    of matrix multiplication. Note that if both objects are
+    one-dimensional arrays/vectors, this leads to ambiguity since $vv^t$
+    (inner product) and $v^tv$ (outer product) yield different answers.
+    In this situation, the `\%*\%` operator returns the inner product,
+    not the outer product. To understand all the details, check out the
+    help documentation.
+-->
+
+### FYI: Using a single index {#smindexing}
+
+Above, we always have been using tow indexes, one for the column and one for the row (and even if we did not, we left one of them empty). For completeness (but this is not for studying), I have to mention that there is also a way of using only a single index to extract an element
+from a matrix.
+<!-- xxx, but due to the internal structure to how R defines a matrix, it works very differently to what we saw previously xxx with data frames.-->
+The single-index approach is illustrated in @tbl-matrixindex. The value of each cell is its index.
+<!--but I don't really want to focus on it since we'll never really need it for this book, and matrices don't play anywhere near as large a role in this book as data frames do.-->
+
+```{r tbl-matrixindex, echo=FALSE}
+knitr::kable(data.frame(stringsAsFactors=FALSE,
+         Row = c("Row 1", "Row 2"),
+       Col.1 = c(1, 2),
+       Col.2 = c(3, 4),
+       Col.3 = c(5, 6)
+), caption = "The single-index version")
+```
+
+Confirm that `exptM[2,4]` (using the double index approach) is identical to
+`exptM[29]` (using the single index approach).
+
+```{r mandp}
+exptM[2,4]
+exptM[29]
+```
+
+You don't need to study this. I just tell you this because I want to to avoid questioning your sanity if you would ever come across a matrix indexed by a single number.
+
+## Extracting a subset of a data frame {#sec-subsetdataframe}
+
+<!-- laterxxx use names as well todo xxx-->
+
+```{=html}
+<!--
+Subsetting as it applies to vectors, has already been discussed in Chapters @sec-introR-->
+```
+<!--and @ref(mechanics) xxx. In @sec-subsetdataframe I'll go on to talk about how this discussion extends to data frames.-->
+
+In this section, we turn to the question of how to subset a data frame
+rather than a vector or matrix. To that end, the first thing I should point out is that, if all you want to do is subset *one* of the variables inside the
+data frame, then, as per Section XXX, the `$` operator is your friend (as long as you are after a column, which is the common way to store variables). For
+instance, suppose I'm working with the `itng` data frame, I can restrict myself to just the utterances as follows:
+
+```{r nightgardenXu , include=T, eval=T}
+itng$utterance
+```
+
+It is possible, but unneeded, and therefor seldom used, to do this
+
+```{r nightgardenXux , include=T, eval=T}
+itng$"utterance"
+```
+
+While fun, this approach is limited to situations where we want *all* cases from a *single* variable only.
+
+<!--- later todo ook bij matrix maar dit is zoals dropping
+Note that we are no longer dealing with a data.frame
+
+```{r nightgardenXu3 , include=T, eval=T}
+class(itng$utterance)
+```
+
+```{r nightgardenXu3z , include=T, eval=T, error = T}
+df <- data.frame(x = 1:3)
+xx=df$x
+class(df$x)
+class(xx)
+xx[4]<-99 #changes class!!! Any numeric operation converts integers to doubles:
+class(xx) #
+#AnnaF$number[AnnaF$place=="werk"]
+#class(AnnaF$number) AnnaF$number is like a vector todo xxx	
+```
+-->
+
+
+````{=html}
+<!--
+```{r nightgardenX , include=F, eval=F}
+speaker <- c("upsydaisy", "upsydaisy", "upsydaisy", "upsydaisy", "tombliboo", "tombliboo", "makkapakka", "makkapakka", "makkapakka", "makkapakka")
+utterance <- c("pip", "pip", "onk", "onk", "ee", "oo", "pip", "pip", "onk", "onk")
+itng <- data.frame(speaker, utterance)
+```
+-->
+````
+
+<!--### Using square brackets: Double index-->
+
+Apart from that, things are pretty similar to how we dealt with matrices (see Section XXX), although there are some differences, as you will discover below. <!-- tot specifically highlight the differences-->
+
+### Using square brackets and numeric indexing
+
+<!--: I. Rows and columns-->
+
+So far, whenever I've been subsetting a vector or matrix I've
+tended to use the square brackets `[]` to do so. <!--But in the previous
+section when I started talking about subsetting a data frame I used the
+`subset()` function.--> Given there are similarities between data frames and matrices, <!-- As a consequence,--> you might be wondering whether it is possible to use the square brackets to subset a data frame. The
+answer, of course, is yes. Not only *can* you use square brackets for
+this purpose, as you become more familiar with R you'll find that this
+is actually very useful. <!--much more convenient than using `subset()`--> Unfortunately, the use of square brackets for this purpose is somewhat complicated and can be very confusing to novices. So be warned: this section is more complicated than it feels like it "should" be. With that warning in
+place, I'll try to walk you through it slowly.
+
+<!-- later
+todo xxx was er hier iets dat fout gign xxx no longer a df xxx
+
+class(garden[ 5, 2 ]) xxx
+
+```{r squareBracketsX}
+print( garden[ 5, 2 ] )
+```
+-->
+
+Let's assume that what we want to do is to pick out rows 5 and 6 (the
+two cases when Tombliboo is speaking), and columns 1 and 2 (variables
+`speaker` and `utterance`) from the `garden` data frame. How shall we do this? <!--As usual, there's more
+than one way. The first way is based on the observation that, since--> Since a
+data frame is basically a table, every element in the data frame has a
+row number and a column number. So, if we want to pick out a single
+element, we have to specify the row number *and* a column number within
+the square brackets. By convention, the row number comes first.
+
+This means that, for a data frame which has, say, 5 rows and 3 columns, the
+numerical indexing scheme looks like this, much like you would expect for a matrix:
+
+```{r, include=T, echo=FALSE}
+knitr::kable(data.frame(stringsAsFactors=FALSE, row = c("1","2","3", "4", "5"), col1 = c("[1,1]", "[2,1]", "[3,1]", "[4,1]", "[5,1]"), col2 = c("[1,2]", "[2,2]", "[3,2]", "[4,2]", "[5,2]"), col3 = c("[1,3]", "[2,3]", "[3,3]", "[4,3]", "[5,3]")))
+```
+
+<!--However, let's hold off from actually doing that for a moment because
+there's something slightly counterintuitive about the specifics of what
+R does under those circumstances (see @sec-dropping). Instead,-->
+
+Let's now aim to solve our <!--original--> problem, which is to pull out two rows (5 and 6) and two columns (1 and 2). This is fairly simple to do since R
+allows us to specify multiple rows and multiple columns.
+
+::: question
+
+**Exercise**: Pull out two rows (5 and 6) and two columns (1 and 2) from
+the data frame `garden`. You can use `print()` to make it look nice. 
+
+:::
+
+```{r squareBrackets, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r squareBrackets-hint-1}
+# The `:` operator can be used to select more than one element.
+```
+
+```{r squareBrackets-solution}
+print( garden[ 5:6, 1:2 ] )
+```
+
+Clearly, that's exactly what we asked for: the output here is a data
+frame containing two variables and two cases. Note that I could have
+gotten the same answer if I'd used the `c()` function to produce my
+vectors rather than the `:` operator. That is, the following command is
+equivalent to the last one:
+
+```{r}
+print( garden[ c(5,6), c(1,2) ] )
+```
+
+It's just not as pretty. However, if the columns and rows that you want
+to keep don't happen to be next to each other in the original data
+frame, then you might find that you have to resort to using commands
+like `garden[ c(2,4,5), c(1,3) ]` to extract them.
+
+### Using square brackets and names
+
+A second way to do the same thing is to use the names of the rows and
+columns. That is, instead of using the row numbers and column numbers,
+you use the character strings that are used as the labels for the rows
+and columns. To apply this idea to our `garden` data frame, we would use
+a command like this:
+
+```{r}
+print( garden[ c("case.5", "case.6"), c("speaker", "utterance") ] )
+```
+
+Once again, this produces exactly the same output.
+<!--, so I haven't bothered to show it.--> Note that, although this
+version is more annoying to *type* than the previous version, it's a bit
+easier to *read*, because it's often more meaningful to refer to the
+elements by their names rather than their numbers.
+
+Also, note that you don't have to use the same convention for the rows
+and columns. For instance, I often find that the variable names are
+meaningful and so I sometimes refer to them by name, whereas the row
+names are pretty arbitrary so it's easier to refer to them by number. In
+fact, that's more or less exactly what's happening with the `garden`
+data frame.
+
+::: question
+
+**Exercise**: Pull out two rows (5 and 6) and two columns (`speaker` and
+`utterance`) from the data frame `garden`, using the variable names for
+the columns and referring to the rows by number.
+
+:::
+
+```{r squareBrackets2, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r squareBrackets2-solution}
+print( garden[ 5:6, c("speaker", "utterance") ] )
+```
+
+Again, the output is identical.
+
+Like with matrices quotation marks are strictly needed:
+```{r, error = T}
+print( garden[ "case.7", c(1,2) ] )
+```
+vs
+```{r, error = T, error = T}
+print( garden[ case.7, c(1,2) ] )
+```
+
+<!--- later waarover ging dit
+xxx But you could also use square brackets
+```{xr}
+expt[,"zzz"]
+```
+-->
+
+### Using square brackets and logical indexing
+
+Finally, both the rows and columns can be indexed using logical vectors
+as well. For example, although I *claimed* earlier that my goal was to
+extract cases 5 and 6, it's pretty obvious that what I really wanted to
+do was select the cases where Tombliboo is speaking. So what I could
+have done is create a logical vector that indicates which cases
+correspond to Tombliboo speaking:
+
+```{r}
+is.TB.speaking <- garden$speaker == "tombliboo"
+is.TB.speaking
+```
+
+As you can see, the 5th and 6th elements of this vector are `TRUE` while
+the others are `FALSE`. Now that I've constructed this "indicator"
+variable, what I can do is use this vector to select the rows that I
+want to keep:
+
+```{r}
+print( garden[ is.TB.speaking, c("speaker", "utterance") ] )
+```
+
+And of course, the output is, yet again, the same.
+
+```{=html}
+<!--
+### Using square brackets: II. Some elaborations
+-->
+```
+
+### Going blank 
+
+<!--xxx selecting full rows and columns xxx-->
+
+What if you want to keep all of the rows, or all of the
+columns? If you have been paying attention when we were using matrices, you know exactly what to do. To do this, all we have to do is leave the corresponding entry blank, but it is crucial to remember to *keep the comma*! For instance, suppose I want to keep all the rows in the `garden` data, but I only want to retain the first two columns. The easiest way to do this is to
+use a command like this <!-- (note that print isn't necessarily needed, but
+makes the output looks nice, in this learnr environment) -->
+<!--later say this generally)-->:
+
+```{r}
+print( garden[ , 1:2 ] )
+```
+
+Alternatively, if I want to keep all the columns but only want the last
+two rows, I use the same trick, but this time I leave the second index
+blank.
+
+::: question
+
+**Exercise**: Select the 5th and 6th row of `garden`, while keeping all
+the columns.
+
+:::
+
+```{r, squareBrackets3, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r squareBrackets3-solution}
+print( garden[5:6, ] )
+```
+
+Of course, you can also use name. For example
+```{r}
+print( garden[, c("speaker","mood") ] )
+```
+
+Note again that this doesn't work:
+```{r, error = T}
+print( garden[, c(speaker,mood) ] )
+```
+
+### Dropping elements from a data frame using negative indices
+
+<!--The second elaboration--> I feel I should note is that it's still okay to use
+negative indexes as a way of telling R to delete certain rows or
+columns, just like I told you when discussing subsetting vectors and matrices. For
+instance, if I want to delete the 3rd column, then I use this command:
+
+```{r}
+print( garden[ , -3 ] )
+```
+
+whereas if I want to delete the 3rd and 5th row, then I'd use this one:
+
+```{r}
+print( garden[ -c(3,5),  ] )
+```
+
+So that's nice.
+
+```{=html}
+<!--
+### Using square brackets: III. Understanding "dropping" {#sec-dropping}
+-->
+```
+
+### More than you wished you knew on the double index approach
+
+The "double index" approach, where you specify (or leave blank) what you want for the row and for the column, is fairly straightforward. Or so you think.
+There is a <!--two--> fairly useful elaboration on this double index approach
+that I should point out: <!-- going blank , being negative and--> something called dropping.^[but in a different way than I used it above, were dropping referred to "not showing".]  
+<!-- The last one is rather subtle, so warrants its own subsection XXX.-->
+<!--### More than you wish to know on the double index approach-->
+<!--Third, let's talk about the dropping.--> At this point, some of you might
+be wondering why I've been so terribly careful to choose my examples in
+such a way as to ensure that the output always has multiple rows and
+multiple columns. The reason for this is that I've been trying to hide
+the somewhat curious "dropping" behaviour that R produces when the
+output only has a single column. I'll start by showing you what happens,
+and then I'll try to explain it. 
+
+Firstly, let's have a look at what happens when the output contains only a single *row*:
+
+```{r}
+print(garden[ 5, ])
+```
+
+This is exactly what you'd expect to see: a data frame containing three
+variables, and only one case per variable. Okay, no problems so far.
+What happens when you ask for a single *column*? Suppose, for instance,
+I try this as a command:
+
+```{r eval=FALSE}
+print(garden[ , 3 ])
+```
+
+Please, R? Are you being serious right now? You cold-hearted manipulative little liar. Based on everything that I've shown you so far, you would be well within your rights to expect to see R produce a data frame containing a single
+variable (i.e., `mood`) and ten cases. After all, that <!--*is* what the
+`subset()` command does in this situation, and it's--> is pretty consistent
+with everything else that I've shown you so far about how square
+brackets work. In other words, you should expect to see this:
+
+```         
+       mood
+case.1    2
+case.2    1
+case.3    1
+case.4    3
+case.5    2
+case.6    2
+case.7    1
+case.8    1
+case.9    2
+case.10   3
+```
+
+However, that is emphatically not what happens.
+
+::: question
+
+**Exercise**: See what you get when selecting the 3rd column of
+`garden`.
+
+:::
+
+```{r squareBrackets4, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r squareBrackets4-solution}
+print(garden[ , 3 ])
+```
+
+That output is *not a data frame* at all! That's just an ordinary, plain
+old numeric vector containing 10 elements. Before you start thinking that R can't love anyone, cause that would mean it'd have a heart, let us hear his take on the story. As any person with a narcissistic personality will tell, R would probably tell you that although it does not look like it, what's going on here is that R is trying to be smart and helpful. <!--If you have kids or nieces or
+nephews, you are probably reminded of the cute situation where those
+little ones want to help in the kitchen, but slow down the process, mess
+everything up, and leave you to clean up all the mess. That was so
+helpful, sweetie!--> Now, R has "noticed" that the output that we've asked
+for doesn't really "need" to be wrapped up in a data frame at all,
+because it only corresponds to a single variable. So what it does is
+"drop" the output from a data frame *containing* a single variable,
+"down" to a simpler output that corresponds to that variable. This
+behaviour is actually very convenient for day to day usage once you've
+become familiar with it <!--(not unlike having kids knowing how to cook and
+bake are more than a convenience!) -- --> and I suppose that's the real
+reason why R does this -- but there's no escaping the fact that it is
+*deeply* confusing to novices.
+
+It's especially confusing because the behaviour appears only for a very
+specific case: (a) it only works for columns and not for rows (because
+the columns correspond to variables and the rows do not), and (b) it only
+applies to the "double index" version of the square brackets we have been using so far, and not to the `subset()` function we will discuss in Section XXX,[^36] or to the "single index" use of the square brackets (as we will discover in Section XXX). As I say, it's very confusing when you're just starting out. For what it's worth, you can suppress this behaviour if you want, by setting `drop = FALSE` when you construct your bracketed expression. That is, you could do something like this:
+
+[^36]: Actually, you can make the `subset()` function behave this way by
+    using the optional `drop` argument, but by default `subset()` does
+    not drop, which is probably more sensible and more intuitive to
+    novice users.
+
+```{r}
+print(garden[ , 3, drop = FALSE ])
+```
+
+I suppose that helps a little bit, in that it gives you some control
+over the dropping behaviour, but I'm not sure it helps to make things
+any easier to understand. Anyway, that's the "dropping" special case.
+Fun, isn't it?
+
+<!--
+
+```{r}
+garden[ c("case.5", "case.6"), c("speaker", "utterance") ]
+
+garden[ "case.6", c("speaker", "utterance") ]
+
+garden[ c("case.5", "case.6"), "speaker" ]
+
+garden[ "case.5", "speaker" ]
+```
+-->
+
+### FYI: Using a single index 
+
+Again, I will mention the single index approach, just to prepare you for what you might encounter in the wild one day, but for the purposes of this course, you can forget about it.
+
+Like with matrices, you can also use a single index instead of a double index (so not even a blank space). In fact, there are *two* ways of doing it. One is with a single pair of square brackets `[]` and one is with a double pair `[[ ]]`.
+
+#### Using a single index with a single pair of brackets
+
+<!--Columns only-->
+
+<!--
+As if the weird "dropping" behaviour wasn't annoying enough, R actually
+provides a completely different way of using square brackets to index a
+data frame. Specifically, you can *only* give a single index (so not
+even a blank space). 
+-->
+What happens if you use a single index and a single pair of brackets? 
+
+Well, R will assume you want the corresponding columns, not the rows. Do
+not be fooled by the fact that this second method also uses square
+brackets: it behaves differently to the rather straightforward "double
+index" method that I've discussed in the last few sections. Again, what
+I'll do is show you *what* happens first, and then I'll try to explain
+*why* it happens afterwards. To that end, let's start with the following
+command:
+
+```{r}
+print( garden[ 1:2 ] )
+```
+
+As you can see, the output gives me the first two columns, much as if
+I'd typed `garden[,1:2]` using the double-index approach. It doesn't
+give me the first two rows, which is what I'd have gotten if I'd used a
+command like `garden[1:2,]`. So it seems that `garden[ 1:2 ]` could be
+treated as a (potentially handy) shorthand for `garden[, 1:2 ]`. <!--- later xxx not what happens with matrix -->
+
+Building off that insight, you might expect that `garden[ 3 ]` is a
+shorthand for `garden[, 3]`. Well, in the spirit of keeping things more
+complicated than needed, it is not. Let's see what happens if I ask for
+a *single* column:
+
+```{r}
+print( garden[3] )
+```
+
+and compare it to
+
+```{r}
+print( garden[, 3] )
+```
+
+
+Unlike what happens when I type `garden[, 3]` R does *not* drop the
+output. This is entirely consistent with what I said earlier: the *only*
+case where dropping occurs by default is when you use the double index
+version of the square brackets, and the output happens to correspond to
+a single column.
+
+#### Using a single index with a double pair of brackets
+
+Wait, you must be thinking, there must be more to this? It should be
+possible to make things even more complicated? Good thinking! There is
+something like single index "double brackets" notation: `[[ ]]`. Let's
+find out what it does, shall we? 
+
+````{=html}
+<!--
+<div class = "question"> </ul> 
+**Exercise**: Obtain column 3 of `garden` using double brackets.
+</ul> </div>
+
+```{r squareBrackets5, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r squareBrackets5-solution}
+print( garden[[3]] )
+```
+-->
+````
+
+```{r}
+print( garden[[3]] )
+```
+
+So using this notation, you force R to drop the output. Note that R will
+only allow you to ask for one column at a time using the double
+brackets. If you try to ask for multiple columns in this way, you get
+completely different behaviour,[^37] which may or may not produce an
+error, but definitely won't give you the output you're expecting. The
+only reason I'm mentioning it at all is that you might run into double
+brackets when doing further reading, and a lot of books don't explicitly
+point out the difference between `[` and `[[`. However, I promise that I
+won't be using `[[` anywhere else in this book.
+
+[^37]: Specifically, recursive indexing, a handy tool in some contexts
+    but not something that I want to discuss here.
+
+<!--- later of weg
+### Trying to make sense of it all
+
+Okay, for those few readers that have persevered with this section long
+enough to get here without having set fire to the book, I should explain
+*why* R has these two different systems for subsetting a data frame
+(i.e., double index versus the single index approach), and why they
+behave so differently to each other. I'm not 100% sure about this since
+I'm still reading through some of the old references that describe the
+early development of R, but I think the answer relates to the fact that
+data frames are actually a very strange hybrid of two different kinds of
+thing. At a low level, a data frame is a list (@sec-lists). I
+can demonstrate this to you by overriding the normal `print()`
+function[^38] and forcing R to print out the `garden` data frame using
+the default print method rather than the special one that is defined
+only for data frames. Here's what we get:
+
+[^38]: Remember, `print()` is generic: see @sec-generics.
+
+```{r}
+print.default( garden )
+```
+
+Apart from the weird part of the output right at the bottom, this is
+*identical* to the print out that you get when you print out a list (see
+@sec-lists). In other words, a data frame is a list. View from
+this "list based" perspective, it's clear what `garden[1]` is: it's the
+first variable stored in the list, namely `speaker`. In other words,
+when you use the single index way of indexing a data frame,
+-->
+
+<!--using only a single index,--> 
+
+<!--
+R assumes that you're thinking about
+the data frame as if it were a *list of variables*. In fact, when you
+use the `$` operator you're taking advantage of the fact that the data
+frame is secretly a list.
+
+However, a data frame is more than just a list. In terms of the deeper
+*meaning* behind what a data frame is used for, a data frame really does
+have this rectangular shape to it:
+
+```{r}
+print( garden )
+```
+
+Because of the fact that a data frame is basically a table of data, R
+provides a second method, the double index method, for interacting with
+the data frame (see @sec-matrix for a related example). This
+method makes much more sense in terms of the high-level *table of data*
+interpretation of what a data frame is, and so, for the most part, it's
+this method that people tend to prefer. In fact, throughout the rest of
+the book I will be sticking to the double index approach (though I will
+use `$` a lot), and never again referring to the single index approach.
+However, it does get used a lot in practice, so I think it's important
+that this book explain what's going on.
+
+So the complexities arise because of the dual nature of a data frame. In
+essence it is a list, but in a lot of other aspects, it is just a plain
+old matrix. Some approaches target its list-like character, others are
+more geared towards its matricial nature. If you think this is tough,
+you are right, but you might get some comfort that physicists need to
+deal with the fact that all matter and radiation is both a wave and a
+particle at the same time, which forced them to develop quantum
+mechanics. So having to deal with something that is a list and a matrix
+at the same time is comparably low effort.
+
+And now let us never speak of this again.
+-->
+
+## Using the `subset()` function
+
+Using smart indexing is a useful way of getting info from a vector, matrix or data frame. However, it can become clunky sometimes. There are several different ways to subset a data frame in R, some easier than others. I'll only discuss the `subset()` function, which is probably the conceptually simplest way to do it. For our purposes there are three different arguments that you'll be most interested in:
+
+-   `x`. The matrix or data frame that you want to subset.
+-   `subset`. A vector of logical values indicating which cases (rows)
+    of the matrix or data frame you want to keep. By default, all cases will be
+    retained.
+-   `select`. This argument indicates which variables (columns) in the
+    matrix or data frame you want to keep. This can either be a list of variable
+    names, or a logical vector indicating which ones to keep, or even
+    just a numeric vector containing the relevant column numbers. By
+    default, all variables will be retained.
+
+Note that the *function* called `subset()` has an *argument* called `subset`. This is quite unusual, but nothing to frown upon.
+
+### subset() a matrix
+
+Let's start with an example <!--: in which I use all three of these arguments-->
+
+```{r}
+subset(x=exptM, subset=age>18)
+subset(x=exptM, subset=age>18 & score>20)
+subset(x=exptM, subset=age>18 & score>20, select = c(age, score))
+```
+
+It's pretty self-explanatory. The only thing pointing your attention to is that the output is still a matrix. Matrix in, matrix out.
+
+### subset() a data frame
+
+Suppose that I want to subset the `itng` data frame, keeping only the
+utterances made by Makka-Pakka. What that means is that I need to use
+the `select` argument to pick out the `utterance` variable, and I also
+need to use the `subset` variable, to pick out the cases when
+Makka-Pakka is speaking (i.e., `speaker == "makkapakka"`). 
+<!--Therefore, the command I need to use is this:-->
+
+::: question
+
+**Exercise**: Subset the `itng` data frame using the `subset()`
+function, keeping only Makka-Pakka's utterances. Specify the `x`,
+`subset`, and `select` arguments. Assign the result to a variable named
+`df`. Print the result.
+
+:::
+
+```{r subset, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r subset-hint-1}
+# Read the text above the exercise again, to know what to assign to which argument of the subset() function.
+```
+
+```{r subset-solution}
+df <- subset( x = itng,                            # data frame is itng
+              subset = speaker == "makkapakka",   # keep only Makka-Pakkas speech
+              select = utterance )                 # keep only the utterance variable
+print( df )
+```
+
+The variable `df` here is still a data frame, but it only contains one
+variable (called `utterance`) and four cases. Notice that the row
+numbers are actually the same ones from the original data frame.
+
+It's worth taking a moment to briefly explain this. The reason that this
+happens is that these "row numbers' are actually row *names*. When you
+create a new data frame from scratch R will assign each row a fairly
+boring row name, which is identical to the row number. However, when you
+subset the data frame, each row keeps its original row name. This can be
+quite useful, since -- as in the current example -- it provides you with
+a visual reminder of what each row in the new data frame corresponds to
+in the original data frame. However, if it annoys you, you can change
+the row names using the `rownames()` function.[^35]
+
+[^35]: Conveniently, if you type `rownames(df) <- NULL` R will renumber
+    all the rows from scratch. For the `df` data frame, the labels that
+    currently run from 7 to 10 will be changed to go from 1 to 4.
+
+In any case, let's return to the `subset()` function, and look at what
+happens when we don't use all three of the arguments. Firstly, suppose
+that we didn't bother to specify the `select` argument.
+
+::: question
+
+**Exercise**: Again, subset the `itng` data frame, keeping only
+Makka-Pakka's utterances, but do *not* specify the `select()` argument.
+
+:::
+
+```{r subset2, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r subset2-solution}
+df2 <- subset( x = itng,
+        subset = speaker == "makkapakka" )
+print(df2)
+```
+
+Not surprisingly, R has kept the same cases from the original data set
+(i.e., rows 7 through 10), but this time it has kept all of the
+variables from the data frame.
+
+Further, note that we could use the variable names out of the data frame directly
+```{r}
+df2 <- subset( x = itng,
+        subset = itng$speaker == "makkapakka" )
+print(df2)
+```
+
+but, `speaker` is enough, since, by account of the `x = itng` addition, the `subset()` function knows that with `speaker` we mean `itng$speaker`.
+
+
+::: question
+
+**Exercise**: What if you don't specify the `subset` argument?
+
+:::
+
+```{r subset3, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r subset3-solution}
+df3 <- subset( x = itng, 
+         select = utterance )
+print(df3)
+```
+
+Equally unsurprisingly, if we don't specify the `subset` argument, what
+we find is that R keeps all of the cases. Again, it's important to note
+that this output is still a data frame: it's just a data frame with only
+a single variable.
+
+<!--- later
+## Apply()
+
+xxx  apply(M, sum, 1)
+
+al gezien xxx bij matrix en df
+-->
+
+<!--- later todo hier al iets zeggen over subsetting  a table --->
+
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them.
+
+
+
+

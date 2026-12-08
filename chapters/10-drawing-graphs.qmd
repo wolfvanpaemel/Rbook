@@ -1,0 +1,2110 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# Drawing basic graphs {#sec-graphics}
+
+<!--
+> *Above all else show the data.*
+>
+> --Edward Tufte[^25]
+
+[^25]: The origin of this quote is Tufte's lovely book *The Visual
+    Display of Quantitative Information*.
+-->
+
+Visualising data is one of the most important tasks facing the data
+analyst. It's important for two distinct but closely related reasons.
+Firstly, there's the matter of drawing "presentation graphics":
+displaying your data in a clean, visually appealing fashion makes it
+easier for your reader to understand what you're trying to tell them.
+Equally important, perhaps even more important, is the fact that drawing
+graphs helps *you* to understand the data. To that end, it's important
+to draw "exploratory graphics" that help you learn about the data as you
+go about analysing it. These points might seem pretty obvious, but I
+cannot count the number of times I've seen people forget them.
+
+````{=html}
+<!--
+```{r fig-snowmap1, eval = F, echo=FALSE, fig.cap="A stylised redrawing of John Snow\'s original cholera map. Each small dot represents the location of a cholera case, and each large circle shows the location of a well. As the plot makes clear, the cholera outbreak is centred very closely on the Broad St pump.  This image uses the data from the `HistData` package, and was drawn using minor alterations to the commands provided in the help files. Note that Snow\'s original hand drawn map used different symbols and labels, but you get the idea."}
+library(HistData)
+SnowMap(xlim = c(3, 20), ylim = c(3, 20), 
+         axis.labels = FALSE, main = "Snow's Cholera Map of London", 
+         scale = TRUE, polygons = FALSE, density=FALSE,
+         streets.args = list(col = "grey", lwd = 1), 
+         deaths.args = list(col = "orange", pch = 15, cex = 0.6), 
+         pumps.args = list(col = "purple", pch = 1, cex = 1, cex.lab = 0.9), 
+         scale.args = list(xs = 3.5, ys = 19.7), 
+         polygons.args = list(col=NA, border="brown", lwd=2, lty=1),
+         density.args=list(bandwidth=c(0.5,0.5), 
+                   col1=rgb(0,1,0,0),
+                   col2=rgb(1,0,0,.8), 
+        )
+ )
+```
+
+To give a sense of the importance of this chapter, I want to start with a classic illustration of just how powerful a good graph can be. To that end, @fig-snowmap1 shows a redrawing of one of the most famous data visualisations of all time: John Snow's 1854 map of cholera deaths. The map is elegant in its simplicity. In the background, we have a street map, which helps orient the viewer. Over the top, we see a large number of small dots, each one representing the location of a cholera case. The larger symbols show the location of water pumps, labelled by name. Even the most casual inspection of the graph makes it very clear that the source of the outbreak is almost certainly the Broad Street pump. Upon viewing this graph, Dr Snow arranged to have the handle removed from the pump, ending the outbreak that had killed over 500 people. Such is the power of good data visualisation.
+-->
+````
+
+The goal <!--in this chapter are twofold: firstly, to discuss several
+fairly standard graphs that we use a lot when analysing and presenting
+data, and secondly,--> is to show you how to create basic[^112] graphs in R. The
+graphs themselves tend to be pretty straightforward, so in that respect,
+this chapter is pretty simple. Where people usually struggle is learning
+how to produce graphs, and especially, learning how to produce good
+graphs.[^26] The focus is on *how* to make these plots. The when and the why and the why not have been discussed in [Statistiek 1](https://onderwijsaanbod.kuleuven.be/syllabi/n/P0X74AN) and will not be repeated here. 
+
+[^112]: To say the quiet part out loud: basic is here just a euphemism for ugly. The commands you will learn are for quick and dirty visualisations. They are not pretty, but they are fast and easy to use. If you want to make a pretty graph, you can still use R, but yu will need to learn a lot more than what is covered in this chapter. 
+
+[^26]: I should add that this isn't unique to R. Like everything in R
+    there's a pretty steep learning curve to learning how to draw
+    graphs, and like always there's a massive payoff at the end in terms
+    of the quality of what you can produce. But to be honest, I've seen
+    the same problems show up regardless of what system people use. I
+    suspect that the hardest thing to do is to force yourself to take
+    the time to think deeply about what your graphs are doing. I say
+    that in full knowledge of the fact that only about half of my graphs
+    turn out as well as they ought to. Understanding what makes a good
+    graph is easy: actually designing a good graph is *hard*.
+
+Fortunately, learning how to draw graphs in R is both extremely simple
+and extremely hard. <!--is reasonably simple, as-->
+<!--What I mean when I say this is that--> You are fortunate enough that
+R has a lot of *very* good graphing functions, and most of the time you
+can produce a clean, high-quality graphic without having to learn very
+much about the low-level details of how R handles graphics. As long as
+you're not too picky about what your graph looks like, it is almost
+trivial. You make a histogram using `hist()`, a box plot using `boxplot()`,
+etc. It can almost not get any simpler. But. Unfortunately, on those
+occasions when you do want to do something non-standard, or if you need
+to make highly specific changes to the figure, you actually do need to
+learn a fair bit about these details; and those details are both
+complicated and boring. So doing something decent is ridiculously easy;
+doing something great is terrifyingly difficult.
+
+The goal of this chapter is to teach you how to make quick-and-dirty graphs. I will show you how to make a basic graph and make a few adjustments. Making *good* graphs, will require a lot more than just a few adjustments, and a lot more explanation though. If you ever need that, you will need to go on a hunt yourself for tweaking the right handles.
+
+```{=html}
+<!--
+With that in mind, the structure of this chapter is as follows: I'll start out by giving you a very quick overview of how graphics work in R. I'll then discuss several different kinds of graphs and how to draw them, as well as showing the basics of how to customise these plots. I'll then talk in more detail about R graphics, discussing some of those complicated and boring issues. xxx
+later
+-->
+```
+```{=html}
+<!--
+In a future version of this book, I intend to finish this chapter off by talking about what makes a good or a bad graph, but I haven't yet had the time to write that section.
+-->
+```
+```{=html}
+<!--
+## An overview of R graphics{#sec-rgraphics}
+
+Reduced to its simplest form, you can think of an R graphic as being much like a painting. You start out with an empty canvas. Every time you use a graphics function, it paints some new things onto your canvas. Later on, you can paint more things over the top if you want; but just like painting, you can't "undo" your strokes. If you make a mistake, you have to throw away your painting and start over. Fortunately, this is way easier to do when using R than it is when painting a picture in real life: you delete the plot and then type a new set of commands.^[Or, since you can always use the up and down keys to scroll through your recent command history, you can just pull up your most recent commands and edit them to fix your mistake. It becomes even easier once you start using scripts (@sec-scripts, since all you have to do is edit your script and then run it again.] This way of thinking about drawing graphs is referred to as the **_painter's model_**. So far, this probably doesn't sound particularly complicated and for the vast majority of graphs you'll want to draw, it's exactly as simple as it sounds. Much like painting in real life, the headaches usually start when we dig into details. To see why, I'll expand this "painting metaphor" a bit further just to show you the basics of what's going on under the hood, but before I do I want to stress that you really don't need to understand all these complexities in order to draw graphs. I'd been using R for years before I even realised that most of these issues existed! However, I don't want you to go through the same pain I went through every time I inadvertently discovered one of these things, so here's a quick overview.
+
+Firstly, if you want to paint a picture, you need to paint it **on** something. In real life, you can paint on lots of different things. Painting onto canvas isn't the same as painting onto paper, and neither one is the same as painting on a wall. In R, the thing that you paint your graphic onto is called a **_device_**. For most applications that we'll look at in this book, this "device" will be a window on your computer. If you're using Windows as your operating system, then the name for this device is `windows`; on a Mac it's called `quartz` because that's the name of the software that the Mac OS uses to draw pretty pictures; and on Linux/Unix, you're probably using `X11`. On the other hand, if you're using Rstudio (regardless of which operating system you're on), there's a separate device called `RStudioGD` that forces R to paint inside the "plots" panel in Rstudio. However, from the computer's perspective, there's nothing terribly special about drawing pictures on screen: and so R is quite happy to paint pictures directly into a file. R can paint several different types of image files: `jpeg`, `png`, `pdf`, `postscript`, `tiff` and `bmp` files are all among the options that you have available to you. For the most part, these different devices all behave the same way, so you don't really need to know much about the differences between them when learning how to draw pictures. But, just like real-life painting, sometimes the specifics do matter. Unless stated otherwise, you can assume that I'm drawing a picture on screen using the appropriate device (i.e., `windows`, `quartz`, `X11` or `RStudioGD`). On the rare occasions where these behave differently from one another, I'll try to point it out in the text. 
+
+Secondly, when you paint a picture you need to paint it **with** something. Maybe you want to do an oil painting, but maybe you want to use watercolour. And, generally speaking, you pretty much have to pick one or the other. The analogue to this in R is a "graphics system". A graphics system defines a collection of very  **_low-level graphics_** commands about what to draw and where to draw it. Something that surprises most new R users is the discovery that R actually has *two* completely independent graphics systems, known as **_traditional graphics_** (in the `graphics` package) and **_grid graphics_** (in the `grid` package).^[Of course, even that is a slightly misleading description, since some R graphics tools make use of external graphical rendering systems like OpenGL (e.g., the `rgl` package).] Not surprisingly, the traditional graphics system is the older of the two: in fact, it's actually older than R since it has its origins in S, the system from which R is descended. Grid graphics are newer, and in some respects more powerful, so many of the more recent, fancier graphical tools in R make use of grid graphics. However, grid graphics are somewhat more complicated beasts, so most people start out by learning the traditional graphics system. Nevertheless, as long as you don't want to use any low-level commands yourself, then you don't really need to care about whether you're using traditional graphics or grid graphics. However, the moment you do want to tweak your figure by using some low-level commands you do need to care. Because these two different systems are pretty much incompatible with each other, there's a pretty big divide in R graphics universe. Unless stated otherwise, you can assume that everything I'm saying pertains to traditional graphics. 
+
+Thirdly, a painting is usually done in a particular **style**. Maybe it's a still life, maybe it's an impressionist piece, or maybe you're trying to annoy me by pretending that cubism is a legitimate artistic style. Regardless, each artistic style imposes some overarching aesthetic and perhaps even constraints on what can (or should) be painted using that style. -->
+```
+```{=html}
+<!--
+So let's start painting.
+-->
+```
+
+## Basic plotting {#sec-introplotting}
+
+Before I discuss any specialised graphics, let's start by drawing a few
+very simple graphs just to get a feel for <!--later of of--> what it's
+like to draw pictures using R. To that end, let's create a small vector
+`Fibonacci` that contains a few numbers we'd like R to draw for us.
+Then, we'll ask R to `plot()` those numbers.
+
+```{r}
+Fibonacci <- c( 1,1,2,3,5,8,13 )
+```
+
+::: question
+
+**Exercise**: Ask R to plot the `Fibonacci` numbers, by providing the
+data set to the function `plot()`.
+
+:::
+
+```{r fibonacci}
+Fibonacci <- c(1,1,2,3,5,8,13)
+```
+
+```{r plot1, exercise=TRUE, exercise.setup="fibonacci"}
+
+```
+
+```{r plot1-solution}
+plot(Fibonacci)
+```
+
+As you can see, what R has done is plot the *values* stored in the
+`Fibonacci` variable on the vertical axis (y-axis) and the corresponding
+*index* on the horizontal axis (x-axis). In other words, since the 4th
+element of the vector has a value of 3, we get a dot plotted at the
+location (4,3). That's pretty straightforward, and the image is probably
+pretty close to what you would have had in mind when I suggested that we
+plot the `Fibonacci` data.
+
+However, there's quite a lot of customisation options available to you,
+so we should probably spend a bit of time looking at some of those
+options. <!--So, be warned: this ends up being a fairly long section because
+there are so many possibilities open to you. Don't let it overwhelm you
+though... while all of the options discussed here are handy to know
+about, you can get by just fine only knowing a few of them. The only
+reason I've included all this stuff right at the beginning is that it
+ends up making the rest of the chapter a lot more readable!-->
+
+```{=html}
+<!--
+### A tedious digression
+
+Before we go into any discussion of customising plots, we need a little more background. The important thing to note when using the `plot()` function, is that it's another example of a *generic* function (@sec-generics, much like `print()` and `summary()`, and so its behaviour changes depending on what kind of input you give it. However, the `plot()` function is somewhat fancier than the other two, and its behaviour depends on *two* arguments, `x` (the first input, which is required) and `y` (which is optional). This makes it (a) extremely powerful once you get the hang of it, and (b) hilariously unpredictable when you're not sure what you're doing. As much as possible, I'll try to make clear what type of inputs produce what kinds of outputs. For now, however, it's enough to note that I'm only doing very basic plotting, and as a consequence, all of the work is being done by the `plot.default()` function.
+
+What kinds of customisations might we be interested in? If you look at the help documentation for the default plotting method (i.e., type `?plot.default` or `help("plot.default")`) you'll see a very long list of arguments that you can specify to customise your plot. I'll talk about several of them in a moment, but first I want to point out something that might seem quite wacky. When you look at all the different options that the help file talks about, you'll notice that *some* of the options that it refers to are "proper" arguments to the `plot.default()` function, but it also goes on to mention a bunch of things that *look* like they're supposed to be arguments, but they're not listed in the "Usage" section of the file, and the documentation calls them **_graphical parameters_** instead. Even so, it's usually possible to treat them as if they were arguments of the plotting function. Very odd. In order to stop my readers trying to find a brick and look up my home address, I'd better explain what's going on; or at least give the basic gist behind it. 
+
+What exactly is a graphical parameter? Basically, the idea is that there are some characteristics of a plot which are pretty universal: for instance, regardless of what kind of graph you're drawing, you probably need to specify what colour to use for the plot, right? So you'd expect there to be something like a `col` argument to every single graphics function in R? Well, sort of. In order to avoid having hundreds of arguments for every single function, what R does is refer to a bunch of these "graphical parameters" which are pretty general purpose. Graphical parameters can be changed directly by using the low-level `par()` function, which I discuss briefly in @sec-par though not in a lot of detail. If you look at the help files for graphical parameters (i.e., type `?par`) you'll see that there are *lots* of them. Fortunately, (a) the default settings are generally pretty good so you can ignore the majority of the parameters, and (b) as you'll see as we go through this chapter, you very rarely need to use `par()` directly, because you can "pretend" that graphical parameters are just additional arguments to your high-level function (e.g. `plot.default()`). In short... yes, R does have these wacky "graphical parameters" which can be quite confusing. But in most basic uses of the plotting functions, you can act as if they were just undocumented additional arguments to your function.
+-->
+```
+
+### Changing the plot type
+
+<!--Adding and customising the titles associated with the plot is one way in
+which you can play around with what your picture looks like. Another
+thing that you'll want to do is--> You can easily customise the appearance of the actual
+plot! To start with, let's look at the single most important options
+that the `plot()` function <!--(or, recalling that we're dealing with a
+generic function, in this case the `plot.default()` function, since
+that's the one doing all the work xxx)--> provides for you to use, which is the
+`type` argument. The type argument specifies the visual style of the
+plot. The possible values for this are:
+
+-   `type = "p"`. Draw the **p**oints only.
+-   `type = "h"`. Draw "**h**istogram-like" vertical bars.
+-   `type = "s"`. Draw a **s**taircase, going horizontally then
+    vertically.
+-   `type = "S"`. Draw a **S**taircase, going vertically then
+    horizontally.
+-   `type = "b"`. Draw **b**oth points and lines, but don't overplot.
+-   `type = "o"`. Draw the line **o**ver the top of the points.
+-   `type = "c"`. Draw only the **c**onnecting lines from the "b"
+    version.
+-   `type = "l"`. Draw a **l**ine through the points.
+-   `type = "n"`. Draw nothing. (Apparently this is useful sometimes?)
+
+The simplest way to illustrate what each of these really looks like is
+just to draw them. To that end, @fig-simpleplots shows the
+same Fibonacci data, drawn using eight different `types` of plot. As you
+can see, by altering the type argument you can get a qualitatively
+different appearance to your plot. In other words, as far as R is
+concerned, the only difference between a scatterplot
+<!--(like the ones we drew in Section @ref(correl)--> and a line plot is
+that you draw a scatterplot by setting `type = "p"` and you draw a line
+plot by setting `type = "l"`. 
+
+<!--xxx later footnote However, that doesn't imply that *you*
+should think of them as begin equivalent to each other. As you can see
+by looking at @fig-simpleplots, a line plot implies that
+there is some notion of continuity from one point to the next, whereas a
+scatterplot does not.-->
+
+```{r fig-simpleplots, echo=FALSE, fig.cap="Changing the `type` of the plot."}
+tp<-c("p","h", "s","S","b","o","l","c")
+Fibonacci <- c( 1,1,2,3,5,8,13 )
+par(mfrow=c(2,4), mar=c(1,1,2,1), mai=c(0.2,0.1,0.3,0.1))
+for(i in tp){
+plot(Fibonacci, type = i, col=4, lwd=2, main = paste0("type = '",i,"'"), axes = FALSE,  frame.plot = TRUE, xlab = "",   ylab="")
+}
+par(mfrow=c(1,1))
+```
+
+## Customizing graphs
+
+The basic plots R produces are ok, but sometimes you should not always settle for ok. R offers many handles to tweak to customize your plots. They might feel daunting at first but 1) they are pretty self-explanatory and 2) they are often used for more than just the `plot()` function, but also for many other graphical functions we will encounter below. So it is worth to study them.
+
+### Customising the title, the axis labels and the limits {#sec-figtitles}
+
+One of the first things that you'll find yourself wanting to do when
+customising your plot is to label it better. You might want to specify
+more appropriate axis labels, add a title or add a subtitle. The
+arguments that you need to specify to make this happen are:
+
+-   `main`. A character string containing the *main* title.
+-   `sub`. A character string containing the *sub*title.
+-   `xlab`. A character string containing the *x*-axis *lab*el.
+-   `ylab`. A character string containing the *y*-axis *lab*el.
+
+```{=html}
+<!--
+These aren't graphical parameters, they're arguments to the high-level function. However, because the high-level functions all rely on the same low-level function to do the drawing^[The low-level function that does this is called `title()` in case you ever need to know, and you can type `?title` to find out a bit more detail about what these arguments do.] the names of these arguments are identical for pretty much every high-level function I've come across.-->
+```
+::: question
+
+**Exercise**: Let's have a look at what happens when we make use of all
+these arguments. Here's the command.
+
+:::
+
+```{r plot2, exercise=TRUE, exercise.setup="fibonacci"}
+plot(x = Fibonacci,
+	   main = "You specify title using the 'main' argument",
+	   sub = "The subtitle appears here! (Use the 'sub' argument for this)",
+	   xlab = "The x-axis label is 'xlab'",
+		 ylab = "The y-axis label is 'ylab'" 
+		)
+```
+
+It's more or less as you'd expect. The plot itself is identical to the
+one we drew in the previous exercise, except for the fact that we've
+changed the axis labels, and added a title and a subtitle.
+
+Another thing you might want to have control over is setting the limits
+of the axes. 
+
+- `xlim` and `ylim`. The axis scales. Generally, R
+does a pretty good job of figuring out where to set the edges of the
+plot. However, you can override its choices by setting the `xlim` and
+`ylim` arguments. For instance, if I decide I want the vertical scale of
+the plot to run from 0 to 100, then I'd set `ylim = c(0, 100)`.
+
+::: question
+
+**Exercise**: Let's have a look yourself.
+
+:::
+
+```{r plot5X, exercise=TRUE, exercise.setup="fibonacci"}
+plot(x = Fibonacci,       # the data
+	   main = "You specify title using the 'main' argument",
+	   sub = "The subtitle appears here! (Use the 'sub' argument for this)",
+	   xlab = "The x-axis label is 'xlab'",
+		 ylab = "The y-axis label is 'ylab'", 
+     xlim = c(0, 15),     # expand the x-scale
+     ylim = c(0, 15)     # expand the y-scale
+ )
+```
+
+The axis scales on both the horizontal and vertical dimensions have been
+expanded. Nice.
+
+Even so, there's a couple of interesting features worth calling your
+attention to. Firstly, notice that the subtitle is drawn below the plot,
+which I personally find annoying; as a consequence I almost never use
+subtitles. You may have a different opinion, of course, but the
+important thing is that you remember where the subtitle actually goes.
+Secondly, notice that R has decided to use boldface text and a large
+font size for the title. This is one of my most hated default settings
+in R graphics since I feel that it draws too much attention to the
+title. Generally, while I do want my reader to look at the title, I find
+that the R defaults are a bit overpowering, so I often like to change
+the settings.
+
+### Changing other features of the appearance of the plot
+
+<!--This section is FYI only!-->
+
+In @sec-figtitles we talked about a group of graphical
+parameters that are related to the formatting of titles, axis labels
+etc. The second group of parameters I want to discuss are those related
+to the formatting of the plot itself:
+
+-   `pch`: *Plot character type*: The **p**lot 
+**ch**aracter parameter is a number, usually between 0 and 24. What it does is
+    tell R what symbol to use to draw the points that it plots. The
+    simplest way to illustrate what the different values do (i.e., how they related to the character types used to plot points) is with a
+    picture. @fig-pch shows the first 25 plotting
+    characters. The default plotting character is a hollow circle (i.e.,
+    `pch = 1`). You don't need to know these numbers by heart! If you encounter someone who does, try to initiate a friendly conversation of setting priorities in life.
+
+```{r fig-pch, echo=FALSE, fig.cap="Changing the plotted characters"}
+generateRPointShapes<-function(){
+  oldPar<-par()
+  par(font=2, mar=c(0.5,0,0,0))
+  y=rev(c(rep(1,5),rep(2,5), rep(3,5), rep(4,5), rep(5,5)))
+  x=c(rep(1:5,5))
+  plot(x, y, pch = 0:25, cex=1.5, ylim=c(1,5.5), xlim=c(1,6.5), 
+       axes=FALSE, xlab="", ylab="", bg="blue")
+  text(x, y, labels=0:24, pos=3)
+  par(mar=oldPar$mar,font=oldPar$font )
+}
+generateRPointShapes()
+```
+
+-   `cex`: *Plot character size*. Font size
+    is handled in a slightly curious way in R. Instead of using some absolute size, it uses a magnification value, which is referred to as "cex" (short for "**c**haracter **ex**pansion"). So this parameter describes a **c**haracter
+    **ex**pansion factor (i.e., magnification) for the plotted
+    characters such as points. By default `cex=1`, but if you want bigger symbols in
+    your graph you should specify a larger value. <!--By default, this is set to a value of
+    1. xxx-->
+-   `lty`: *Line type*. The **l**ine **ty**pe parameter describes the
+    kind of line that R draws (if you ask it to draw a line, that is). It has seven values which you can specify using a number between `0` and `6`, or using a meaningful character string: `"blank"`, `"solid"`, `"dashed"`, `"dotted"`, `"dotdash"`, `"longdash"`, or `"twodash"`. Note that the `"blank"` version (value 0) just means that R doesn't draw the lines at all. The other six versions are shown in @fig-lty. You don't need to know these numbers or strings by heart.
+    
+
+```{r fig-lty, echo=FALSE, fig.cap="Line types"}
+generateRLineTypes<-function(){
+  oldPar<-par()
+  par(font=2, mar=c(0,0,0,0))
+  plot(1, pch="", ylim=c(0,6), xlim=c(0,0.7),  axes=FALSE,xlab="", ylab="")
+  for(i in 1:6) lines(c(0.3,0.7), c(i,i), lty=i, lwd=3)
+  text(rep(0.1,6), 1:6, labels=c("1", "2", "3",
+                                 "4", "5", "6"))
+  par(mar=oldPar$mar,font=oldPar$font )
+}
+generateRLineTypes()
+```
+
+-   `lwd`: *Line width*. The next graphical parameter in this category
+    that I want to mention is the **l**ine **w**i**d**th parameter,
+    which is just a number specifying the width of the line. The default
+    value is 1. Not surprisingly, larger values produce thicker lines
+    and smaller values produce thinner lines. <!--Try playing around with
+    different values of `lwd` to see what happens.-->
+-   `col`: *Colour of the plot* <!--As we saw with the previous
+    colour-related parameters, the-->  <!--It's a
+    pretty straightforward parameter to specify: the only real subtlety
+    is that every high-level function tends to draw a different "thing"
+    as its output, and so this parameter gets interpreted a little
+    differently by different functions. However, for--> For the
+    `plot` function it's pretty simple: the `col` argument
+    refers to the colour of the points and/or lines that get drawn! The simplest way to specify this parameter is using a character string: e.g., `col = "blue"`. Conveniently, R has a very large number of named colours (type
+    `colours()` to see a list of over 650 colour names that R knows), so
+    you can use the English language name of the colour to select
+    it.[^27] Examples are `"red"`, `"gray25"`, and `"springgreen4"`
+    (yes, R really does recognise four different shades of "spring
+    green").
+
+[^27]: On the off chance that this isn't enough freedom for you, you can
+    select a colour directly as a "red, green, blue" specification using
+    the `rgb()` function, or as a "hue, saturation, value" specification
+    using the `hsv()` function.
+
+::: question
+
+**Exercise**: To illustrate what you can do by altering these
+parameters, let's try the following command.
+
+:::
+
+```{r plot4, exercise=TRUE, exercise.setup="fibonacci"}
+plot(x = Fibonacci,
+		 type = "b",
+     col = "blue",
+		 pch = 19,
+		 cex=5,
+		 lty=2,
+		 lwd=4)
+```
+
+### Changing the appearance of the axes
+
+<!--Also the next bit is FYI.-->
+
+There are several other possibilities worth discussing. <!--Ignoring
+graphical parameters for the moment, there's a few other arguments to
+the `plot.default()` xxx function that you might want to use. As before,
+many of these are standard arguments that are used by a lot of
+high-level graphics functions:-->
+
+```{=html}
+<!-- 
+- *Changing the axis scales*: `xlim`, `ylim`. Generally, R does a pretty good job of figuring out where to set the edges of the plot. However, you can override its choices by setting the `xlim` and `ylim` arguments. For instance, if I decide I want the vertical scale of the plot to run from 0 to 100, then I'd set `ylim = c(0, 100)`. 
+-->
+```
+-   `las`: *Orientation of the axis labels*. I presume that the name of
+    this parameter is an acronym of **la**bel **s**tyle or something
+    along those lines; but what it actually does is govern the
+    orientation of the text used to label the individual tick marks
+    (i.e., the numbering, not the `xlab` and `ylab` axis labels). There
+    are four possible values for `las`: A value of 0 means that the
+    labels of both axes are printed parallel to the axis itself (the
+    default). A value of 1 means that the text is always horizontal. A
+    value of 2 means that the labelling text is printed at right angles
+    to the axis. Finally, a value of 3 means that the text is always
+    vertical. You don't need to study these values.
+-   `ann`: *Suppress labelling*: This is a logical-valued argument that
+    you can use if you don't want R to include any **ann**otations, such as text for a title,
+    subtitle or axis label. To do so, set `ann = FALSE`. This will stop
+    R from including any text that would normally appear in those
+    places. Note that this will override any of your manual titles. For
+    example, if you try to add a title using the `main` argument, but
+    you also specify `ann = FALSE`, no title will appear.
+-   `axes`: *Suppress axis drawing*:  Again, this is a logical valued
+    argument. Suppose you don't want R to draw any axes at all. To
+    suppress the axes, all you have to do is add `axes = FALSE`. This
+    will remove the axes and the numbering, but not the axis labels
+    (i.e. the `xlab` and `ylab` text). ^[Note that you can get finer grain
+    control over this by specifying the `xaxt` and `yaxt` graphical
+    parameters instead.] <!--(see below xxx later)-->
+-   `frame.plot`: *Include a framing box*:  Suppose you've removed the
+    axes by setting `axes = FALSE`, but you still want to have a simple
+    box drawn around the plot; that is, you only wanted to get rid of
+    the numbering and the tick marks, but you want to keep the box. To
+    do that, you set `frame.plot = TRUE`.
+
+<!--- LATER TODO	I was playing with this “las” argument in the exercise above, and I think this would be a good thing to stimulate-->
+
+```{=html}
+<!-- later
+Note that this list isn't exhaustive. There are a few other arguments to the `plot.default` function that you can play with if you want to, but those are the ones you are probably most likely to want to use. As always, however, if these aren't enough options for you, there's also a number of other graphical parameters that you might want to play with as well. That's the focus of the next section. In the meantime, here's a command that makes use of all these different options. 
+-->
+```
+::: question
+
+**Exercise**: To illustrate what you can do by altering these
+parameters, let's try the following command.
+
+:::
+
+```{r plot5, exercise=TRUE, exercise.setup="fibonacci"}
+plot(x = Fibonacci,       # the data
+     ann = FALSE,         # delete all annotations
+     axes = FALSE,        # delete the axes
+     frame.plot = TRUE    # but include a framing box
+ )
+```
+
+The output is pretty much exactly as you'd expect.
+<!--The axis scales on both the horizontal and vertical dimensions have been expanded, the-->
+The axes have been suppressed (on account of `axes` being `FALSE`) as
+have the annotations (on account `ann` being `FALSE`), but we've kept a
+box around the plot (on account of `frame.plot` being `TRUE`).
+
+### More!
+
+Before moving on, I should point out that there are several graphical
+parameters relating to the axes, the box, the general appearance of
+the plot which allow finer grain control over the appearance of the axes
+and the annotations, a bunch of graphical parameters that you can use
+to customise the font style, size, and so on, but I will let you figure that out by yourself if you ever need it. Most of them will speak to themselves. For example, it should not come as a surprise, knowing what you know what `cex` and `main` do, that `cex.main` controls the font size of the title. 
+
+Although you will often end up with commands that are quite long, it's not complicated: the only thing the setting of these arguments does is that it overrides a bunch of the default parameter values. The only difficult aspect to this is that you have to remember what each of these parameters is called, and what all the different values are (unless I told you should not remember it, of course). <!--And in practice, I never remember: I have to look up the help documentation every time, or else look it up in this book. xxx-->
+
+
+
+<!--
+-   *Suppressing the axes individually*: `xaxt`, `yaxt`. These graphical
+    parameters are basically just fancier versions of the `axes`
+    argument we discussed earlier. If you want to stop R from drawing
+    the vertical axis but you'd like it to keep the horizontal axis, set
+    `yaxt = "n"`. I trust that you can figure out how to keep the
+    vertical axis and suppress the horizontal one!
+-   *Box type*: `bty`. In the same way that `xaxt`, `yaxt` are just
+    fancy versions of `axes`, the **b**ox **ty**pe parameter is really
+    just a fancier version of the `frame.plot` argument, allowing you to
+    specify exactly which out of the four borders you want to keep. The
+    way we specify this parameter is a bit stupid, in my opinion: the
+    possible values are `"o"` (the default), `"l"`, `"7"`, `"c"`, `"u"`,
+    or `"]"`, each of which will draw only those edges that the
+    corresponding character suggests. That is, the letter `"c"` has a
+    top, a bottom and a left, but is blank on the right-hand side,
+    whereas `"7"` has a top and a right, but is blank on the left and
+    the bottom. Alternatively a value of `"n"` means that no box will be
+    drawn.
+
+Again, these aren't the only possibilities. There are a few other
+graphical parameters that I haven't mentioned that you could use to
+customise the appearance of the axes,[^28] but that's probably enough
+(or more than enough) for now.
+
+[^28]: Also, there's a low-level function called `axis()` that allows a
+    lot more control over the appearance of the axes.
+
+::: question
+
+**Exercise**: To get a sense of how you could use these parameters,
+let's try the following command.
+
+:::
+
+```{r plot6, exercise=TRUE, exercise.setup="fibonacci"}
+plot(x = Fibonacci, # the data
+		 xaxt = "n",       # don't draw the x-axis  
+		 bty = "]",        # keep bottom, right and top of box only
+		 las = 1)         # rotate the text
+```
+-->
+
+<!--The output is shown in Figure xxx (fig:sixthplot). -->
+
+<!--
+As you can see, this isn't a very useful plot at all. However, it does
+illustrate the graphical parameters we're talking about, so I suppose it
+serves its purpose.
+-->
+
+<!--
+### Customising fonts
+
+This is FYI only.
+
+To that end, there are a bunch of graphical parameters that you can use
+to customise the font style:
+
+-   *Font styles:* `font.main`, `font.sub`, `font.lab`, `font.axis`.
+    These four parameters control the font style used for the plot title
+    (`font.main`), the subtitle (`font.sub`), the axis labels
+    (`font.lab`: note that you can't specify separate styles for the
+    x-axis and y-axis without using low-level commands), and the numbers
+    next to the tick marks on the axis (`font.axis`). Somewhat
+    irritatingly, these arguments are numbers instead of meaningful
+    names: a value of 1 corresponds to plain text, 2 means boldface, 3
+    means italic and 4 means bold italic.
+
+-   *Font colours:* `col.main`, `col.sub`, `col.lab`, `col.axis`. These
+    parameters do pretty much what the name says: each one specifies a
+    **col**our in which to type each of the different bits of text.
+    Conveniently, R has a very large number of named colours (type
+    `colours()` to see a list of over 650 colour names that R knows), so
+    you can use the English language name of the colour to select
+    it.[^27] Examples are `"red"`, `"gray25"`, and `"springgreen4"`
+    (yes, R really does recognise four different shades of "spring
+    green").
+
+-   *Font size:* `cex.main`, `cex.sub`, `cex.lab`, `cex.axis`. Font size
+    is handled in a slightly curious way in R. The "cex" part here is
+    short for "**c**haracter **ex**pansion", and it's essentially a
+    magnification value. By default, all of these are set to a value of
+    1, except for the font title: `cex.main` has a default magnification
+    of 1.2, which is why the title font is 20% bigger than the others.
+
+-   *Font family:* `family`. This argument specifies a font family to
+    use: the simplest way to use it is to set it to `"sans"`, `"serif"`,
+    or `"mono"`, corresponding to a san serif font, a serif font, or a
+    monospaced font. If you want to, you can give the name of a specific
+    font, but keep in mind that different operating systems use
+    different fonts, so it's probably safest to keep it simple. Better
+    yet, unless you have some deep objections to the R defaults, just
+    ignore this parameter entirely. That's what I usually do.
+
+[^27]: On the off chance that this isn't enough freedom for you, you can
+    select a colour directly as a "red, green, blue" specification using
+    the `rgb()` function, or as a "hue, saturation, value" specification
+    using the `hsv()` function.
+
+::: question
+
+**Exercise**: Specify values (other than the default) for the arguments
+`font.main`, `cex.main`, `font.axis`, and `col.lab`.
+
+:::
+
+```{xr plot3, exercise=TRUE, exercise.setup="fibonacci"}
+plot( x = Fibonacci,                           # the data to plot
+      main = "The first 7 Fibonacci numbers",  # the title
+      xlab = "Position in the sequence",       # x-axis label
+      ylab = "The Fibonacci number",           # y-axis 
+	    font.main = ,
+	    cex.main = ,
+	    font.axis = ,
+ 		  col.lab = " " )
+```
+
+```{xr plot3-solution}
+ # An example:
+plot( x = Fibonacci,                           # the data to plot
+      main = "The first 7 Fibonacci numbers",  # the title
+      xlab = "Position in the sequence",       # x-axis label
+      ylab = "The Fibonacci number",           # y-axis 
+	    font.main = 1,
+	    cex.main = 1,
+	    font.axis = 2,
+ 		  col.lab = "red" )
+```
+
+Although this command is quite long, it's not complicated: all it does
+is override a bunch of the default parameter values. The only difficult
+aspect to this is that you have to remember what each of these
+parameters is called, and what all the different values are. And in
+practice, I never remember: I have to look up the help documentation
+every time, or else look it up in this book.
+-->
+
+<!--
+### Don't panic
+
+At this point, a lot of readers will be probably be thinking something
+along the lines of, "if there's this much detail just for drawing a
+simple plot, how horrible is it going to get when we start looking at
+more complicated things?"--> <!--Perhaps, contrary to my earlier pleas for
+mercy, you've found a brick to hurl and are right now leafing through an
+Adelaide phone book trying to find my address [Note: When writing this,
+Danielle Navarro lived in Adelaide, Australia.]. Well, fear not! And
+please, put the brick down.--> <!--Well, fear not! In a lot of ways, we've gone through the
+hardest part: we've already covered the vast majority of the plot
+customisations that you might want to do. As you'll see, each of the
+other high-level plotting commands we'll talk about will only have a
+smallish number of additional options.--> <!--Better yet, even though I've told
+you about a billion different ways of tweaking your plot, you don't
+usually need them. So in practice, now that you've read over it once to
+get the gist, the majority of the content of this section is stuff you
+can safely forget: just remember to come back to this section later on
+when you want to tweak your plot.-->
+
+## Scatterplots {#scatterplots}
+
+***Scatterplots*** are a simple but effective tool for visualising data.
+We've already seen scatterplots in this chapter when using the `plot()`
+function to draw the `Fibonacci` variable as a collection of dots
+(@sec-introplotting). However, for the purposes of this
+section, I have a slightly different notion in mind. Instead of just
+plotting one variable, what I want to do with my scatterplot is to
+display the relationship between *two* variables.
+<!--similar to the figures in the section on correlation (Section @ref(correl).-->
+It's this latter application that we usually have in mind when we use
+the term "scatterplot". In this kind of plot, each observation
+corresponds to one dot: the horizontal location of the dot plots the
+value of the observation on one variable, and the vertical location
+displays its value on the other variable. In many situations, you don't
+really have clear opinions about what the *causal* relationship is
+(e.g., does A cause B, or does B cause A, or does some other variable C
+control both A and B). If that's the case, it doesn't really matter
+which variable you plot on the x-axis and which one you plot on the
+y-axis. However, in many situations, you do have a pretty strong idea
+which variable you think is most likely to be causal, or at least you
+have some suspicions in that direction. If so, then it's conventional to
+plot the cause variable on the x-axis, and the effect variable on the
+y-axis.
+<!-- later: check terminology with stats 1 and 2. maybe DV instead of effect variable-->
+
+<!--With that in mind, let's look at how to draw scatterplots in R, using the same `parenthood` data set (i.e. `parenthood.Rdata`) that I used earlier.-->
+
+<!-- when introducing the idea of correlations.-->
+
+To do so, let's turn to a topic close to every parent's heart: sleep.
+The following data set is fictitious but based on real events. Suppose
+I'm curious to find out how much my infant son's sleeping habits affect
+my mood. Let's say that I can rate my grumpiness very precisely, on a
+scale from 0 (not at all grumpy) to 100 (grumpy as a very, very grumpy
+old man). And, let us also assume that I've been measuring my
+grumpiness, my sleeping patterns and my son's sleeping patterns for
+quite some time now. Let's say, for 100 days. And, being a nerd, I've
+saved the data as a data frame called `parenthood`. <!--
+a file called `parenthood.Rdata`. If we load the data...
+-->
+
+````{=html}
+<!--
+```{r include=F, eval=F}
+load( "./data/parenthood.Rdata" )
+who(TRUE)
+```
+-->
+````
+
+If we peek at the data using `head()` out the data, here's what we get:
+
+```{r}
+print(head(parenthood))
+```
+
+```{=html}
+<!-- later print(head(parenthood,10))
+dim(parenthood)-->
+```
+We see that the <!--file contains a single--> data frame called
+`parenthood` contains four variables `dan.sleep`, `baby.sleep`,
+`dan.grump` and `day`.
+
+Suppose my goal is to draw a scatterplot displaying the relationship
+between the amount of sleep that I get (`dan.sleep`) and how grumpy I am
+the next day (`dan.grump`). As you might expect given our earlier use of
+`plot()` to display the `Fibonacci` data, the function that we use is
+the `plot()` function. <!--, but because it's a generic function all the hard
+work is still being done by the `plot.default()` function xxx. In any case,
+there are two different ways in which we can get the plot that we're
+after. The first way is to--> We just need to specify the name of the variable to be
+plotted on the `x` axis and the name of variable to be plotted on the `y` axis, using arguments `x` and `y`. I'm sure you can derive and remember which argument does what.
+
+```{r echo=FALSE}
+ #load(file.path(projecthome, "data", "parenthood.Rdata"))
+```
+
+::: question
+
+**Exercise**: Create a scatterplot showing the relationship between the
+amount of sleep that Dan's gets and how grumpy he is the next day. Plot
+`dan.sleep` on the `x` axis and `dan.grump` on the `y` axis.
+
+:::
+
+```{r PAscatter, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r PAscatter-solution}
+plot( x = parenthood$dan.sleep,   # data on the x-axis
+      y = parenthood$dan.grump    # data on the y-axis
+ ) 
+```
+
+```{=html}
+<!-- later
+The second way do to it is to use a "formula and data frame" format, but I'm going to avoid using it.^[The reason is that there's an annoying design flaw in the way the `plot()` function handles this situation. The problem is that the `plot.formula()` function uses different names to for the arguments than the `plot()` function expects. As a consequence, you can't specify the formula argument by name. If you just specify a formula as the first argument without using the name it works fine because the `plot()` function thinks the formula corresponds to the `x` argument, and the `plot.formula()` function thinks it corresponds to the `formula` argument; and surprisingly, everything works nicely. But the moment that you, the user, tries to be unambiguous about the name, one of those two functions is going to cry.] For now, let's just stick with the `x` and `y` version. 
+-->
+```
+If we do this, the result is the very basic scatterplot.
+<!--shown in @fig-scattera.--> This serves fairly well, but
+there are a few customisations that we probably want to make in order to
+have this work properly. As usual, we want to add some labels, but
+there's a few other things we might want to do as well. Firstly, it's
+sometimes useful to rescale the plots. In the scatterplot you just
+created, R has selected the scales so that the data fall neatly in the
+middle. But, in this case, we happen to know that the grumpiness measure
+falls on a scale from 0 to 100, and the hours slept falls on a natural
+scale between 0 hours and about 12 or so hours (the longest I can sleep
+in real life).
+
+```{r eval=FALSE}
+
+```
+
+::: question
+
+**Exercise**: Run the following command, to see how we might draw this.
+
+:::
+
+```{r PAscatter2, exercise=TRUE, exercise.setup="alldata"}
+plot( x = parenthood$dan.sleep,          # data on the x-axis
+       y = parenthood$dan.grump,         # data on the y-axis
+       xlab = "My sleep (hours)",        # x-axis label
+       ylab = "My grumpiness (0-100)",   # y-axis label
+       xlim = c(0,12),                   # scale the x-axis
+       ylim = c(0,100),                  # scale the y-axis
+       pch = 20,                         # change the plot type
+       col = "gray50",                   # dim the dots slightly
+       frame.plot = FALSE                # don't draw a box
+ )
+```
+
+<!--
+## Adding lines and points using lines() and points(). And yeah, abline too
+-->
+
+## Adding stuff to a plot
+
+<!--What this command doesn't do is draw the line through the middle of the
+points.--> Sometimes it can be very useful to draw a line. Don't just tolerate any unacceptable behavior, you know? While hard to do in real life, drawing lines in R is easy. It just involves using the function `lines()`. Mind you: this is
+not a separate argument within the `plot()` function, but really a
+function of its own. <!--, which is a low-level plotting function.-->
+<!--Better yet,--> Quite conveniently, the arguments that I need to
+specify are pretty much the exact same ones that I use when calling the
+`plot()` function. That is, suppose that I want to draw a line that goes
+from the point (4,93) to the point (9.5,37). Then the `x` locations can
+be specified by the vector `c(4,9.5)` and the `y` locations correspond
+to the vector `c(93,37)`. In other words, I use this command:
+
+```{r fig-scattera, fig.cap="A scatterplot with scatter plot specific customisations"}
+plot( x = parenthood$dan.sleep,          # data on the x-axis
+       y = parenthood$dan.grump,         # data on the y-axis
+       xlab = "My sleep (hours)",        # x-axis label
+       ylab = "My grumpiness (0-100)",   # y-axis label
+       xlim = c(0,12),                   # scale the x-axis
+       ylim = c(0,100),                  # scale the y-axis
+       pch = 20,                         # change the plot type
+       col = "gray50",                   # dim the dots slightly
+       frame.plot = FALSE                # don't draw a box
+)
+lines( x = c(4,9.5),   # the horizontal locations
+       y = c(93,37),   # the vertical locations
+      lwd = 2         # line width
+)
+```
+
+And when I do so, R plots the line over the top of the plot that I drew
+using the previous command. 
+
+Note that while the `lines()` function is a
+function of its own, it does somewhat depend on the `plot()` function,
+in the sense that if you use the `lines()` function in the void, without
+making a plot first, it will refuse to do so!
+
+Another way to draw lines is to use the `abline()` function. Rather than
+using coordinates as input, it uses the intercept (`a`) and slope (`b`)
+as input (hence its name). It is especially useful for drawing
+horizontal line or vertical lines, for which you should not use the intercept and slopes, but rather the `h` or `v` argument, indicating where the **h**orizontal or **v**ertical line should go.
+
+```{r fig-scatterax, fig.cap="A scatterplot with scatter plot specific customisations"}
+plot( x = parenthood$dan.sleep,          # data on the x-axis
+       y = parenthood$dan.grump,         # data on the y-axis
+       xlab = "My sleep (hours)",        # x-axis label
+       ylab = "My grumpiness (0-100)",   # y-axis label
+       xlim = c(0,12),                   # scale the x-axis
+       ylim = c(0,100),                  # scale the y-axis
+       pch = 20,                         # change the plot type
+       col = "gray50",                   # dim the dots slightly
+       frame.plot = FALSE                # don't draw a box
+)
+abline(h = 60, # draw a horizontal line at y=60
+       v =  8  # draw a vertical line at x=8  
+) 
+```
+
+<!-- later xxx add an exercise with a an b in abline xxx -->
+
+If you don't want to add a full line, but just one or more points, R is
+ready to help you out with a function of its own, which is called --- I
+am sure you could have guessed --- `points()`. Like `lines()` and
+`abline()`, it is a stand-alone function but only so-so, in that R will
+only know what to do with it in the context of a plot. Like `lines()`,
+it uses coordinates as input. So if you, for whatever reason, would like
+the highlight the start and endpoints of the lines you drew earlier, you
+could do something like this:
+
+```{r fig-scatteraf, fig.cap="A scatterplot with scatter plot specific customisations"}
+plot( x = parenthood$dan.sleep,          # data on the x-axis
+       y = parenthood$dan.grump,         # data on the y-axis
+       xlab = "My sleep (hours)",        # x-axis label
+       ylab = "My grumpiness (0-100)",   # y-axis label
+       xlim = c(0,12),                   # scale the x-axis
+       ylim = c(0,100),                  # scale the y-axis
+       pch = 20,                         # change the plot type
+       col = "gray50",                   # dim the dots slightly
+       frame.plot = FALSE                # don't draw a box
+)
+ lines( x = c(4,9.5),   # the horizontal locations
+        y = c(93,37),   # the vertical locations
+        lwd = 2         # line width
+)
+ points( x = c(4,9.5),   # the horizontal locations
+       y = c(93,37),     # the vertical locations
+       pch = 5           # the symbol 
+)
+
+```
+
+## Pie charts {#pie}
+
+Now that we've tamed (or possibly fled from) the beast that is R
+graphical parameters, let's talk more seriously about some real-life
+graphics that you'll want to draw. We begin with the humble pie chart.
+
+I don't have solid advice on the usefulness of pie charts. I just wanna
+show you how it's done. <!--As always, baking a basic pie is dead-easy.--> I
+will use the `afl.finalists` variable.
+<!--, which contains the names of all 400 teams that played in all 200 finals matches played during the period 1987 to 2010.-->
+The `afl.finalists` variable contains the names of all 400 teams that played in all 200
+finals matches played during the period 1987 to 2010. What I want to do
+is draw a bar graph that displays the number of finals that each team
+has played in over the time spanned by the `afl` data set.
+
+
+
+What I want to do is draw a pie chart that displays the percentage of
+finals that each team has played in over the time spanned by the `afl`
+data set.
+
+The good news is that you need a function that is called `pie()`. Easy, right? The bad news is that this doesn't work:
+
+```{r, error=T}
+pie( afl.finalists ) 
+```
+
+Rather, we need to convert our data to a frequency, which can be done using the `table()` or `tabulate()` functions. Let's have a look first.
+
+```{r}
+tabulate(afl.finalists)
+table(afl.finalists)
+```
+
+So we created a (named) vector containing the number of finals that each team has played in the `afl.finalists` data. 
+
+Now we bake:
+
+```{r}
+pie( tabulate(afl.finalists) )
+pie( table(afl.finalists) )
+```
+
+The only difference is that `tabulate()` gives us the numbers (so that `pie()` only use that), and that `table()` gives numbers and labels that `pie()` can use.
+
+You can, however, control the labels if you so desire, using the conveniently named `labels` argument.
+
+```{r}
+pie( tabulate(afl.finalists), labels =  levels(afl.finalists))
+```
+
+Here's a bit of a fancier version, with percentages included in the
+`labels` and a `clockwise` organisation:
+
+```{r}
+percentages <- round(100*prop.table(table(afl.finalists)),0)
+pie_labels <- paste0(names(percentages), " (", percentages,"%)") 
+pie(x = table(afl.finalists), labels = pie_labels, clockwise=TRUE)
+```
+
+Making it more readable is needed but hard, but I'm not gonna bother.
+
+## Bar graphs {#bargraph}
+
+Another form of graph that you often want to plot is the ***bar
+graph***. <!--And to illustrate the use of the function,--> I'll use the
+`afl.finalists` variable.
+<!-- that I introduced in Section @ref(mode).--> 
+The main function that you can use in R to draw them is the `barplot()`
+function.
+
+<!--[^32] later
+
+[^32]: Once again, it's worth noting the link to the generic `plot()`
+    function. If the `x` argument to `plot()` is a factor (and no `y`
+    argument is given), the result is a bar graph. So you could use
+    `plot( afl.finalists )` and get the same output as
+    `barplot( afl.finalists )`. xxx waarom dan niet gewoon met plot xxx
+-->
+
+```{r, include=F}
+teams <- levels( afl.finalists )
+freq <- tabulate( afl.finalists )
+```
+
+<!--
+::: question
+
+**Exercise**: Use the `tabulate()` function to create a vector
+containing the number of finals that each team has played in the
+`afl.finalists` data. Save this vector in a variable named `freq` and
+print the result.
+
+:::
+
+```{r AFLtab, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLtab-solution}
+freq <- tabulate( afl.finalists )
+freq 
+```
+
+This isn't exactly the prettiest of frequency tables, of course. We're
+only doing it this way so that you can see the `barplot()` function in
+it's "purest" form: when the input is just an ordinary numeric vector.
+That being said, 
+-->
+
+Disappointingly, but unsurprisingly if you paid any attention when reading about the `pie()` function, the following command does not work:  
+
+```{r, error = T}
+barplot( afl.finalists)
+```
+
+::: question
+
+**Exercise**: Draw a bar graph using the `barplot()` function. The main
+argument that you need to specify for a bar graph is the <!---`height` of the
+bars, which in our case correspond to the values stored in the `freq`
+variable.--> frequencies.
+
+:::
+
+```{r AFLbar, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLbar-solution}
+barplot( tabulate(afl.finalists) )
+```
+
+As you can see, R has drawn a pretty minimal plot. It doesn't have any
+labels, obviously, because we didn't actually tell the `barplot()`
+function what the labels are! To do this, we need to specify the
+`names.arg` argument. The `names.arg` argument needs to be a vector of
+character strings containing the text that needs to be used as the label
+for each of the items. <!--In this case, the `teams` vector is exactly what
+we need.--> So I'm obviously going to need the team names to create
+some labels, so let's create a variable with those. We'll do this using
+the `levels()` function, which outputs the names of all the levels of a
+factor (see @sec-factors).
+
+::: question
+
+**Exercise**: Use the `levels()` function to obtain the names of all the
+levels in `afl.finalists`. Save the result in a variable named `teams`
+and print the result.
+
+:::
+
+```{r AFLlevel, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLlevel-solution}
+teams <- levels( afl.finalists )
+teams 
+```
+
+Okay, so now that we have the information we need, let's draw our bar
+graph again.
+
+::: question
+
+**Exercise**: Add the `names.arg` argument to the command used in the
+previous exercise, to indicate the labels of the bar graph.
+
+:::
+
+```{r AFLbar2, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLbar2-solution}
+barplot( tabulate(afl.finalists), names.arg = teams)
+```
+
+We could have saved ourselves some effort and just done this, using
+`table()` instead of `tabulate()`:
+
+```{r}
+barplot( table(afl.finalists) )
+```
+
+Anyhoo, this is an improvement, but not much of an improvement. R has
+only included a few of the labels because it can't fit them in the plot.
+<!-- later terugzetten als we multiple doen This is the same behaviour we saw earlier with the multiple-boxplot graph in @fig-multipleboxplots. However, in @fig-multipleboxplots it wasn't an issue: it's pretty obvious from inspection that the two unlabelled plots in between 1987 and 1990 must correspond to the data from 1988 and 1989. However, the-->
+The fact that `barplot()` has omitted the names of every team in between
+Adelaide and Fitzroy is a <!--lot more--> somewhat problematic.
+
+The simplest way to fix this is to rotate the labels so that the text
+runs vertically not horizontally. To do this, we need to alter set the
+`las` parameter, which I discussed briefly in Section
+@sec-introplotting.
+
+::: question
+
+**Exercise**: Using the command of the previous exercise, add an
+argument telling R to rotate the text so that it's always perpendicular
+to the axes. This can be done with `las = 2`.
+
+:::
+
+```{r AFLbar3, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLbar3-solution}
+barplot( table(afl.finalists),      # the frequencies
+        names.arg = teams,  # the labels 
+        las = 2)   # rotate the labels
+```
+
+We've fixed the problem, but we've created a new one: the axis labels
+don't quite fit anymore. To fix this, we have to be a bit cleverer
+again. A simple fix would be to use shorter names rather than the full
+name of all teams, and in many situations, that's probably the right
+thing to do. However, at other times you really do need to create a bit
+more space to add your labels. I am not gonna go in detail on how to do
+that. Just know you can play with the space, if needed or desired.
+<!--, so I'll show you how to do that.
+
+
+### Changing global settings using par(){#sec-par}
+
+Altering the margins to the plot is actually a somewhat more complicated exercise than you might think. In principle it's a very simple thing to do: the size of the margins is governed by a graphical parameter called `mar`, so all we need to do is alter this parameter. First, let's look at what the `mar` argument specifies. The `mar` argument is a vector containing four numbers: specifying the amount of space at the bottom, the left, the top and then the right. The units are "number of 'lines'". The default value for `mar` is `c(5.1, 4.1, 4.1, 2.1)`, meaning that R leaves 5.1 "lines" empty at the bottom, 4.1 lines on the left and the bottom, and only 2.1 lines on the right. In order to make more room at the bottom, what I need to do is change the first of these numbers. A value of 10.1 should do the trick. 
+
+So far this doesn't seem any different to the other graphical parameters that we've talked about. However, because of the way that the traditional graphics system in R works, you need to specify what the margins will be *before* calling your high-level plotting function. Unlike with the other cases we've seen, you can't treat `mar` as if it were just another argument in your plotting function. Instead, you have to use the `par()` function to change the graphical parameters beforehand, and only then try to draw your figure. In other words, the first thing I would do is this:
+
+``` {r eval=FALSE}
+ #par( mar = c( 10.1, 4.1, 4.1, 2.1) )
+```
+
+There's no visible output here, but behind the scenes R has changed the graphical parameters associated with the current device (remember, in R terminology all graphics are drawn onto a "device"). Now that this is done, we could use the exact same command as before, but this time you'd see that the labels all fit, because R now leaves twice as much room for the labels at the bottom. However, since I've now figured out how to get the labels to display properly, I might as well play around with some of the other options, all of which are things you've seen before:
+
+```{r fig-bar1d, fig.cap="we fix this by expanding the margin at the bottom, and add several other customisations to make the chart a bit nicer", echo=5:11}
+ #teams <- levels( afl.finalists )
+ #freq <- tabulate( afl.finalists )
+ #old <- par( no.readonly=TRUE )
+ #par( mar = c( 10.1, 4.1, 4.1, 2.1) )
+ #barplot( height = freq,
+ #		names.arg = teams,
+ #		las=2,
+ #		ylab = "Number of Finals",
+ #		main = "Finals Played, 1987-2010",  
+ #		density = 10,
+ #		angle = 20)
+```
+
+```{r echo=FALSE}
+ #par(old)
+```
+
+However, one thing to remember about the `par()` function is that it doesn't just change the graphical parameters for the current *plot*. Rather, the changes pertain to any subsequent plot that you draw onto the same *device*. This might be exactly what you want, in which case there's no problem. But if not, you need to reset the graphical parameters to their original settings. To do this, you can either close the device (e.g., close the window, or click the "Clear All" button in the Plots panel in Rstudio) or you can reset the graphical parameters to their original values, using a command like this:
+
+```{r eval=FALSE}
+ #par( mar = c(5.1, 4.1, 4.1, 2.1) )
+```
+-->
+
+## Histograms {#sec-hist}
+
+<!--Now that we've tamed (or possibly fled from) the beast that is R
+graphical parameters, let's talk more seriously about some real-life
+graphics that you'll want to draw. We begin with the humble
+***histogram***.--> Histograms are one of the simplest and most useful ways
+of visualising data. They make the most sense when you have an interval
+or ratio scale (e.g., the `afl.margins` data from Chapter
+\@ref(descriptives)) and what you want to do is get an overall
+impression of the data.
+
+Most of you probably know how histograms work, since they're so widely
+used, but for the sake of completeness, I'll describe them. All you do
+is divide up the possible values into ***bins***, and then count the
+number of observations that fall within each bin. This count is referred
+to as the frequency of the bin, and is displayed as a bar: in the AFL
+winning margins data, there are 33 games in which the winning margin was
+less than 10 points. Drawing this histogram in R is pretty
+straightforward. The function you need to use is called `hist()`, and it
+has pretty reasonable default settings.
+
+::: question
+
+**Exercise**: Create a histogram of `afl.margins` using the `hist()`
+function.
+
+:::
+
+```{r hist1, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r hist1-solution}
+hist( x = afl.margins )
+```
+
+Although this image would need a lot of cleaning up in order to make a
+good presentation graphic (i.e., one you'd include in a report), it
+nevertheless does a pretty good job of describing the data. In fact, the
+big strength of a histogram is that (properly used) it does show the
+entire spread of the data, so you can get a pretty good sense about what
+it looks like. The downside to histograms is that they aren't very
+compact: unlike some of the other plots I'll talk about that it's hard
+to cram 20-30 histograms into a single image without overwhelming the
+viewer.
+<!--- later And of course, if your data are nominal scale (e.g., the `afl.finalists` data xxx) then histograms are useless xxx expain why xxx see kim xxx.-->
+
+The main subtlety that you need to be aware of when drawing histograms
+is determining where the `breaks` that separate bins should be located,
+and (relatedly) how many breaks there should be. In the histogram you
+just created, you can see that R has made pretty sensible choices all by
+itself: the breaks are located at 0, 10, 20, ... 120, which is exactly
+what I would have done had I been forced to make a choice myself. On the
+other hand, consider the two histograms in @fig-hist1a and
+@fig-hist1b, which I produced using the following two commands: <!--xxx 116 xxx-->
+
+```{r, echo=FALSE}
+ #load("./data/aflsmall.Rdata")
+```
+
+```{r fig-hist1a, fig.cap="A histogram with too few bins"}
+hist( x = afl.margins, breaks = 3 )
+```
+
+```{r fig-hist1b, fig.cap="A histogram with too many bins"}
+hist( x = afl.margins, breaks = 0:116 )
+```
+
+In @fig-hist1b, the bins are only 1 point wide. As a
+result, although the plot is very informative (it displays the entire
+data set with no loss of information at all!) the plot is very hard to
+interpret and feels quite cluttered. On the other hand, the plot in
+@fig-hist1a has a bin width of 50 points, and has the
+opposite problem: it's very easy to "read" this plot, but it doesn't
+convey a lot of information. One gets the sense that this histogram is
+hiding too much. In short, the way in which you specify the breaks has a
+big effect on what the histogram looks like, so it's important to make
+sure you choose the breaks sensibly. In general, R does a pretty good
+job of selecting the breaks on its own, since it makes use of some quite
+clever tricks that statisticians have devised for automatically
+selecting the right bins for a histogram, but nevertheless, it's usually
+a good idea to play around with the breaks a bit to see what happens.
+
+There is one fairly important thing to add regarding how the `breaks`
+argument works. There are two different ways you can specify the breaks.
+You can either specify *how many* breaks you want (which is what I did
+when I typed `breaks = 3`) and let R figure out where they should go, or
+you can provide a vector that tells R exactly where the breaks should be
+placed (which is what I did when I typed `breaks = 0:116`). The
+behaviour of the `hist()` function is slightly different depending on
+which version you use. If all you do is tell it *how many* breaks you
+want, R treats it as a "suggestion", not as a demand. It assumes you
+want "approximately 3" breaks, but if it doesn't think that this would
+look very pretty on screen, it picks a different (but similar) number.
+It does this for a sensible reason -- it tries to make sure that the
+breaks are located at sensible values (like 10) rather than stupid ones
+(like 7.224414). And most of the time R is right: usually, when a human
+researcher says "give me 3 breaks", he or she really does mean "give me
+approximately 3 breaks, and don't put them in stupid places". However,
+sometimes R is dead wrong. Sometimes you really do mean "exactly 3
+breaks", and you know precisely where you want them to go. So you need
+to invoke "real person privilege", and order R to do what it's bloody
+well told. In order to do that, you *have* to input the full vector that
+tells R exactly where you want the breaks. If you do that, R will go
+back to behaving like the nice little obedient calculator that it's
+supposed to be. Good boy!
+
+<!-- later todo xxxx make an exercise out of it-->
+
+### Adding stuff
+
+This will be the most meaningless plot you will have ever encountered in your statistics education, but it serves an important goal: showing that `lines()` and `points()` functions don't just work with the `plot()` function, but with several other functions, including `hist()`.
+
+```{r fig-hist1ac, fig.cap="A histogram with a line"}
+hist( x = afl.margins )
+lines( x = c(5,50),   # the horizontal locations
+       y = c(20,1),   # the vertical locations
+       lwd = 2         # line width
+)
+```
+
+### Visual style of your histogram
+
+<!-- later use stuff from above ann, col main etc -->
+
+<!--You don't need to study this. The next generation student will. Rejoice. later add more Sigh --> 
+
+Okay, so at this point, we can draw a basic histogram, and we can alter
+the number and even the location of the `breaks`. However, the visual
+style of the histograms shown <!--in Figures @fig-hist1a,
+@fig-hist1b, and @fig-hist1c--> could stand to be improved. We
+can fix this by making use of some of the other arguments to the
+`hist()` function. Most of the things you might want to try doing have
+already been covered in @sec-introplotting, such as `main` and `las` and the likes, but there are several other new things you could do. I will, however, only discuss one.
+
+<!--
+-   *Shading lines*: `density`, `angle`. You can add diagonal lines to
+    shade the bars: the `density` value is a number indicating how many
+    lines per inch R should draw (the default value of `NULL` means no
+    lines), and the `angle` is a number indicating how many degrees from
+    horizontal the lines should be drawn at (default is `angle = 45`
+    degrees).
+-   *Specifics regarding colours*: `col`, `border`. You can also change
+    the colours: in this instance, the `col` parameter sets the colour
+    of the shading (either the shading lines if there are any, or else
+    the colour of the interior of the bars if there are not), and the
+    `border` argument sets the colour of the edges of the bars.
+
+Not surprisingly, this doesn't exhaust the possibilities. If you type
+`help("hist")` or `?hist` and have a look at the help documentation for
+histograms, you'll see a few more options.
+-->
+
+One important argument is the `labels` argument, which controls the *labelling the bars*: You can attach labels to each of the bars using the `labels` argument. The simplest way to do this is to set `labels = TRUE`, in which case R will add a number just above each bar, that number being the exact number of observations in the bin. Alternatively, you can choose the labels yourself, by inputting a vector of strings, e.g., `labels = c("label 1","label 2","etc")`, but we won't use that for now. We will see `labels` at work below. 
+
+<!--in @sec-introplotting is shown in the following example.-- The R command that I used to draw it is this-->
+
+<!--
+::: question
+
+**Exercise**: Let's look at a histogram that makes use of the
+histogram-specific customisations as well as several of the options we
+discussed. Run the following R code to create a histogram of
+`afl.margins`. Try to understand what each argument does.
+
+:::
+
+```{r plot7, exercise=TRUE, exercise.setup="alldata"}
+hist( x = afl.margins, 
+      main = "2010 AFL margins", # title of the plot
+      xlab = "Margin",           # set the x-axis label
+      density = 10,              # draw shading lines: 10 per inch
+      angle = 40,                # set the angle of the shading lines is 40 degrees
+      border = "gray20",         # set the colour of the borders of the bars
+      col = "gray80",            # set the colour of the shading lines
+ #      labels = TRUE,             # add frequency labels to each bar
+      ylim = c(0,40)             # change the scale of the y-axis
+)
+```
+
+Overall, this is a much nicer histogram than the default ones.
+-->
+
+<!--- later todo -->
+
+### A histogram is more than just a plot. 
+
+<!--A histogram is more than just a plot. A histogram is more than just a plot-->
+
+In some sense, it is more like a pet: You can give your histogram a name! (Well, you can do that for other plot types as well, but there it is not as useful.)
+
+```{r hist1aXd}
+q <- hist( afl.margins)
+```
+
+Besides doing that for affectionate reason, there is a actually a quite good reason to do so. Let's see what it holds for us:
+
+```{r hist1aX}
+class(q)
+q 
+```
+
+Drawing a histogram is more than just making a plot. R did some computations for us by grouping data in bins and counting. The histogram shows the results visually, but `q` also shows the numeric input that R computed to draw the histogram, including the breakpoints and the counts. The `counts` bit shows the numbers we would see when we set `labels` to `TRUE`. Further, note that conveniently, our little histogram `q` is of the class `histogram`.`
+
+
+```{r}
+hist( afl.margins, labels = TRUE)
+```
+
+
+<!--
+xxx what do you get when you type `sum(q$counts)`. why xxx later
+-->
+
+### Two types of histograms
+
+While most arguments of the functions used for drawing, `hist()` has one important argument that deserves a bit of explanation, `freq`, which takes the values TRUE and FALSE, which (typically, there is a bit more nuance I am glossing over) defaults to TRUE. Let's see what it does:
+
+```{r hist1aXg}
+hist( afl.margins, freq = TRUE)
+```
+
+
+```{r hist1aXf}
+hist( afl.margins, freq = FALSE)
+```
+
+Both histograms *look* exactly the same, but they are different. Let's bring out the differences. To do so, we make use of the `labels` argument. 
+
+```{r hist1aXgl}
+hist( afl.margins, freq = TRUE, labels = TRUE)
+```
+
+
+```{r hist1aXfl}
+hist( afl.margins, freq = FALSE, labels = TRUE)
+```
+
+It turns out that when `freq=TRUE`, R plots counts or frequencies, and when it is `FALSE` it does not. But what *does* it plot when `freq = FALSE`? The answer is **densities**, as can be viewed from this:
+
+```{r hist1aXfld}
+q$density
+```
+
+<!--But, hey, it seems like you escaping the answer xxx I hear you. --> But what *is* a density (dichtheid, in Dutch)? For the purposes of this book, the density is nothing but the count divided by the total number of games divided by the space between the breaks. 
+
+```{r hist1aXfldr}
+n <- length(afl.margins) #number of games
+sb <- 10 #space between breaks
+#sb <- unique(diff(q$mids)) #if you'd like to compute it; but you can ignore this if you wish
+q$counts/n/sb
+q$density
+```
+
+This description of density is somewhat incomplete, because there can be cases where there are different spaces between breaks. But you can ignore that subtlety. Just remember that the density is the relative frequency, taking into account bin width. 
+
+## Stem and leaf plots {#stem}
+
+Histograms are one of the most widely used methods for displaying the
+observed values for a variable. They're simple, pretty, and very
+informative. However, they do take a little bit of effort to draw.
+Sometimes it can be quite useful to make use of simpler, if less
+visually appealing, options. One such alternative is the ***stem and
+leaf plot***. To a first approximation, you can think of a stem and leaf
+plot as a kind of text-based histogram. Stem and leaf plots aren't used
+as widely these days as they were 30 years ago since it's now just as
+easy to draw a histogram as it is to draw a stem and leaf plot. Not only
+that, they don't work very well for larger data sets. As a consequence,
+you probably won't have as much of a need to use them yourself, though
+you may run into them in older publications. These days, the only
+real-world situation where I use them is if I have a small data set with
+20-30 data points and I don't have a computer handy, because it's pretty
+easy to quickly sketch a stem and leaf plot by hand.
+
+With all that as background, let us have a look at stem and leaf plots.
+The AFL margins data contains 176 observations, which is at the upper
+end for what you can realistically plot this way. The function in R for
+drawing stem and leaf plots is called `stem()`.
+
+::: question
+
+**Exercise**: Draw a stem and leaf plot of the `afl.margins` data using
+the `stem()` function.
+
+:::
+
+```{r stem1, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r stem1-solution}
+stem( afl.margins )
+```
+
+The values to the left of the `|` are called ***stems*** and the values
+to the right are called ***leaves***. If you just look at the shape that
+the leaves make, you can see something that looks a lot like a histogram
+made out of numbers, just rotated by 90 degrees. But if you know how to
+read the plot, there's quite a lot of additional information here. In
+fact, it's also giving you the actual values of *all* of the
+observations in the data set. To illustrate, let's have a look at the
+last line in the stem and leaf plot, namely `11 | 6`. Specifically,
+let's compare this to the largest values of the `afl.margins` data set:
+
+```{r}
+max( afl.margins )
+```
+
+Hm... `11 | 6` versus `116`. Obviously, the stem and leaf plot is trying
+to tell us that the largest value in the data set is 116. Similarly,
+when we look at the line that reads `10 | 148`, the way we interpret it
+to note that the stem and leaf plot is telling us that the data set
+contains observations with values 101, 104 and 108. Finally, when we see
+something like `5 | 00002233445556667` the four `0`s in the stem and
+leaf plot are telling us that there are four observations with value 50.
+
+So that's how we should interpret the mysterious `The decimal point is 1 digit(s) to the right of the | message.` It means that  `11 | 6` should be read as 116 with the decimal point after the 6, so that means it corresponds to 116. 
+
+<!--The only other thing to note about stem and leaf plots is the line in
+which R tells you where the decimal point is.--> So if our data set had
+included only the numbers .11, .15, .23, .35 and .59 and we'd drawn a
+stem and leaf plot of these data, then R would move the decimal point:
+the stem values would be 1,2,3,4 and 5, but R would tell you that the
+decimal point has moved to the left of the `|` symbol. If you want to
+see this in action, try the following command:
+
+::: question
+
+**Exercise**: If you want to see this in action, try the following
+command: `stem( x = afl.margins / 1000 )`
+
+:::
+
+```{r STLplotX, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r STLplotX-solution}
+stem( x = afl.margins / 1000 )
+```
+
+The stem and leaf plot itself looks identical to the original one we
+drew, except for the fact that R tells you that the decimal point has
+moved. So that's how we should interpret the mysterious `The decimal point is 2 digit(s) to the left of the | message.`  `11 | 6` should be read as 116 with the decimal point before the first 1, so 0.116. Which is exaclty what `max(afl.margins / 1000)` is.
+
+<!--- later weird
+I won't talk about them in detail, but I should point out that
+some customisation options are available for stem and leaf plots in R.
+The two arguments that you can use to do this are:
+
+-   `scale`. Changing the `scale` of the plot (default value is 1),
+    which is analogous to changing the number of breaks in a histogram.
+    Reducing the scale caus es R to reduce the number of stem values
+    (i.e., the number of breaks, if this were a histogram) that the plot
+    uses.
+-   `width`. The second way that to can customise a stem and leaf plot
+    is to alter the `width` (default value is 80). Changing the width
+    alters the maximum number of leaf values that can be displayed for
+    any given stem.
+
+However, since stem and leaf plots aren't as important as they used to
+be, I'll leave it to the interested reader to investigate these options.
+
+xxx nodig voor R applied xxx todo 
+
+::: question
+
+**Exercise**: Try the following two commands to see what happens:
+`stem( x = afl.margins, scale = .25 )` and
+`stem( x = afl.margins, width = 20 )`
+
+:::
+
+```{r STLplot, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r STLplot-solution}
+stem( afl.margins, scale = .25 )
+stem( afl.margins, width = 20 )
+```
+-->
+
+## Boxplots {#boxplots}
+
+Another alternative to histograms is a ***boxplot***, sometimes called a
+"box and whiskers" plot. Like histograms, they're most suited to
+interval or ratio scale data. The idea behind a boxplot is to provide a
+simple visual depiction of the median, the interquartile range, and the
+range of the data. And because they do so in a fairly compact way,
+boxplots have become a very popular statistical graphic, especially
+during the exploratory stage of data analysis when you're trying to
+understand the data yourself. Let's have a look at how they work, again
+using the `afl.margins` data as our example. You will again see that
+whipping up a basic version is almost embarrassingly easy.
+
+````{=html}
+<!-- later
+<div class = "question"> </ul> 
+**Exercise**: Firstly, let's actually calculate the descriptive values ourselves using the `summary()` function xxx.^[R being what it is, it's no great surprise that there's also a `fivenum()` function that does much the same thing.]
+</ul> </div>
+
+```{r AFLsummarize3, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLsummarize3-solution}
+summary( afl.margins )
+```
+
+So how does a boxplot capture these numbers? -->
+````
+
+The easiest way to describe what a boxplot looks like is just to draw
+one. The function for doing this in R is (surprise, surprise)
+`boxplot()`. As always there's a lot of optional arguments that you can
+specify if you want, but for the most part, you can just let R choose
+the defaults for you. That said, we're going to override one of the
+defaults to start with by specifying the `range` argument, but for the
+most part, you won't want to do this (I'll explain why in a minute).
+
+::: question
+
+**Exercise**: Create a boxplot of `afl.margins` using the `boxplot()`
+function, and specify `range = 100`.
+
+:::
+
+```{r AFLboxplot, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLboxplot-solution}
+boxplot( x = afl.margins, range = 100 )
+```
+
+What R draws is the most basic boxplot possible. When you look at this plot, this is how you should interpret it: the thick line in the middle of the box is the median; the box itself spans the range from the 25th percentile to the 75th percentile; and the "whiskers" cover the full range from the minimum value to the maximum value. <!--This is summarised in the annotated plot in @fig-boxplot1a.-->
+
+```{r fig-boxplot1a, fig.cap="An annotated boxplot", echo=FALSE,  include=F, eval=F}
+grid::grid.raster(png::readPNG("../img/boxplot1_annotated.png"))
+```
+
+In practice, this isn't quite how boxplots usually work. In most applications, the "whiskers" don't cover the full range from minimum to maximum. Instead, they actually go out to the most extreme data point that doesn't exceed a certain bound. By default, this value is 1.5 times the interquartile range, corresponding to a `range` value of 1.5. By default, R will only extent the whiskers a distance of 1.5 times the interquartile range,
+and will plot any points that fall outside that range separately
+
+<!--Any observation whose value falls outside this range is plotted as a circle instead of being covered by the whiskers and is commonly referred to as an **_outlier_**.-->
+
+::: question
+
+**Exercise**: Create a boxplot of `afl.margins` using the `boxplot()`
+function, and use the default value for range, which is 1.5.
+
+:::
+
+```{r AFLboxplot2, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLboxplot2-solution}
+boxplot( afl.margins ) #I don't need to specify range if I want to use its default value
+```
+
+For our AFL margins data, there is one observation (a game with a margin
+of 116 points) that falls outside this range. As a consequence, the
+upper whisker is pulled back to the next largest observation (a value of
+108), and the observation at 116 is plotted as a circle.
+
+### Visual style of your boxplot
+
+<!-- later add main, title etc todo -->
+
+<!--I'll talk a little more about the relationship between boxplots and outliers in @sec-boxplotoutliers, but before I do let's take the time to clean this figure up. -->
+
+Boxplots in R are extremely customisable. In addition to the usual range
+of graphical parameters that you can tweak to make the plot look nice,
+you can also exercise nearly complete control over every element to the
+plot. The only thing that I want to say about it is that, if you ever need it, you should (obviously) consult the help file for the `boxplot()` function, but also of the `bxp()` function, which does most of the heavy lifting. Most arguments that are described in the `bxp()` function can be used when calling the `boxplot()` function.
+
+<!--
+Consider the boxplot in Figure xxx (fig:boxplot2b): in this
+version of the plot, not only have I added labels (`xlab`, `ylab`) and
+removed the stupid border (`frame.plot`), I've also dimmed all of the
+graphical elements of the boxplot except the central bar that plots the
+median (`border`) so as to draw more attention to the median rather than
+the rest of the boxplot.
+
+::: question
+
+**Exercise**: Run the following R code to see the what these arguments
+do.
+
+:::
+
+```{r AFLboxplot3, exercise=TRUE, exercise.setup="alldata"}
+boxplot( x = afl.margins,           # the data
+         xlab = "AFL games, 2010",  # x-axis label
+         ylab = "Winning Margin",   # y-axis label
+         border = "grey50",         # dim the border of the box
+         frame.plot = FALSE,        # don't draw a frame
+         staplewex = 0,             # don't draw staples
+         whisklty = 1               # solid line for whisker 
+)
+```
+
+You've seen all these options in previous sections in this chapter, so
+hopefully, those customisations won't need any further explanation.
+However, I've done two new things as well: I've deleted the cross-bars
+at the top and bottom of the whiskers (known as the "staples" of the
+plot) and converted the whiskers themselves to solid lines. The
+arguments that I used to do this are called by the ridiculous names of
+`staplewex` and `whisklty`,[^29] and I'll explain these in a moment.
+
+[^29]: I realise there's a kind of logic to the way R names are
+    constructed, but they still sound dumb. When I typed this sentence,
+    all I could think was that it sounded like the name of a kids movie
+    if it had been written by Lewis Carroll: "The frabjous gambolles of
+    Staplewex and Whisklty" or something along those lines.
+
+Overall, I think the resulting boxplot is a huge improvement in visual
+design over the default version. In my humble opinion, there's a fairly
+minimalist aesthetic that governs good statistical graphics. Ideally,
+every visual element that you add to a plot should convey part of the
+message. If your plot includes things that don't actually help the
+reader learn anything new, you should consider removing them.
+Personally, I can't see the point of the cross-bars on a standard
+boxplot, so I've deleted them.
+
+Okay, what commands can we use to customise the boxplot? If you type
+`?boxplot` and flick through the help documentation, you'll notice that
+it does mention `staplewex` as an argument, but there's no mention of
+`whisklty`. The reason for this is that the function that handles the
+drawing is called `bxp()`, so if you type `?bxp` all the gory details
+appear. Here's the short summary. In order to understand why these
+arguments have such stupid names, you need to recognise that they're put
+together from two components. The first part of the argument name
+specifies one part of the box plot: `staple` refers to the staples of
+the plot (i.e., the cross-bars), and `whisk` refers to the whiskers. The
+second part of the name specifies a graphical parameter: `wex` is a
+width parameter, and `lty` is a line type parameter. The parts of the
+plot you can customise are:
+
+-   `box`. The box that covers the interquartile range.
+-   `med`. The line used to show the median.
+-   `whisk`. The vertical lines used to draw the whiskers.
+-   `staple`. The cross-bars at the ends of the whiskers.
+-   `out`. The points used to show the outliers.
+
+The actual graphical parameters that you might want to specify are
+slightly different for each visual element, just because they're
+different shapes from each other. As a consequence, the following
+options are available:
+
+-   *Width expansion:* `boxwex, staplewex, outwex`. These are scaling
+    factors that govern the width of various parts of the plot. The
+    default scaling factor is (usually) 0.8 for the box and 0.5 for the
+    other two. Note that in the case of the outliers this parameter is
+    meaningless unless you decide to draw lines plotting the outliers
+    rather than use points.
+-   *Line type:* `boxlty, medlty, whisklty, staplelty, outlty`. These
+    govern the line type for the relevant elements. The values for this
+    are exactly the same as those used for the regular `lty` parameter,
+    with two exceptions. There's an additional option where you can set
+    `medlty = "blank"` to suppress the median line completely (useful if
+    you want to draw a point for the median rather than plot a line).
+    Similarly, by default, the outlier line type is set to
+    `outlty = "blank"` because the default behaviour is to draw outliers
+    as points instead of lines.
+-   *Line width:* `boxlwd, medlwd, whisklwd, staplelwd, outlwd`. These
+    govern the line widths for the relevant elements and behave the same
+    way as the regular `lwd` parameter. The only thing to note is that
+    the default value for `medlwd` value is three times the value of the
+    others.
+-   *Line colour:* `boxcol, medcol, whiskcol, staplecol, outcol`. These
+    govern the colour of the lines used to draw the relevant elements.
+    Specify a colour in the same way that you usually do.
+-   *Fill colour:* `boxfill`. What colour should we use to fill the box?
+-   *Point character:* `medpch, outpch`. These behave like the regular
+    `pch` parameter used to select the plot character. Note that you can
+    set `outpch = NA` to stop R from plotting the outliers at all, and
+    you can also set `medpch = NA` to stop it from drawing a character
+    for the median (this is the default!)
+-   *Point expansion:* `medcex, outcex`. Size parameters for the points
+    used to plot medians and outliers. These are only meaningful if the
+    corresponding points are actually plotted. So for the default
+    boxplot, which includes outlier points but uses a line rather than a
+    point to draw the median, only the `outcex` parameter is meaningful.
+-   *Background colours:* `medbg, outbg`. Again, the background colours
+    are only meaningful if the points are actually plotted.
+
+Taken as a group, these parameters allow you almost complete freedom to
+select the graphical style for your boxplot that you feel is most
+appropriate to the data set you're trying to describe. That said, when
+you're first starting out, there's no shame in using the default
+settings! But if you want to master the art of designing beautiful
+figures, it helps to try playing around with these parameters to see
+what works and what doesn't. Finally, I should mention a few other
+arguments that you might want to make use of:
+
+-   `horizontal`. Set this to `TRUE` to display the plot horizontally
+    rather than vertically.
+-   `varwidth`. Set this to `TRUE` to get R to scale the width of each
+    box so that the areas are proportional to the number of observations
+    that contribute to the boxplot. This is only useful if you're
+    drawing multiple boxplots at once (see Section
+    @sec-multipleboxplots.
+-   `show.names`. Set this to `TRUE` to get R to attach labels to the
+    boxplots.
+-   `notch`. If you set `notch = TRUE`, R will draw little notches in
+    the sides of each box. If the notches of two boxplots don't overlap,
+    then there is a "statistically significant" difference between the
+    corresponding medians. If you haven't read Chapter
+    \@ref(hypothesistesting), ignore this argument -- we haven't
+    discussed statistical significance, so this doesn't mean much to
+    you. I'm mentioning it only because you might want to come back to
+    the topic later on. (see also the `notch.frac` option when you type
+    `?bxp`).
+-->
+
+````{=html}
+<!--
+### Using box plots to detect outliers{#sec-boxplotoutliers}
+
+Because the boxplot automatically (unless you change the `range` argument) separates out those observations that lie within a certain range, people often use them as an informal method for detecting **_outliers_**: observations that are "suspiciously" distant from the rest of the data. Here's an example. 
+
+<div class = "question"> </ul> 
+**Exercise**: Draw a boxplot for the AFL margins data using the following R code.
+</ul> </div>
+
+```{r aflmarginsZ}
+afl.margins <- as.numeric(c(56,31,56,8,32,14,36,56,19,1,3,104,43,44,72,9,28,25,27,55,20,16,16,7,23,40,48,64,22,55,95,15,49,52,50,10,65,12,39,36,3,26,23,20,43,108,53,38,4,8,3,13,66,67,50,61,36,38,29,9,81,3,26,12,36,37,70,1,35,12,50,35,9,54,47,8,47,2,29,61,38,41,23,24,1,9,11,10,29,47,71,38,49,65,18,0,16,9,19,36,60,24,25,44,55,3,57,83,84,35,4,35,26,22,2,14,19,30,19,68,11,75,48,32,36,39,50,11,0,63,82,26,3,82,73,19,33,48,8,10,53,20,71,75,76,54,44,5,22,94,29,8,98,9,89,1,101,7,21,52,42,21,116,3,44,29,27,16,6,44,3,28,38,29,10,10))
+```
+
+```{r AFLboxplot4, exercise=TRUE, exercise.setup="alldata"}
+boxplot( x = afl.margins,                    # the data
+         xlab = "Winning Margin, AFL 2010",  # x-axis label
+         ylab = "",                          # y-axis label
+         frame.plot = FALSE,                 # don't draw a frame
+         staplewex = 0,                      # don't draw staples
+         whisklty = 1,                       # solid line for whisker, 
+         horizontal = TRUE
+)
+```
+
+It's pretty clear that something funny is going on with one of the observations. Apparently, there was one game in which the margin was over 300 points! That doesn't sound right to me. Now that I've become suspicious, it's time to look a bit more closely at the data. 
+
+```{r, include=F, eval=F}
+which( afl.margins > 300 ) or xxx
+suspicious.cases <- afl.margins > 300
+which( suspicious.cases )
+```
+
+What this has done is shown us that the outlier corresponds to game 137. Then, we find the recorded margin for that game:
+
+<div class = "question"> </ul> 
+**Exercise**: Find the recorded margin for game 137.
+</ul> </div>
+
+```{r ARLindexZ, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r ARLindexZ-solution}
+afl.margins[137]
+```
+
+Hm. That definitely doesn't sound right. So then I go back to the original data source (the internet!) and I discover that the actual margin of that game was 33 points. Now it's pretty clear what happened. Someone must have typed in the wrong number. Easily fixed, just by typing `afl.margins[137] <- 33`. While this might seem like a silly example, I should stress that this kind of thing actually happens a lot. Real-world data sets are often riddled with stupid errors, especially when someone had to type something into a computer at some point. In fact, there's actually a name for this phase of data analysis, since in practice it can waste a huge chunk of our time: **_data cleaning_**. It involves searching for typos, missing data and all sorts of other obnoxious errors in raw data files.^[Sometimes it's convenient to have the boxplot automatically label the outliers for you. The original `boxplot()` function doesn't allow you to do this; however, the `Boxplot()` function in the `car` package does. The design of the `Boxplot()` function is very similar to `boxplot()`. It just adds a few new arguments that allow you to tweak the labelling scheme. I'll leave it to the reader to check this out.]  
+
+What about the real data? Does the value of 116 constitute a funny observation not? Possibly. As it turns out the game in question was Fremantle v Hawthorn, and was played in round 21 (the second last home and away round of the season). Fremantle had already qualified for the final series and for them the outcome of the game was irrelevant; and the team decided to rest several of their star players. As a consequence, Fremantle went into the game severely underpowered. In contrast, Hawthorn had started the season very poorly but had ended on a massive winning streak, and for them, a win could secure a place in the finals. With the game played on Hawthorn's home turf^[Sort of. The game was played in Launceston, which is a de facto home away from home for Hawthorn.] and with so many unusual factors at play, it is perhaps no surprise that Hawthorn annihilated Fremantle by 116 points. Two weeks later, however, the two teams met again in an elimination final on Fremantle's home ground, and Fremantle won comfortably by 30 points.^[Contrast this situation with the next largest winning margin in the data set, which was Geelong's 108 point demolition of Richmond in round 6 at their home ground, Kardinia Park. Geelong has been one of the most dominant teams over the last several years, a period during which they strung together an incredible 29-game winning streak at Kardinia Park. Richmond has been useless for several years. This is in no meaningful sense an outlier. Geelong has been winning by these margins (and Richmond losing by them) for quite some time. Frankly, I'm surprised that the result wasn't more lopsided: as happened to Melbourne in 2011 when Geelong won by a modest 186 points.]
+
+So, should we exclude the game from subsequent analyses? If this were a psychology experiment rather than an AFL season, I'd be quite tempted to exclude it because there's pretty strong evidence that Fremantle wasn't really trying very hard: and to the extent that my research question is based on an assumption that participants are genuinely trying to do the task. On the other hand, in a lot of studies, we're actually interested in seeing the full range of possible behaviour, and that includes situations where people decide not to try very hard: so excluding that observation would be a bad idea. In the context of the AFL data, a similar distinction applies. If I'd been trying to make tips about who would perform well in the finals, I would have (and in fact did) disregard the Round 21 massacre, because it's way too misleading. On the other hand, if my interest is solely in the home and away season itself, I think it would be a shame to throw away information pertaining to one of the most distinctive (if boring) games of the year. In other words, the decision about whether to include outliers or exclude them depends heavily on *why* you think the data look the way they do, and what you want to use the data *for*. Statistical tools can provide an automatic method for suggesting candidates for deletion, but you really need to exercise good judgment here. As I've said before, R is a mindless automaton. It doesn't watch the footy, so it lacks the broader context to make an informed decision. You are *not* a mindless automaton, so you should exercise judgment: if the outlier looks legitimate to you, then keep it.
+-->
+````
+
+````{=html}
+<!-- later; het porbleem met aflsmall2 oplossen
+### Drawing multiple boxplots{#sec-multipleboxplots}
+
+One last thing. What if you want to draw multiple boxplots at once? Suppose, for instance, I wanted separate boxplots showing the AFL margins not just for 2010, but for every year between 1987 and 2010. To do that, the first thing we'll have to do is find the data. These are stored in the `aflsmall2.Rdata` file. So let's load it and take a quick peek at what's inside:
+
+```{r echo=FALSE, include=F, eval=F}
+projecthome <- getwd()
+load(file.path(projecthome, "data", "aflsmall2.Rdata"))
+```
+
+```{r include=F, eval=F}
+load( "aflsmall2.Rdata" )
+who( TRUE )
+   -- Name --   -- Class --   -- Size --
+   afl2         data.frame    4296 x 2  
+    $margin     numeric       4296      
+    $year       numeric       4296     
+```
+
+
+Notice that `afl2` data frame is pretty big. It contains 4296 games, which is far more than I want to see printed out on my computer screen. -->
+````
+
+<!--To that end, R provides you with a few useful functions to print out only a few of the row in the data frame. The first of these is `head()` which prints out -->
+
+````{=html}
+<!--
+To get a bit of an idea what is going on, I present to you the first 6 rows of the data frame, like this:
+
+```{r, include=F, eval=F}           
+print(head( afl2 ))
+```
+-->
+````
+
+```{=html}
+<!--
+You can also use the `tail()` function to print out the last 6 rows. The `car` package also provides a handy little function called `some()` which prints out a random subset of the rows. 
+-->
+```
+````{=html}
+<!--
+In any case, the important thing is that we have the `afl2` data frame which contains the variables that we're interested in. What we want to do is have R draw boxplots for the `margin` variable, plotted separately for each separate `year`. The way to do this using the `boxplot()` function is to input a `formula` rather than a variable as the input. In this case, the formula we want is `margin ~ year`. So our boxplot command now looks like this. The result is shown in @fig-multipleboxplots.^[Actually, there are other ways to do this. If the input argument `x` is a list object (see @sec-lists, the `boxplot()` function will draw a separate boxplot for each variable in that list. Relatedly, since the `plot()` function -- which we'll discuss shortly -- is a generic (see @sec-generics, you might not be surprised to learn that one of its special cases is a boxplot: specifically, if you use `plot()` where the first argument `x` is a factor and the second argument `y` is numeric, then the result will be a boxplot, showing the values in `y`, with a separate boxplot for each level. For instance, something like `plot(x = afl2\$year, y = afl2\$margin)` would work xxx. ] 
+
+```{r fig-multipleboxplots, fig.cap="Boxplots showing the AFL winning margins for the 24 years from 1987 to 2010 inclusive. This is the default plot created by R, with no annotations added and no changes to the visual design. It's pretty readable, though at a minimum you'd want to include some basic annotations labelling the axes. Compare and contrast with @fig-multipleboxplots2", include=F, eval=F}
+boxplot( formula = margin ~ year, data = afl2)
+```
+
+Even this, the default version of the plot, gives a sense of why it's sometimes useful to choose boxplots instead of histograms. Even before taking the time to turn this basic output into something more readable, it's possible to get a good sense of what the data look like from year to year without   getting overwhelmed with too much detail. Now imagine what would have happened if I'd tried to cram 24 histograms into this space: no chance at all that the reader is going to learn anything useful.
+
+That being said, the default boxplot leaves a great deal to be desired in terms of visual clarity. The outliers are too visually prominent, the dotted lines look messy, and the interesting content (i.e., the behaviour of the median and the interquartile range across years) gets a little obscured. Fortunately, this is easy to fix, since we've already covered a lot of tools you can use to customise your output. After playing around with several different versions of the plot, the one I settled on is shown in @fig-multipleboxplots2. The command I used to produce it is long, but not complicated:
+
+```{r fig-multipleboxplots2, fig.cap="A cleaned-up version of @fig-multipleboxplots. Notice that I\'ve used a very minimalist design for the boxplots, so as to focus the eye on the medians. I\'ve also converted the medians to solid dots, to convey a sense that year to year variation in the median should be thought of as a single coherent plot (similar to what we did when plotting the `Fibonacci` variable earlier). The size of outliers has been shrunk because they aren\'t actually very interesting. In contrast, I\'ve added a fill colour to the boxes, to make it easier to look at the trend in the interquartile range across years.", include=F, eval=F}
+
+boxplot( formula =  margin ~ year,   # the formula
+           data = afl2,                # the data set
+           xlab = "AFL season",        # x axis label
+           ylab = "Winning Margin",    # y axis label
+           frame.plot = FALSE,         # don't draw a frame
+           staplewex = 0,              # don't draw staples
+           staplecol = "white",        # (fixes a tiny display issue)
+           boxwex = .75,               # narrow the boxes slightly
+           boxfill = "grey80",         # lightly shade the boxes
+           whisklty = 1,               # solid line for whiskers 
+           whiskcol = "grey70",        # dim the whiskers
+           boxcol = "grey70",          # dim the box borders
+           outcol = "grey70",          # dim the outliers
+           outpch = 20,                # outliers as solid dots
+           outcex = .5,                # shrink the outliers
+           medlty = "blank",           # no line for the medians
+           medpch = 20,                # instead, draw solid dots
+           medlwd = 1.5                # make them larger
+ )
+```
+
+Of course, given that the command is that long, you might have guessed that I didn't spend ages typing all that rubbish in over and over again. Instead, I wrote a script, which I kept tweaking until it produced the figure that I wanted. Given the length of the command, I thought I'd remind you that there's an easier way of trying out different commands than typing them all in over and over.
+-->
+````
+
+## `curve()`
+
+<!--The `curve()` function is a bit of a special creature, -->
+The `curve()` function is part of a set of special creatures with some <a href=" https://youtu.be/vDuBWmYBCwE?si=WgIKb6r_J2Y-3rZE&t=122" target="_blank"> unprepossessing features </a>, and part of me would like to just ignore it and keep it in its cage. (Toss, toss!) Another part of me, however, is eager to show you, and that part has two reasons: one is that is shows that R can be messy sometimes, which should help you appreciate the countless other times it behaves actually like you as a naive user would expect. And two: it is a very useful function to know about. So here goes (and comes trouble):
+
+```{r, warning=F}
+#rm(x) #let's be sure we don't have an x stored somewhere
+curve(x^2, from = -10, to = 10)
+```
+
+You what? Some of this should not come as a surprise. We see a, well, curve, running from -10 to 10, as asked. What is baffling is that we didn't provide any values to plot! We told R to plot the square of `x`, but we did not provide any `x` whatsoever. This must be the work of the devil.
+<!--just gave the name of the function, and that was enough for R to power through.-->
+
+Compare this to how the plot function works:
+
+```{r, warning=F, error=T}
+plot(x^2, xlim=c(-10, 10))
+```
+No `x` no glory, so R doesn't plot a thing.
+
+To make the same stuff work with the `plot()` function, we need to tell R what `x` is 
+```{r, warning=F}
+x <- seq(from=-10, to=10, by =0.01) 
+plot(x^2)
+```
+
+So `curve()` is one of those special functions that can work with `x` without needing to know `x`. Magix! 
+
+While this is wildly flexible, there are some limits to the craziness `curve()` can handle. This, for example, is a no-go:
+
+```{r, warning=F, error=T}
+curve(y^2, xlim=c(-10, 10))
+```
+The magi`x` only wor`x` with `x`s.
+
+
+## Using more specialized functions
+
+These are just the most basic graphics function in R. Much more is available, often using packages. Let's look at a glimpse of what else you can do with R, just to pique your interest.
+
+In Section XXX, I just wanted to show you how you can draw lines and points in a scatterplot. For the sake of illustration, I guesstimated where the line should be. In
+most realistic data analysis situations, you absolutely don't want to
+just guess where the line through the points goes, since there are about
+a billion different ways in which you can get R to do a better job.
+However, it does at least illustrate the basic idea.
+
+One possibility, if you do want to get R to draw nice clean lines
+through the data for you, is to use the `scatterplot()` function in the
+`car` package. Before we can use `scatterplot()` we need to load the
+package:
+
+```{r, warning=F}
+library( car )
+```
+
+Having done so, we can now use the function. The command we need is this
+one:
+
+```{r eval=FALSE}
+scatterplot( dan.grump ~ dan.sleep,
+              data = parenthood, 
+              smooth = FALSE
+)
+```
+
+```{r fig-fancyscatter, fig.cap="A fancy scatterplot drawn using the `scatterplot()` function in the `car` package.", echo=FALSE}
+ scatterplot( dan.grump ~ dan.sleep,
+              data = parenthood, 
+              smooth = FALSE
+ )
+```
+
+The first two arguments should be familiar: the first input is a formula
+`dan.grump ~ dan.sleep` telling R what variables to plot,[^30] and the
+second specifies a `data` frame. The third argument `smooth` I've set to
+`FALSE` to stop the `scatterplot()` function from drawing a fancy
+"smoothed" trendline (since it's a bit confusing to beginners). The
+scatterplot itself is shown in @fig-fancyscatter. As you
+can see, it has not only drawn the scatterplot, but its also drawn
+boxplots for each of the two variables, as well as a simple line of best
+fit showing the relationship between the two variables.
+
+[^30]: You might be wondering why I haven't specified the argument name
+    for the formula. The reason is that there's a bug in how the
+    `scatterplot()` function is written: under the hood there's one
+    function that expects the argument to be named `x` and another one
+    that expects it to be called `formula`. I don't know why the
+    function was written this way, but it's not an isolated problem:
+    this particular kind of bug repeats itself in a couple of other
+    functions. The solution in such cases is to omit the argument name:
+    that way, one function "thinks" that you've specified `x` and the
+    other one "thinks" you've specified `formula` and everything works
+    the way it's supposed to. It's not a great state of affairs, I'll
+    admit, but it sort of works.
+
+<!--
+### More elaborate options
+
+Often you find yourself wanting to look at the relationships between
+several variables at once. One useful tool for doing so is to produce a
+***scatterplot matrix***.--> <!--, analogous to the correlation matrix. 
+
+```{r}
+ #cor( x = parenthood ) # calculate correlation matrix
+```
+-->
+
+<!--
+We can get the corresponding scatterplot matrix by using the `pairs()`
+function:[^31]
+
+[^31]: Yet again, we could have produced this output using the `plot()`
+    function: when the `x` argument is a data frame containing numeric
+    variables only, then the output is a scatterplot matrix. So, once
+    again, what I could have done is just type `plot( parenthood )`.
+
+```{r fig-pairs, fig.cap = "A scatterplot matrix from the `pairs() function"}
+pairs( x = parenthood ) # draw corresponding scatterplot matrix  
+```
+
+The output of the `pairs()` command is shown in @fig-pairs.
+An alternative way of calling the `pairs()` function, which can be
+useful in some situations, is to specify the variables to include using
+a one-sided formula. For instance, this
+
+```{r eval=FALSE}
+pairs( formula = ~ dan.sleep + baby.sleep + dan.grump,
+        data = parenthood
+)
+```
+
+would produce a $3 \times 3$ scatterplot matrix that only compare
+`dan.sleep`, `dan.grump` and `baby.sleep`. Obviously, the first version
+is much easier, but there are cases where you really only want to look
+at a few of the variables, so it's nice to use the formula interface.
+-->
+
+## Moving on {#onwards}
+
+One final thing to point out.
+<!--At the start of the chapter, I mentioned that--> There's no easy way
+to tell you this, but R has several completely distinct systems for
+drawing figures. In this chapter, I've focused on the *traditional*
+graphics system. It's the easiest one to get started with: you can draw
+a histogram with a command as simple as `hist(x)`.
+<!--In the same vein, R has quite a number of different packages, each of which provides a collection of **_high-level graphics_** commands.-->
+A single high-level command is capable of drawing an entire graph,
+complete with a range of customisation options. Most but not all of the
+high-level commands that I'll talk about in this book come from the
+`graphics` package itself, and so belong to the world of traditional
+graphics. These commands all tend to share a common visual style.
+<!--, although there are a few graphics that I'll use that come from other packages that differ in style somewhat. -->
+
+However, it's not the most powerful tool for the job, and after a while,
+most R users start looking to shift to fancier systems. On the other
+side of the great divide, <!--the grid xxx universe relies--> people rely heavily on two
+different packages -- `lattice` and `ggplot2` -- each of which provides
+a quite different visual style. As you've probably guessed, there's a
+whole separate bunch of functions that you'd need to learn if you want
+to use `lattice` graphics or make use of the `ggplot2`. Of these two, probably the most
+popular graphics systems is provided by the `ggplot2` package.
+<!--(see \url{http://ggplot2.org/}) , which is loosely based on "The grammar of graphics" [@Wilkinson2006].later-->
+It's not for novices: you need to have a pretty good grasp of R before
+you can start using it, and even then it takes a while to really get the
+hang of it. But when you're finally at that stage, it's worth taking the
+time to teach yourself, because it's a much cleaner system for producing high quality graphs.
+<!--However, for the purposes of this book, I'll restrict myself to talking about the basic `graphics` tools.-->
+
+At this point, I think we've covered more than enough background
+material. The point that I'm trying to make by providing this discussion
+isn't to scare you with all these horrible details, but rather to try to
+convey to you the fact that R doesn't really provide a single coherent
+graphics system. Instead, R itself provides a platform, and different
+people have built different graphical tools using that platform. As a
+consequence of this fact, there are <!--two-->  different universes of graphics
+and a great multitude of packages that live in them. At this stage, you
+don't need to understand these complexities, but it's useful to know
+that they're there.
+
+<!--But for now, I think we can be happy with a simpler view of things: we'll draw pictures on the screen using the traditional graphics system, and as much as possible we'll stick to high-level commands only.-->
+
+```{=html}
+<!--
+## Summary 
+
+later xxx aan te passen xxx
+
+Perhaps I'm a simple-minded person, but I love pictures. Every time I write a new scientific paper, one of the first things I do is sit down and think about what the pictures will be. In my head, an article is really just a sequence of pictures, linked together by a story. All the rest of it is just window dressing. What I'm really trying to say here is that the human visual system is a very powerful data analysis tool. Give it the right kind of information and it will supply a human reader with a massive amount of knowledge very quickly. Not for nothing do we have the saying "a picture is worth a thousand words". With that in mind, I think that this is one of the most important chapters in the book. The topics covered were:
+-->
+```
+```{=html}
+<!--
+- *Basic overview to R graphics*. In @sec-rgraphics we talked about <!--how graphics in R are organised and then moved on to-->
+```
+```{=html}
+<!--the basics of how graphics are drawn in @sec-introplotting.
+- *Common plots*. Much of the chapter was focused on standard graphs that statisticians like to produce: histograms (@sec-hist), stem and leaf plots (Section \@ref(stem)), boxplots (Section \@ref(boxplots)), scatterplots (Section \@ref(scatterplots)) and bar graphs (Section \@ref(bargraph)).
+-->
+```
+```{=html}
+<!--
+- *Saving image files*. The last part of the chapter talked about how to export your pictures (Section \@ref(saveimage))
+-->
+```
+
+<!--
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them. 
+-->
+
+
+

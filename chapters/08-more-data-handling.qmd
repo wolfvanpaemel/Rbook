@@ -1,0 +1,2286 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# More data handling {#moredatahandling}
+
+xxx
+
+## Knowing what you are dealing with {#kim}
+
+You want more structures? You got it! You want to identify and inspect a variable? You got it. Want to shapeshift variables? You got it! 
+
+<!-- later mss generic toch hier Want the learn the secret life of functions (in the light of the different kind of variables)? You got it. xxx-->
+
+xxx
+
+Sometimes it will prove to be very handy to get some high-level information about the variables you are dealing with, without having to inspect them in detail. There are many functions that are helpful for this task. Here I demonstrate two, sharing the ***dim***ensions of your R objects and the internal ***str***ucture.
+
+```{r}
+dim(exptM)
+dim(expt)
+str(exptM)
+str(expt)
+```
+
+One problem that sometimes comes up in practice is that you forget what
+you called all your variables. Normally you might try to type
+<!--`objects()` or--> `ls()`, but <!--neither of those commands will--> this command will not tell you what the names are for those variables inside a data frame! One way is to ask
+R to tell you what the *names* of all the variables stored in the data
+frame are, which you can do using the `names()` function:
+
+```{r}
+names(expt)
+```
+
+Sadly, this doesn't work for matrices:
+
+```{r}
+names(exptM)
+```
+Computer says no.
+
+<!--
+If you want to have a look at the names of both
+dimensions, rows and columns, that is, you would hope that would do the trick:
+```{xr mxtje3}
+#names(M) 
+```
+-->
+
+You need `dimnames()` instead. Sigh.
+<!--Luckily, there is the `dimnames()` function for you.-->
+
+<!-- later todo ook colnames and rownames xxx --->
+
+```{r mtje3}
+dimnames(exptM) 
+```
+
+from which we learn that the rows have no name, and what the columnnames are.
+
+<!--- later vecotr, maar we hebben nog geen names vector gezien -->
+
+````{=html}
+<!--- later
+An alternative method is to use the `who()` function xxx, as long as you tell it to look at the variables inside data frames. If you set `expand = TRUE` then it will not only list the variables in the workspace, but it will "expand" any data frames that you've got in the workspace so that you can see what they look like. That is:
+
+```{r}
+who(expand = TRUE)
+```
+
+or, since `expand` is the first argument in the `who()` function you can just type `who(TRUE)`. I'll do that a lot in this book.
+-->
+````
+
+
+
+## Modes, classes and what not {#sec-mode}
+
+### The kind of data
+
+Up to this point, we have encountered several different **kinds** of variables. At the simplest level, we've seen numeric data, logical data and character data. xxx As we've seen, R allows you to store different types or kinds of data. In particular, the variables we've defined so far have either been numeric
+data, character data (text), or logical data.<!--[^9]--> It's important that we
+remember what kind of information each variable stores (and even more
+important that R remembers) since different kinds of variables allow you
+to do different things to them. For instance, if your variables have
+numerical information in them, then it's okay to multiply them together.
+
+<!--[^9]: Or functions. But let's ignore functions for the moment.-->
+
+::: question
+
+**Exercise**: Assign the value 4 to `x`, the value 5 to `y`, and multiply `x` with `y`.
+
+:::
+
+```{r multiply, exercise = TRUE}
+    
+```
+
+```{r, multiply-solution}
+x <- 5   # x is numeric
+y <- 4   # y is numeric
+x * y
+```
+
+But if they contain character data, multiplication makes no sense
+whatsoever, and R will complain if you try to do it.
+
+::: question
+
+**Exercise**: Assign `"apples"` to `x`, `"oranges"` to `y`, and multiply
+`x` with `y`.
+
+:::
+
+```{r multiply2, exercise = TRUE}
+          
+```
+
+```{r, multiply2-solution}
+#| error: true
+x <- "apples"   # x is character
+y <- "oranges"  # y is character
+x * y 
+```
+
+Even R is smart enough to know you can't multiply `"apples"` by
+`"oranges"`. It knows this because the quote marks are indicators that
+the variable is supposed to be treated as text, not as a number.
+
+This is quite useful, but notice that it means that R makes a big
+distinction between `5` and `"5"`. Without quote marks, R treats `5` as
+the number five, and will allow you to do calculations with it. With the
+quote marks, R treats `"5"` as the textual character five, and doesn't
+recognise it as a number any more than it recognises `"p"` or `"five"`
+as numbers. As a consequence, there's a big difference between typing
+`x <- 5` and typing `x <- "5"`. In the former, we're storing the number
+`5`; in the latter, we're storing the character `"5"`. Thus, if we try
+to do multiplication with the character versions, R gets stroppy:
+
+```{r}
+#| error: true
+x <- "5"   # x is character
+y <- "4"   # y is character
+x * y     
+```
+
+Okay, let's suppose that I've forgotten what kind of data I stored in the variable `x` (which happens depressingly often). R provides a function that will let us find out. 
+
+<!--
+Or, more precisely, it provides
+*three* functions: `class()`, `mode()` and `typeof()`. Why the heck does
+it provide three functions, you might be wondering? Basically, because R
+actually keeps track of three different kinds of information about a
+variable. <!--For completeness, I discuss all three of them, 
+but you should not study `mode()` and `typeof()`. xxx enkel class xxx--> 
+
+Typically, if you want to know the kind of data stored in variable, you can use the `mode()` function.
+
+<!--The ***mode*** of a variable refers to the format of the information that the variable stores, and can be accessed using the `mode()` function. It tells you whether R has stored text data or numeric data, for instance, which is kind of useful, but it only makes these "simple" distinctions. It can be useful to know about.--> 
+  
+<!-- but it's not the main thing we care about. So I'm not going
+    to use the `mode()` function very much. [^10]: Actually, I don't think I *ever* use this in practice. I don't
+    know why I bother to talk about it in the book anymore.
+-->
+
+<!--
+3.  The ***type*** of a variable is a very low-level classification. We
+    won't use it in this book, but (for those of you that care about
+    these details) this is where you can see the distinction between
+    integer data, double-precision numeric, etc. Almost none of you
+    actually will care about this, so I'm not even going to bother
+    demonstrating the `typeof()` function.
+-->
+
+
+::: question
+
+**Exercise**: Find the mode of the following examples using the
+`mode()` function.
+
+:::
+
+```{r}
+x <- "hello world"     
+y <- TRUE    
+z <- 100     
+```
+
+```{r class}
+x <- "hello world"     
+y <- TRUE    
+z <- 100     
+```
+
+```{r class_ex, exercise = TRUE, exercise.setup = "class"}
+
+
+```
+
+```{r class_ex-hint-1}
+mode(x)
+```
+
+Exciting, no?
+
+Besides the three different types of data, we have also encountered function, like `sqrt()`, so they constitute another kind of R objects: <!--, but there are a few more generic ones that I want to talk about in passing. None of them are central to the rest of the book, (and in fact, the only one we'll even see anywhere else is the matrix),-->
+
+<!--Other useful data structures{#sec-datastructures}-->
+
+```{r}
+mode(sqrt) 
+```
+
+Finally, we have also encountered formulas. Sadly, knowing that the object you have at your disposal is a formula can not be acheived using `mode()`, but you can use `class()` to find out that it is a formula. 
+
+### Coercing across data kinds
+
+Sometimes you want to change the variable kind. <!--class-->. This can happen for all
+sorts of reasons. Sometimes when you import data from files, it can come
+to you in the wrong format: numbers sometimes get imported as text.
+<!--dates usually get imported as text, and many other possibilities
+besides.--> Regardless of how you've ended up in this situation, there's a
+very good chance that sometimes you'll want to convert a variable from
+one kind <!--class--> into another one. Or, to use the correct term, you want to
+***coerce*** the variable from one kind <!--class--> into another. Coercion is a
+little tricky, and so I'll only discuss the very basics here, using a
+few simple examples.
+
+Firstly, let's suppose we have a variable `x` that is *supposed* to be
+representing a number, but the data file that you've been given has
+encoded it as text. Let's imagine that the variable is something like
+this:
+
+```{r}
+x <- "100"  # the variable 
+mode(x)    # what mode is it?
+```
+
+Obviously, if I want to do calculations using `x` in its current state,
+R is going to get very annoyed at me. It thinks that `x` is text, so
+it's not going to allow me to try to do mathematics using it! Obviously,
+we need to coerce `x` from character to numeric. We can do that in a
+straightforward way by using the `as.numeric()` function.
+
+::: question
+
+**Exercise**: Coerce `x` from character to numeric, and make sure to
+save the result again in `x`. Next, check the mode of `x` and see
+whether a simple calculation with `x` works without R complaining.
+
+:::
+
+```{r textToNum}
+x <- "100"  # the variable 
+```
+
+```{r as_numeric, exercise=TRUE, exercise.setup="textToNum"}
+
+```
+
+```{r as_numeric-solution}
+x <- as.numeric(x)  # coerce the variable
+mode(x)            # what mode is it?
+x + 1               # hey, addition works!
+```
+
+Not surprisingly, we can also convert it back again if we need to. The
+function that we use to do this is the `as.character()` function:
+
+```{r}
+x <- as.character(x)   # coerce back to text
+mode(x)               # check the mode
+```
+
+However, there are some fairly obvious limitations: you can't coerce the
+string `"hello world"` into a number because, well, there's isn't a
+number that corresponds to it. Or, at least, you can't do anything
+useful:
+
+```{r}
+as.numeric( "hello world" )  # this isn't going to work.
+```
+
+In this case, R doesn't give you an error message; it just gives you a
+warning, and then says that the data is missing (you will need to wiat for @sec-specials to learn about the interpretation of `NA`).
+
+That gives you a feel for how to change between numeric and character
+data. What about logical data? To cover this briefly, coercing text to
+logical data is pretty intuitive: you use the `as.logical()` function,
+and the character strings `"T"`, `"TRUE"`, `"True"` and `"true"` all
+convert to the logical value of `TRUE`. Similarly `"F"`, `"FALSE"`,
+`"False"`, and `"false"` all become `FALSE`. All other strings convert
+to `NA`. When you go back the other way using `as.character()`, `TRUE`
+converts to `"TRUE"` and `FALSE` converts to `"FALSE"`. 
+
+Converting numbers to logicals -- again using `as.logical()` -- is straightforward.
+Following the convention in the study of logic, the number `0` converts
+to `FALSE`. Everything else is `TRUE`. Going back using `as.numeric()`,
+`FALSE` converts to `0` and `TRUE` converts to `1`. Also, remember how in @sec-WWLD we did all sorts of calculations with a number and a logical vector? Unknowingly to you, this entailed a coercion:
+
+```{r}
+no.sales.this.month <- sales.by.month == 0
+
+no.sales.this.month
+no.sales.this.month*1
+mode(no.sales.this.month)
+mode(no.sales.this.month*1)
+```
+
+
+### The structure of the data/Data structures {#sec-classes}
+
+In @sec-mode, we have distinguished three types or modes of data we can use, numeric (i.e., numbers), character (i.e., text), and logical (i.e, TRUE of FALSE). We have seen how these types of content can be stored in a single element variable, or in a vector. But there are more ways to store data in R. In this section, we will talk about the different data structures that R can handle. In R, the data structure can often we accessed using `class()` xxx. 
+
+We have also encountered some simple data structures or classes, like vectors and matrices, but also more complicated one, namely factors, formulas, data frames, lists and tables (and I have mentioned arrays in passing). Typically, if you want to know the data structure of a variable, you can use the `class()` function. For example, if we want to know the class of the variable `expt`, we can do this xx other examples xxx:
+```{r}
+#xxx todo
+```
+
+<!--[^111] Here's you annual reminder that `class()` is painfully inconsistent, in the sense that if you have the guts the ask the `class()` of a vector, R will not tell you it is a vector.-->
+
+
+<!--Unsurprisingly, if you want to know the class of an object, you can ask R using `class()`. Somewhat more surprisingly,--> One weird thing is that when you ask R the class of a single element or a vector, it will tell you the mode of the element or vector, not that it is an element vector. For example, if you ask R the class of a numeric element or vector, it will tell you that it is numeric, not that it is an element or vector.
+
+::: question
+
+**Exercise**: Find the class of the following examples using the
+`class()` function.
+
+:::
+
+```{r}
+x <- "hello world"     
+y <- TRUE    
+z <- 100     
+```
+
+```{r classm}
+x <- "hello world"     
+y <- TRUE    
+z <- 100     
+```
+
+```{r class_exm, exercise = TRUE, exercise.setup = "classm"}
+
+
+```
+
+```{r class_exm-hint-1}
+class(x)
+```
+
+You might have expected that R would have returned vector in all the previous exercises. It did not, despite `x`, `y` and `z` being, well,  vectors. But alas. There sure is a good reason for this quirky behavior, but I am not going down that rabbit hole. <!--xxx matrix and array and factor and data frame and list xxx are classes but vector is not a class. if you ask the class of a vercotre, it will give you more characitert, logical, numeric. it doesnt do that woth matrix of charactetrs xxx-->
+
+Next, there is another useful data structure `table`, which we will encounter when discussing tables in Section XXX. xxx example xxx
+
+### Class
+
+By equation class with data structure, I have been oversimplifying things for a bit. The class of a variable is more than its data structure. In fact, the ***class*** of a variable is a "high level" classification, and it captures psychologically (or statistically) meaningful distinctions. The class of a variable is critical for determining what R can or can't and will or won't do with it.
+    
+<!--For instance, `"2011-09-12"` and `"my birthday"` are both text strings, but there's an important difference between the two: one of them is a date. So it would be nice if we could get R to recognise that `"2011-09-12"` is a date, and allow us to do things like add or subtract from it. The class of a variable is what R uses to keep track of things like that. For example, there is a class `Date`, which is for, well dates (the chronological kinds, not the romantic or botanical ones). xxx date is raar. het is meer iets als logical want je kan er bvb vectors van maken, en zo maar het heeft geen eigen mode. wel een class.
+-->
+
+<!-- the
+    `class()` function is very handy. For practical purposes, it's the `class()` of the variable that we care most about.-->
+
+More generally, the output of a function (see Section XXX) is not guaranteed to produce any of the classes we already encountered, and might generate a class of its own. For example, in @sec-infstats, we will encounter the `binom.test()` function to perform a, well, binomial test. You can ignore the details for now, but you have to observe that the `binom.test()` function produces something we haven't encountered before.
+
+```{r}
+q=binom.test(x = 10, n = 20, p = 0.5,
+              alternative = c("two.sided"), 
+              conf.level = 0.95)
+class(q)
+```
+
+Or, when we will be making plots in @sec-graphics, we will encounter the `hist()` function to create histograms, which produces an object of class `histogram`:       
+```{r}
+pl=hist(c(1,2,3,4,5,6))
+class(pl)
+```
+The take away here is not that you should know anything about or even remember the mere existence of the `htest` class, but rather that it sometimes will pay off to inspect (or look up) the output of a function.
+
+We'll see a few more specialised classes later on in this book. xxx is dat zo xxx
+
+````{=html}
+<!-- but they do crop up a fair bit in real life. 
+
+### Ordered factors {#sec-orderedfactors}
+
+One topic that I neglected to mention when discussing factors previously (@sec-factors is that there are actually two different types of factors in R, unordered factors and ordered factors. An unordered factor corresponds to a nominal scale variable, and all of the factors we've discussed so far in this book have been unordered (as will all the factors used anywhere else except in this section). However, it's often very useful to explicitly tell R that your variable is *ordinal scale*, and if so you need to declare it to be an **_ordered factor_**. For instance, earlier in this chapter, we made use of a variable consisting of Likert scale data, which we represented as the `likert.raw` variable:
+
+xxx load(file.path(projecthome,"data","likert.Rdata")) xxx  
+
+```{r}
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+likert.raw
+```
+
+We can declare this to be an ordered factor in by using the `factor()` function, and setting `ordered = TRUE`. To illustrate how this works, let's create an ordered factor called `likert.ordinal` and have a look at it:
+
+```{r}
+likert.ordinal <- factor( x = likert.raw,        # the raw data 
+                           levels = seq(7,1,-1),  # strongest agreement is 1, weakest is 7
+                           ordered = TRUE )       # and it's ordered
+print( likert.ordinal )
+```
+
+Notice that when we print out the ordered factor, R explicitly tells us what order the levels come in. Because I wanted to order my levels in terms of *increasing* strength of agreement, and because a response of 1 corresponded to the strongest agreement and 7 to the strongest disagreement, it was important that I tell R to encode 7 as the lowest value and 1 as the largest. Always check this when creating an ordered factor: it's very easy to accidentally encode your data "upside-down" if you're not paying attention. In any case, note that we can (and should) attach meaningful names to these factor levels by using the `levels()` function, like this:
+
+```{r}
+levels( likert.ordinal ) <- c( "strong.disagree", "disagree", "weak.disagree", 
+                               "neutral", "weak.agree", "agree", "strong.agree" )
+print( likert.ordinal )
+```
+
+One nice thing about using ordered factors is that there are a lot of analyses for which R automatically treats ordered factors differently from unordered factors, and generally in a way that is more appropriate for ordinal data. However, since I don't discuss that in this book, I won't go into details. Like so many things in this chapter, my main goal here is to make you aware that R has this capability built into it; so if you ever need to start thinking about ordinal scale variables in more detail, you have at least some idea where to start looking!
+
+### Dates and times{#sec-dates}
+
+Times and dates are very annoying types of data. To a first approximation, we can say that there are 365 days in a year, 24 hours in a day, 60 minutes in an hour and 60 seconds in a minute, but that's not quite correct. The length of the solar day is not exactly 24 hours, and the length of the solar year is not exactly 365 days, so we have a complicated system of corrections that have to be made to keep the time and date system working. On top of that, the measurement of time is usually taken relative to a local time zone, and most (but not all) time zones have both a standard time and a daylight savings time, though the date at which the switch occurs is not at all standardised. So, as a form of data, times and dates *suck*. Unfortunately, they're also important. Sometimes it's possible to avoid having to use any complicated system for dealing with times and dates. Often you just want to know what year something happened in, so you can just use numeric data: in quite a lot of situations something as simple as `this.year <- 2011` works just fine. If you can get away with that for your application, this is probably the best thing to do. However, sometimes you really do need to know the actual date. Or, even worse, the actual time. In this section, I'll very briefly introduce you to the basics of how R deals with date and time data. As with a lot of things in this chapter, I won't go into details because I don't use this kind of data anywhere else in the book. The goal here is to show you the basics of what you need to do if you ever encounter this kind of data in real life. And then we'll all agree never to speak of it again.
+
+To start with, let's talk about the date. As it happens, modern operating systems are very good at keeping track of the time and date, and can even handle all those annoying timezone issues and daylight savings pretty well. So R takes the quite sensible view that it can just ask the operating system what the date is.
+
+<div class = "question"> </ul> 
+**Exercise**: Pull today's date using the `Sys.Date()` function, and save it in a variable named `today`. Print `today`.
+</ul> </div>
+
+```{r date, exercise=TRUE}
+
+```
+
+```{xr date-solution}
+#today <- Sys.Date()  # ask the operating system for the date
+#print(today)         # display the date
+```
+
+Okay, that seems straightforward. But, it does rather look like `today` is just a character string, doesn't it? That would be a problem because dates really do have a numeric character to them, and it would be nice to be able to do basic addition and subtraction to them. Well, fear not. If you type in `class(today)`, R will tell you that the class of the `today` variable is `"Date"`. What this means is that, hidden underneath this text string that prints out an actual date, R actually has a numeric representation.^[Date objects are coded as the number of days that have passed since January 1, 1970.] What that means is that you actually can add and subtract days. For instance, if we add 1 to `today`, R will print out the date for tomorrow:
+
+```{xr include=FALSE}
+#today <- Sys.Date()
+```
+
+```{xr}
+#today + 1
+```
+
+Let's see what happens when we add 365 days:
+
+```{xr}
+#today + 365
+```
+
+This is particularly handy if you forget that a year is a leap year since in that case, you'd probably get it wrong is doing this in your head. R provides a number of functions for working with dates, but I don't want to talk about them in any detail. I will, however, make passing mention of the `weekdays()` function which will tell you what day of the week a particular date corresponded to, which is extremely convenient in some situations:
+
+```{xr}
+#xxx weekdays( today )
+```
+
+I'll also point out that you can use the `as.Date()` to convert various different kinds of data into dates. If the data happen to be strings formatted exactly according to the international standard notation (i.e., `yyyy-mm-dd`) then the conversion is straightforward, because that's the format that R expects to see by default. You can convert dates from other formats too, but it's slightly trickier, and beyond the scope of this book.
+
+What about times? Well, times are even more annoying, so much so that I don't intend to talk about them at all in this book, other than to point you in the direction of some vaguely useful things. R itself does provide you with some tools for handling time data, and in fact, there are two separate classes of data that are used to represent times, known by the odd names `POSIXct` and `POSIXlt`. You can use these to work with times if you want to, but for most applications, you would probably be better off downloading the `chron` package, which provides some much more user-friendly tools for working with times and dates. 
+-->
+````
+
+### Coercing data from one class to another {#sec-coercion}
+
+I'll talk a bit about how you can convince R to "coerce" a
+variable to change from one class to another. That's a useful skill for real-world data analysis, but it's not something that we need right now.
+
+
+Sometimes you want to change the variable class. This can happen for all
+sorts of reasons. Sometimes when you import data from files, it can come
+to you in the wrong format. <!--: dates usually get imported as text, and many other possibilities
+besides.--> Regardless of how you've ended up in this situation, there's a
+very good chance that sometimes you'll want to convert a variable from
+one class into another one. Or, to use the correct term, you want to
+***coerce*** the variable from one class into another. Coercion is a
+little tricky, and so I'll only discuss the very basics here, using a
+few simple examples.
+
+In Section XXX, we have already seen how we can convert something to a
+factor: ja ??? xxx it pretty straightforwardly, uses the `as.factor()` function.
+
+as.matrix xxx as.data.frame xxx
+
+```{=html}
+<!-- later
+## Summary
+
+later xxx aan te passen
+
+- [Useful things to know about variables](#useful). In particular, we talked about special values, element names xxx and classes.
+- More complex types of variables. R has several important variable types that will be useful when analysing real data. I talked about factors in @sec-factors, data frames in @sec-dataframes, lists in @sec-lists and formulas in Section \@ref(formulas).
+- [Generic functions](#generics). How is it that some function seems to be able to do lots of different things? @sec-generics tells you how.
+-->
+```
+
+
+## Transforming a variable {#sec-transform}
+
+```{=html}
+<!--
+### Creating a transformed variable
+-->
+```
+
+An important topic <!--trick--> to discuss is the idea of
+***transforming*** a variable. Taken literally, *anything* you do to a
+variable is a transformation, but in practice what it usually means is
+that you apply a relatively simple mathematical function to the original
+variable, in order to create a new variable.
+<!--later  that either (a) provides a better way of describing the thing you're actually interested in or (b) is more closely in agreement with the assumptions of the statistical tests you want to do.  Since -- at this stage -- I haven't talked about statistical tests or their assumptions, I'll show you an example based on the first case.-->
+
+The good news is that you already know how to do variable
+transformations. To see this, let's go through an example. Suppose I've
+run a short study in which I ask 10 people a single question:
+
+> On a scale of 1 (strongly disagree) to 7 (strongly agree), to what
+> extent do you agree with the proposition that "Dinosaurs are awesome"?
+
+Now let's load and look at the data. The data consist of a single
+variable that contains the raw Likert-scale responses:
+
+````{=html}
+<!--
+```{r, include=F, eval=F}
+load(file.path(projecthome,"data","likert.Rdata"))
+likert.raw
+```
+-->
+````
+
+```{r}
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+```
+
+However, if you think about it, this isn't the best way to represent
+these responses. Because of the fairly symmetric way that we set up the
+response scale, there's a sense in which the midpoint of the scale
+should have been coded as 0 (no opinion), and the two endpoints should
+be $+3$ (strong agree) and $-3$ (strong disagree). By recoding the data
+in this way, it's a bit more reflective of how we really think about the
+responses. The recoding here is trivially easy: we just subtract 4 from
+the raw scores:
+
+::: question
+
+**Exercise**: Recode the variable `likert.raw` by subtracting 4 from the
+raw scores, and assign it to a variable called `likert.centred`. Print
+the result.
+
+:::
+
+```{r transformVar}
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+```
+
+```{r transform, exercise = TRUE, exercise.setup="transformVar"}
+
+```
+
+```{r transform-solution}
+likert.centred <- likert.raw - 4
+likert.centred
+```
+
+One reason why it might be useful to have the data in this format is
+that there are a lot of situations where you might prefer to analyse the
+*strength* of the opinion separately from the *direction* of the
+opinion. We can do two different transformations on this
+`likert.centred` variable in order to distinguish between these two
+different concepts. 
+
+Firstly, to compute an `opinion.strength` variable,
+we want to take the absolute value of the centered data.
+
+::: question
+
+**Exercise**: Take the absolute value of the centered data
+`likert.centred` using the `abs()` function, and assign it to a variable
+called `opinion.strength`. Print the result.
+
+:::
+
+```{r transformVar2}
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+likert.centred <- likert.raw - 4
+```
+
+```{r transform2, exercise = TRUE, exercise.setup="transformVar2"}
+
+```
+
+```{r transform2-solution}
+opinion.strength <- abs( likert.centred )
+opinion.strength
+```
+
+Secondly, to compute a variable that contains only the direction of the
+opinion and ignores the strength, we can use the `sign()` function to do
+this. If you type `?sign` you'll see that this function is really
+simple: all negative numbers are converted to $-1$, all positive numbers
+are converted to $1$ and zero stays as $0$.
+
+::: question
+
+**Exercise**: Apply the `sign()` function to the variable
+`likert.centred`, and assign it to a variable named `opinion.dir`. Print
+the result.
+
+:::
+
+```{r transformVar3}
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+likert.centred <- likert.raw - 4
+opinion.strength <- abs( likert.centred )
+```
+
+```{r transform3, exercise=TRUE, exercise.setup="transformVar3"}
+
+```
+
+```{r transform3-solution}
+opinion.dir <- sign( likert.centred )
+opinion.dir
+```
+
+And we're done. We now have three shiny new variables, all of which are
+useful transformations of the original `likert.raw` data. All of this
+should seem pretty familiar to you. The tools that you use to do regular
+calculations in R (e.g., Chapters @sec-introR and \@ref(mechanics))
+are very much the same ones that you use to transform your variables!
+<!--To that end, in @sec-mathfunc I'll revisit the topic of doing calculations in R because there's a lot of other functions and operations that are worth knowing about.-->
+
+The variable I transformed (`likert.raw`) wasn't inside a data
+frame. I've done this to keep the explanation simple, though in real life
+it almost certainly would be.
+<!---However, I think it's useful to start with an example that doesn't use data frames because it illustrates the fact-->
+Before moving on, you might (or might not; hey!, it's your life) be
+curious to see what these calculations look like if the data had started
+out in a data frame. To that end, it may help to note that the following
+example does all of the calculations using variables inside a data
+frame, and stores the variables created inside it:
+
+```{r}
+df <- data.frame( likert.raw )                   # create data frame
+df$likert.centred <- df$likert.raw - 4           # create centred data
+df$opinion.strength <- abs( df$likert.centred )  # create strength variable
+df$opinion.dir <- sign( df$likert.centred )      # create direction variable
+print(df)                                        # print the final data frame:
+```
+
+In other words, the commands you use are basically the same ones as before: it's
+just that every time you want to read a variable from the data frame or
+write to the data frame, you use the `$` operator. 
+
+<!--That's the easiest
+way to do it, though I should make note of the fact that people
+sometimes make use of the `within()` function to do the same thing.
+However, since (a) I don't use the `within()` function anywhere else in
+this book, and (b) the `$` operator works just fine, I won't discuss it
+any further.-->
+
+## Splitting a variable by group {#split}
+
+<!--## Splitting a vector by group {#split} alleen vector -->
+
+One particular example of <!--subsetting--> data handling that is
+especially common is the problem of splitting one variable up into
+several different variables, one corresponding to each group. To
+illustrate, let's go back to the *In the Night Garden* example. I might
+want to create subsets of the `utterance` variable for every character.
+
+One way to do this would be to do this, using logical indexing:
+
+```{r, include=F}
+#speaker <- c("upsydaisy", "upsydaisy", "upsydaisy", "upsydaisy", "tombliboo", "tombliboo", "makkapakka", "makkapakka", "makkapakka", "makkapakka")
+#utterance <- c("pip", "pip", "onk", "onk", "ee", "oo", "pip", "pip", "onk", "onk")
+```
+
+```{r}
+itng$utterance
+itng$speaker
+itng$utterance[ itng$speaker == "makkapakka" ]
+itng$utterance[ itng$speaker == "tombliboo" ]
+itng$utterance[ itng$speaker == "upsydaisy" ]
+```
+
+<!--just repeat the exercise that I went through earlier separately for each character,-->
+
+but that quickly gets repetitive and hence annoying and this strategy
+breaks down in a situation with many characters.
+
+A faster, and maybe more convenient, way do it is to use the `split()` function. The arguments are:
+
+-   `x`. The variable that needs to be split into groups.
+-   `f`. The grouping variable.
+
+What this function does is output a **list** (@sec-lists),
+containing one variable for each group. 
+
+<!--For instance, I could split up
+the `utterance` variable by `speaker` using the following command:-->
+
+::: question
+
+**Exercise**: Split the variable `utterance` by `speaker` using the
+`split()` function, and assign the result to a variable named
+`speech.by.char`. Specify the arguments `x` and `f` in the `split()`
+function. Print the result.
+
+:::
+
+```{r split, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r split-solution}
+speech.by.char <- split( x = utterance, f = speaker )
+speech.by.char
+```
+
+Once you're starting to become comfortable working with lists and data
+frames, this output is all you need, since you can work with this list
+in much the same way that you would work with a data frame. For
+instance, if you want the first utterance made by Makka-Pakka, all you
+need to do is type this:
+
+```{r include=FALSE}
+speech.by.char <- split( x = itng$utterance, f = itng$speaker )
+```
+
+```{r}
+speech.by.char$makkapakka[1]
+```
+
+```{=html}
+<!-- speech.by.char$`makka-pakka`[1]
+
+Just remember that R does need you to add the quoting characters (i.e. `'`). Otherwise, there's nothing particularly new or difficult here. xxx why xxx komt dat door dat - xxx ik denket R denkt dat het een - is. I think it does it because of the - between makka and pakka (and between upsy and daisy) but I don't have the slightest clue why R thinks that makes sense; wel omdat R denkt dat het een - is en dus "pakka" zoeket om van speech.by.char$makka af te trekken. 
+-->
+```
+````{=html}
+<!--
+However, sometimes -- especially when you're just starting out -- it can be convenient to pull these variables out of the list, and into the workspace. This isn't too difficult to do, though it can be a little daunting to novices. To that end, I've included a function called `importList()` in the `lsr` package that does this.^[It also works on data frames if you ever feel the need to import all of your variables from the data frame into the workspace. This can be useful at times, though it's not a good idea if you have large data sets or if you're working with multiple data sets at once. In particular, if you do this, never forget that you now have *two* copies of all your variables, one in the workspace and another in the data frame.] First, here's what you'd have if you had wiped the workspace before the start of this section:
+
+```{r}
+who()
+```
+
+Now we use the `importList()` function to copy all of the variables within the `speech.by.char` list:
+
+```{r}
+importList( speech.by.char, ask = FALSE)
+```
+
+Because the `importList()` function is attempting to create new variables based on the names of the elements of the list, it pauses to check that you're okay with the variable names. The reason it does this is that, if one of the to-be-created variables has the same name as a variable that you already have in your workspace, that variable will end up being overwritten, so it's a good idea to check. Assuming that you type `y`, it will go on to create the variables. Nothing *appears* to have happened, but if we look at our workspace now:
+
+```{r}
+who()
+```
+
+we see that there are three new variables, called `makka.pakka`, `tombliboo` and `upsy.daisy`. Notice that the `importList()` function has converted the original character strings into valid R variable names, so the variable corresponding to `"makka-pakka"` is actually `makka.pakka`.^[You can do this yourself using the `make.names()` function. In fact, this is itself a handy thing to know about. For example, if you want to convert the names of the variables in the `speech.by.char` list into valid R variable names, you could use a command like this: `names(speech.by.char) <- make.names(names(speech.by.char))`. However, I won't go into details here.] Nevertheless, even though the names can change, note that each of these variables contains the exact same information as the original elements of the list did. For example:
+
+```
+> makka.pakka
+[1] "pip" "pip" "onk" "onk"
+```
+-->
+````
+
+<!--- weird split( x = exptM, f = group.f )
+xxx matrix data frame todo later  xxx-->
+
+
+## Cutting a variable into categories {#cutting}
+
+<!-- Cutting a numeric variable into categories alleen numeric??? later -->
+
+One pragmatic task that arises more often than you'd think is the
+problem of cutting a numeric variable up into discrete categories. If it
+makes you happy or feel interesting, you can say that you are *recoding*
+a variable. For instance, suppose I'm interested in looking at the age
+distribution of people at a social gathering:
+
+```{r}
+age <- c( 60,58,24,26,34,42,31,30,33,2,9 )
+```
+
+In some situations, it can be quite helpful to group these into a
+smallish number of categories. For example, we could group the data into
+three broad categories: young (0-20), adult (21-40) and older (41-60).
+This is a quite coarse-grained classification, and the labels that I've
+attached only make sense in the context of this data set (e.g., viewed
+more generally, a 42-year-old wouldn't consider themselves as "older").
+
+<!--
+We can take the following brute force approach:
+```{r, eval=F}
+age[age > age.breaks[1] & age <= age.breaks[2]]
+age[age > age.breaks[2] & age <= age.breaks[3]]
+age[age > age.breaks[3] & age <= age.breaks[4]]
+```
+age <- c(60, 58, 24, 26, 34, 42, 31, 30, 33, 2, 9)
+
+age_cat <- ifelse(
+  age >= 0 & age <= 20,   "A",
+  ifelse(
+    age >= 21 & age <= 40,  "B",
+    ifelse(
+      age >= 41 & age <= 60,  "C",
+      NA_character_            # what to do if not in 0-60?
+    )
+  )
+)
+
+age_cat
+xxx later doe het met logcial indexing xxx
+
+-->
+
+
+We can slice this variable up quite easily using the `cut()`
+function.[^34]
+
+[^34]: It's worth noting that there's also a more powerful function
+    called `recode()` function in the `car` package that I won't discuss
+    in this book but is worth looking into if you're looking for a bit
+    more flexibility.
+
+To make things a little cleaner, I'll start by creating a variable that
+defines the boundaries for the categories:
+```{r}
+age.breaks <- seq( from = 0, to = 60, by = 20 )
+age.breaks
+```
+
+and another one for the labels:
+
+```{r}
+age.labels <- c( "young", "adult", "older" )
+age.labels
+```
+
+Note that there are four numbers in the `age.breaks` variable, but only
+three labels in the `age.labels` variable; I've done this because the
+`cut()` function requires that you specify the *edges* of the categories
+rather than the mid-points. In any case, now that we've done this, we
+can use the `cut()` function to assign each observation to one of these
+three categories. 
+
+There are several arguments to the `cut()` function,
+but the three that we need to care about are:
+
+-   `x`. The variable that needs to be categorised.
+-   `breaks`. This is either a vector containing the locations of the
+    breaks separating the categories, or a number indicating how many
+    categories you want.
+-   `labels`. The labels attached to the categories. This is optional:
+    if you don't specify this R will attach a boring label showing the
+    range associated with each category.
+
+::: question
+
+**Exercise**: Since we've already created variables corresponding to the
+breaks and the labels, apply the `cut()` function to `age`. Specify the
+three arguments discussed above. In order to see what this command has
+actually done, just print out the output.
+
+:::
+
+```{r cutting}
+age <- c( 60,58,24,26,34,42,31,30,33,2,9 )
+age.breaks <- seq( from = 0, to = 60, by = 20 )
+age.labels <- c( "young", "adult", "older" )
+```
+
+```{r cut, exercise=TRUE, exercise.setup="cutting"}
+
+```
+
+```{r cut-solution}
+age.group <- cut(x = age,                # the variable to be categorised
+                 breaks = age.breaks,    # the edges of the categories
+                 labels = age.labels)    # the labels for the categories
+age.group
+```
+
+```{r echo=FALSE}
+age.group <- cut(x = age,                # the variable to be categorised
+                 breaks = age.breaks,    # the edges of the categories
+                 labels = age.labels)    # the labels for the categories
+age.group
+```
+
+Note that the output variable here is a **factor**.
+<!--In order to see what this command has actually done, we could just print out the `age.group` variable, like this-->
+
+Often, <!--but I think--> it's actually more helpful to create a data
+frame that includes both the original variable and the categorised one
+so that you can see the two side by side:
+
+```{r}
+agedf <- data.frame(age, age.group)
+print(agedf)
+```
+
+````{=html}
+<!---
+It can also be useful to tabulate the output, just to see if you've got a nice even division of the sample xxx al gezien xxx:
+
+```{r}
+table( age.group )
+```
+-->
+````
+
+### Letting R take the lead {#leadR}
+
+In the example above, I made all the decisions myself. If you want to
+you can delegate a lot of the choices to R. For instance, if you want
+you can specify the *number* of categories you want, rather than giving
+explicit ranges for them, and you can allow R to come up with some
+labels for the categories. To give you a sense of how this works, have a
+look at the following example:
+
+```{r}
+age.group2 <- cut( x = age, breaks = 3 )
+```
+
+With this command, I've asked for three categories, but let R make the
+choices for where the boundaries should be. I won't bother to print out
+the `age.group2` variable, because it's not terribly pretty or very
+interesting. Instead, all of the important information can be extracted
+by looking at the tabulated data:
+
+```{r}
+table( age.group2 ) 
+```
+
+This output takes a little bit of interpretation, but it's not
+complicated. What R has done is determined that the lowest age category
+should run from 1.94 years up to 21.3 years, the second category should
+run from 21.3 years to 40.7 years, and so on. The formatting on those
+labels might look a bit funny to those of you who haven't studied a lot
+of maths, but it's pretty simple. When R describes the first category as
+corresponding to the range $(1.94, 21.3]$ what it's saying is that the
+range consists of those numbers that are larger than 1.94 but less than
+*or equal to* 21.3. In other words, the weird asymmetric brackets are
+R's way of telling you that if there happens to be a value that is
+exactly equal to 21.3, then it belongs to the first category, not the
+second one. Obviously, this isn't actually possible since I've only
+specified the ages to the nearest whole number, but R doesn't know this
+and so it's trying to be precise just in case. This notation is actually
+pretty standard, but I suspect not everyone reading the book will have
+seen it before. In any case, those labels are pretty ugly, so it's
+usually a good idea to specify your own, meaningful labels to the
+categories.
+
+```{=html}
+<!-- later
+Before moving on, I should take a moment to talk a little about the mechanics of the `cut()` function. Notice that R has tried to divide the `age` variable into three roughly equal-sized bins. Unless you specify the particular breaks you want, that's what it will do. But suppose you want to divide the `age` variable into three categories of different size, but with approximately identical numbers of people. How would you do that?-->
+```
+<!--Well, if that's the case, then what you want to do is have the breaks correspond to the 0th, 33rd, 66th and 100th percentiles of the data. One way to do this would be to calculate those values using the `quantiles()` function and then use those quantiles as input to the `cut()` function. That's pretty easy to do, but it does take a couple of lines to type. So instead,-->
+
+````{=html}
+<!--the `lsr` package has a function called `quantileCut()` that does exactly what we want.
+
+<div class = "question"> </ul> 
+**Exercise**: Use the `quantileCut()` to divide `age` into three categories, and assign this to a variabled named `age.group3`. Specify the arguments `x` (vector containing the observations) and `n` (number of categories). Next, create a table of new created variable `age.group3`.
+</ul> </div>
+
+```{r quantileCut, exercise=TRUE, exercise.setup="cutting"}
+
+```
+
+```{r quantileCut-solution}
+age.group3 <- quantileCut( x = age, n = 3 )
+table( age.group3 )
+```
+
+Notice the difference in the boundaries that the `quantileCut()` function selects. The first and third categories now span an age range of about 25 years each, whereas the middle category has shrunk to a span of only 6 years. There are some situations where this is genuinely what you want (that's why I wrote the function!), but in general, you should be careful. Usually, the numeric variable that you're trying to cut into categories is already expressed in meaningful units (i.e., it's interval scale), but if you cut it into unequal bin sizes then it's often very difficult to attach meaningful interpretations to the resulting categories. 
+
+More generally, regardless of whether you're using the original `cut()` function or the `quantileCut()` version, it's-->
+````
+
+It is important to take the time to figure out whether or not the
+resulting categories make any sense at all in terms of your research
+project. If they don't make any sense to you as meaningful categories,
+then any data analysis that uses those categories is likely to be just
+as meaningless. More generally, in practice I've noticed that people
+have a very strong desire to carve their (continuous and messy) data
+into a few (discrete and simple) categories; and then run the analysis
+using the categorised data instead of the original one. <!--
+^[If you've read further into the book, and are re-reading this section, then a good example of this would be someone choosing to do an ANOVA using `age.group3` as the grouping variable, instead of running a regression using `age` as a predictor. There are sometimes good reasons for doing this: for instance, if the relationship between `age` and your outcome variable is highly non-linear, and you aren't comfortable with trying to run non-linear regression! However, unless you really do have a good rationale for doing this, it's best not to. It tends to introduce all sorts of other problems (e.g., the data will probably violate the normality assumption), and you can lose a lot of power.] I wouldn't go so far as to say that this is an inherently bad idea, but it does have some fairly serious drawbacks at times, so I would advise some caution if you are thinking about doing it.
+-->
+
+<!--xxxx wat met matrix; gaat niet met non-num dataframe--> 
+
+## Sorting data {#sec-sort}
+
+```{=html}
+<!--
+xxx In this section I discuss a few useful operations that I feel are loosely related to one another: sorting. a vector, sorting a data frame xxx
+-->
+```
+### Sorting a numeric vector
+
+One thing that you often want to do is sort a variable. If it's a
+numeric variable you might want to sort in increasing or decreasing
+order. If it's a character vector you might want to sort alphabetically,
+etc. The `sort()` function provides this capability.
+
+Consider the variable `numbers` containing the following three values.
+
+```{r}
+numbers <- c(2,4,3)
+```
+
+::: question
+
+**Exercise**: Sort the variable `numbers` using the `sort()` function.
+
+:::
+
+```{r numbers}
+numbers <- c(2,4,3)
+```
+
+```{r sort, exercise=TRUE, exercise.setup="numbers"}
+
+```
+
+```{r, sort-solution}
+sort( numbers )
+```
+
+::: question
+
+**Exercise**: Now ask R to sort `numbers` in decreasing order rather
+than increasing, by including the argument `decreasing = TRUE`.
+
+:::
+
+You can ask for R to sort in decreasing order rather than increasing:
+
+```{r sort2, exercise=TRUE, exercise.setup="numbers"}
+
+```
+
+```{r sort2-solution}
+sort( numbers, decreasing = TRUE )
+```
+
+### Sorting a character vector
+
+You can ask it to sort text data in alphabetical order:
+
+```{r}
+text <- c("aardvark", "zebra", "swing", "aardvark", "zebra", "swing", "swing")
+sort( text )
+```
+
+That's pretty straightforward. That being said, it's important to note
+that I'm glossing over something here. When you apply `sort()` to a
+character vector it *doesn't strictly sort into alphabetical order*. R
+actually has a slightly different notion of how characters are ordered
+<!--(see Section \@ref(logictext2) and @tbl-asciiorder)-->, which
+is more closely related to how computers store text data than to how
+letters are ordered in the alphabet. However, that's a topic
+<!--we'll discuss later--> I am not gonna touch, but do remember that if
+you ever need an alphabetically sorted output, you need to take a deeper
+dive into R.
+
+````{=html}
+<!--- maar dat is toch voor elek functie> later
+For now, the only thing I should note is that the `sort()` function doesn't alter the original variable. Rather, it creates a new, sorted variable as the output. So if I inspect my original `text` variable:
+
+```{r}
+text
+```
+
+I can see that it has remained unchanged.
+-->
+````
+
+### Sorting a factor
+
+You can also sort factors, but the story here is slightly more subtle
+because there are two different ways you can sort a factor:
+alphabetically (by label) or by factor level. The `sort()` function uses
+the latter. To illustrate, let's look at the two different examples.
+First, let's create a factor in the usual way:
+
+```{r}
+fac <- factor( text )
+fac
+```
+
+````{=html}
+<!--
+```{r, include=F, eval=F}
+fac <- factor( c("Freddie", "Brian", "Roger") )
+levels(fac) <- text
+```
+-->
+````
+
+Now let's sort it:
+
+```{r}
+sort(fac)
+```
+
+This *looks* like it's sorted things into alphabetical order, but that's
+only because the factor levels themselves happen to be alphabetically
+ordered (i.e, the levels read: `aardvark`, `swing`, `zebra`). 
+
+Suppose I deliberately define the factor levels in a
+non-alphabetical order:
+
+```{r}
+fac <- factor( text, levels = c("zebra","swing","aardvark") )
+fac
+```
+
+::: question
+
+**Exercise**: Now what happens when we try to sort `fac` this time?
+
+:::
+
+```{r fac}
+#text <- c("aardvark", "zebra", "swing")
+#fac <- factor( text )
+text <- c("aardvark", "zebra", "swing", "aardvark", "zebra", "swing", "swing")
+fac <- factor( text, levels = c("zebra","swing","aardvark") )
+```
+
+```{r sort3, exercise=TRUE, exercise.setup="fac"}
+
+```
+
+```{r sort3-solution}
+sort(fac)
+```
+
+It didn't sort the data (which is the text) in the order of the alphabet! What it does do is sort the data (which is the text) into the numerical order implied by the factor levels,
+not the alphabetical order implied by the labels attached to those
+levels. Since the order of the factor levels is (by my own choosing) `zebra`, `swing`, and `aardvark`, it has sorted the data (i.e., the text) in that order. Normally you never notice the distinction, because by default the factor levels are assigned in alphabetical order, but it's important to know the difference.
+
+### Sorting a data frame {#sortframe}
+
+The `sort()` function doesn't work properly with data frames. If you
+want to sort a data frame the standard advice that you'll find online is
+to use the `order()` function (not described in this book) to determine
+what order the rows should be sorted, and then use square brackets to do
+the shuffling. There's nothing inherently wrong with this advice, I just
+find it tedious. I won't go into it any further, but I just want you to
+know you can do it. Remember that in life, nothing is impossible. But some things are just
+painfully tedious.
+
+````{=html}
+<!--- later 
+
+To that end, the `lsr` package includes a function called `sortFrame()` that you can use to do the sorting. The first argument to the function is named (`x`), and should correspond to the data frame that you want to be sorted. After that, all you do is type a list of the names of the variables that you want to use to do the sorting. For instance, if I type this:
+
+```{xr, include=F, eval=F}
+sortFrame( garden, speaker, line)
+```
+
+what R does first is to sort by `speaker` (factor level order). Any ties (i.e., data from the same speaker) are then sorted in order of `line` (increasing numerical order). You can use the minus sign to indicate that numerical variables should be sorted in reverse order.
+
+<div class = "question"> </ul> 
+**Exercise**: Sort the data fame `garden`, by first sorting `speaker` (factor level order) and then sorting `line` *in reverse order* (decreasing numerical order).
+</ul> </div>
+
+```{xr sort4, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{xr sort4-solution}
+sortFrame( garden, speaker, -line)
+```
+
+As of the current writing, the `sortFrame()` function is under development. I've started introducing functionality to allow you to use the `-` sign to non-numeric variables or to make a distinction between sorting factors alphabetically or by factor level. The idea is that you should be able to type in something like this: 
+
+```{xr eval=FALSE}
+sortFrame( garden, -speaker)
+```
+
+and have the output correspond to a sort of the `garden` data frame in *reverse* alphabetical order (or reverse factor level order) of `speaker`. As things stand right now, this will actually work, and it will produce sensible output:
+
+```{xr, include=F, eval=F}
+sortFrame( garden, -speaker)
+```
+
+However, I'm not completely convinced that I've set this up in the ideal fashion, so this may change a little bit in the future.
+-->
+````
+
+
+````{=html}
+<!-- later
+## Binding data
+
+xxx verhuisd xxx
+
+### Binding multiple copies of the same vector together
+
+It is sometimes very useful to bind together multiple copies of the same vector. You could do this using the `rbind` and `cbind` functions, using commands like this one
+
+```{xr}
+fibonacci <- c( 1,1,2,3,5,8 )
+rbind( fibonacci, fibonacci, fibonacci )
+```
+
+but that can be pretty annoying, especially if you need lots of copies. To make this a little easier, the `lsr` package has two additional functions `rowCopy` and `colCopy` that do the same job, but all you have to do is specify the number of copies that you want, instead of typing the name in over and over again. The two arguments you need to specify are `x`, the vector to be copied, and `times`, indicating how many copies should be created:^[Note for advanced users: both of these functions are just wrappers to the `matrix()` function, which is pretty flexible in terms of the ability to convert vectors into matrices. Also, while I'm on this topic, I'll briefly mention the fact that if you're a Matlab user and looking for an equivalent of Matlab's `repmat()` function, I'd suggest checking out the `matlab` package which contains R versions of a lot of handy Matlab functions.]
+
+```{xr}
+rowCopy( x = fibonacci, times = 3 )
+```
+
+Of course, in practice, you don't need to name the arguments all the time. For instance, here's an example using the `colCopy()` function with the argument names omitted:
+
+```{xr}
+colCopy( fibonacci, 3 )
+```
+-->
+````
+
+````{=html}
+<!-- later
+## Transposing a matrix or data frame
+
+xxx verhuisd xxx
+
+At this point you should have two questions: (1) how do we do the same thing for data frames? and (2) why should we care about this? Let's start with the how question. First, I should note that you can transpose a data frame just fine using the `t()` function, but that has the slightly awkward consequence of converting the output from a data frame to a matrix, which isn't usually what you want. It's quite easy to convert the output back again, of course,^[The function you need for that is called `as.data.frame()`.] but I hate typing two commands when I can do it with one. To that end, the `lsr` package has a simple "convenience" function called `tFrame()` which does exactly the same thing as `t()` but converts the output to a data frame for you. To illustrate this, let's transpose the `itng` data frame that we used earlier. Here's the original data frame:
+
+```{xr}
+itng
+```
+
+and here's what happens when you transpose it using `tFrame()`:
+
+```{xr}
+tFrame( itng )
+```
+
+An important point to recognise is that transposing a data frame is not always a sensible thing to do: in fact, I'd go so far as to argue that it's usually *not* sensible. It depends a lot on whether the "cases" from your original data frame would make sense as variables, and to think of each of your original "variables" as cases. I think that's emphatically *not* true for our `itng` data frame, so I wouldn't advise doing it in this situation. 
+
+That being said, sometimes it really is true. For instance, had we originally stored our `cakes` variable as a data frame instead of a matrix, then it would absolutely be sensible to flip the data frame!^[In truth, I suspect that most of the cases when you can sensibly flip a data frame occur when all of the original variables are measurements of the same type (e.g., all variables are response times), and if so you could easily have chosen to encode your data as a matrix instead of as a data frame. But since people do sometimes prefer to work with data frames, I've written the `tFrame()` function for the sake of convenience. I don't really think it's something that is needed very often.] There are some situations where it is useful to flip your data frame, so it's nice to know that you can do it. Indeed, that's the main reason why I have spent so much time talking about this topic. A lot of statistical tools make the assumption that the rows of your data frame (or matrix) correspond to observations, and the columns correspond to the variables. That's not unreasonable, of course, since that is a pretty standard convention. However, think about our `cakes` example here. This is a situation where you might want do an analysis of the different cakes (i.e. cakes as variables, time points as cases), but equally, you might want to do an analysis where you think of the times as being the things of interest (i.e., times as variables, cakes as cases). If so, then it's useful to know how to flip a matrix or data frame around.
+-->
+````
+
+
+````{=html}
+<!--
+## Reshaping a data frame{#sec-reshape}
+
+One of the most annoying tasks that you need to undertake on a regular basis is that of reshaping a data frame. Framed in the most general way, reshaping the data means taking the data in whatever format it's given to you, and converting it to the format you need it. Of course, if we're going to characterise the problem that broadly, then about half of this chapter can probably be thought of as a kind of reshaping. So we're going to have to narrow things down a little bit. To that end, I'll talk about a few different tools that you can use for a few different tasks. In particular, I'll discuss a couple of easy to use (but limited) functions that I've included in the `lsr` package. In future versions of the book, I plan to expand this discussion to include some of the more powerful tools that are available in R, but I haven't had the time to do so yet.
+
+### Long and wide data format
+
+The most common format in which you might obtain data is as a "case by variable" layout, commonly known as the **_wide form_** of the data. 
+
+```{xr, include=F, eval=F}
+load(file.path(projecthome,"data","repeated.Rdata"))
+who()
+```
+
+To get a sense of what I'm talking about, consider an experiment in which we are interested in the different effects that alcohol and caffeine have on people's working memory capacity (WMC) and reaction times (RT). We recruit 10 participants and measure their WMC and RT under three different conditions: a "no drug" condition, in which they are not under the influence of either caffeine or alcohol, a "caffeine" condition, in which they are under the influence of caffeine, and an "alcohol" condition, in which... well, you can probably guess. Ideally, I suppose, there would be a fourth condition in which both drugs are administered, but for the sake of simplicity let's ignore that. The `drugs` data frame gives you a sense of what kind of data you might observe in an experiment like this:
+
+```{xr, include=F, eval=F}
+drugs
+```
+
+This is a data set in "wide form", in which each participant corresponds to a single row. We have two variables that are characteristics of the subject (i.e., their `id` number and their `gender`) and six variables that refer to one of the two measured variables (WMC or RT) in one of the three testing conditions (alcohol, caffeine or no drug). Because all of the testing conditions (i.e., the three drug types) are applied to all participants, drug type is an example of a **_within-subject factor_**. 
+
+### Reshaping data using `wideToLong()`
+
+The "wide form" of this data set is useful for some situations: it is often very useful to have each row correspond to a single subject. However, it is not the only way in which you might want to organise this data. For instance, you might want to have a separate row for each "testing occasion". That is, "participant 1 under the influence of alcohol" would be one row, and "participant 1 under the influence of caffeine" would be another row. This way of organising the data is generally referred to as the **_long form_** of the data. It's not too difficult to switch between wide and long form, and I'll explain how it works in a moment; for now, let's just have a look at what the long form of this data set looks like.
+
+<div class = "question"> </ul> 
+**Exercise**: Transform the data set `drugs` from wide to long format using the `wideToLong()` function, and assign the result to a variable named `drug.2`. Specify the arguments `data = drugs` and `within = "drug"`. Print the first few rows using the `head()` function.
+</ul> </div>
+
+```{xr drugs}
+id <- c(1:10)
+gender <- c("female", "female", "female", "male", "female", "male", "male", "male", "female", "female")
+WMC_alcohol <- c(3.7, 6.4, 4.6, 6.4, 4.9, 5.4, 7.9, 4.1, 5.2, 6.2)
+WMC_caffeine <- c(3.7, 7.3, 7.4, 7.8, 5.2, 6.6, 7.9, 5.9, 6.2, 7.4)
+WMC_no.drug <- c(3.9, 7.9, 7.3, 8.2, 7.0, 7.2, 8.9, 4.5, 7.2, 7.8)
+RT_alcohol <- c(488, 607, 643, 684, 593, 492, 690, 486, 686, 645)
+RT_caffeine <- c(236, 376, 226, 206, 262, 230, 259, 230, 273, 240)
+RT_no.drug <- c(371, 349, 412, 252, 439, 464, 327, 305, 327, 498)
+drugs <- data.frame(id, gender, WMC_alcohol, WMC_caffeine, WMC_no.drug, RT_alcohol, RT_caffeine, RT_no.drug)
+drugs.2 <- wideToLong( data = drugs, within = "drug" )
+```
+
+```{xr widetolong, exercise=TRUE, exercise.setup="drugs"}
+
+```
+
+```{xr widetolong-solution}
+drugs.2 <- wideToLong( data = drugs, within = "drug" )
+head(drugs.2)
+```
+
+The `drugs.2` data frame that we just created has 30 rows: each of the 10 participants appears in three separate rows, one corresponding to each of the three testing conditions. And instead of having a variable like `WMC_caffeine` that indicates that we were measuring "WMC" in the "caffeine" condition, this information is now recorded in two separate variables, one called `drug` and another called `WMC`. Obviously, the long and wide forms of the data contain the same information, but they represent quite different ways of organising that information. Sometimes you find yourself needing to analyse data in wide form, and sometimes you find that you need long form. So it's really useful to know how to switch between the two.
+
+In the example I gave above, I used a function called `wideToLong()` to do the transformation. The `wideToLong()` function is part of the `lsr` package. The key to understanding this function is that it relies on the *variable names* to do all the work. Notice that the variable names in the `drugs` data frame follow a very clear scheme. Whenever you have a variable with a name like `WMC_caffeine` you know that the variable being measured is "WMC", and that the specific condition in which it is being measured is the "caffeine" condition. Similarly, you know that `RT_no.drug` refers to the "RT" variable measured in the "no drug" condition. The measured variable comes first (e.g., `WMC`), followed by a separator character (in this case the separator is an underscore, `_`), and then the name of the condition in which it is being measured (e.g., `caffeine`). There are two different prefixes (i.e, the strings before the separator, `WMC`, `RT`) which means that there are two separate variables being measured. There are three different suffixes (i.e., the strings after the separator, `caffeine`, `alcohol`, `no.drug`) meaning that there are three different levels of the within-subject factor. Finally, notice that the separator string (i.e., `_`) does not appear anywhere in two of the variables (`id`, `gender`), indicating that these are **_between-subject_** variables, namely variables that do not vary within participants (e.g., a person's `gender` is the same regardless of whether they're under the influence of alcohol, caffeine etc).
+
+Because of the fact that the variable naming scheme here is so informative, it's quite possible to reshape the data frame without any additional input from the user. For example, in this particular case, you could just type the following:
+
+```{xr, include=F, eval=F}
+wideToLong( drugs )
+```
+
+This is pretty good, actually. The only thing it has gotten wrong here is that it doesn't know what name to assign to the within-subject factor, so instead of calling it something sensible like `drug`, it has used the unimaginative name `within`. If you want to ensure that the `wideToLong()` function applies a sensible name, you have to specify the `within` argument, which is just a character string that specifies the name of the within-subject factor. So when you used this command earlier,
+
+```{xr, include=F, eval=F}
+drugs.2 <- wideToLong( data = drugs, within = "drug" )
+```
+
+all you were doing was telling R to use `drug` as the name of the within-subject factor. 
+
+Now, as I was hinting earlier, the `wideToLong()` function is very inflexible. It *requires* that the variable names all follow this naming scheme that I outlined earlier. If you don't follow this naming scheme it won't work.^[This limitation is deliberate, by the way: if you're getting to the point where you want to do something more complicated, you should probably start learning how to use `reshape()`, `cast()` and `melt()` or some of other the more advanced tools. The `wideToLong()` and `longToWide()` functions are included only to help you out when you're first starting to use R.] The only flexibility that I've included here is that you can change the separator character by specifying the `sep` argument. For instance, if you were using variable names of the form `WMC/caffeine`, for instance, you could specify that `sep="/"`, using a command like this
+
+```{xr, include=F, eval=F}
+drugs.2 <- wideToLong( data = drugs, within = "drug", sep = "/" )
+```
+
+and it would still work.
+
+### Reshaping data using `longToWide()`
+
+To convert data from long-form to wide form, the `lsr` package also includes a function called `longToWide()`. Recall from earlier that the long form of the data (i.e., the `drugs.2` data frame) contains variables named `id`, `gender`, `drug`, `WMC` and `RT`. In order to convert from long-form to wide form, all you need to do is indicate which of these variables are measured separately for each condition (i.e., `WMC` and `RT`), and which variable is the within-subject factor that specifies the condition (i.e., `drug`). You do this via a two-sided formula, in which the measured variables are on the left-hand side, and the within-subject factor is on the right-hand side. In this case, the formula would be `WMC + RT ~ drug`.
+
+<div class = "question"> </ul> 
+**Exercise**: Transform the data set `drugs.2` from long to wide format using the `longToWide()` function. Specify the arguments `data` and `formula`.
+</ul> </div>
+
+```{xr longtowide, exercise=TRUE, exercise.setup="drugs"}
+
+```
+
+```{xr longtowide-solution , include=F, eval=F}
+longToWide( data=drugs.2, formula= WMC+RT ~ drug )
+```
+
+If we chose to omit argument names, we could simplify it to this:
+
+```{xr, include=F, eval=F}
+longToWide( drugs.2, WMC+RT ~ drug )
+```
+
+Note that, just like the `wideToLong()` function, the `longToWide()` function allows you to override the default separator character. For instance, if the command I used had been 
+
+```{xr, include=F, eval=F}
+longToWide( drugs.2, WMC+RT ~ drug, sep="/" )
+```
+
+the output would contain variables with names like `RT/alcohol` instead of `RT_alcohol`.
+
+### Reshaping with multiple within-subject factors
+
+As I mentioned above, the `wideToLong()` and `longToWide()` functions are quite limited in terms of what they can do. However, they do handle a broader range of situations than the one outlined above. Consider the following, fairly simple psychological experiment. I'm interested in the effects of practice on some simple decision making problem. It doesn't really matter what the problem is, other than to note that I'm interested in two distinct outcome variables. Firstly, I care about people's accuracy, measured by the proportion of decisions that people make correctly, denoted PC. Secondly, I care about people's speed, measured by the mean response time taken to make those decisions, denoted MRT. That's standard in psychological experiments: the speed-accuracy trade-off is pretty ubiquitous, so we generally need to care about both variables.
+
+To look at the effects of practice over the long term, I test each participant on two days, `day1` and `day2`, where for the sake of argument I'll assume that `day1` and `day2` are about a week apart. To look at the effects of practice over the short term, the testing during each day is broken into two "blocks", `block1` and `block2`, which are about 20 minutes apart. This isn't the world's most complicated experiment, but it's still a fair bit more complicated than the last one. This time around we have two within-subject factors (i.e., `day` and `block`) and we have two measured variables for each condition (i.e., `PC` and `MRT`). The `choice` data frame shows what the wide form of this kind of data might look like: 
+
+```{xr, include=F, eval=F}
+choice
+```
+
+Notice that this time around we have variable names of the form `MRT/block1/day2`. As before, the first part of the name refers to the measured variable (response time), but there are now two suffixes, one indicating that the testing took place in block 1, and the other indicating that it took place on day 2. And just to complicate matters, it uses `/` as the separator character rather than `_`. Even so, reshaping this data set is pretty easy. The command to do it is,
+
+```{xr, include=F, eval=F}
+choice.2 <- wideToLong( choice, within=c("block","day"), sep="/" )
+```
+
+which is pretty much the exact same command we used last time. The only difference here is that, because there are two within-subject factors, the `within` argument is a vector that contains two names. When we look at the long form data frame that this creates, we get this:
+
+```{xr, include=F, eval=F}
+choice.2
+```
+
+In this long form data frame we have two between-subject variables (`id` and `gender`), two variables that define our within-subject manipulations (`block` and `day`), and two more contain the measurements we took (`MRT` and `PC`). 
+
+To convert this back to wide form is equally straightforward. We use the `longToWide()` function, but this time around we need to alter the formula in order to tell it that we have two within-subject factors. The command is now
+
+```{xr, include=F, eval=F}
+longToWide( choice.2, MRT+PC ~ block+day, sep="/" ) 
+```
+
+and this produces a wide form data set containing the same variables as the original `choice` data frame. 
+
+### What other options are there?
+
+The advantage to the approach described in the previous section is that it solves a quite specific problem (but a commonly encountered one) with a minimum of fuss. The disadvantage is that the tools are quite limited in scope. They allow you to switch your data back and forth between two different formats that are very common in everyday data analysis. However, there a number of other tools that you can use if need be. Just within the core packages distributed with R there is the `reshape()` function, as well as the `stack()` and `unstack()` functions, all of which can be useful under certain circumstances. And there are of course thousands of packages on CRAN that you can use to help you with different tasks. One popular package for this purpose is the `reshape` package, written by Hadley Wickham @ref[for details see Wickham2007]. There are two key functions in this package, called `melt()` and `cast()` that are pretty useful for solving a lot of reshaping problems. In a future version of this book, I intend to discuss `melt()` and `cast()` in a fair amount of detail.
+-->
+````
+
+````{=html}
+<!--
+## Working with text{#sec-textprocessing}
+
+xxx nodig xxx??? later
+
+Sometimes your data set is quite text-heavy. This can be for a lot of different reasons. Maybe the raw data are actually taken from text sources (e.g., newspaper articles), or maybe your data set contains a lot of free responses to survey questions, in which people can write whatever text they like in response to some query. Or maybe you just need to rejig some of the text used to describe nominal scale variables. Regardless of what the reason is, you'll probably want to know a little bit about how to handle text in R. Some things you already know how to do: I've discussed the use of `nchar()` to calculate the number of characters in a string (@sec-simpletext), and a lot of the general-purpose tools that I've discussed elsewhere (e.g., the `==` operator) have been applied to text data as well as to numeric data. However, because text data is quite rich, and generally not as well structured as numeric data, R provides a lot of additional tools that are quite specific to text. In this section, I discuss only those tools that come as part of the base packages, but there are other possibilities out there: the `stringr` package provides a powerful alternative that is a lot more coherent than the basic tools and is well worth looking into.
+
+### Shortening a string
+
+The first task I want to talk about is how to shorten a character string. For example, suppose that I have a vector that contains the names of several different animals:
+
+```{xr}
+animals <- c( "cat", "dog", "kangaroo", "whale" )
+```
+
+It might be useful in some contexts to extract the first three letters of each word. This is often useful when annotating figures, or when creating variable labels: it's often very inconvenient to use the full name, so you want to shorten it to for space reasons. The `strtrim()` function can be used for this purpose. It has two arguments: `x` is a vector containing the text to be shortened and `width` specifies the number of characters to keep.
+
+<div class = "question"> </ul> 
+**Exercise**: Apply the `strtrim()` function to `animals` data, and trim the data to 3 characters.
+</ul> </div>
+
+```{xr animals}
+animals <- c( "cat", "dog", "kangaroo", "whale" )
+```
+
+```{xr strtrim, exercise=TRUE, exercise.setup="animals"}
+
+```
+
+```{xr strtrim-solution}
+strtrim( x = animals, width = 3 )
+```
+
+Note that the only thing that `strtrim()` does is chop off excess characters at the end of a string. It doesn't insert any whitespace characters to fill them out if the original string is shorter than the `width` argument. For example, if I trim the `animals` data to 4 characters, here's what I get:
+
+```{xr}
+strtrim( x = animals, width = 4 )
+```
+
+The `"cat"` and `"dog"` strings still only use 3 characters. Okay, but what if you don't want to start from the first letter? Suppose, for instance, I only wanted to keep the second and third letter of each word. That doesn't happen quite as often, but there are some situations where you need to do something like that. If that does happen, then the function you need is `substr()`, in which you specify a `start` point and a `stop` point instead of specifying the width. For instance, to keep only the 2nd and 3rd letters of the various `animals`, I can do the following:
+
+```{xr}
+substr( x = animals, start = 2, stop = 3 )
+```
+
+### Pasting strings together
+
+Much more commonly, you will need either to glue several character strings together or to pull them apart. To glue several strings together, the `paste()` function is very useful. There are three arguments to the `paste()` function:
+
+- `...`  As usual, the dots "match" up against any number of inputs. In this case, the inputs should be the various different strings you want to paste together.
+- `sep`. This argument should be a string, indicating what characters R should use as separators, in order to keep each of the original strings separate from each other in the pasted output. By default, the value is a single space, `sep = " "`. This is made a little clearer when we look at the examples. 
+- `collapse`. This is an argument indicating whether the `paste()` function should interpret vector inputs as things to be collapsed, or whether a vector of inputs should be converted into a vector of outputs. The default value is `collapse = NULL` which is interpreted as meaning that vectors should not be collapsed. If you want to collapse vectors into a single string, then you should specify a value for `collapse`. Specifically, the value of `collapse` should correspond to the separator character that you want to use for the collapsed inputs. Again, see the examples below for more details. 
+
+That probably doesn't make much sense yet, so let's start with a simple example. First, let's try to paste two words together.
+
+<div class = "question"> </ul> 
+**Exercise**: Paste together the words "hello" and "world" using the `paste()` function, without specifiying any other arguments.
+</ul> </div>
+
+```{xr paste, exercise=TRUE}
+
+```
+
+```{xr paste-solution}
+paste( "hello", "world" )
+```
+
+Notice that R has inserted a space between the `"hello"` and `"world"`. Suppose that's not what I wanted. Instead, I might want to use `.` as the separator character, or to use no separator at all. To do either of those, I would need to specify `sep = "."` or `sep = ""`.^[To be honest, it does bother me a little that the default value of `sep` is a space. Normally when I want to paste strings together I don't want any separator character, so I'd prefer it if the default were `sep=""`. To that end, it's worth noting that there's also a `paste0()` function, which is identical to `paste()` except that it always assumes that `sep=""`. Type `?paste` for more information about this.] For instance:
+
+```{xr}
+paste( "hello", "world", sep = "." )
+```
+
+Now let's consider a slightly more complicated example. Suppose I have two vectors that I want to `paste()` together. Let's say something like this:
+
+```{xr}
+hw <- c( "hello", "world" )
+ng <- c( "nasty", "government" )
+```
+
+And suppose I want to paste these together. However, if you think about it, this statement is kind of ambiguous. It could mean that I want to do an "element-wise" paste, in which all of the first elements get pasted together (`"hello nasty"`) and all the second elements get pasted together (`"world government"`). Or, alternatively, I might intend to collapse everything into one big string (`"hello nasty world government"`).
+
+<div class = "question"> </ul> 
+**Exercise**: Paste together the vectors `hw` and `ng`.
+</ul> </div>
+
+```{r pasteVec}
+hw <- c( "hello", "world" )
+ng <- c( "nasty", "government" )
+```
+
+```{xr paste2, exercise=TRUE, exercise.setup="pasteVec"}
+
+```
+
+```{xr paste2-solution}
+paste( hw, ng )
+```
+
+By default, the `paste()` function assumes that you want to do an element-wise paste. However, there's nothing stopping you from overriding this default. All you have to do is specify a value for the `collapse` argument, and R will chuck everything into one dirty big string. To give you a sense of exactly how this works, what we'll do in this next example is specify *different* values for `sep` and `collapse`.
+
+<div class = "question"> </ul> 
+**Exercise**: Paste together the vectors `hw` and `ng`. Specify `"."` for the argument `sep` and `":::"` for the argument `collapse`.
+</ul> </div>
+
+```{xr paste3, exercise=TRUE, exercise.setup="pasteVec"}
+
+```
+
+```{xr paste3-solution}
+paste( hw, ng, sep = ".", collapse = ":::")
+```
+
+### Splitting strings
+
+At other times you have the opposite problem to the one in the last section: you have a whole lot of text bundled together into a single string that needs to be pulled apart and stored as several different variables. For instance, the data set that you get sent might include a single variable containing someone's full name, and you need to separate it into first names and last names. To do this in R you can use the `strsplit()` function, and for the sake of argument, let's assume that the string you want to split up is the following string:
+
+```{xr}
+monkey <- "It was the best of times. It was the blurst of times."
+```
+
+To use the `strsplit()` function to break this apart, there are three arguments that you need to pay particular attention to:
+
+- `x`. A vector of character strings containing the data that you want to split.
+- `split`. Depending on the value of the `fixed` argument, this is either a fixed string that specifies a delimiter, or a regular expression that matches against one or more possible delimiters. If you don't know what regular expressions are (probably most readers of this book), don't use this option. Just specify a separator string, just like you would for the `paste()` function.
+- `fixed`. Set `fixed = TRUE` if you want to use a fixed delimiter. As noted above, unless you understand regular expressions this is definitely what you want. However, the default value is `fixed = FALSE`, so you have to set it explicitly.
+
+Let's look at a simple example.
+
+<div class = "question"> </ul> 
+**Exercise**: Split the string `monkey`, and assign the result to a variable named `monkey.1`. Specify `" "` as separator string (argument `split`) and don't forget to set `fixed = TRUE`. Print the result.
+</ul> </div>
+
+```{xr monkey}
+monkey <- "It was the best of times. It was the blurst of times."
+```
+
+```{xr strsplit, exercise=TRUE, exercise.setup="monkey"}
+
+```
+
+```{xr strsplit-solution}
+monkey.1 <- strsplit( x = monkey, split = " ", fixed = TRUE )
+monkey.1
+```
+
+One thing to note in passing is that the output here is a list (you can tell from the `[[1]]` part of the output), whose first and only element is a character vector. This is useful in a lot of ways, since it means that you can input a character vector for `x` and then have the `strsplit()` function split all of them, but it's kind of annoying when you only have a single input. To that end, it's useful to know that you can `unlist()` the output:
+
+```{xr incluse=FALSE}
+monkey.1 <- strsplit( x = monkey, split = " ", fixed = TRUE )
+```
+
+```{xr}
+unlist( monkey.1 )
+```
+
+To understand why it's important to remember to use the `fixed = TRUE` argument, suppose we wanted to split this into two separate sentences. That is, we want to use `split = "."` as our delimiter string. As long as we tell R to remember to treat this as a *fixed* separator character, then we get the right answer:
+
+```{xr}
+strsplit( x = monkey, split = ".", fixed = TRUE )
+```
+
+However, if we don't do this, then R will assume that when you typed `split = "."` you were trying to construct a "regular expression", and as it happens the character `.` has a special meaning within a regular expression. As a consequence, if you forget to include the `fixed = TRUE` part, you won't get the answers you're looking for.
+
+### Making simple conversions
+
+A slightly different task that comes up quite often is making transformations to text. A simple example of this would be converting text to lower case or upper case, which you can do using the `toupper()` and `tolower()` functions. Both of these functions have a single argument `x` which contains the text that needs to be converted. Imagine we have the following `text` vector.
+
+```{xr}
+text <- c( "lIfe", "Impact" )
+```
+
+<div class = "question"> </ul> 
+**Exercise**: Convert the text in `text` to lower case. 
+</ul> </div>
+
+```{xr lowercaseX}
+text <- c( "lIfe", "Impact" )
+```
+
+```{xr tolowerX, exercise=TRUE, exercise.setup="lowercase"}
+
+```
+
+```{xr tolowerX-solution}
+tolower( x = text )
+```
+
+A slightly more powerful way of doing text transformations is to use the `chartr()` function, which allows you to specify a "character by character" substitution. This function contains three arguments, `old`, `new` and `x`. As usual `x` specifies the text that needs to be transformed. The `old` and `new` arguments are strings of the same length, and they specify how `x` is to be converted. Every instance of the first character in `old` is converted to the first character in `new` and so on. For instance, suppose I wanted to convert `"albino"` to `"libido"`. To do this, I need to convert all of the `"a"` characters (all 1 of them) in `"albino"` into `"l"` characters (i.e., `a` $\rightarrow$ `l`). Additionally, I need to make the substitutions `l` $\rightarrow$ `i` and `n` $\rightarrow$ `d`. To do so, I would use the following command:
+
+```{xr}
+old.text <- "albino"
+chartr( old = "aln", new = "lid", x = old.text )
+``` 
+### Concatenating and printing with `cat()`
+
+One function that I want to make a point of talking about, even though it's not quite on topic, is the `cat()` function. The `cat()` function is a of mixture of  `paste()` and `print()`. That is, what it does is concatenate strings and then print them out. In your own work you can probably survive without it, since `print()` and `paste()` will actually do what you need, but the `cat()` function is so widely used that I think it's a good idea to talk about it here. The basic idea behind `cat()` is straightforward. Like `paste()`, it takes several arguments as inputs, which it converts to strings, collapses (using a separator character specified using the `sep` argument), and prints on screen. If you want, you can use the `file` argument to tell R to print the output into a file rather than on screen (I won't do that here). However, it's important to note that the `cat()` function collapses vectors first, and *then* concatenates them. 
+
+<div class = "question"> </ul> 
+**Exercise**: Concatenate `hw` and `ng` using the `cat()` function. Next, paste `hw` and `ng` using the `paste()` function, and specify `collapse = " "`. What do you observe?
+</ul> </div>
+
+```{r cat, exercise=TRUE, exercise.setup="pasteVec"}
+
+``` 
+
+```{r cat-solution}
+cat( hw, ng )
+paste( hw, ng, collapse = " " )
+```
+
+Notice that when you use `cat()` to combine `hw` and `ng`, you get a different result than if you'd used `paste()`. Notice the difference in the ordering of words. There are a few additional details that I need to mention about `cat()`. Firstly, `cat()` really is a function for *printing*, and not for creating text strings to store for later. You can't assign the output to a variable, as the following example illustrates:
+
+```{r}
+x <- cat( hw, ng )   
+x
+```
+
+Despite my attempt to store the output as a variable, `cat()` printed the results on screen anyway, and it turns out that the variable I created doesn't contain anything at all.^[Note that you can capture the output from `cat()` if you want to, but you have to be sneaky and use the `capture.output()` function. For example, the command `x <- capture.output(cat(hw,ng))` would work just fine.] Secondly, the `cat()` function makes use of a number of "special" characters. I'll talk more about these in the next section, but I'll illustrate the basic point now, using the example of `"\n"` which is interpreted as a "new-line" character. For instance, compare the behaviour of `print()` and `cat()` when asked to print the string `"hello\nworld"`:
+
+```{r}
+print( "hello\nworld" )  # print literally:
+cat( "hello\nworld" )  # interpret as newline
+```
+
+In fact, this behaviour is important enough that it deserves a section of its very own...
+
+### Using escape characters in text {#sec-escapechars}
+
+The previous section brings us quite naturally to a fairly fundamental issue when dealing with strings, namely the issue of delimiters and escape characters. Reduced to its most basic form, the problem we have is that R commands are written using text characters, and our strings also consist of text characters. So, suppose I want to type in the word "hello", and have R encode it as a string. If I were to just type `hello`, R will think that I'm referring to a variable or a function called `hello` rather than interpret it as a string. The solution that R adopts is to require you to enclose your string by **_delimiter_** characters, which can be either double quotes or single quotes. So, when I type `"hello"` or `'hello'` then R knows that it should treat the text in between the quote marks as a character string. However, this isn't a complete solution to the problem: after all, `"` and `'` are themselves perfectly legitimate text characters, and so we might want to include those in our string as well. For instance, suppose I wanted to encode the name "O'Rourke" as a string. It's *not* legitimate for me to type `'O'rourke'` because R is too stupid to realise that "O'Rourke" is a real word. So it will interpret the `'O'` part as a complete string and then will get confused when it reaches the `Rourke'` part. As a consequence, what you get is an error message:
+
+```{r eval = FALSE}
+'O'Rourke'
+Error: unexpected symbol in "'O'Rourke"
+```
+
+To some extent, R offers us a cheap fix to the problem because of the fact that it allows us to use either `"` or `'` as the delimiter character. Although `'O'rourke'` will make R cry, it is perfectly happy with `"O'Rourke"`:
+
+```{r}
+"O'Rourke"
+```
+
+This is a real advantage to having two different delimiter characters. Unfortunately, anyone with even the slightest bit of deviousness to them can see the problem with this. Suppose I'm reading a book that contains the following passage,
+
+> P.J. O'Rourke says, "Yay, money!". It's a joke, but no-one laughs.
+and I want to enter this as a string. Neither the `'` or `"` delimiters will solve the problem here since this string contains both a single quote character and a double quote character. To encode strings like this one, we have to do something a little bit clever. 
+
+```{r tbl-textescape, echo=FALSE}
+knitr::kable(data.frame(stringsAsFactors=FALSE,
+   Escape.sequence = c("`\\n`", "`\\t`", "`\\v`", "`\\b`", "`\\r`", "`\\f`", "`\\a`", "`\\\\`",
+                       "`\\'`", "`\\\"`"),
+    Interpretation = c("Newline", "Horizontal Tab", "Vertical Tab",
+                       "Backspace", "Carriage Return", "Form feed",
+                       "Alert sound", "Backslash", "Single quote", "Double quote")
+), caption = "Standard escape characters that are evaluated by some text processing commands, including `cat()`. This convention dates back to the development of the C programming language in the 1970s, and as a consequence a lot of these characters make most sense if you pretend that R is actually a typewriter, as explained in the main text. Type `?Quotes` for the corresponding R help file.")
+```
+
+The solution to the problem is to designate an **_escape character_**, which in this case is `\`, the humble backslash. The escape character is a bit of a sacrificial lamb: if you include a backslash character in your string, R will *not* treat it as a literal character at all. It's actually used as a way of inserting "special" characters into your string. For instance, if you want to force R to insert actual quote marks into the string, then what you actually type is `\'` or `\"` (these are called **_escape sequences_**). So, in order to encode the string discussed earlier, here's a command I could use:
+
+```{r}
+PJ <- "P.J. O\'Rourke says, \"Yay, money!\". It\'s a joke, but no-one laughs."
+``` 
+
+Notice that I've included the backslashes for both the single- and the double-quotes. That's actually overkilling: since I've used `"` as my delimiter, I only needed to do this for the double-quotes. Nevertheless, the command has worked, since I didn't get an error message. Now let's see what happens when I print it out:
+
+```{r}
+print( PJ )
+```
+
+Hm. Why has R printed out the string using `\"`? For the exact same reason that *I* needed to insert the backslash in the first place. That is, when R prints out the `PJ` string, it has enclosed it with delimiter characters, and it wants to unambiguously show us which of the double quotes are delimiters and which ones are actually part of the string. Fortunately, if this bugs you, you can make it go away by using the `print.noquote()` function, which will just print out the literal string that you encoded in the first place:
+
+```
+print.noquote( PJ )
+```
+
+Typing `cat(PJ)` will produce a similar output.
+
+Introducing the escape character solves a lot of problems since it provides a mechanism by which we can insert all sorts of characters that aren't on the keyboard. For instance, as far as a computer is concerned, "new line" is actually a text character. It's the character that is printed whenever you hit the "return" key on your keyboard. If you want to insert a new line character into your string, you can actually do this by including the escape sequence `\n`. Or, if you want to insert a backslash character, then you can use `\\`. A list of the standard escape sequences recognised by R is shown in @tbl-textescape. A lot of these actually date back to the days of the typewriter (e.g., carriage return), so they might seem a bit counterintuitive to people who've never used one. In order to get a sense for what the various escape sequences do, we'll have to use the `cat()` function, because it's the only function "dumb" enough to literally print them out:
+
+```
+cat( "xxxx\boo" )  # \b is a backspace, so it deletes the preceding x
+cat( "xxxx\too" )  # \t is a tab, so it inserts a tab space
+cat( "xxxx\noo" )  # \n is a newline character
+cat( "xxxx\roo" )  # \r returns you to the beginning of the line
+```
+
+And that's pretty much it. There are a few other escape sequences that R recognises, which you can use to insert arbitrary ASCII or Unicode characters into your string (type `?Quotes` for more details) but I won't go into details here.
+
+### Matching and substituting text
+
+Another task that we often want to solve is to find all strings that match a certain criterion, and possibly even to make alterations to the text on that basis. There are several functions in R that allow you to do this, three of which I'll talk about briefly here: `grep()`, `gsub()` and `sub()`. Much like the `substr()` function that I talked about earlier, all three of these functions are intended to be used in conjunction with regular expressions (see @sec-regex but you can also use them in a simpler fashion since they all allow you to set `fixed = TRUE`, which means we can ignore all this regular expression rubbish and just use simple text matching.
+
+So, how do these functions work? Let's start with the `grep()` function. The purpose of this function is to input a vector of character strings `x`, and to extract all those strings that fit a certain pattern. In our examples, I'll assume that the `pattern` in question is a literal sequence of characters that the string must contain (that's what `fixed = TRUE` does). To illustrate this, let's start with a simple data set, a vector that contains the names of three `beers`. Something like this:
+
+```{r}
+beers <- c( "little creatures", "sierra nevada", "coopers pale" )
+```
+
+<div class = "question"> </ul> 
+**Exercise**: Next, let's use `grep()` to find out which of these strings in `beers` contains the substring `"er"`. That is, the `pattern` that we need to match is the fixed string `"er"`. Also, set `fixed = TRUE`.
+</ul> </div>
+
+```{r beers}
+beers <- c( "little creatures", "sierra nevada", "coopers pale" )
+```
+
+```{r grep, exercise=TRUE, exercise.setup="beers"}
+
+```
+
+```{r grep-solution}
+grep( pattern = "er", x = beers, fixed = TRUE )
+```
+
+What the output here is telling us is that the second and third elements of `beers` both contain the substring `"er"`. Alternatively, however, we might prefer it if `grep()` returned the actual strings themselves. We can do this by specifying `value = TRUE` in our function call.
+
+```{r}
+grep( pattern = "er", x = beers, fixed = TRUE, value = TRUE )
+```
+
+The other two functions that I wanted to mention in this section are `gsub()` and `sub()`. These are both similar in spirit to `grep()` insofar as what they do is search through the input strings (`x`) and find all of the strings that match a `pattern`. However, what these two functions do is *replace* the pattern with a `replacement` string. The `gsub()` function will replace *all* instances of the pattern, whereas the `sub()` function just replaces the first instance of it in each string. To illustrate how this works, suppose we want to replace all instances of the letter `"a"` with the string `"BLAH"`.
+
+<div class = "question"> </ul> 
+**Exercise**: Replace all instances of the letter `"a"` with the string `"BLAH"` in the `beers` data using the `gsub()` function. Also include the argument `fixed = TRUE`.
+</ul> </div>
+
+```{r gsub, exercise=TRUE, exercise.setup="beers"}
+
+```
+
+```{r gsub-solution}
+gsub( pattern = "a", replacement = "BLAH", x = beers, fixed = TRUE )
+```
+
+Notice that all three of the `"a"`s in `"sierra nevada"` have been replaced.
+
+<div class = "question"> </ul> 
+**Exercise**: Let's see what happens when we use the exact same command, but this time using the `sub()` function instead.
+</ul> </div>
+
+```{r sub, exercise=TRUE, exercise.setup="beers"}
+
+```
+
+```{r sub-solution}
+sub( pattern = "a", replacement = "BLAH", x = beers, fixed = TRUE )
+```
+
+Only the first `"a"` is changed.
+
+### Regular expressions (not really){#sec-regex}
+
+There's one last thing I want to talk about regarding text manipulation, and that's the concept of a **_regular expression_**. Throughout this section, we've often needed to specify `fixed = TRUE` in order to force R to treat some of our strings as actual strings, rather than as regular expressions. So, before moving on, I want to very briefly explain what regular expressions are. I'm *not* going to talk at all about how they work or how you specify them, because they're genuinely complicated and not at all relevant to this book. However, they are extremely powerful tools and they're quite widely used by people who have to work with lots of text data (e.g., people who work with natural language data), and so it's handy to at least have a vague idea about what they are. The basic idea is quite simple. Suppose I want to extract all strings in my `beers` vector that contain a vowel followed immediately by the letter `"s"`. That is, I want to find the beer names that contain either `"as"`, `"es"`, `"is"`, `"os"` or `"us"`. One possibility would be to manually specify all of these possibilities and then match against these as fixed strings one at a time, but that's tedious. The alternative is to try to write out a single "regular" expression that matches all of these. The regular expression that does this^[Sigh. For advanced users: R actually supports two different ways of specifying regular expressions. One is the POSIX standard, the other is to use Perl-style regular expressions. The default is generally POSIX. If you understand regular expressions, that probably made sense to you. If not, don't worry. It's not important.] is `"[aeiou]s"`, and you can kind of see what the syntax is doing here. The bracketed expression means "any of the things in the middle", so the expression as a whole means "any of the things in the middle" (i.e. vowels) followed by the letter `"s"`. When applied to our beer names we get this:
+
+```{r}
+grep( pattern = "[aeiou]s", x = beers, value = TRUE )
+``` 
+
+So it turns out that only `"little creatures"` contains a vowel followed by the letter `"s"`. But of course, had the data contained a beer like `"fosters"`, that would have matched as well because it contains the string `"os"`. However, I deliberately chose not to include it because Fosters is not -- in my opinion -- a proper beer.^[I thank Amy Perfors for this example.] As you can tell from this example, regular expressions are a neat tool for specifying *patterns* in text: in this case, "vowel then s". So they are definitely things worth knowing about if you ever find yourself needing to work with a large body of text. However, since they are fairly complex and not necessary for any of the applications discussed in this book, I won't talk about them any further. 
+-->
+````
+
+## Using functions by group {#grouplevel}
+
+### One group
+
+<!--There's one last topic I want to discuss in this chapter.-->
+
+<!--
+The first and simplest of these xxx functions is `sapply()`. The two most
+important arguments to this function are `X`, which specifies a vector
+containing the data, and `FUN`, which specifies the name of a FUNction
+that should be applied to each element of the data vector. The following
+example illustrates the basics of how it works. Imagine we have a
+character vector `words`:
+
+```{r}
+words <- c("along", "the", "loom", "of", "the", "land")
+```
+
+::: question
+
+**Exercise**: Use the `sapply()` function, and specify our character
+vector `words` for the argument `X` and the function `nchar` for the
+argument `FUN`.
+
+:::
+
+```{r words}
+words <- c("along", "the", "loom", "of", "the", "land")
+```
+
+```{r sapply, exercise = TRUE, exercise.setup = "words"}
+
+```
+
+```{r sapply-solution}
+sapply( X = words, FUN = nchar )
+```
+-->
+
+<!--- later: extra args sapply( X = words, FUN = startsWith, "l" )-->
+
+<!--
+For this function, because `nchar()` works elementwise, there is functionally no difference between the following two commands, although the output it produces looks different
+
+```{r}
+nchar( words )
+sapply( X = words, FUN = nchar )
+```
+
+However, for functions that don't work on each element, `sapply()` can be a lifesaver. xxx vb vinden xxx
+-->
+
+<!--Notice how similar this is to the second example of a `for` loop in
+@sec-for.--> <!--The `sapply()` function has--> <!--implicitly looped over-->
+<!--for each of the elements of `words`--> <!--, and for each such element--> <!--applied the `nchar()`
+function to calculate the number of letters in the corresponding word.-->
+
+```{r warning=FALSE, include=FALSE}
+ #library(lsr)
+ #projecthome <- getwd()
+ #load(file.path(projecthome,"data","nightgarden.Rdata"))
+ #who()
+```
+
+````{=html}
+<!--
+```{r, include = FALSE, eval=F}
+print( speaker )
+print( utterance )
+```
+-->
+````
+
+<!--Let's wrap up.--> It is very commonly the case that you find yourself needing to look at stuff, broken down by some grouping variable. This is pretty easy to do in R, and we will  discuss three <!--there are three-->
+functions in particular that are worth knowing about: `tapply()`, `by()`
+<!--`describeBy()`--> and `aggregate()`.
+
+For example, say we have these two variables:
+
+```{r}
+gender <- c( "male","male","female","female","male" )
+age <- c( 10,12,9,11,13 )
+```
+
+Suppose we want to compute the mean age per gender. If you remember the `split()` function from Section XXX, you know that one approach is as follows. 
+
+```{r}
+split.data <- split(x = age, f = gender)
+mean(split.data$female)
+mean(split.data$male)
+```
+
+Nice, but tedious. And, if we are doing real talk, ugly. R provides several functions to make your life easy.
+
+The first of these functions is `tapply()`, which has three key
+arguments. As before, `X` specifies the data, and `FUN` specifies a
+function. However, there is also an `INDEX` argument which specifies a
+grouping variable.[^42] What the `tapply()` function does is <!--loop over-->
+consider all of the different values that appear in the `INDEX` variable. Each
+such value defines a group: the `tapply()` function constructs the
+subset of `X` that corresponds to that group, and then applies the
+function `FUN` to that subset of the data. This probably sounds a little
+abstract, so let's consider a specific example.
+<!-- using the `nightgarden.Rdata` file that we used in Chapter @sec-datahandling.-->
+<!--Let's start with a simple example.-->
+
+[^42]: Or a list of such variables, as we will see below.
+
+```{r}
+tapply( X = age, INDEX = gender, FUN = mean )
+```
+
+In this extract, what we're doing is using `gender` to define two different groups of people, and using their `ages` as the data. We then calculate the `mean()` of the ages, separately for the males and the females.
+
+Note `tapply()` is very demanding,  attention detailed, and different than most. While many functions we have seen take a lowercase `x` as argument, `tapply()` is only happy (and then some!) with uppercase `X`:
+
+```{r, error = T}
+tapply( x = age, INDEX = gender, FUN = mean )
+```
+
+Remember that `mean()` can take the `na.rm` argument? So do I! How on earth could you pass this argument to `tapply()` (or any other argument for any other function, of course). Well, hear goes:
+
+```{r, error = T}
+age_new <- age
+age_new[4] <- NA
+tapply( X = age_new, INDEX = gender, FUN = mean )
+tapply( X = age_new, INDEX = gender, FUN = mean, na.rm = TRUE )
+```
+So the argument that should have gone inside `mean()` just became an argument inside `tapply()`.
+
+There's even more flexibility! `FUN` is not restricted to built in stuff like `mean()` but can take your home-grown functions too!
+```{r}
+tapply(X = age, 
+       INDEX = gender, 
+       FUN = function(x) sum(x > 18)
+       ) 
+```
+
+
+A closely related function is `by()`. It actually does the same thing as `tapply()`, but the output is formatted a bit differently. This time around the three arguments are called `data`, `INDICES` and `FUN`, but they're pretty much the same thing. <!--A somewhat more general solution is offered by the `by()` function. There are three arguments that you need to specify when using this function: the--> The `data` argument specifies the data set, the `INDICES` argument specifies the grouping variable, and the `FUN` argument specifies the name of a function that you want to apply separately to each group. An example of how to use the `by()` function is shown in the following extract:
+
+```{r}
+by( data = age, INDICES = gender, FUN = mean )
+```
+
+<!--To give a sense of how powerful this is, you can reproduce the `describeBy()` function by using a command like this:-->
+The output gives you means <!--, standard deviations etc.--> separately for the `female` group and the `male` group. <!--As you can see, the output is essentially identical to the output that the `mean()`--> <!--`describe()`--> <!--function produces, except that the
+output now gives you means separately for the `male` group and the `female` group. It's the output of the `mean()` function, applied separately to `male` group and the
+`female` group. -->
+
+The same argument passing trick as with `tapply()` can be used. For example, if you want to add the `na.rm = TRUE` argument to the `mean()` function, just use
+```{r}
+by( data = age_new, INDICES = gender, FUN = mean, na.rm = TRUE )
+```
+
+And, just like with `tapply()`, `FUN` can take a function you defined yourself:
+```{r}
+by(data = age, 
+   INDICES = gender, 
+   FUN = function(x) sum(x > 18)
+  ) 
+```
+
+A fun fact is that `by()` produces an object of the class `by`. You don't need to know what it does, but it is just to reinforce the idea that 1) there are many more classes than we discussed and 2) you should never assume that the class of the output is identical to the class of whatever you input.
+
+```{r}
+byby <- by( data = age, INDICES = gender, FUN = mean )
+class(byby)
+```
+
+A final quite convenient function is the `aggregate()` function. There are again three arguments that you need to specify. The `x` argument is used to indicate which variable you want to analyse, and which variables are used to specify the groups. For instance, if you want to look at `age` separately for each possible `gender`, you can specify this using a formula, like this: `age ~ gender`. The `FUN` argument is used to indicate what function you want to calculate for each group (e.g., the `mean`). The `data` argument is used to specify the data frame containing all the data, so we need to first combine our data in a data frame. Annoyingly, if I want to show you the output of the `aggregate()` function *in this document*, in need to use the `print()` function. If you would use it in RStudio, `print()` is not needed (but doesn't hurt either).
+
+```{r CTaggregateXXXx}
+dfAG <- data.frame(age, gender)
+print(aggregate( x = age, 
+                 by =  list(gender),  
+                 FUN = mean,
+                 data = dfAG)
+)
+
+```
+
+Note that we needed to convert `gender` to a list for `aggregate()` to work. In case you'd forget, `aggregate()` will kindly tell you off:
+
+```{r CTaggregateXXXxE, error = T}
+print(aggregate( x = age, 
+                 by =  gender,  
+                 FUN = mean,
+                 data = dfAG)
+)
+```
+
+Alternatively, `aggregate()` can take a formula as input:
+
+```{r CTaggregateXXX}
+print(aggregate( x = age ~ gender,  
+           data = dfAG,                     
+           FUN = mean                     
+))
+```
+
+And yes, the extra-arguments and home-grown functions work as well. For once in its life, R is showing some consistency.
+```{r CTaggregateXXXc}
+dfAG_new <- data.frame(age_new, gender)
+print(aggregate( x = age_new ~ gender,  
+           data = dfAG_new,                     
+           FUN = mean,
+           na.rm = TRUE
+))
+```
+
+and
+
+```{r}
+print(aggregate(x = age ~ gender, 
+         data = dfAG_new,                     
+         FUN = function(x) sum(x > 18)
+       )) 
+```
+
+What's the class you wonder?
+
+```{r}
+class(aggregate(x = age ~ gender, 
+         data = dfAG_new,                     
+         FUN = function(x) sum(x > 18)
+       )) 
+```
+
+### Several groups
+
+What if you have multiple grouping variables? Suppose, we have more variables in our data set, relating to whether the person has `no` pet, or a `cat` or a `dog`:
+
+```{r}
+gender <- c( "male","male","female","female","male" )
+age <- c( 10,12,9,11,13 )
+pet <- c("no","cat","cat","dog","no")
+```
+
+For example, you would like to look at the average age separately for all possible combinations of age and pet ownership. It is possible to do this
+using the `tapply()` and `by()` <!--and `describeBy()` functions--> function, as follows. Note the use of `list`, which we have encountered in Section XXX. 
+
+```{r}
+tapply( X = age, INDEX = list(pet, gender), FUN = mean )
+```
+
+
+```{r}
+by( data = age, INDICES = list(pet, gender), FUN = mean )
+```
+
+I usually find it more convenient to use the `aggregate()` function in
+this situation. There are again three arguments that you need to
+specify. The `x` argument is used to indicate which variable you want to
+analyse, and which variables are used to specify the groups. For
+instance, if you want to look at `age` separately for each
+possible combination of `gender` and `pet` ownership, you can specify this using a formula, like this: `age ~ gender + pet`. The `data` argument
+is used to specify the data frame containing all the data, and the `FUN`
+argument is used to indicate what function you want to calculate for
+each group (e.g., the `mean`).
+
+<!--
+Or, alternatively, if you want to calculate the standard deviations for
+each group, you would use the following command
+-->
+<!--(argument names omitted this time):-->
+<!--
+```{r}
+ag1<-aggregate( x = mood.gain ~ drug + therapy, data = clin.trial, FUN = "sd" )
+print(ag1)
+```
+-->
+
+<!--There are a couple of additional things I'd like you to know. Some of those are some nifty little extensions of stuff I introduced earlier. I didn't introduce it earlier not avoid brain overload. Other things are newer, and start to touch on using R as a tool for doing statistics.-->
+
+<!--
+or, what the heck, why not just have it all
+```{r}
+ag2<-aggregate( x = mood.gain ~ drug + therapy, data = clin.trial, FUN = "summary" )
+print(ag2)
+```
+-->
+
+```{r}
+dfAGP <- data.frame(age, gender, pet)
+print(aggregate( x = age,  # age 
+                 by = list(pet,gender), # by pet/gender combination
+                 data = dfAGP,           # data is in the dfAGP data frame
+                 FUN = mean              # print out group means
+))
+```
+
+
+or, using a formula,
+
+```{r}
+print(aggregate( x = age ~ pet + gender,  # age by pet/gender combination
+            data = dfAGP,           # data is in the dfAGP data frame
+            FUN = mean              # print out group means
+))
+```
+
+The `tapply()`, `by()` and `aggregate()` functions are quite handy things to know about and are pretty widely used. As with the `apply()` function (see Section XXX), you can pass on additional function arguments after the `FUN` argument.
+
+<!--- later todo example--->
+
+
+<!-- later However, although I do make passing reference `tapply()` later on, I don't make much use of them in this book.-->
+Before moving on, I should mention that there are several other
+functions that work along similar lines, and have suspiciously similar
+names: `lapply`, `mapply`, `apply`, `vapply`, `rapply` and `eapply`.
+You'll hear about those when needed.
+<!-- later However, none of these come up anywhere else in this book, so all I wanted to do here is draw your attention to the fact that they exist.-->
+
+
+````{=html}
+<!--
+Let's start with the `describeBy()` function, which is part of the `psych` package. The `describeBy()` function is very similar to the `describe()` function, except that it has an additional argument called `group` which specifies a grouping variable.
+
+<div class = "question"> </ul> 
+**Exercise**: Let's say, we want to look at the descriptive statistics for the `clin.trial` data, broken down separately by `therapy` type. Use the `describeBy()` function and specify the arguments `x` and `group`. For the latter argument, you will need to index `therapy` from the `clin.trial` data.
+</ul> </div>
+
+```{r CTdescribeByM, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r CTdescribeByM-hint-1 , include=F, eval=F}
+ Use the $ for indexing
+```
+
+```{r CTdescribeByM-solution}
+describeBy( x=clin.trial, group=clin.trial$therapy )
+```
+
+This will produce the exact same output as the command shown earlier. However, there's nothing special about the `describe()` function. 
+-->
+````
+
+## Merging
+
+One thing you will quickly see (in @sec-infstats, to be more precise) is that, once your data are in the format R expects, doing inferential tests is almost a no brainer. A t test can be done with the `t.test()` function, a proportion test with the `prop.test()` function, and so on. I'm pretty sure you catch my drift. The most difficult part is often getting your data in the format R expects. There is one final function that I want to talk about which will prove very handy when starting doing data analysis, because it will help you doing exactly that. The `merge()` function supports fairly complicated "database like" merging of vectors and data frames. It doesn't do anything you couldn't do in a different way, by tedious and clever indexing. But it makes your life pretty easy.
+
+To illustrate, consider a situation where we have two data frames with overlapping `ID`s, indicating the different participants.
+
+```{r}
+dfA <- data.frame(
+  ID = c(1, 2, 3),
+  Score = c(10, 20, 30)
+)
+
+dfB <- data.frame(
+  ID = c(2, 3, 4),
+  Grade = c("B", "A", "C")
+)
+
+print(dfA)
+print(dfB)
+```
+
+Both `dfA` and `dfB` share a common column called ID. What if we want to combine both data sets in one? There's a function for that.
+
+```{r}
+merged_data <- merge(x = dfA, y = dfB, by = "ID")
+print(merged_data)
+```
+
+The resulting data frame has not just put both data frames next to each other. Rather, the common column, which we specified using the `by` argument, has not been repeated. By default, `merge()` returns only the rows where the keys (`ID`s) match *in both data frames*. Thus, we end up with rows for `ID`=2 and `ID`=3 only, since `ID`=1 is missing in `dfB` and `ID`=4 is missing in `dfA`.
+
+There are several variations. You might want to keep all rows from `dfA` (even if no matching `ID` exists in `dfB`). Or you could keep all rows from `dfB`, even if no match exists in `dfA`. Or just might prefer to keep all rows from `dfB`, even without a match in `dfA`.
+
+```{r}
+print(merge(x = dfA, y = dfB, by = "ID", all.x = TRUE))
+print(merge(x = dfA, y = dfB, by = "ID", all.y = TRUE))
+print(merge(x = dfA, y = dfB, by = "ID", all = TRUE))
+```
+
+Now we were lucky that we had two different variables in each data frame: `Score` and `Grade`. But would the world have continued turning when we had have `Grade` twice, in each data frame? If you are feeling particularly adventurous, you can find out!
+
+```{r}
+dfA <- data.frame(
+  ID = c(1, 2, 3),
+  Grade = c(10, 20, 30)
+)
+
+dfB <- data.frame(
+  ID = c(2, 3, 4),
+  Grade = c("B", "A", "C")
+)
+
+# merge them on the column "ID"
+merged_data <- merge(x = dfA, y = dfB, by = "ID")
+print(merged_data)
+```
+
+The `merge()` function has added a suffix, to keep the world from collapsing. If you think you can do it better, you are right. For once.
+
+```{r}
+merged_data <- merge(x = dfA, y = dfB, by = "ID", suffixes = c(".A",".B"))
+print(merged_data)
+```
+
+As advertised, the `suffixes` argument fixes!
+
+## A bit more on functions
+
+### Generic functions {#sec-generics}
+
+<!--xxx todo find a better example xxx maybe plot xxx or summary xxx print xxx-->
+<!--- todo find better spot-->
+
+There's one really important thing that I omitted when I discussed
+functions earlier on in @sec-usingfunctions, but now that we
+are all up to speed about the different types of variables classes,
+there's another important thing to understand, which is the concept of a
+***generic function***. It does not really fit in the More Data Handling chapter, but hey. 
+<!--The two most notable examples that you'll see in the next few chapters are `summary()` and `plot()` xxx, although you've already seen an example of one working behind the scenes, and that's the `print()` function xxx did we xxx later-->
+
+<!--- later todo mss bij laatste ch over functions. of heb ik het conceot van generic al sneller nodig--->
+
+The thing that makes generics different from the other functions is that
+their behaviour changes, often quite dramatically, depending on the
+`class()` of the input you give it. The easiest way to explain the
+concept is with an example. With that in mind, let us take a closer look
+at what the `print()` function actually does.^[I mentioned earlier that `print()` is not a terribly useful function, but at least it make itself useful by being a vehicle for demonstrating the concept of a generic function.] I'll do this by creating a
+formula, and printing it out in a few different ways. First, let's stick
+with what we know:
+
+```{=html}
+<!--
+xxx we will discuss formula later. for now it suffices to know that xxx 
+-->
+```
+```{r}
+my.formula <- blah ~ blah.blah    # create a variable of class "formula"
+print( my.formula )               # print it out using the generic print() function
+```
+
+So far, there's nothing very surprising here. But there's actually a lot
+going on behind the scenes here. When I type `print( my.formula )`, what
+actually happens is the `print()` function checks the class of the
+`my.formula` variable. When the function discovers that the variable
+it's been given is a formula, it does the thing it does to formulas.
+
+````{=html}
+<!--
+it goes looking for a function called `print.formula()`, and then delegates the whole business of printing out the variable to the `print.formula()` function.^[For readers with a programming background: what I'm describing is the very basics of how S3 methods work. However, you should be aware that R has two entirely distinct systems for doing object-oriented programming, known as S3 and S4. Of the two, S3 is simpler and more informal, whereas S4 supports all the stuff that you might expect of a fully object-oriented language. Most of the generics we'll run into in this book use the S3 system, which is convenient for me because I'm still trying to figure out S4. ] For what it's worth, the name for a "dedicated" function like `print.formula()` that exists only to be a special case of a generic function like `print()` is a **_method_**, and the name for the process in which the generic function passes off all the hard work onto a method is called **_method dispatch_**. You won't need to understand the details at all for this book, but you do need to know the gist of it; if only because a lot of the functions we'll use are actually generics. Anyway, to help expose a little more of the workings to you, let's bypass the `print()` function entirely and call the formula method directly:
+
+```{r eval=FALSE}
+print.formula( my.formula )       # print it out using the print.formula() method
+ ## Appears to be deprecated
+```
+
+There's no difference in the output at all. But this shouldn't surprise you because it was actually the `print.formula()` method that was doing all the hard work in the first place. The `print()` function itself is a lazy bastard that doesn't do anything other than select which of the methods is going to do the actual printing. 
+
+Okay, fair enough, but you might be wondering what would have happened if `print.formula()` didn't exist? That is, what happens if there isn't a specific method defined for the class of variable that you're using? In that case, the generic function passes off the hard work to a "default" method, whose name, in this case, would be `print.default()`. Let's see what happens if we bypass the `print()` formula, and try to print out `my.formula` using the  `print.default()` function:
+-->
+````
+
+If you're curious to know how R would have printed `my.formula` ignoring
+the fact that it is a formula, you can force R to display its generic
+functioning by using the `print.default()` function, which tells R to stop all the special things it does by recognizing that the thing it needs to print is a formula:
+
+```{r}
+print.default( my.formula )      # print it out using the print.default() method
+```
+
+Hm. You can kind of see that it is trying to print out the same formula,
+but there's a bunch of ugly low-level details that have also turned up
+on the screen. This is because the `print.default()` method doesn't know
+anything about formulas, and doesn't know that it's supposed to be
+hiding the obnoxious internal gibberish that R produces sometimes.
+
+<!--
+At this stage, this is about as much as we need to know about generic
+functions and their methods. In fact, you can get through the entire
+book without learning any more about them than this, so it's probably a
+good idea to end this discussion here.
+-->
+
+As a second example, remember the `garden` data frame? If we ask to print it, we get
+
+```{r}
+print(garden)
+```
+
+R had neatly organized stuff when printing, adapting its behavior on account of recognizing 
+`garden` to be a data frame. If we stop R to be so sensitive to class, as just do whatever it does without taking the data frame nature into account, we get
+
+```{r}
+print.default(garden)
+```
+
+So the general point is that, while `print()` will always, well, print, *what* it prints exactly depends on what class the input is. What happens is that, if we use `print(garden)`, R is smart enough to recognize `garden` as being a data frame, and instead of using the `print()` function, it automatically (but also sneakily) uses the `print.data.frame()` function.
+
+```{r}
+print.data.frame(garden)
+```
+
+<!--Anyway, to help expose a little more of the workings to you, let's bypass the `print()` function entirely and call the formula method directly:
+
+```{r eval=FALSE}
+print.formula( my.formula )       # print it out using the print.formula() method
+ ## Appears to be deprecated
+```
+-->
+
+There's no difference in the output at all compared to `print(garden)`. But this shouldn't surprise you because it was actually the `print.data.frame()` method that was doing all the hard work in the first place. The `print()` function itself is a lazy bastard that doesn't do anything other than select which of the methods is going to do the actual printing.  So when the function discovers that the variable it's been given is a data frame, it goes looking for a function called `print.data.frame()`, and then delegates the whole business of printing out the variable to the `print.data.frame()` function.<!--^[For readers with a programming background: what I'm describing is the very basics of how S3 methods work. However, you should be aware that R has two entirely distinct systems for doing object-oriented programming, known as S3 and S4. Of the two, S3 is simpler and more informal, whereas S4 supports all the stuff that you might expect of a fully object-oriented language. Most of the generics we'll run into in this book use the S3 system, which is convenient for me because I'm still trying to figure out S4. ]--> <!--For what it's worth, the name for a "dedicated" function like `print.data.frame()` that exists only to be a special case of a generic function like `print()` is a **_method_**, and the name for the process in which the generic function passes off all the hard work onto a method is called **_method dispatch_**.--> You won't need to understand the details at all for this book, but you do need to know the gist of it; if only because a lot of the functions we'll use are actually generics. 
+
+<!--
+Okay, fair enough, but you might be wondering what would have happened if `print.formula()` didn't exist? That is, what happens if there isn't a specific method defined for the class of variable that you're using? In that case, the generic function passes off the hard work to a "default" method, whose name, in this case, would be `print.default()`. Let's see what happens if we bypass the `print()` formula, and try to print out `my.formula` using the  `print.default()` function:
+-->
+
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them. 
+
+

@@ -1,4 +1,113 @@
-title: "Welcome"
-Welcome to Introduction to R: Basics.
+<!--
+## Off we go!
+-->
 
-Use the navigation menu to start reading the book.
+# About this book
+
+This book provides a practical introduction to working with R. It is intended for readers who have little or no previous programming experience.
+
+The chapters introduce R step by step, starting with basic calculations and data structures before moving on to data handling, programming, graphics, and statistical analysis.
+
+No prior knowledge of R is required. You will get the most out of the book by trying the examples and exercises as you read.
+
+\*\*Version:\*\* Very much work in progress
+
+## Goal and scope {#goal}
+
+Information in the endnotes is beyond the scope of the course, and is strictly provided for your information. It might be interesting, or useful for later when you are a more prolific R user, but it is not part of what you should study.
+
+<!--Details are important, but some details are plain stupid. For example, as you will see, I will explain that the head() function displays the first 6 elements. I do not expect you to know how many elements head() produces. On the other hand, it would be weird if I censor myself. xxx-->
+
+Our goal in these chapters is not to learn any statistical concepts:
+we're just trying to learn the basics of how R works and get comfortable
+interacting with the system. Rather than learning about how to use R to do statistics, the main goal of these chapters is to get started in R and learn how R works. <!--The goal is not learning about
+how to use R to do statistics.-->
+<!--As we go through the book we'll run into a lot of new  R concepts, which I'll explain alongside the relevant data analysis concepts. However, there are still-->
+<!--
+You'll see there are quite a few things that I need to talk about before
+doing statistics, otherwise, we'll run into problems when we start
+trying to work with data and do statistics. So that's the goal in these
+chapters:-->
+<!--to build on the introductory content from the last chapter,--> 
+<!--get you to the point that we can start using R for statistics.-->
+@sec-stats and @sec-infstats cover some statistical <!--and psychometric xxx--> concepts. The goal here is to show you how to compute those in R. I will not be explaining why these computations are interesting, what they mean, and how they should be interpreted. To learn about this stuff, you should go elsewhere.
+
+The list of topics that these chapters cover is pretty broad, and
+there's a *lot* of content there. Even though this is quite long,
+<!--one of the longest and hardest chapters in the book,--> I'm really
+only scratching the surface of several fairly different and important
+topics. My advice is to read through the chapter once and try
+to follow as much of it as you can. Don't worry too much if you can't
+grasp it all at once. <!--, especially the later sections.-->
+<!--The rest of the book is only lightly reliant on this chapter, so you can get away with just understanding the basics.-->
+However, what you'll probably find is that later on, you'll need to
+flick back to earlier chapters in order to understand some of the
+concepts that I refer to there. In general, I'm not trying to be
+comprehensive in these chapters, I'm trying to make sure that you've got
+the basic foundations needed to tackle the content that comes later in
+the book. This means that some of the topics are revisited in more
+detail later. For example, I will talk about data frames in Sections XXX, XXX and XXX. This makes this book annoying as a *reference book* ---
+not everything you need to know about a data frame is collected at the
+same spot --- but I hope it makes the book a good *textbook* providing
+useful as study material, where you are taken by the hand to do
+everything step by step. It is a thin line to walk, though, and I do
+hope I have succeeded.
+
+<!--
+Although I tried my very best, there's not always a strong coherence to each chapter. Sometimes, it's just a grab bag of related topics and tricks that can be handy to know about.-->
+
+<!--so the best wrap up I can give here is just to repeat this list:-->
+
+<!--
+- @sec-freqtables. Tabulating data.
+- @sec-transform. Transforming or recoding a variable.
+- @sec-mathfunc. Some useful mathematical functions.
+- Section \@ref(subset). Extracting a subset of a vector.
+- @sec-subsetdataframe. Extracting a subset of a data frame.
+- @sec-sort. Sorting, flipping or merging data sets.
+- @sec-reshape. Reshaping a data frame.
+- @sec-textprocessing. Manipulating text.
+- Section \@ref(importing). Opening data from different file types.
+- @sec-coercion. Coercing data from one type to another.
+- @sec-datastructures. Other important data types.
+- Section \@ref(miscdatahandling). Miscellaneous topics.
+-->
+
+## Format {#format}
+
+This is a somewhat interactive document, and you will be asked to write
+R code in your browser. So, perhaps surprisingly, while you'll learn how
+to read, write and run R code, *you will not need to open R just now*.
+Instead, you will be working in R from within a browser. This is not how
+you will typically use R later, but it offers a nice learning experience. In @sec-RStudio, we will work in R properly (or in RStudio, really). xxx adapt xxx
+
+You will often be asked to run some code. You can do that by hitting ctrl + enter
+(or command + enter for the Mac users) or pressing the "run code" button in the boxes that will be provided. For some exercises, you will see a solution box, on which you can click and copy.
+
+## Caveats {#caveats}
+
+This work is neither complete, nor perfect, and is a work in progress. One
+thing that is surely broken is the internal referencing system (to
+figures, tables, sections). So that means that if I say I will talk
+about it in Section 8.4, there is only a 70% probability the correct
+section is 8.4. At other times, I gave up and didn't even say 8.4 but use
+XXX as a placeholder. Or the system broke, which leads to ??. I plan to
+fix it, but ran out of time and energy. While ugly and mildly
+annoying, I don't expect this to slow down your learning curve.
+
+Further, it makes sense to view R from the perspective of a language. Which makes sense, given that it *is* a language. That means that there are many ways you can do things wrong. But, at the same time, there are many ways to do things right too! Just like with language, different people have different styles, and the same holds for R. That means that whatever code I write is most emphatically not the only way this code could or should be written. It reflects my own personal code writing style, while of course respecting the rule of grammar. 
+
+## Typos {#typos}
+
+In [this document](https://docs.google.com/document/d/119uqTG6OpP9bcwEyubcw2Uy-l03HIoZjFyveAaU7oJc/edit?usp=sharing), you can find and report typos. Any typo I have found will be reported under the "confirmed typos" heading. If you think you have found a typo, and it is not listed under the "confirmed typos" heading, please add it under the "suspected typos" heading. Future users will thank you!
+
+## Credit and license {#cred}
+
+This material is heavily based on the book *Learning statistics with R: A tutorial for psychology students and other beginners (Version 0.6)* by Danielle Navarro. It can be found at [https://learningstatisticswithr.com/](https://learningstatisticswithr.com/). It has been reorganized, extended, rewritten, adapted and formatted with interactive exercises by Wolf Vanpaemel under a Creative Commons BY-SA license (CC BY-SA) version 4.0. This means that this book can be reused, remixed, retained, revised, and redistributed (including commercially) as long as appropriate credit is given to the authors. If you remix or modify the original version of this open textbook, you must redistribute all versions of this open textbook under the same license - CC BY-SA. <https://creativecommons.org/licenses/by-sa/4.0/>
+
+<!--For formatting with `learnr`, Evelien Schat and Richard Artner provided valuable assistance.--> Evelien Schat, Richard Artner, Jeffrey Goris, Jordan Revol, Robin Vloeberghs, Marre Vervloet, Yentl Koopmans, Lisa Koßmann, Peer-Ole Jacobsen and Katrijn Cnudde provided valuable feedback on one of the many previous versions.
+
+
+## Start reading
+
+Continue to [Getting started with R](chapters/02-getting-started.qmd) to, well, get started with R.

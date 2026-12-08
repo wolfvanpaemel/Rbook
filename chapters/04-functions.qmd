@@ -1,0 +1,1502 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# More on functions in R {#moronfun}
+
+<!-- later xxx-->
+
+## Function arguments {#args}
+
+In @sec-usingfunctions you were introduced to the basics of
+functions, like `sqrt()` and `length()`. There are two more fairly important things that you need to understand about functions in R, and that's the use of "named" arguments
+and "default values" for arguments. Further, I will introduce you to the somewhat bizarre world of pipes.
+<!-- and the fact that they are generic.--> Not surprisingly, that's not
+to say that this is the last we'll hear about how functions work, but
+they are the last things we desperately need to discuss in order to get
+you started.
+
+### Argument names {#functionarguments}
+
+To understand what the first two concepts are all about, I'll introduce
+a new function to you. The `round()` function can be used to round some
+value to the nearest whole number.
+
+::: question
+</ul>
+
+**Exercise**: Use the `round()` function for the value 3.1415.
+
+</ul>
+:::
+
+```{r round, exercise = TRUE}
+
+```
+
+Pretty straightforward, really. However, suppose I only wanted to round
+it to two decimal places: that is, I want to get `3.14` as the output.
+The `round()` function supports this, by allowing you to input a second
+argument to the function that specifies the number of decimal places
+that you want to round the number to. In other words, I could do this:
+
+```{r}
+round( 3.14165, 2 )
+```
+
+What's happening here is that I've specified *two* arguments: the first
+argument is the number that needs to be rounded (i.e., `3.1415`), the
+second argument is the number of decimal places that it should be
+rounded to (i.e., `2`), and the two arguments are separated by a comma.
+In this simple example, it's quite easy to remember which one argument
+comes first and which one comes second, but for more complicated
+functions this is not easy. Fortunately, most R functions make use of
+***argument names***. For the `round()` function, for example the number
+that needs to be rounded is specified using the `x` argument, and the
+number of decimal points that you want it rounded to is specified using
+the `digits` argument. Because we have these names available to us, we
+can specify the arguments to the function by name. We do so like this:
+
+```{r}
+round( x = 3.1415, digits = 2 )
+```
+
+Notice that this is kind of similar in spirit to variable assignments
+(@sec-assign), except that I used `=` here, rather than `<-`.
+In both cases, we're specifying specific values to be associated with a
+label. However, there are some differences between what I was doing
+earlier on when creating variables, and what I'm doing here when
+specifying arguments, and so as a consequence, it's important that you
+use `=` in this context.
+
+As you can see, specifying the arguments by name involves a lot more
+typing, but it's also a lot easier to read. Because of this, the
+commands in this book will usually specify arguments by name,[^11] since
+that makes it clearer to you what I'm doing.
+
+[^11]: The two functions discussed previously, `sqrt()` and `abs()`,
+    both only have a single argument, `x`. So I could have typed
+    something like `sqrt(x = 225)` or `abs(x = -13)` earlier. The fact
+    that all these functions use `x` as the name of the argument that
+    corresponds to the "main" variable that you're working with is no
+    coincidence. That's a fairly widely used convention. Quite often,
+    the writers of R functions will try to use conventional names like
+    this to make your life easier. Or at least that's the theory. In
+    practice, it doesn't always work as well as you'd hope.
+
+One important thing to note is that when specifying the arguments using
+their names, it doesn't matter what order you type them in. But if you
+don't use the argument names, then you have to input the arguments in
+the correct order. In other words, these commands all produce the
+same output...
+
+```{r}
+round( 3.14165, 2 )
+round( x = 3.1415, digits = 2 )
+round( digits = 2, x = 3.1415 )
+```
+
+but this one does not...
+
+```{r}
+round( 2, 3.14165 )
+```
+
+What does R do when you provide names for some arguments but not for others? Let's see
+
+```{r}
+round(  2, x = 3.1415 )
+round( digits = 2, 3.1415 )
+```
+
+The named argument is easy, of course. If you use `x = 3.1415` you literally tell R  that `3.1415` should serve as `x`. For the unnamed argument, R needs to decide what you mean with it. R uses the first argument that is different from the named one. So in the first example, it knows that `2` serves as a value for `digits`, because `round()` expect arguments in the `x` and `digits` order. Since we have provided `x`, the first argument that has not been assigned a value is `digits`. In the second example, `3.1415` serves as `x`, because that's the first argument `round()` expects, and that wasn't assigned a value.
+
+So if you want to use names for the arguments, you are basically free to do what you want. If you don't want to use names, you have to be very careful about order! How do you find out what the correct order is? There's a few different ways, but the easiest one is to look at the help documentation for the function (see @sec-help). However, if you're ever unsure, it's probably best to type in the argument name. To know the correct name, you also need to consult the help documentation, but at least, these names are often easier to remember than the order, so you will probably have to visit the help file less using the name approach than when you are using the order approach.
+
+<!--Finally, I should point out that some functions have unnamed arguments. We will encounter some below, like `sum()` and `table()` xxx.--> <!-- later I'll talk about unnamed arguments later in Section
+    \@ref(dotsargument), but for now, let's just ignore this detail. maar sum(x = c(1,2)) werkt, dus toch niet echt later-->
+
+Now here is something weird. All of this works!
+
+```{r}
+round( x = 3.1415, digit = 2 )
+round( x = 3.1415, digi = 2 )
+round( x = 3.1415, d = 2 )
+```
+
+The reason is that R (somewhat controversially) does partial matching with names arguments. Since with `round()`, there is only one names argument that starts with `d`, `digi`, or `digit`, R sort of auto-complete these bits to `digits`.
+
+You have to do something right, though. This doesn't work:
+```{r, error=T}
+round( x = 3.1415, digitjes = 2 )
+round( x = 3.1415, Digits = 2 )
+round( x = 3.1415, getalletjes = 2 )
+```
+
+and R tells you why it balks (or at least it tells you something is going wrong on the argument department).
+
+### Argument defaults {#functionargumentsB}
+
+Okay, so that's the first thing I said you'd need to know: argument
+names. The other thing you need to know about arguments is that they can
+have default values. Notice that the first time I called the `round()`
+function, `round( 3.14165 )` I didn't actually specify the `digits` argument at all, and yet
+R somehow knew that this meant it should round to the nearest whole
+number. How did that happen? The answer is that the `digits` argument
+has a ***default value*** of `0`, meaning that if you decide not to
+specify a value for `digits` then R will act as if you had typed
+`digits = 0`. This is quite handy: the vast majority of the time when
+you want to round a number you want to round it to the nearest whole
+number, and it would be pretty annoying to have to specify the `digits`
+argument every single time. On the other hand, sometimes you actually do
+want to round to something other than the nearest whole number, and it
+would be even more annoying if R didn't allow this! Thus, by having
+`digits = 0` as the default value, we get the best of both worlds.
+
+How do you find out what the default values are? Again, the easiest one
+is to look at the help documentation for the function (see @sec-help). Or try to reverse engineer stuff by trying things out!
+
+### More about argument names {#morenames}
+
+Perhaps unsurprisingly, assigning values to an argument can be done using variables. With this cryptic sentence, I mean that these commands do exactly the same:
+
+```{r}
+round( x = 3.1415, digits = 2 )
+```
+
+```{r}
+y = 3.1415
+d = 2
+round( x = y, digits = d )
+```
+
+Functionally, there is a difference, however. Using the first strategy, we have no access to `x`.  Its value is only known to the function, not outside it. Since in the second approach, `y` is defined outside the function, it is also available outside of it:
+
+```{r, include = F}
+x=3
+#rm(x)
+```
+
+```{r, error = T}
+round( x = 3.1415, digits = 2 )
+x + 1 #doesn't work 
+```
+
+```{r, error = T}
+y = 3.1415
+d = 2
+round( x = y, digits = d )
+x + 1 #doesn't work
+y + 1 #does work
+```
+
+Some people are overargumentative. If you are like that, let's see how R reacts. For example, you might (mistakenly) think that `round()` has an argument which tells you both the rounding down and rounding up result, called `upndown`, which can be set to `TRUE`:
+
+```{r, error = T}
+round( x = 3.1415, upndown = TRUE  )
+round( x = 3.1415, digits = 2, upndown = TRUE  )
+```
+
+R complains twice, giving you a different reason in each case.
+
+### Pipes 
+
+A final nugget of wisdom about using function I would like to share with you is piping. By now, you should know how easy it is to call a function. If you want to take the square root of something, you write down the function to that, which is `sqrt()`, and include the something between the brackets, like this:
+
+```{r}
+sqrt(225)
+```
+
+Somewhat counterintuitively, there is a different, more complicated way of doing exactly the same thing. It makes uses of the forward pipe operator, which look like this: `|>`. What it does is that it "pipes" (i.e., puts) everything to its left inside the function to its right, as the first argument in the call. Come take a look:
+ 
+```{r}
+225 |> sqrt()
+```
+
+So the above code does exactly the same as `sqrt(225)`! Weird or wonderful? Your call!
+
+Piping with additional arguments is fairly straightforward:
+
+```{r}
+3.1415 |> round(digits=2)
+```
+
+is functionally identical to
+
+```{r}
+round(3.1415, digits=2)
+```
+
+and
+
+```{r}
+2 |> round(x = 12.345)
+```
+
+is identical to
+
+```{r}
+round(2, x = 12.345)
+```
+
+I won't be using the piping approach much (or maybe even at all)  in this book, but since it is gaining popularity in the R world, I thought I should get it on your radar. Personally, I don't see the appeal of calling functions like this, but maybe that's a very boomer thing to say.
+
+<!--- later: to get help, use ?pipeOp--->
+
+## A few more mathematical functions {#mathfunc}
+
+<!--In Section @ref(transform) xxx I discussed the ideas behind variable transformations and showed-->
+
+As I've mentioned earlier, R has an incredible range of mathematical
+functions built into it, and there really wouldn't be much point in
+trying to describe or even list all of them.
+<!--For the most part, I've focused--> I will focus only on those
+functions that are strictly necessary for this book. When doing
+statistics, you will find that you will be doing a lot of
+transformations. Also, you will find that a lot of the transformations
+that you might want to apply to your data are based on fairly simple
+mathematical functions and operations. <!--, of the kind that we discussed in
+Chapter \@ref(introR).--> In this section, I want to return to that
+discussion, and mention several other mathematical functions and
+arithmetic operations that I didn't bother to mention when introducing
+you to R, but are actually quite useful for a lot of real-world data
+analysis. Table \@ref(tab:mathfunctab) gives a brief overview of the
+various mathematical functions I want to talk about (and some that I
+already have talked about). Obviously, this doesn't even come close to
+cataloguing the range of possibilities available in R, but it does cover
+a very wide range of functions that are used in day to day data
+analysis.
+
+```{r mathfunctab, echo=FALSE}
+knitr::kable(data.frame(stringsAsFactors=FALSE,
+`mathematical function` = c("square root", 
+                            "absolute value", 
+                             "rounding to nearest", 
+                            "rounding down", 
+                            "rounding up",
+                            "logarithm (base 10)", 
+                            "logarithm (base e)", 
+                            "exponentiation",
+                            "sum",
+                            "mean",
+                            "cumsum"
+                           ),
+`R function` = c("sqrt()", "abs()", "round()", "floor()", "ceiling()", "log10()", "log()", "exp()",  "sum()",  "mean()", "cumsum()"),
+`example input` = c("sqrt(25)", "abs(-23)", "round(1.32)", "floor(1.32)", "ceiling(1.32)", "log10(1000)", "log(1000)", "exp(6.908)", "sum(c(2,1,6))", "mean(c(2,1,6))", "cumsum(c(2,1,6))"),
+answer = c("5", "23", "1", "1", "2", "3",  "6.908",  "1000.245", "9", "3", "2 3 9")), caption = "Some of the mathematical functions available in R.")
+```
+
+### Rounding a number{#rrround}
+
+One very simple transformation that crops up surprisingly often is the
+need to round a number to the nearest whole number, or to a certain
+number of significant digits. To start with, let's assume that we want
+to round to a whole number. To that end, there are three useful
+functions in R you want to know about: `round()`, `floor()` and
+`ceiling()`. 
+
+You are already familiar with the `round()` function from XXX. It just rounds to the *nearest* whole
+number. So if you round the number 4.3, it "rounds down" to `4`, like
+so:
+
+```{r}
+round( x = 4.3 )
+```
+
+In contrast, if we want to round the number 4.7, we would round upwards
+to 5. In everyday life, when someone talks about "rounding", they
+usually mean "round to nearest", so this is the function we use most of
+the time. However, sometimes you have reasons to want to always round up
+or always round down. If you want to always round down, use the
+`floor()` function instead; and if you want to force R to round up, then
+use `ceiling()`. That's the only difference between the three functions.
+
+What if you want to round to a certain number of digits? Let's suppose
+you want to round to a fixed number of decimal places, say 2 decimal
+places. If so, what you need to do is specify the `digits` argument to
+the `round()` function, as was discussed in Section XXX.
+
+::: question
+</ul>
+
+**Exercise**: Round the value 0.0123 to 2 decimal places. Specify the
+arguments `x` and `digits`.
+
+</ul>
+:::
+
+```{r round2, exercise=TRUE}
+
+```
+
+```{r round2-solution}
+round( x = 0.0123, digits = 2 )
+```
+
+````{=html}
+<!--
+The only subtlety that you need to keep in mind is that sometimes what you want to do is round to 2 **_significant digits_** and not to two decimal places. The difference is that, when determining the number of significant digits, zeros don't count. To see this, let's apply the `signif()` function instead of the `round()` function.
+
+<div class = "question"> </ul> 
+**Exercise**: Round the value 0.0123 to 2 significant digits. Again, specify the arguments `x` and `digits`.
+</ul> </div>
+
+```{r round3, exercise=TRUE}
+
+```
+
+```{r round3-solution}
+signif( x = 0.0123, digits = 2 )
+```
+
+This time around, we get an answer of 0.012 because the zeros don't count as significant digits. Quite often scientific journals will ask you to report numbers to two or three significant digits, so it's useful to remember the distinction.
+
+later
+
+-->
+````
+
+### Logarithms and exponentials
+
+<!--However, I do want to make an exception for-->
+
+<!-- later o	Maybe it’s worth mentioning that exponentiation is to the base of e (maybe this is clear for everyone, but just to make sure -->
+
+Next up are logarithms and exponentials. Although they aren't needed
+anywhere else in this book, they are *everywhere* in statistics more
+broadly, and not only that, there are a *lot* of situations in which it
+is convenient to analyse the logarithm of a variable (i.e., to take a
+"log-transform" of the variable). I suspect that many (maybe most)
+readers of this book will have encountered logarithms and exponentials
+before, but from past experience, I know that there's a substantial
+proportion of students who take a social science statistics class who
+haven't touched logarithms since high school, and would appreciate a bit
+of a refresher.
+
+In order to understand logarithms and exponentials, the easiest thing to
+do is to actually calculate them and see how they relate to other simple
+calculations. There are three R functions in particular that I want to
+talk about, namely `log()`, `log10()` and `exp()`. To start with, let's
+consider `log10()`, which is known as the "logarithm in base 10". The
+trick to understanding a ***logarithm*** is to understand that it's
+basically the "opposite" of taking a power. Specifically, the logarithm
+in base 10 is closely related to the powers of 10. So let's start by
+noting that 10-cubed is 1000. Mathematically, we would write this:
+
+$$ 
+10^3 = 1000
+$$
+
+and in R we'd calculate it by using the command `10^3`. The trick to
+understanding a logarithm is to recognise that the statement that "10 to
+the power of 3 is equal to 1000" is <!--equivalent to--> the mirror
+image of the statement that "the logarithm (in base 10) of 1000 is equal
+to 3". Mathematically, we write this as follows,
+
+$$
+\log_{10}( 1000 ) = 3
+$$
+
+::: question
+</ul>
+
+**Exercise**: Calculate the base-10 logarithm of 1000 using the
+`log10()` function.
+
+</ul>
+:::
+
+```{r log, exercise=TRUE}
+
+```
+
+```{r log-solution}
+log10(1000)
+```
+
+Obviously, since you already know that $10^3 = 1000$ there's really no
+point in getting R to tell you that the base-10 logarithm of 1000 is 3.
+However, most of the time you probably don't know what the right answer
+is. For instance, I can honestly say that I didn't know that
+$10^{2.69897} = 500$, so it's rather convenient for me that I can use R
+to calculate the base-10 logarithm of 500.
+
+```{r}
+log10( 500 )
+```
+
+Or at least it would be convenient if I had a pressing need to know the
+base-10 logarithm of 500.
+
+Okay, since the `log10()` function is related to the powers of 10, you
+might expect that there are other logarithms (in bases other than 10)
+that are related to other powers too. And of course, that's true:
+there's not really anything mathematically special about the number 10.
+You and I happen to find it useful because decimal numbers are built
+around the number 10, but the big bad world of mathematics scoffs at our
+decimal numbers. Sadly, the universe doesn't actually care how we write
+down numbers. Anyway, the consequence of this cosmic indifference is
+that there's nothing particularly special about calculating logarithms
+in base 10. You could, for instance, calculate your logarithms in base
+2, and in fact, R does provide a function for doing that, which is (not
+surprisingly) called `log2()`. Since we know that
+$2^3 = 2 \times 2 \times 2 = 8$, it's no surprise to see that
+
+```{r}
+log2( 8 )
+```
+
+Alternatively, a third type of logarithm -- and one we see a lot more of
+in statistics than either base 10 or base 2 -- is called the ***natural
+logarithm***, and corresponds to the logarithm in base $e$. Since you
+might one day run into it, I'd better explain what $e$ is. The number
+$e$, known as ***Euler's number***, is one of those annoying
+"irrational" numbers whose decimal expansion is infinitely long and is
+considered one of the most important numbers in mathematics. The first
+few digits of $e$ are:
+
+$$
+e = 2.718282 
+$$
+
+There are quite a few situations in statistics that require us to
+calculate powers of $e$.
+<!--- later, though none of them appear in this book.--> Raising $e$ to
+the power $x$ is called the ***exponential*** of $x$, and so it's very
+common to see $e^x$ written as $\exp(x)$. And so it's no surprise that R
+has a function that calculates exponentials, called `exp()`. For
+instance, suppose I wanted to calculate $e^3$. I could try typing in the
+value of $e$ manually, like this:
+
+```{r}
+2.718282 ^ 3
+```
+
+but it's much easier to do the same thing using the `exp()` function.
+
+::: question
+</ul>
+
+**Exercise**: Calculate the exponential of 3 using the `exp()` function.
+
+</ul>
+:::
+
+```{r exp, exercise=TRUE}
+
+```
+
+```{r exp-solution}
+exp(3)
+```
+
+Anyway, because the number $e$ crops up so often in statistics, the
+natural logarithm (i.e., logarithm in base $e$) also tends to turn up.
+Mathematicians often write it as $\log_e(x)$ or $\ln(x)$, or sometimes
+even just $\log(x)$. In fact, R works the same way: the `log()` function
+corresponds to the natural logarithm[^12] Anyway, as a quick check,
+let's calculate the natural logarithm of 20.08554 using R:
+
+[^12]: Actually, that's a bit of a lie: the `log()` function is more
+    flexible than that and can be used to calculate logarithms in *any*
+    base. The `log()` function has a `base` argument that you can
+    specify, which has a default value of $e$. Thus `log10(1000)` is
+    actually equivalent to `log(x = 1000, base = 10)`. Note that the calculator you have used for Statistics 1 and 2 uses `log()` for the base-10 logarithm (and `ln()` for the base-e logarithm).
+
+```{r}
+log( 20.08554 )
+```
+
+And with that, I think we've had quite enough exponentials and
+logarithms for this book!
+
+````{=html}
+<!--
+### Modulus and integer division
+
+```{r arithmetic2, echo=FALSE}
+knitr::kable(data.frame(stringsAsFactors=FALSE,
+`operation` = c("integer division", 
+                            "modulus"),
+`operator` = c("%/%", "%%"),
+`example input` = c("42 %/% 10", "42 %% 10"),
+answer = c("4", "2")), caption = "Two more arithmetic operations that sometimes come in handy")
+```
+
+Since we're on the topic of simple calculations, there are two other arithmetic operations that I should mention, since they can come in handy when working with real data. These operations are calculating a modulus and doing integer division. They don't come up anywhere else in this book, but they are worth knowing about. First, let's consider **_integer division_**. Suppose I have \$42 in my wallet and want to buy some sandwiches, which are selling for \$10 each. How many sandwiches can I afford^[The real answer is 0: \$10 for a sandwich is a total ripoff so I should go next door and buy noodles.] to buy? The answer is of course 4. Note that it's not 4.2, since no shop will sell me one-fifth of a sandwich. That's integer division. In R we perform integer division by using the `%/%` operator:
+
+```{r}
+42 %/% 10
+```
+
+Okay, that's easy enough. What about the **_modulus_**? Basically, a modulus is the remainder after integer division, and it's calculated using the `%%` operator. For the sake of argument, let's suppose I buy four overpriced \$10 sandwiches. If I started out with \$42, how much money do I have left? 
+
+<div class = "question"> </ul> 
+**Exercise**: Obtain the modulus after buying four overpriced \$10 sandwiches with \$42.
+</ul> </div>
+
+```{r modulus, exercise=TRUE}
+
+```
+
+```{r modulus-solution}
+42 %% 10
+```
+
+The answer, as both R and common sense tells us, is \$2. So that's also pretty easy. There is, however, one subtlety that I need to mention, and this relates to how negative numbers are handled. Firstly, what would happen if I tried to do an integer division with a negative number? Let's have a look:
+
+```{r}
+-42 %/% 10
+```
+
+This might strike you as counterintuitive: why does `42 %/% 10` produce an answer of `4`, but `-42 %/% 10` gives us an answer of `-5`? Intuitively you might think that the answer to the second one should be `-4`. The way to think about it is like this. Suppose I *owe* the sandwich shop \$42, but I don't have any money. How many sandwiches would *I* have to give *them* in order to stop them from calling security? The answer^[Again, I doubt that's the right "real world" answer. I suspect that most sandwich shops won't allow you to pay off your debts to them in sandwiches. But you get the idea.] here is 5, not 4. If I handed them 4 sandwiches, I'd still owe them \$2, right? So I actually have to give them 5 sandwiches. And since it's *me* giving them the sandwiches, the answer to `-42 %/% 10` is `-5`. As you might expect, the behaviour of the modulus operator has a similar pattern. If I've handed 5 sandwiches over to the shop in order to pay off my debt of \$42, then *they* now owe me \$8. So the modulus is now:
+
+```{r}
+-42 %% 10
+```
+-->
+````
+
+### The `sum()`, the `mean()`, and the `cumsum()`
+
+<!--### Calculating the mean in R-->
+
+Although I will defer all true statistical content to @sec-stats, I
+make one exception here, and that is using R to compute the mean. <!-- because i need it eg when disucssing by()-->
+
+As a recap, here's what you should do to compute the mean: add all the
+values up and then divide by the total number of values. Okay, how do we
+get the magic computing box to do the work for us? If you really wanted
+to, you could do this calculation directly in R.
+
+To make things a bit concrete, let's use some data. <!--
+There are two variables here, `afl.finalists` and `afl.margins`. We'll focus a bit on these two variables in this chapter, so I'd better tell you what they are.-->
+Unlike most data sets in this book, these are actually real data,
+relating to the Australian Football League (AFL).[^13] The `afl.margins`
+variable contains the winning margin (which is just the difference between the number of points, so if one team scores 26 and the other 21, the margin is 5) for all 176 home
+and away games played during the 2010 season.
+<!--The `afl.finalists` variable contains the names of all 400 teams that played in all 200 finals matches played during the period 1987 to 2010.  Let's have a look at the `afl.margins` variable:-->
+
+[^13]: Note for non-Australians: the AFL is an Australian rules football
+    competition. You don't need to know anything about Australian rules
+    in order to follow this section.
+
+<!--- xxx as numeric nodig xxx-->
+
+Here is what the first couple of scores look like (in a moment, I will
+show how I could use the `head()` function for that)
+
+```{r }
+afl.margins[1:5]
+```
+
+::: question
+</ul>
+
+**Exercise**: For the first 5 AFL margins (`56, 31, 56, 8, 32`),
+calculate the mean just by typing it in as if R were a calculator.
+
+</ul>
+:::
+
+```{r AFLsumX, exercise=TRUE, exercise.setup="alldata"}
+```
+
+```{r AFLsumX-solution}
+(56 + 31 + 56 + 8 + 32) / 5
+```
+
+... in which case R outputs the answer 36.6, just as if it were a
+calculator.
+
+However, that's not the only way to do the calculations, and when the
+number of observations starts to become large, it's easily the most
+tedious. Besides, in almost every real-world scenario, you've already
+got the actual numbers stored in a variable of some kind, just like we
+have with the `afl.margins` variable. Under those circumstances, what
+you want is a function that will just add up all the values stored in a
+numeric vector. That's what the `sum()` function does.
+
+If we want to add up all 176 winning margins in the data set, we can do
+so using the following command: <!--[^14]-->
+
+<!--
+[^14]: Note that, just as we saw with the combine function `c()` and the
+    remove function `#rm()` xxx, the `sum()` function has unnamed arguments.
+    I'll talk about unnamed arguments later in Section
+    \@ref(dotsargument), but for now, let's just ignore this detail.
+
+-->
+
+```{r}
+sum( afl.margins )
+```
+
+::: question
+</ul>
+
+**Exercise**: Take the sum of the first five observations of
+`afl.margins`, using the `sum()` function.
+
+</ul>
+:::
+
+```{r AFLsum2v, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLsum2v-solution}
+sum( afl.margins[1:5] )
+```
+
+::: question
+</ul>
+
+**Exercise**: Now calculate the mean, by telling R to divide the output
+of the summation of the first five observations by 5. Use the `sum()`
+function.
+
+</ul>
+:::
+
+```{r AFLsum3v, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLsum3v-solution}
+sum( afl.margins[1:5] ) / 5
+```
+
+Although it's pretty easy to calculate the mean using the `sum()`
+function, we can do it in an even easier way, since R also provides us
+with the `mean()` function.
+
+::: question
+</ul>
+
+**Exercise**: Calculate the mean of all 176 games using the `mean()`
+function. <!--Specify the `x` argument.-->
+
+</ul>
+:::
+
+```{r AFLmeanZ, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLmeanZ-solution}
+mean( afl.margins )
+```
+
+<!--However, since `x` is the first argument to the function, I could have
+omitted the argument name. In any case, just--> Just to show you that there's
+nothing funny going on, here's what we would do to calculate the mean
+for the first five observations:
+
+```{r}
+mean( afl.margins[1:5] )
+```
+
+As you can see, this gives exactly the same answers as the previous
+calculations.
+
+Fairly easy, huh? 
+
+Sometimes, you don't want just the sum, but you want
+the cumulative sum: <!-- xxx later explain.--> Again, R helps you out
+here. It sort of speaks for itself:
+
+```{r}
+y <- cumsum( afl.margins[1:5] )
+y
+```
+
+The first element of `y` is simply the first element of `afl.margins`. The second element of `y` (87) is th sum of the first 2 elements of `afl.margins[1:5]` (56 and 31). The third element of `y` is the sum of the first 3 elements of `afl.margins` (56, 31, and 56), and so on.
+
+### `sum()` and `mean()` with logical data
+
+The `sum()` function is especially useful in combination with logical data, by virtue of `TRUE`s and `FALSE`s doubling as 1s and 0s, as you discovered in Section \@ref(WWLD). It makes it quiet easy to count how many cases of something are in your data set.
+
+Suppose we want to know how many AFL margins in our data set are larger than 100? Let's ask R:
+
+```{r}
+afl.margins>100
+```
+
+This doesn't quite give the answer we are after. It gives us a bunch of
+`TRUE`s and `FALSE`s, where a `TRUE` indicates that the margin is larger than
+100. So what we need to do to get to our answer, is to count the number
+of `TRUE`s. Somewhat surprisingly, the `sum()` function helps us out here.
+Why is that?
+
+```{r}
+sum(afl.margins>100)
+```
+
+The reason that it works is that, as I discussed in Section \@ref(WWLD), `TRUE`
+and `FALSE` act as 0 and 1, so when summing the collection of `FALSE`s and
+`TRUE`s, we are just summing 0s and 1s. Since adding a 0 doesn't really do
+anything, what this boils down to is just summing the 1s. And summing a
+number of 1s is of course identical to just counting the number of 1s.
+So the end result of the sum operation is the number of 1s we had, or
+the number of `TRUE`s.
+
+Once we have the number of `TRUE`s, it is of course very easy to turn this
+frequency into a *proportion*. Using `length()`, we count the total number
+of games. And the proportion of games with a margin\>100 is nothing more
+than the number of games with a margin\>100 divided by the total number
+of games.
+
+```{r}
+n <- length(afl.margins)
+sum(afl.margins>100)/n
+```
+
+Now if you really want to be badass, you could even use the `mean()`
+function to compute the proportion of interest:
+
+```{r}
+mean(afl.margins>100)
+```
+
+So, in sum, what I mean is that in some cases, we can use `mean()` to compute a proportion! This might seem tricky at first, but is nothing magical, really. Remember that the mean just adds up all things and then divides it by the total number. As per above, that is exactly what we need to do if we want to compute the proportion.
+
+::: question
+</ul>
+
+**Exercise**: What proportion of games has a winning margin of exactly
+3?
+
+</ul>
+:::
+
+```{r propmean, exercise = TRUE, exercise.setup = "alldata"}
+
+```
+
+```{r propmean-solution}
+sum(afl.margins==3)/length(afl.margins) #one way 
+mean(afl.margins==3) #another way
+```
+
+This is a feature we will be using quite a bit, so it is a good idea to familiarize yourself. Often, it will help to use the work-from-within strategy. For example, can you make sense of this line?
+
+```{r x1}
+x <- c(7, -3, -6, 4, 4, -1, 0, 8, 9, 2)
+mean(abs(x)>2) 
+```
+
+It counts the proportion of elements in x for which the absolute value is larger than 2. In that single statement, no less than 3 things are happening, starting from within and eating yourself to the outside:
+
+1: compute the absolute value of `x` 
+
+```{r x2}
+abs(x)  
+```
+
+2: compute which elements of the absolute value of `x`  are larger than 2
+```{r x22}
+abs(x)  > 2
+```
+
+3: compute the proportion of `TRUE`s in this vector
+```{r x3}
+mean(abs(x)  > 2)
+```
+
+## A few more general functions {#genfun}
+
+<!--- later alles van stat 1--->
+
+There are a few quite convenient functions you will be happy to know. As most of them take quite long to describe and just seeing what they do is much easier for all parties involved, I will often be brief on the description. As the saying goes, an R command is worth a thousands words.
+
+### `rep()` and `seq()`
+
+For example, here is how you can `rep`eat stuff:
+
+```{r}
+rep(2,9)
+rep("z",4)
+rep(c(3,4),6)
+rep(c(2,"q"),5)
+```
+
+Note how in the last example, 2 was "characterized". 
+
+I *always* forget
+whether rep(2,9) creates 9 2s or 2 9s. <!--But that's no biggie: whenever I
+need it, I just look at the output, and then I see what R did (reading
+the help file would have been another, less efficient strategy).--> Using names arguments would also solve this first-world problem.
+
+```{r}
+rep(x = 2, times = 9)
+rep(times = 9, x = 2)
+```
+
+Here's another cool function, if you find yourself in that `seq`uence making mood:
+
+```{r}
+seq(2,12)
+seq(2,12,3)
+seq(from=2,to=12,by=3) #same as above
+seq(from=2,to=12,length.out=6) #not same as above
+```
+
+So that's a nice way to generate a sequence.
+
+### `head()` and `tail()`
+
+<!-- later str, maar dan moeten we data frame-->
+
+```{=html}
+<!--Notice that afl2 data frame xxx is pretty big. It contains 4296 xxx games, which is far more than I want to see printed out on my computer screen. To that end, R provides you with a few useful functions to print out only a few of the row in the data frame. 
+-->
+```
+
+Some variables are pretty big. For example that `afl.margins` variable
+contains 176 games, which is a lot of info to digest if it is printed
+out on my computer screen. To that end, R provides you with a few useful
+functions to print out only a few of elements. The first of these is
+`head()` which prints out the first couple ^[6, to be precise] elements, like this:
+
+```{r}
+head( afl.margins )
+```
+
+You can also use the `tail()` function to print out the last couple ^[well, 6, again] of rows.
+<!--The car package xxx also provides a handy little function called some() which prints out a random subset of the rows.
+-->
+
+As always, R serves every whim you might have. If you want more than the default number of first entries, you do you!
+
+```{r}
+head( afl.margins, n = 10 )
+```
+
+Looking at the last entries can be done by `tail()`.
+
+````{=html}
+<!--
+### table()
+
+xxx we will go in more details in Section XXX, but just to give you a quick idea yet:
+```{xr, include=FALSE}
+#table(stock.levels)
+```
+-->
+````
+
+<!--- later order ook aantal -->
+
+<!-- later todo
+### `round()` 
+
+We have encountered the `round()` function before, but I left out some intricate details because I did not want to overwhelm you. Here are some more fun facts about `round()`.
+
+xxx todo
+
+round zie mail laura luyten daarover en wouter
+
+round to even
+
+round(2.675, 2)
+# 2.67   <- "wrong"?
+Why not 2.68?
+
+Because internally:
+
+2.675 == 2.6749999999999998
+-->
+
+### `diff()`
+
+Try to understand what `diff()` does
+
+```{r}
+diff(c(1,3,9))
+```
+
+Good boy! It computes the `diff`erence between elements 1 and 2, between elements 2 and 3, and so on. 
+
+
+
+### `max()` and `min()`
+
+People are fond of extremes. Maybe you are, too. What's the biggest
+difference in scores, you wonder? You can ask R. It's easy
+<!-- later: remind people they don't need to compute the difference themselves, but that the data are already the difference-->:
+
+```{r}
+max(afl.margins)
+```
+
+I am sure you are bright enough to guess what `min()` does and how to use
+it.
+
+### `which()` and `which.max()`
+
+One function that can be handy is the `which()` function; it takes as
+input a vector of logicals and outputs the indices of the `TRUE` cases.
+<!--This is particularly useful in the current context.-->
+
+::: question
+</ul>
+
+**Exercise**: Apply the `which()` function to find the values of
+`afl.margins` that are larger than 100.
+
+</ul>
+:::
+
+```{r ARLlarger, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r ARLlarger-solution}
+which( afl.margins > 100 )
+# Or:
+large.cases <- afl.margins > 100
+which( large.cases )
+```
+
+What this has done is shown us that the large cases correspond to games
+12, 46, 157, and 163. 
+
+<!--- later; nog niet gezien
+Then, we find the recorded margin for those
+games:
+
+::: question
+</ul>
+
+**Exercise**: Find the recorded margin for the large margin games.
+
+</ul>
+:::
+
+```{r ARLindex, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{xr ARLindex-solution}
+#afl.margins[c(12, 46, 137, 157, 163)]
+#or, more generally
+#afl.margins[which( afl.margins > 100 )]
+```
+-->
+
+We know from above that the highest margin was a whopping `r max(afl.margins)`. But which
+game has this monster score?
+
+Of course, we could do this:
+
+```{r}
+which(afl.margins == max(afl.margins))
+```
+
+But also of course, R wants you to know it is vastly smarter than you,
+so you could also do this:
+
+```{r}
+which.max(afl.margins)
+```
+
+````{=html}
+<!--- later if you like your things complicated, you cna use whcih and lenghtr to do sum
+
+```{xr}
+#sum(afl.margins>100)
+```
+
+```{xr}
+#length(which((afl.margins>100)))
+```
+-->
+````
+
+I don't think I should tell you what `which.min()` does, do I?
+
+### `unique()`
+
+Sometimes you wanna go full Marie Kondo and remove all ballast. `unique()` does exactly that and removes all duplicate elements:
+
+```{r}
+unique(afl.margins)
+```
+
+Make good use of it.
+
+<!-- later load xxx-->
+
+### `toupper()`
+
+A task that comes up quite often is making transformations to text. A simple example of this would be converting text to lower case or upper case, which you can do using the `toupper()` and `tolower()` functions. Both of these functions have a single argument `x` which contains the text that needs to be converted. Imagine we have the following `text` vector.
+
+```{r}
+text <- c( "lIfe", "Impact" )
+```
+
+<div class = "question"> </ul> 
+**Exercise**: Convert the text in `text` to lower case. 
+</ul> </div>
+
+```{r lowercase}
+text <- c( "lIfe", "Impact" )
+```
+
+```{r tolower, exercise=TRUE, exercise.setup="lowercase"}
+
+```
+
+```{r tolower-solution}
+tolower( x = text )
+```
+
+<!--
+### `cat()`
+
+toch niet xxx
+-->
+
+### `startsWith()` and `endsWith()`
+
+This is pretty self-explanatory. See for yourself.
+
+```{r}
+x <- "KDB"
+startsWith(x, "K")
+startsWith(x, "L")
+startsWith(x, "KD")
+startsWith(x, "KC")
+```
+
+
+What happens, you wonder, when the input is not a character? Wonder no more:
+
+```{r, error = T}
+x <- 1:10
+x
+startsWith(x, 1)
+```
+
+So we need a character as input really. This also means that
+
+with
+
+```{r, error=T}
+x <- "KDB17"
+```
+
+```{r, error=T}
+endsWith(x, "6")
+endsWith(x, "7")
+endsWith(x, 7)
+```
+
+The first two commands run without problem, because the numbers 6 and 7 are, by virtue of the ""'s treated as text. When we, however, start treating the 7 as the number it is, like in the last line, R spits out an error.
+
+### `paste()` and `paste0()` for pasting strings together
+
+<!--Much more commonly, -->
+Sometimes, you will need either to glue several character
+strings together or to pull them apart. To glue several strings
+together, the `paste()` function is very useful. There are two important <!--three-->
+arguments to the `paste()` function:
+
+-   `...` <!--As usual,--> These dots refer to an unnamed argument, and "match" up against any number of inputs. In
+    this case, the inputs should be the various different strings you
+    want to paste together.
+-   `sep`. This argument should be a string, indicating what characters
+    R should use as separators, in order to keep each of the original
+    strings separate from each other in the pasted output. By default,
+    the value is a single space, `sep = " "`. This is made a little
+    clearer when we look at the examples.
+<!--
+-   `collapse`. This is an argument indicating whether the `paste()`
+    function should interpret vector inputs as things to be collapsed,
+    or whether a vector of inputs should be converted into a vector of
+    outputs. The default value is `collapse = NULL` which is interpreted
+    as meaning that vectors should not be collapsed. If you want to
+    collapse vectors into a single string, then you should specify a
+    value for `collapse`. Specifically, the value of `collapse` should
+    correspond to the separator character that you want to use for the
+    collapsed inputs. Again, see the examples below for more details.
+-->
+That probably doesn't make much sense yet, so let's start with a simple
+example. First, let's try to paste two words together.
+
+::: question
+</ul>
+
+**Exercise**: Paste together the words "hello" and "world" using the
+`paste()` function, without specifying any other arguments.
+
+</ul>
+:::
+
+```{r pasteX, exercise=TRUE}
+
+```
+
+```{r pasteX-solution}
+paste( "hello", "world" )
+```
+
+Notice that R has inserted a space between the `"hello"` and `"world"`.
+Suppose that's not what I wanted. Instead, I might want to use `.` as
+the separator character, or to use no separator at all. To do either of
+those, I would need to specify `sep = "."` or `sep = ""`. For
+instance:
+
+```{r}
+paste( "hello", "world", sep = "." )
+```
+
+To be honest, it does bother me a little that the default value
+    of `sep` is a space. Normally when I want to paste strings together
+    I don't want any separator character, so I'd prefer it if the
+    default were `sep=""`. To that end, it's worth noting that there's
+    also a `paste0()` function, which is identical to `paste()` except
+    that it always assumes that `sep=""`. <!--Type `?paste` for more
+    information about this.-->
+
+
+```{r}
+paste( "hello", "world", sep = "" )
+paste0( "hello", "world" )
+
+```
+
+<!-- later todo paste0( c("hello", "world" ), "X") paste0( c("hello", "world" ), c("X","Y")) paste0( c("hello", "world" ), c("X","Y","Z")) paste0( c("hello", "world" ), c("X","Y"), c("A","B"))-->
+
+<!-- later todo
+
+Now let's consider a slightly more complicated example. Suppose I have
+two vectors that I want to `paste()` together. Let's say something like
+this:
+
+```{r}
+hw <- c( "hello", "world" )
+ng <- c( "nasty", "government" )
+```
+
+And suppose I want to paste these together. However, if you think about
+it, this statement is kind of ambiguous. It could mean that I want to do
+an "element-wise" paste, in which all of the first elements get pasted
+together (`"hello nasty"`) and all the second elements get pasted
+together (`"world government"`). Or, alternatively, I might intend to
+collapse everything into one big string
+(`"hello nasty world government"`).
+
+::: question
+</ul>
+
+**Exercise**: Paste together the vectors `hw` and `ng`.
+
+</ul>
+:::
+
+```{r pasteVecX}
+hw <- c( "hello", "world" )
+ng <- c( "nasty", "government" )
+```
+
+```{r paste2X, exercise=TRUE, exercise.setup="pasteVecX"}
+
+```
+
+```{r paste2X-solution}
+paste( hw, ng )
+```
+
+By default, the `paste()` function assumes that you want to do an
+element-wise paste. However, there's nothing stopping you from
+overriding this default. All you have to do is specify a value for the
+`collapse` argument, and R will chuck everything into one dirty big
+string. To give you a sense of exactly how this works, what we'll do in
+this next example is specify *different* values for `sep` and
+`collapse`.
+
+::: question
+</ul>
+
+**Exercise**: Paste together the vectors `hw` and `ng`. Specify `"."`
+for the argument `sep` and `":::"` for the argument `collapse`.
+
+</ul>
+:::
+
+```{r paste3X, exercise=TRUE, exercise.setup="pasteVecX"}
+
+```
+
+```{r paste3X-solution}
+paste( hw, ng, sep = ".", collapse = ":::")
+```
+
+-->
+
+<!--
+### Dates
+
+Everybody likes dates, right? R is here to make your wildest dreams come true:
+
+Sys.Date() xxx
+
+add date fig xxx
+-->
+
+### The `any()` function
+
+In the `afl.margin` data, is there at least one game with a margin of 8? You can use `any()` to find out!
+
+```{r}
+any( afl.margins == 8 )
+```
+
+We also learn there is no game with a margin of 117. 
+
+```{r}
+any( afl.margins == 117 )
+```
+
+Sweet.
+
+### The `all()` function
+
+Do you also feel we are living in an age where mankind is longing for everything to be true? If you are one of those people, I proudly present to you the `all()` function. If the input is a logical vector, it checks whether all elements are `TRUE`. See for yourself:
+
+```{r}
+x <- 1:10
+x5 <- x>5
+all(x5)
+x0 <- x>0
+all(x0)
+```
+
+<!--
+I specified the input should be a logical vector. The curious cat in you is now wondering what happens if you'd provide a numeric vector. Wonder no longer:
+```{r}
+all(x)
+```
+alles wat niet 0 is wordt T denk ik
+-->
+
+### The `all.equal()` function aka the problem with floating-point arithmetic
+
+
+If I've learned nothing else about transfinite arithmetic (and I
+haven't) it's that infinity is a tedious and inconvenient concept. Not
+only is it annoying and counterintuitive at times, but it has nasty
+practical consequences. As we were all taught in high school, there are
+some numbers that *cannot* be represented as a decimal number of finite
+length, nor can they be represented as any kind of fraction between two
+whole numbers; $\sqrt{2}$, $\pi$ and $e$, for instance. In everyday
+life, we mostly don't care about this. I'm perfectly happy to
+approximate $\pi$ as 3.14, quite frankly. Sure, this does produce some
+rounding errors from time to time, and if I'd used a more detailed
+approximation like 3.1415926535 I'd be less likely to run into those
+issues, but in all honesty, I've never needed my calculations to be
+*that* precise. In other words, although our pencil and paper
+calculations cannot represent the number $\pi$ exactly as a decimal
+number, we humans are smart enough to realise that we don't care.
+Computers, unfortunately, are dumb ... and you don't have to dig too
+deep in order to run into some very weird issues that arise because they
+can't represent numbers perfectly. Here is my favourite example:
+
+```{r}
+0.1 + 0.2 == 0.3
+```
+
+Obviously, R has made a mistake here, because this is definitely the
+wrong answer. Your first thought might be that R is broken, and you
+might be considering switching to some other language. But you can
+reproduce the same error in dozens of different programming languages,
+so the issue isn't specific to R. Your next thought might be that it's
+something in the hardware, but you can get the same mistake on any
+machine. It's something deeper than that.
+
+The fundamental issue at hand is ***floating point arithmetic***, which
+is a fancy way of saying that computers will *always* round a number to a
+fixed number of significant digits. The exact number of significant
+digits that the computer stores isn't important to us:[^17] what matters
+is that whenever the number that the computer is trying to store is very
+long, you get rounding errors. That's actually what's happening with our
+example above. There are teeny tiny rounding errors that have appeared
+in the computer's storage of the numbers, and these rounding errors have
+in turn caused the internal storage of `0.1 + 0.2` to be a tiny bit
+different from the internal storage of `0.3`.
+
+[^17]: For advanced users: type `?double` for more information.
+
+How big are these differences? Let's ask R:
+
+```{r}
+0.1 + 0.2 - 0.3
+```
+
+Knowing that e-17 should be read as 10\^(-17) or 0.00000000000000001,
+this is very tiny indeed. No sane person would care about differences
+that small. But R is not a sane person, and the equality operator `==`
+is very literal-minded. It returns a value of `TRUE` only when the two
+values that it is given are absolutely identical to each other. And in
+this case, they are not. 
+
+However, this only answers half of the
+question. The other half of the question is, why are we getting these
+rounding errors when we're only using nice simple numbers like 0.1, 0.2
+and 0.3? This seems a little counterintuitive. The answer is that, like
+most programming languages, R doesn't store numbers using their
+*decimal* expansion (i.e., base 10: using digits 0, 1, 2 ..., 9). We
+humans like to write our numbers in base 10 because we have 10 fingers.
+But computers don't have fingers, they have transistors; and transistors
+are built to store 2 numbers, not 10. So you can see where this is
+going: the internal storage of a number in R is based on its *binary*
+expansion (i.e., base 2: using digits 0 and 1). And unfortunately,
+here's what the binary expansion of 0.1 looks like:
+
+$$
+.1 \mbox{(decimal)} = .00011001100110011... \mbox{(binary)} 
+$$
+
+and the pattern continues forever. In other words, from the perspective
+of your computer, which likes to encode numbers in binary,[^18] 0.1 is
+not a simple number at all. To a computer, 0.1 is actually an infinitely
+long binary number! As a consequence, the computer can make minor errors
+when doing calculations here.
+
+[^18]: Or at least, that's the default. If all your numbers are integers
+    (whole numbers), then you can explicitly tell R to store them as
+    integers by adding an `L` suffix at the end of the number. That is,
+    an assignment like `x <- 2L` tells R to assign `x` a value of 2 and
+    to store it as an integer rather than as a binary expansion. Type
+    `?integer` for more details.
+
+Hopefully, it is now clear that the problem is the result of the twin
+facts that (1) we usually think in decimal numbers and computers usually
+compute with binary numbers, and (2) computers are finite machines and
+can't store infinitely long numbers. The only questions that remain are
+when you should care and what you should do about it. Thankfully, you
+don't have to care very often: because the rounding errors are small,
+the only practical situation that I've seen this issue arise is when you
+want to test whether an arithmetic fact holds exactly numbers are
+identical (e.g., is someone's response time equal to *exactly*
+$2 \times 0.33$ seconds?) This is pretty rare in real-world data
+analysis, but just in case it does occur, it's better to use a test that
+allows for a small *tolerance*. That is, if the difference between the
+two numbers is below a certain threshold value, we deem them to be equal
+for all practical purposes. 
+
+Okay, the problem is clear, but what about the solution? For instance, you could do something like this, which asks whether the difference between the two numbers is less
+than tolerance of $10^{-10}$
+
+```{r}
+abs( 0.1 + 0.2 - 0.3 ) < 10^-10
+```
+
+Neat, but clumsy. R, do you have something else up your sleeve? <!--To deal with
+this problem,--> Most definitely, you are too kind to ask! There is a function called `all.equal()` that lets you test for equality but allows a small tolerance for rounding errors:
+
+```{r}
+all.equal( 0.1 + 0.2, 0.3 )
+```
+
+````{=html}
+<!-- later
+## Summary 
+
+xxx aan te passen
+
+In doing so, we talked a bit about  how argument names work, and learned about default values for arguments. (Section \@ref(functionarguments))
+
+
+```{r, include=FALSE, eval=F}
+##rm(list=ls())
+```
+-->
+````
+
+### the `print()` function
+
+The `print()` function displays things. That's easy enough. The difficult bit is that it seems unnecessary. Consider the following code
+
+```{r}
+x <- 10
+x
+```
+
+This code has printed `x`, without using the `print()` function. Who on earth had so much time on their hands or that much need for validation to spend time making the `print()` function? 
+
+<!--In all honesty, I don't know, but I can give a bit of insight on why there can be need for a function like `print()`.-->
+
+First off, it doesn't hurt. In the code below, it doesn't really do anything, but it helps make clear what I'm doing.
+
+```{r}
+x <- 10
+print(x)
+```
+
+<!-- but in practice people rarely do this.-->
+
+Second, it can be useful if you are sourcing a script (as I will
+discuss in @sec-RStudio). If you source a script, just having `x` in your script won't show `x`, but `print(x)` will.
+
+Third, if you want to have something printed while running a function (see @sec-functions) or a loop (see @sec-loops), you will need `print()`.
+
+Finally, it sometimes makes things look nicer. One example we will encounter in Section XXX is that, if you want to look at a data frame in the browser environment we are using, using `print()` will make the data frame look nice. Weirdly, it is not needed for anything other than data frames, and even not needed for data frames if you are using R in RStudio instead of in the browser environment. Don't worry if this sounds like gibberish now. You will see in due time.
+
+<!--
+xxx todo
+
+x<-5
+x
+print(x) #print voegt niks toe
+
+“hello”
+print(“hello”) #print voegt wel iets toe
+
+for ( w in words ) {
+  w.length <- nchar( w )     # calculate the number of letters
+  W <- toupper( w )          # convert the word to upper case letters_
+  msg <- paste( W, "has", w.length, "letters" )   # a message to print
+  print( msg )               # print it
+}
+
+hier is print wel nodig todo xxx
+
+```{r}
+for ( i in c(2,4,6)) {
+  print(3 + i)
+}
+```
+
+hier ook
+
+print(5)
+5
+
+print(“hello”)
+“hello”
+
+Do you always have to use print() when you’re done with writing your command or is it not necessarily wrong if you don’t do it? 
+
+xxx todo
+-->
+
+<!--- later: add it is needed in a function, as we will see below-->
+
+<!--xxx isn't there a better reason? eg for other data types-->
+
+
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. You can use this box to make the exercises for Chapter 4.  Note that there are two documents: one with only the questions, and one with the questions as well as some suggested solutions.
+
+```{r play4, exercise=TRUE}
+
+```
+
+\pagebreak
+
+<!--# The R sphere {#REnv}-->
+

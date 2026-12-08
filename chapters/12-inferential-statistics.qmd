@@ -1,0 +1,1706 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# Inferential statistics {#sec-infstats}
+
+We will now focus on inference, i.e. conducting hypothesis tests and constructing confidence interval as discussed in [Statistiek 2](https://onderwijsaanbod.kuleuven.be/syllabi/n/P0X76AN). I will not discuss *what* is going on when you do a test (the meaning and interpretation of the concepts) but only *how* you can do the several tests in R. For the *what*, I refer you to what has been explained in [Statistiek 2](https://onderwijsaanbod.kuleuven.be/syllabi/n/P0X76AN), so you should consult that materials and those instructors for clarification. 
+
+R contains a whole lot of functions corresponding to different kinds of hypothesis tests. <!--And while I’ll usually spend quite a lot of time explaining the logic behind how the tests are built, every time I discuss a hypothesis test the discussion will end with me showing you--> <!--We have not discussed there functions before. However, you--> You will be happy to read that you will typically need a fairly simple R command to run the test. As you will see, we will use various functions that have test in their name (`t.test()`, `prop.test()`, etc), all corresponding to different hypothesis tests. They all do different things, but there are a few commonalities. Here are a couple of them.
+  
+  + These functions are somewhat of a misnomer, as they (typically) do more than just the hypothesis test (i.e., computing a p-value). Often, as we will see, they also provide the confidence interval. 
+  + Most functions have an argument called `alternative`, where you can specify whether your test should be `two.sided` or consider the null hypothesis that the test statistic is `less` or `greater` than a value (both are one sided tests). 
+  + For most functions, you need to specify the confidence level using `conf.level`. The significance level (alpha) is 1-confidence level. The default confidence level is typically .95, so that the default significance level is typically .05.
+  + Most functions require a hypothesized value in the null hypothesis. For a t-test, this will be a (difference of) mean, for a proportion test, this will be a proportion, and so on. 
+  + Most functions automatically compute the sample estimate of that variable that is being tested.
+  + Many tests come in two flavors: one that takes the raw data as input, another one that takes summary statistics (like means and standard deviations) as input. If the summary statistics are sufficiently precise, both approach should lead to the same results. Of course, if you have collected your own data, you can use the functions that rely on the raw data. But sometimes, you might want to do (re-)analyses on other people's work, and they might have shared just summary statistics, in which case the second set of functions comes in quite handy. 
+
+<!-- todo both raw and summarry data
+
+of course, if you do your own data collectin, you can use the raw data. but sometimes, it makes sense to analyse data from other people, and so etines (well, often),thiose otehr peoiple dont; want to share their data.  but thye might have reported basic summaryu infio on thjeor data like means ans dtadard deviation, . In sone case, this is enought ot do the testrs! when this is the cade, i will show you show,.  You can tankk me later xxx
+-->
+
+<!--<!--for a variance test, this will be a ratio of variances,-->
+
+If all of this feels a little abstract, it is because it is a bit abstract. So let's make it more concrete.
+
+You need to know these functions, including their argument names. However, I will, for example, not try to trick you on the exam and ask whether a two sided tests can be specified using `two.sided` or `two_sided` or `twosided`.
+
+*For the purposes of this course,* you should not understand the meaning of all the test statistics. Sometimes, they are identical to the ones discussed in Statistics 2. Sometimes, they are different. I won't explain what they mean and I don't expect you to understand. At least not for the purposes of this course! If you want to pass Statistics 2, it is probably a good idea to understand them.
+
+For some functions, you will need a specific package. I am not gonna ask the name of these packaged on the exam. But it would be downright evil to just moving on without mentioning the names in these notes, so I *will* tell you which package these functions can be found.
+
+<!--
+## Before we get started
+
+xxx wat wou ik hier zeggen? heb ik nog een oude versie? of gaat die over juiste format xxx
+-->
+
+## Binomial test
+
+Suppose I’m running a study in which participants need to guess the color of a hidden card. I’ve decided to analyse the data separately for the male participants and the female participants. Of the male participants, 33 out of 50 guessed the colour of the card correctly. Of the female participants, 29 out of 50 guessed correctly.
+
+So the data look something like this:
+
+```{r}
+count <- matrix(c(33, 50-33, 29, 50-29), ncol = 2, byrow = TRUE)
+colnames(count) <- c("Correct","Wrong")
+rownames(count) <- c("Male","Female")
+count
+class(count)
+```
+
+We want to test the null hypothesis that the response probability is 1/2. <!--one-half, using data in which 62 of 100 people made the correct response, here’s how to do it in R:-->
+This can be done using the binomial test. Somewhat unimaginatively, it is implemented by an R function called `binom.test()`. 
+
+<!--
+```{r}
+p0=.50
+successes=62
+n=100
+binom.test(x=successes, n=n, p=p0)
+```
+-->
+
+<!--
+We’ll talk a lot more about how to read this sort of output as we go along; and after a while you’ll hopefully find it quite easy to read and understand. For now, however, I just wanted to make the point that 
+-->
+
+<!--To give an example of this, consider the following example (see Gelman and Stern 2006).--> 
+
+Let's focus on the male data first. This test requires the number of successes and the total number of trials.  We can extract the relevant data as follows:
+
+```{r}
+successes_male = count["Male","Correct"] #successes male
+failures_male = count["Male","Wrong"]
+total_male = successes_male + failures_male #total male
+successes_male
+total_male
+```
+
+Next, we need to provide the value of the proportion we want to test against:
+```{r}
+p0 = .5 #value assumed in the null hypothesis
+```
+
+With all this into place, using the function is extremely straightforward:
+```{r}
+binom.test(x = successes_male, 
+           n = total_male, 
+           p = p0, 
+           alternative = "two.sided")
+```
+
+The input is rather straightforward: the number of successes `x` (a single value), the number of trials `n` (a single value), the value of interest `p` and the fact we want a two-sided test using `alternative`. Note that the `p` here has nothing to do with a p value. The `p` argument in the `binom.test()` function corresponds to the probability of making a correct response, according to the null hypothesis.
+
+Right now, this output looks pretty unfamiliar to you, but you can see that it’s telling you more or less the right things. It tells you what type of test it ran and the data it tested it on. It even writes out the alternative hypothesis in full. Once you know what you’re looking at, it’s pretty easy to read off the relevant information. Specifically, the p-value of 0.03 is less than the usual choice of alpha = .05, so you can reject the null that the probability is equal to p0. 
+
+And, lo and behold, without you asking, R has provided the confidence interval for the success probability, which is conveniently centered around `successes_male/total_male`. Who say R can't be nice?
+
+It also provides a sample estimate of the probability you are testing. Of course, this is nothing you could not have done yourself:
+```{r}
+successes_male/total_male
+```
+
+The output is somewhat verbose. If you, for example, only want the estimate, you can do as follows:
+
+```{r}
+tst = binom.test(x = successes_male, 
+                 n = total_male, 
+                 p = p0, 
+                 alternative = "two.sided")
+tst$estimate
+```
+
+You only want the p-value? I hear you! 
+
+```{r}
+tst$p.value
+```
+
+If you only want the confidence interval, you can do as follows:
+
+```{r}
+tst$conf.int
+```
+
+As it turns out, the default for `alternative` is "two.sided", so we could have just used:
+```{r}
+binom.test(x = successes_male, 
+           n = total_male, 
+           p = p0)
+```
+
+<!--
+The other options are `less` and `greater`. Let's see:
+```{r}
+binom.test(x = successes_male, n = total_male, p = p0, alternative = "less")
+```
+The high p-value indicates you can not reject the null hypothesis. Which makes sense, since the alternative hypothesis (the true probability of success being less than 0.5) is quite incompatible with the observed proportion of xxx r successes_male/total_male xxx.
+```{r}
+binom.test(x = successes_male, n = total_male, p = p0, alternative = "greater")
+```
+The low p-value indicates you can reject the null hypothesis that the proportion is equal to `p0`, in favor of the alternative hypothesis that it is greater than `p0`.  
+-->
+
+<!--Now, for the women.--> <!--, again two-sided:-->
+
+<!--
+binom.test(x = successes_female, n = total_female, p = p0, alternative = "two.sided")
+-->
+
+In true R fashion, there's another way of doing exactly the same:
+
+```{r}
+c(successes_male, failures_male) #just to give you a look
+binom.test(x = c(successes_male, failures_male), 
+           p = p0, 
+           alternative = "two.sided")
+```
+
+or, equivalently
+
+```{r}
+count["Male",] #just to give you a look
+binom.test(x = count["Male",], 
+           p = p0, 
+           alternative = "two.sided")
+```
+
+
+## Proportion test
+
+### One sample
+
+You could study the same question using the proportion test, which is implemented using the `prop.test()` function. The difference between the binomial test used above and the proportion test is that the former is exact and that the latter is an approximation (but understanding the difference between the two is not the topic of this course). The structure of how to use the function is very similar:
+
+<!--In short: prop.test() is an approximate method (most accurate with large samples), while binom.test() is an exact method (particularly good for small samples or extreme proportions).
+-->
+
+```{r}
+prop.test(x = successes_male, 
+          n = total_male, 
+          p = p0, 
+          alternative = "two.sided", 
+          correct = FALSE)
+```
+
+The input is again embarrassingly straightforward: the number of successes in `x` (a single value) and the number of trials in `n` (a single value), the value assumed in the null hypothesis in `p0`, and an indication that we want a `two.sided` test. Don't worry about me setting `correct = FALSE`. This is done to be able to reproduce the results from Statistics 2 later, but I won't explain what it does and you should not know a single thing about it. 
+
+The output makes sense as well. It turns out that the performance of the men is significantly different from chance (p=.024). 
+
+The sample estimate is easy to recognize:
+```{r, include= T}
+successes_male/total_male
+```
+
+Again, we can extract various stuff. Here is an example:
+```{r, include = T}
+tst = prop.test(x = successes_male, 
+                n = total_male, 
+                p = p0, 
+                alternative = "two.sided", 
+                correct = FALSE)
+tst$p.value
+```
+
+<!--
+https://stats.stackexchange.com/questions/80741/p-values-different-for-binomial-test-vs-proportions-test-which-to-report
+
+n=200
+successes <- n*.87
+p0=.92
+
+prop.test(successes, n=n, p=p0,correct=TRUE)
+prop.test(successes, n=n, p=p0,correct=FALSE)
+binom.test(successes, n=n, p=p0)
+-->
+
+<!---
+Note that the prop.test function can also be used to compare an observed against an assumed one. Note that we find the same results as with binom.test. binom.test implements the exact test, whereas prop.test uses an approximation xxx later explain adhv stat 2 
+
+```{r, include=F}
+successes=2048
+n=4040
+p0=.5
+prop.test(x=successes, n=n, p=p0)
+```
+
+```{xr}
+#prop.test(x=successes_male, n=total_male, p=p0)
+```
+-->
+
+### One sample (continued)
+
+Now, let's do the same for the women.
+
+```{r}
+successes_female = count["Female","Correct"] #successes female
+total_female = count["Female","Correct"] + count["Female","Wrong"] #total female
+successes_female
+total_female
+prop.test(x = successes_female, 
+          n = total_female, 
+          p = p0, 
+          alternative = "two.sided", 
+          correct = FALSE)
+```
+
+For the women, this is not a significant effect (p=.26), so we can not reject the hypothesis that the success probability is equal to `p0`. 
+
+Remember that for the men, this is a significant effect (p=.02). Upon observing this, it is extremely tempting for people to start wondering why there is a difference between males and females in terms of their colour-predicting abilities. However, this is wrong. If you think about it, we haven’t actually run a test that explicitly compares males to females. All we have done is compare males to chance (binomial test was significant) and compared females to chance (binomial test was non significant). If we want to argue that there is a real difference between the males and the females, we should probably run a test of the null hypothesis that there is no difference! We can do that using a different hypothesis test, such as the chi-square test of independence (which requires the `chisq.test()` function; see Section XXX below) or the proportion test of *both* proportions (which can also be done using the `prop.test()` function) instead of doing two separate tests on a single proportion. Let's do that.
+
+### Two samples 
+
+<!--
+#Slide 56
+successes=c(25,29)
+n=c(50,60)
+prop.test(successes,n=n,alternative="greater",correct=FALSE)
+
+#Slide 59
+successes=c(1630,1684)
+n=c(7180,9916)
+tst=prop.test(successes, n=n, alternative="two.sided",correct=FALSE)
+tst$p.value
+tst$conf.int
+-->
+
+Using a proportion test, we can also directly test whether both proportions are equal. We can do so using `prop.test()` again. It only requires the number of successes and the total of trials for each group.
+
+```{r}
+successes = count[,"Correct"]
+successes
+total = apply(count, MARGIN = 1, FUN = sum)
+total
+```
+
+Again, the input is straightforward: the two number of successes in `x` (a vector) and the two number of trials in `n` (a vector). In our example, the vectors used in the input are named, but that should not be the case.
+
+```{r}
+prop.test(x = successes, 
+          n = total, 
+          alternative =  "two.sided", 
+          correct = FALSE)
+```
+
+Note that we do not have to specify a value for the null hypothesis, because the null hypothesis is always the same for each analysis: that the difference between the proportions is exactly 0.
+
+The output also makes sense. <!--(you can forget about the continuity correction xxx).--> 
+<!--So when we do that, it--> It turns out that we have no evidence that males and females are significantly different (p=.41). 
+
+One thing that might not be immediately clear without consulting the help file is what the confidence interval is all about. So I will let you in on this secret: The confidence interval relates to the difference in proportions.
+
+The sample estimates are again unsurprising:
+```{r}
+successes/total
+```
+
+Again, you can extract various stuff if you want:
+```{r}
+tst = prop.test(x = successes, 
+                n = total, 
+                alternative =  "two.sided", 
+                correct = FALSE)
+tst$estimate
+tst$p.value
+tst$conf.int
+```
+
+So the proportion test tells is that there’s isn't anything fundamentally different between the two groups, as the pair of proportion tests suggested. What's happened here is that the data from both groups (male and female) are pretty borderline: by pure chance, one of them happened to end up on the magic side of the p=.05 line, and the other one didn’t in the binomial tests. That doesn’t actually imply that males and females are different. This mistake is so common that you should always be wary of it: the difference between significant and not-significant is not evidence of a real difference --- if you want to say that there’s a difference between two groups, then you have to test for that difference!
+
+Of course, there is another way in which you can do that test: 
+
+```{r}
+count #just to give you a view
+prop.test(x = count, 
+          alternative =  "two.sided", 
+          correct = FALSE)
+```
+
+<!--
+```{r}
+#XXX
+x1= count[1,1] 
+n1=sum(count[1,])
+x2= count[2,1] 
+n2=sum(count[2,])
+
+p1 <- x1 / n1
+p2 <- x2 / n2
+p  <- (x1 + x2) / (n1 + n2)
+
+Z <- (p1 - p2) / sqrt(p * (1 - p) * (1/n1 + 1/n2))
+Z
+Z^2
+
+data <- data.frame(
+  gender  = c("Male", "Female"),
+  correct = c(33, 29),
+  wrong   = c(17, 21)
+)
+
+model <- glm(
+  cbind(correct, wrong) ~ gender,
+  family = binomial,
+  data = data
+)
+
+summary(model)
+```
+-->
+
+<!--- later
+The example above is just that: an example. I’ve singled it out because it’s such a common one, but the bigger picture is that data analysis can be tricky to get right. Think about what it is you want to test, why you want to test it, and whether or not the answers that your test gives could possibly make any sense in the real world.
+--->
+
+## Chi squared test of independence
+
+Alternatively, you can use the chi square test of independence. The null hypothesis is that there is no relationship/association between the variables, in this case, it holds that the variables gender (on the rows) and performance on the colour guessing test (on the columns) are independent. <!--You can either use the associationTest() function in the lsr package, or you can use chisq.test().-->
+To run this test, we need the full data set, i.e., the successes *and* failures for all groups. The test can be done using the `chisq.test()` function. 
+
+```{r}
+count #let's have a look
+chisq.test(x = count, 
+           correct = FALSE)
+```
+
+Again, notice, but forget, the `correct = FALSE` bit.
+
+<!--
+#Slide 57 HC10
+data <- matrix(c(402,385,95,319,425,286,52,395), ncol=4, byrow=TRUE)
+colnames(data) <- c("Popul","Rejec","Controv","Average")
+rownames(data) <- c("Male","Female")
+#data <- as.table(data)
+chisq.test(data)
+-->
+
+The chi-square test of independence is used when you have a contingency table (cross-tabulation) of two categorical variables. The input is extremely easy: it just takes the full contingency table as input.
+
+The output is quite terse. Note that there is no sample estimate and confidence interval here. It doesn't bother to give you any descriptive statistics, it doesn't tell you what null hypothesis is being tested, and so on. And as long as you already understand the test, that's not a problem.
+
+<!--xxx If you input a cross-tabulation rather than a simple frequency table, it realises that you're asking for a test of independence and not a goodness of fit test xxx To get the test of independence, all we have to do is feed this frequency table into the chisq.test() function like so:-->
+
+It points to the same results and hence conclusion as the proportion test, with the exact same test statistic and p-value: there is no reason to reject the hypothesis that being male of female is associated with being better or worse at guessing colours.
+
+Again, you can extract various stuff if you are so inclined:
+```{r}
+tst = chisq.test(x = count, 
+                 correct = FALSE)
+tst$p.value
+```
+
+<!-- later todo
+The data should not be limited to square matrices. xxx 
+-->
+
+<!--
+## Fisher and Barnard test
+
+xxx for completeness. not discussed in stat 2
+```{r, include = F, eval = F}
+library(Exact)
+exact.test(count, method = "csm") #Barnard
+fisher.test(x = count)
+```
+-->
+
+## Summary or raw?
+
+In all of the above applications, we have started from the `count` matrix, which has the data in summary format. This means that, in all of the above cases, we started from summary data, in the sense that we used counts, instead of the individual sets of success and failures. If you collect data yourself, you won't have these data in the convenient count format. Typically, your data do not come on count format. A more realistic way *your * data will look like is given in `df_col`, which stores the data on an individual level. To get an idea, I show you tow snippets:
+
+```{r, eval = T, include=F}
+# Define categories and frequencies
+#gender <- c("Male", "Male", "Female", "Female")
+#response <- c("Correct", "Wrong", "Correct", "Wrong")
+#counts <- c(33, 17, 29, 21)
+# Create long-format data frame
+#df <- data.frame(
+#  Gender = rep(gender, times = counts),
+#  Response = rep(response, times = counts)
+#)
+#head(df)
+#class(df)
+
+#m <- cbind(
+#  Male   = c(rep("Wrong", 17), rep("Correct", 33)),
+#  Female = c(rep("Wrong", 21), rep("Correct", 29))
+#)
+#m
+
+#df_long <- data.frame(
+#  Gender  = rep(colnames(m), each = nrow(m)),
+#  Outcome = c(m[, "Male"], m[, "Female"])
+#)
+#df_long
+
+df_long <- data.frame(
+  Gender  = rep(rownames(count), times = rowSums(count)),
+  Outcome = unlist(Map(rep, colnames(count), as.vector(t(count))))
+)
+
+df_col <- df_long
+#df_long$Outcome <- factor(df_long$Outcome, levels = c("Wrong", "Correct"))
+#setwd("C:/Users/u0044384/OneDrive - KU Leuven/teach_R_book")
+#write.csv(df_long, "colors_long.csv", row.names = FALSE)
+#df_col <- read.csv("colors_long.csv")
+#getwd()
+```
+
+```{r}
+head(df_col)
+tail(df_col)
+class(df_col)
+```
+
+Can you use the functions from above on the raw data as well? How can we use `prop.test()` or `chisq.test()` on these data? 
+```{r, error = T}
+chisq.test(x = df_col, 
+           correct = FALSE)
+prop.test(x = df_col, 
+          alternative = "greater",
+          correct = FALSE)
+```
+
+<!--
+m_col <- as.matrix(df_col)
+chisq.test(x = m_col, 
+           correct = FALSE)
+prop.test(x = m_col, 
+          correct = FALSE)
+-->
+
+You can't. Nothing works. Or at least not directly.
+<!-- either if we input a data frame or a matrix.--> The reason is that both functions expect a contingency table, not just a list of `Correct`s and `Wrongs`. <!--xxx and esp not a data frame either as a table or as a matrix-->
+And what's worse, there aren't any other R functions (or at least not ones that I know of) that take the raw, individual level data as input.  Do not despair, though. If you start from data that are not counts, you just need to remember to convert them into accounts. So you need to make it counts! [^777] As we should give to R what R wants, we need to transform the raw data into counts, in the form of a contingency table.
+
+[^777]: Yes, my dearest spell checker, this is a correct sentence. You don't understand anything about statistics, do you?
+
+This could, for example, go like this:
+
+```{r}
+tab_col = table(df_col$Gender, df_col$Outcome)
+class(tab_col)
+tab_col
+```
+
+We now have transformed our individual level data to counts and put then into a table. can `chisq.test()` and `prop.test()` deal with this?
+
+```{r}
+chisq.test(x = tab_col, 
+           correct = FALSE)
+prop.test(x = tab_col,
+          alternative = "greater",
+          correct = FALSE)
+```
+
+```{r, include = F}
+#tdf = xtabs(~ Gender + Response, data = df)
+#tdf
+#class(tdf)
+
+#m_col_t <- table(
+#  Gender  = rep(colnames(m), each = nrow(m)),
+#  Outcome = as.vector(m)
+#)
+##was cont_table
+#m_col_t
+#class(m_col_t)
+
+#chisq.test(x = m_col_t, 
+#           correct = FALSE)
+#prop.test(x = m_col_t, 
+#          correct = FALSE)
+```
+
+<!--Note how our table was of the class table or a `matrix`. Either was fine.-->
+
+Yes they can! Not only do they stomach matrices like `count`, but also tables like `tab_col`. You can relax and be happy and go back to your former carefree self. 
+
+## Getting the right format
+
+<!--A lesson from proportion tests/-->
+
+As you have probably noticed, running the test is not that deep. Or hard, even. There is one condition, though: **you should get the data in the right format**. We encountered already one such requirement for `binom.test()`, `prop.test()` and `chisq.test()`: the data should be counts. <!--This is where the real magic happens.--> But doing things right involves a tad more than just making sure your data are counts. Even if you start with perfectly good counts, you can mess things up.
+
+Let's be a disaster tourist and enjoy some train wrecks. Remember that this worked for `binom.test()`:
+
+```{r}
+binom.test(x = c(successes_male, failures_male),           
+          p = p0, 
+          alternative = "two.sided")
+```
+
+Based on this, you would hope this would work:
+
+```{r, error = T}
+prop.test(x = c(successes_male, failures_male),           
+          p = p0, 
+          alternative = "two.sided", 
+          correct = FALSE)
+```
+
+The data are counts, but, still, `prop.test()` says no, despite mirroring the approach used in `binom.test()`. If you expected this kind of consistency, you are expecting too much of this world in general or of R more specifically. 
+
+<!--You don't need to know this, but in case you are curious, this-->
+There is a way you can make it work, and just provide `x` without `n` in `prop.test()`:
+
+```{r}
+prop.test(x = matrix(c(successes_male, failures_male), nrow = 1),           
+          p = p0, 
+          alternative = "two.sided", 
+          correct = FALSE)
+```
+
+or, equivalently,
+
+```{r}
+prop.test(x = matrix(count["Male",], nrow = 1),
+          p = p0, 
+          alternative = "two.sided", 
+          correct = FALSE)
+```
+
+If you don't immediately grasp the difference, see for yourself:
+
+```{r}
+a1 <- c(successes_male, failures_male)
+a2 <- matrix(c(successes_male, failures_male), nrow = 1)
+a1
+a2
+class(a1)
+class(a2)
+```
+
+So unlike `binom.test()`, which can handle a numeric vector like `a1`,  `prop.test()` wants a matrix (or, as we have seen above, a table) as input.
+
+I don't expect you to remember that `prop.test()` takes tables and matrices as input. Memorizing which exact function takes which class as input is pointless torture. But there is an important general lesson in here, which I need you to know. The lesson is that 1) you need to give R what R expects 2)  it is not always intuitive what R expects 3) you can (typically) find in the help file what R expects.
+
+As another example of the importance of the correct formatting, suppose you have counts, but they are organized in a data frame as follows.
+
+<!-- later todo 
+result <- as.data.frame(table(df_long$Gender, df_long$Outcome))
+result <- as.data.frame.matrix(table(df_long$Gender, df_long$Outcome)) enekl voor chisq xxx dus df werkt soms wel soms niet--->
+
+```{r, include = F}
+#as df, which what happens if you load a data set
+result <- as.data.frame(table(df_long$Gender, df_long$Outcome))
+colnames(result) <- c("Gender", "Outcome", "Count")
+class(result)
+
+#werkt niet want de getallen wordne dan characters
+resultX <- as.matrix(result)
+resultX
+
+#as table
+tmp <- as.data.frame(table(df_long$Gender, df_long$Outcome))  # Var1 Var2 Freq
+result2 <- as.table(as.matrix(tmp))  # make it a "table" object
+dimnames(result2) <- list(NULL, c("Gender","Outcome","Count"))
+
+class(result2)
+result2
+
+#as matrix
+result3 <- (as.matrix(tmp))  # make it a "table" object
+dimnames(result3) <- list(NULL, c("Gender","Outcome","Count"))
+result3
+class(result3)
+
+```
+
+```{r}
+print(result)
+```
+
+```{r, error = T}
+chisq.test(x = result, 
+           correct = FALSE)
+prop.test(x = result, 
+          alternative = "greater",
+          correct = FALSE)
+```
+
+Despite the data being in the form of counts, it does not work!
+<!-- it is not just because of class, but also of org
+
+```{r, error = T}
+
+chisq.test(x = result2, correct = FALSE)
+
+prop.test(x = result2, correct = FALSE)
+
+```
+-->
+As before, being just counts is not enough. The count data must also be presented in the right formatting. So in this case, to make things work between the two of you, you need to reorganize the data first. Inference is a verb. We know already `prop.test()` is happy with a table, so lets tabelize `result`.
+
+```{r}
+cont_tab <- xtabs(formula = Count ~ Gender + Outcome, data = result)
+cont_tab
+class(cont_tab)
+prop.test(x = cont_tab, correct = FALSE)
+chisq.test(x = cont_tab, correct = FALSE)
+```
+
+Here's a final example. Remember how this worked, when the input was a table.
+
+```{r}
+chisq.test(x = tab_col, 
+           correct = FALSE)
+prop.test(x = tab_col, 
+          alternative = "greater",
+          correct = FALSE)
+class(tab_col)
+```
+
+<!--Would it work if the contingency table came in the form of a matrix instead of a table?--> We also know things are good when the input is a matrix:
+
+```{r, eval = F, include=F}
+#m_col_m <- matrix(
+#  c(
+#    sum(m[, "Female"]   == "Correct"),
+#    sum(m[, "Female"]   == "Wrong"),
+#    sum(m[, "Male"] == "Correct"),
+#    sum(m[, "Male"] == "Wrong")
+#  ),
+#  nrow = 2,
+#  byrow = T,
+#  dimnames = list(
+#    c("Female", "Male"),
+#    c("Correct", "Wrong")
+#  )
+#)
+#m_col_m
+
+#m_col_m2 = unclass(as.matrix(df_col_t)) #don't worry about unclass!!! xxx
+#m_col_m2
+##mdf = as.matrix(tdf) #don't worry about unclass!!! xxx
+##mdf
+
+#class(m_col_m)
+#class(m_col_m2)
+
+chisq.test(x = m_col_m, 
+           correct = FALSE)
+prop.test(x = m_col_m, 
+          correct = FALSE)
+chisq.test(x = m_col_m2, 
+           correct = FALSE)
+prop.test(x = m_col_m2, 
+          correct = FALSE)
+
+
+```
+
+```{r}
+chisq.test(x = count, 
+           correct = FALSE)
+prop.test(x = count, 
+          alternative =  "two.sided", 
+          correct = FALSE)
+class(count)
+```
+
+Smooth like a banana smoothie!
+
+But what if the contingency table is a data frame, you wonder? Pray do try! (You don't need to understand or remember how I constructed the data frame `tab_col_df`.)
+
+```{r, error =T}
+tab_col_df = as.data.frame.matrix(tab_col) 
+tab_col_df
+class(tab_col_df)
+chisq.test(x = tab_col_df, 
+           correct = FALSE)
+prop.test(x = tab_col_df, 
+          correct = FALSE)
+```
+
+Oooh, R. You are such a handful. As it turns out, a contingency table in the form of a data frame can only be stomached by `chisq.test()` and not by `prop.test()`.  Again, I don't expect you to remember the specific info that `prop.test()` can not take a data frame and `chisq.test()` can, but the general lesson is that you should not assume that any class will work for any function is an important take away (and not just when doing inferential statistics). So basically, just be sure to remember what Karl Marx has taught us: class is always an important consideration. 
+<!--xxx hey this also works xxx provided that count is a matrix or a table xxx i think. but not a data frame xxx see exercise with method xxx chisqtes takes the full contingency table as input, in the form of matrix. xxx of table of df  kan ook denk ik zie method exerxise xxx-->  
+
+
+
+## Chi squared goodness-of-fit test
+
+Almost miraculously, the very same `chisq.test()` function we used for the test of independence can be used for goodness-of-fit tests. 
+
+In an example you discussed in Statistics 2, you focused on an experimental psychologist recording how quickly 100 participants respond to the presentation of a stimulus. He finds that 50 people press within 600 ms, 15 people between 600 and 800 ms, and 35 people take longer than 800 ms. The researcher assumes that the reaction times for this task follow an exponential distribution with $\lambda$ = 0.0017 per millisecond. To test whether this model, you can use `chisq.test()`.
+
+```{r}
+#the observed frequencies
+obs <- c(50, 15, 35)  
+#the expected probabilities based on the model
+probs <-  c(0.6394051, 0.1039342, 0.2566608)
+```
+
+For the purposes of *this* course, you don't need to understand where the `probs` comes from but if you are curious, here's how:
+```{r}
+lambda <- 0.0017
+p1 <- 1 - exp(-lambda * 600)
+p2 <- (1 - exp(-lambda * 800)) - (1 - exp(-lambda * 600))
+p3 <- exp(-lambda * 800)
+probs <- c(p1, p2, p3)
+probs
+```
+
+With this info, we can do the goodness-of-fit test, where the argument `p` contains the expected probabilities:
+```{r, warning = F}
+chisq.test(x = obs, 
+           p = probs, 
+           correct = FALSE)
+```
+
+## Correlation
+
+Next, let’s look at a different function, which goes by the name of `cor.test()`. As you might expect, this function runs a hypothesis test to see if the observed correlation between two variables is significantly different from 0 (unlike with the other `.test()` functions you encountered, you can not change the value of interest). 
+
+<!--
+While you haven't seen hypothesis tests for correlations (yet), `cor.test()` is a useful function, as, keeping in tradition, it also gives the confidence interval, which you *have* seen in Statistics 2. 
+-->
+
+Let’s have a look, using some data familiar from Statistics 1:
+
+<!--
+#data1 <- rnorm(25, mean = 10, sd = 3) 
+#data2 <- rnorm(25, mean = 10, sd = 3) 
+#cor.test(data1,data2)
+#cor.test(data1,data2)$conf.int
+-->
+
+```{xr, include=F}
+#path="C:/Users/u0044384/OneDrive - KU Leuven/teach_stat3/" #change this!!!
+#datapath=paste0(path, "Stat III - AnnaF.csv")
+###datapath
+#data <- read.csv(datapath, sep=";")
+#id <- as.factor(data$volgnummer.meting) #because volgnummer.meting is nominal
+#place <- as.factor(data$plaats) #because plaats is nominal
+##number <- data$aantal.anderen
+#fear <- data$angst
+#AnnaF <- data.frame(id, place, number, fear)
+```
+
+```{r}
+number <- c(3,1,5,0,1,0,2,3,7,0,0,1,15,3,1,0,1,5,1,3,5,0,4,2,3,0,1,2,1,2)
+fear <- c(16,12,32,24,15,15,29,3,36,21,25,31,45,15,26,22,13,40,27,28,36,25,30,21,26,28,31,22,8,20)
+```
+
+```{r}
+cor.test(x = number, 
+         y = fear, 
+         alternative = "two.sided")
+```
+
+Again, the input is so simple I don't have any idea what I can say about it without wasting your precious time. I'll just keep quiet. As before, you can extract specific pieces of the output, like for example the confidence interval.
+
+```{r}
+cor.test(x = number, 
+         y = fear, 
+         alternative = "two.sided")$conf.int
+```
+
+The sample estimate should not raise any unibrows:
+```{r}
+cor(x = number, y = fear)
+```
+
+### Using summary data
+
+In fact, you don't really need the full data set to do the test and compute the confidence interval. Using two functions from the `psych` package, you can do this:
+```{r}
+library(psych)
+cor.nf <- 0.5678032
+n <- 30
+r.test(r12 = cor.nf, n = n, twotailed = TRUE)
+```
+
+It takes the correlation (an argument called `r12`) and the sample size (an argument called `n`) as input, and takes it from there. Handy, I'd say.
+
+<!--xxx if rounded it may differ a bit xxx later todo-->
+
+Sadly enough, while `r.test()` provides a confidence interval, it does not allow you to control the confidence level, which is fixed to .95. 
+
+If you want to control the confidence level, you will need another function for that. <!--In fact, I'll give you two.--> If you are only interested in the confidence interval and not in the test per se, and you don't have access to the full data set, the `r.con()` function from the very same `psych` package <!--or the `CorCI()` function from the `DescTools` package--> might be what you are looking for. It takes the correlation (an argument called `rho`; why not just `r12` like in `r.test()` for once?) and the sample size (an argument called `n`) as input, and takes it from there. Setting the confidence level can be done using <!--the familiar `conf.level` argument in `CorCI()`, but this argument should be specified using--> `p` in `r.con()`. (Sigh. Why not make things consistent and use `conf.level` as an argument, you taunty creator of the `psych` package?)
+
+```{r}
+cor.nf <- 0.5678032
+n <- 30
+r.con(rho = cor.nf, n = n, p = .95)
+```
+
+<!--
+#library(DescTools)
+#CorCI(rho = cor.nf, n = n, conf.level = .95)
+-->
+
+## t-test
+
+The most used test in psychology is probably the t-test. It's so popular it even has its own shirt.^[A t-shirt.] <!--^[Ok. I'll see myself out.]]--> To do the test in R, R offers us the `t.test()` function. It is is very flexible, in the sense that it can run lots of different kinds of t-tests. We’ll talk about several different kinds of t-tests: the one sample test, the paired samples test, and the independent samples test (in both the Student and the Welch-Satterthwaite version). The `t.test()` function is one function, but it can run all four of these different t-tests! Who says R isn't amazing? 
+
+Just like with the correlation, you can do a t-test based on the full data, but summary data are sufficient as well! In particular, all you need is love, the mean(s), the standard deviation(s) and the sample size(s). And, of course, a new function. <!--In particular, we will be using xxx from the xxx package.-->
+
+Here's how it works. 
+
+### One sample t-test
+
+Firstly, suppose you want to run a one sample t-test. 
+<!--In the simulation sessions, we have used--> 
+<!--A friend of mine,--> Dr Zeppo, grades his introductory statistics class on a curve. Let's suppose that the average grade in his class is 67.5. Of his many hundreds of students, it turns out that 20 of them also take
+psychology classes. Out of curiosity, I find myself wondering: do the psychology students tend to get the same grades as everyone else (i.e., mean 67.5) or do they tend to score higher or lower? He emails me data with the grades of those students,
+
+```{r}
+grades <- c(50, 60, 60, 64, 66, 66, 67, 69, 70, 74, 76, 76, 77, 79, 79, 79, 81, 82, 82, 89)
+```
+
+and I calculate the mean:
+```{r}
+mean(grades)
+```
+
+Hm. It might be that the psychology students are scoring a bit higher than normal: that sample mean of 72.3 is a fair bit higher than the hypothesised population mean of 67.5, but on the other hand, a sample size of 20 isn't all that big. Maybe it's pure chance. Let's put my question to the test.
+
+<!--
+To illustrate, we will use this (random) data set:
+```{r}
+set.seed(1)
+ss = 30
+d = rnorm(n = ss, mean = 811, sd = 15) #generate a data set
+d
+```
+and we will focus on a null hypothesis assuming the mean to be equal to 810.
+-->
+
+Using the `t.test()` function is dead-easy:
+```{r}
+mu0 = 67.5
+t.test(x = grades, 
+       mu = mu0, 
+       alternative = "two.sided")
+```
+
+The input is the simple: we specify the sample data using the argument `x`, and the value against which it is to be tested using the argument `mu`. 
+
+The output has all the information you need. It gives you the t-statistic, the degrees of freedom and the p-value. And so on. So that seems straightforward enough. Now what do we do with this output? Well, since we're pretending that we actually care about my toy example, we're overjoyed to discover that the result is statistically significant (i.e., the p-value is below .05).
+
+Again, you can extract various stuff if you want (I just show a few):
+```{r}
+tst = t.test(x = grades, 
+             mu = mu0, 
+             alternative = "two.sided")
+tst$p.value
+tst$conf.int
+```
+
+The sample estimate should not come as a surprise:
+```{r}
+mean(grades)
+```
+
+<!--To run the t-test on our data, we’d use a command like this:-->
+
+```{r, include=F}
+#data <- c(21.5, 24.5, 18.5, 17.2, 14.5, 23.2, 22.1, 20.5, 19.4, 18.1, #24.1, 18.5)
+#n=length(data)
+#xbar=mean(data)
+#sd=sd(data)/n*(n-1)
+#n
+#xbar
+#sd
+#mu0 <- 20 #mean assumed in H0
+#t.test(x = data, mu = mu0)
+```
+
+<!--In the simulation, using a null hypothesis that assumed the mean to be equal to 810, we found the t-statistic to be 0.8838567 and the one-side p-value to be 0.191763. The t-statistic seems about right, but for the p-value, this is not what we find now. The reason is that in the simulations, we considered a one-sided p-value. There is an argument called `alternative` that you can use to switch between two-sided tests and one-sided tests.--> <!--, plus a few other arguments that we don’t need to worry too much about at an introductory level.-->
+
+<!--We didn't specify it in the above command, so R relies on the default. Reading the Arguments bit in ?t.test tells us that the default is two.sided. Let's confirm by making the default option explicit:--> What if we don't supply the `alternative` argument?
+
+```{r}
+t.test(x = grades, 
+       mu = mu0)
+```
+
+The result is the same as before, and also the output confirm that the alternative hypothesis is two-sided: "alternative hypothesis: true mean is not equal to `r mu0`". So the default of the `alternative` argument seems to be `two.sided`.
+
+<!--Other possible values for the `alternative` argument are `greater` and `less`.--> 
+Suppose we were only interested in finding out if the true mean is greater
+than 67.5%, and have no interest whatsoever in testing to find out if the true mean is lower than 67.5%. We can reflect this new question using the `alternative` argument:
+
+```{r}
+t.test(x = grades, 
+       mu = mu0, 
+       alternative = "greater")
+```
+
+```{r, include=F}
+#t.test(x=data, mu=mu0, alternative="greater")
+#t.test(x=data, mu=mu0, alternative="less")
+```
+
+<!--Now, we (ballpark) find the p-value that we found in the simulations.--> Note how in the output R, tells us exactly what the alternative argument is. Who says that R isn't helpful?
+
+<!--
+```{xr}
+#t.test(x = d, mu = mu0, alternative = "less")
+```
+-->
+
+What if you want to use a different alpha level? Easy!
+```{r}
+t.test(x = grades, 
+       mu = mu0, 
+       alternative = "two.sided", 
+       conf.level = .99)
+```
+
+#### Using summary data
+
+Suppose we only find the sample size, mean and standard deviation. This info is enough to do the t-test, thanks to the `tsum.test()` function from the `BSDA` package.
+
+```{r}
+library(BSDA)
+mu0 = 67.5
+mean_grades = mean(grades)
+sd_grades = sd(grades)
+n = length(grades)
+mean_grades 
+sd_grades 
+n 
+tsum.test(mean.x = mean_grades,
+          s.x = sd_grades,
+          n.x =  n,
+          mu = mu0, 
+          alternative = "two.sided")
+```
+
+Ignoring the warning, we find the exact same output as when we were using the raw data set.
+
+We have been cheating a bit, in that I computed the mean and standard deviation based on the raw data, so I sort of used the raw data. Typically, the reported summary statistics wille be reported as rounded. For example, like this:
+
+```{r}
+mu0 = 67.5
+mean_grades = round(mean(grades),2)
+sd_grades = round(sd(grades),2)
+mean_grades
+sd_grades
+n = length(grades)
+tsum.test(mean.x = mean_grades,
+          s.x = sd_grades,
+          n.x =  n,
+       mu = mu0, 
+       alternative = "two.sided")
+```
+
+The results are still close to what we found with the raw data, but no longer exaclty identical.
+
+### Two sample t-test: paired aka dependent
+
+Next,  we come to the paired samples t-test. The data set that we'll use this time comes from Dr Chico's class. In   her class, students take two major tests, one early in the semester and one later in the semester. To hear her tell it, she runs a very hard class, one that most students find very challenging; but she argues that by setting hard assessments, students are encouraged to work harder. Her theory is that the first test is a bit of a "wake up call" for students: when they realise how hard her class really is, they'll work harder for the second test and get a better mark. Is she right? To test this, let's have a look at the data:
+
+```{r, echo=F}
+df <- data.frame(
+  id = c("student1", "student2", "student3", "student4", "student5",
+         "student6", "student7", "student8", "student9", "student10",
+         "student11", "student12", "student13", "student14", "student15",
+         "student16", "student17", "student18", "student19", "student20"),
+  grade_test1 = c(42.9, 51.8, 71.7, 51.6, 63.5,
+                  58.0, 59.8, 50.8, 62.5, 61.9,
+                  50.4, 52.6, 63.0, 58.3, 53.3,
+                  58.7, 50.1, 64.2, 57.4, 57.1),
+  grade_test2 = c(44.6, 54.0, 72.3, 53.4, 63.8,
+                  59.3, 60.8, 51.6, 64.3, 63.2,
+                  51.8, 52.2, 63.0, 60.5, 57.1,
+                  60.1, 51.7, 65.6, 58.3, 60.1)
+)
+print(df)
+```
+
+The data frame contains three variables: an `id` variable that identifies each student in the class, the `grade_test1` variable that records the student grade for the first test, and the `grade_test2` variable
+that has the grades for the second test.
+
+Is there any improvement?
+```{r}
+mean(df$grade_test2 - df$grade_test1)
+```
+There might be! But let's run a test.
+
+In order to run the paired samples t-test on the data, we’d use this command:
+
+```{r}
+mu0 <- 0
+t.test(x = df$grade_test2, 
+       y = df$grade_test1, 
+       paired = TRUE, 
+       mu = mu0, 
+       alternative = "two.sided")
+```
+
+<!--Somewhat surprisingly, given that most R functions for dealing with repeated measures data require data to be in long form, the t.test() function isn’t really set up to handle data in long form. Instead it--> R expects to be given two separate variables, `x` and `y`, and you need to specify `paired = TRUE` to indicate that these variables belong together, i.e., are data from the same participant. Importantly, you’d better make sure that the first element of `x` and the first element of `y` actually correspond to the same person. <!--Because it doesn’t ask for an “id” variable. I don’t know why.--> 
+
+We find that there's an average improvement of 1.4\% from test 1 to test 2, and that this is significantly different from 0.
+
+<!--
+```{xr}
+#before <- c(32, 31, 29, 10, 30, 33, 22, 25, 32, 20, 30, 20, 24, 24, 31, 30, 15, 32, 23, 23)
+#after <- c(34, 31, 35, 16, 33, 36, 24, 28, 26, 26, 36, 26, 27, 24, 32, 31, 15, 34, 26, 26)
+#mu0 <- 0
+#t.test(x = after, y = before, paired = TRUE, mu = mu0, alternative = "two.sided")
+```
+-->
+
+<!--For this test, the value of mu0 is the assumed value of the difference in means, as R kindly reminds us in the output.--> As before, you can extract various stuff, but I am not gonna illustrate again.
+
+The mean difference sample estimate is simply this:
+```{r}
+mean(df$grade_test2 - df$grade_test1)
+```
+
+Suppose we wanted to test the hypothesis that grades go up from test 1 to test 2 in Dr Chico's class, and are not prepared to consider the idea that the grades go down? 
+```{r}
+mu0 <- 0
+t.test(x = df$grade_test2, 
+       y = df$grade_test1, 
+       paired = TRUE, 
+       mu = mu0, 
+       alternative = "greater")
+```
+
+Note that a paired two sample test can also be implemented using the code for a one sample t-test, if that one sample provided is the *difference* between the two samples[^9999]:
+```{r}
+t.test(x = df$grade_test2 - df$grade_test1, 
+       alternative = "two.sided")
+```
+
+[^9999]: This is how you learned it in Statistics 2.]
+
+#### Using summary data
+
+I don't know R code that does this. Cry or rejoice. Your call.
+
+<!--
+```{r}
+library(BSDA)
+meanx <- mean(df$grade_test2)
+sdx <- sd(df$grade_test2)
+nx <- length(df$grade_test2)
+meany <- mean(df$grade_test1)
+sdy <- sd(df$grade_test1)
+ny <- length(df$grade_test1)
+
+tsum.test(mean.x = meanx, 
+          mean.y = meany,
+          s.x = sdx, 
+          s.y = sdy,
+          n.x = nx,
+          n.y = ny,
+          alternative = "greater", 
+          mu = mu0)
+```
+-->
+
+### Two sample t-test: independent
+
+What about independent samples t-tests? Easy. We simply tell R that the values are not paired by setting the `paired` argument to `FALSE`. Let's see.
+
+Suppose we have 33 students taking Dr Harpo's statistics lectures, and Dr Harpo doesn't grade to a curve. Actually, Dr Harpo's grading is a bit of a mystery, so we don't really know anything about what the average grade is for the class as a whole. There are two tutors for the class, Anastasia and Bernadette. There are N1 = 15 students in Anastasia's tutorials, and N2 = 18 in Bernadette's tutorials. The research question I'm interested in is whether Anastasia or Bernadette is a better tutor, or if it doesn't make much of a difference. Dr Harpo has graciously shared the course grades:
+
+```{r, echo = F}
+df <- data.frame(
+  grade = c(65, 72, 66, 74, 73, 71, 66, 76, 69, 79, 
+            73, 62, 83, 76, 69, 68, 65, 86, 60, 70, 
+            80, 73, 68, 55, 67, 78, 78, 90, 77, 74,
+            56, 68, 74),
+  tutor = c("Anastasia", "Bernadette", "Bernadette", "Anastasia", 
+            "Anastasia", "Bernadette", "Bernadette", "Bernadette", 
+            "Bernadette", "Bernadette", "Bernadette", "Bernadette", 
+            "Anastasia", "Anastasia", "Bernadette", "Bernadette", 
+            "Anastasia", "Anastasia", "Bernadette", "Anastasia",
+            "Anastasia", "Bernadette", "Bernadette", "Anastasia", 
+            "Bernadette", "Anastasia", "Anastasia", "Anastasia", 
+            "Anastasia", "Bernadette", "Bernadette", "Anastasia", 
+            "Bernadette")
+)
+print(df)
+```
+
+#### Welch
+
+This is how we run the test. Selecting the relevant `x` and `y` values is a bit involved (I used `subset()`, but I could have used logical indexing as well), but apart from that, there is not much I could say, beyond the use of `paired = FALSE`.
+
+```{r}
+mu = mu0
+t.test(x = subset(x = df, subset = tutor == "Anastasia", select = grade), 
+       y = subset(x = df, subset = tutor == "Bernadette", select = grade),
+       paired = FALSE, 
+       mu = mu0, 
+       alternative = "two.sided")
+```
+
+or, equivalently,
+
+```{r}
+t.test(x = subset(x = df, subset = tutor == "Anastasia")$grade, 
+       y = subset(x = df, subset = tutor == "Bernadette")$grade, 
+       paired = FALSE, 
+       mu = mu0, 
+       alternative = "two.sided")
+```
+
+or, equivalently,
+
+```{r}
+t.test(x = subset(x = df$grade, subset = df$tutor == "Anastasia"), 
+       y = subset(x = df$grade, subset = df$tutor == "Bernadette"), 
+       paired = FALSE, 
+       mu = mu0, 
+       alternative = "two.sided")
+```
+
+
+<!--
+later todo
+t.test(grade ~ tutor, data = df, paired = FALSE, mu = mu0, alternative = "two.sided")
+#t.test(x = df$grade, y = df$tutor, paired = FALSE, mu = mu0, alternative = #"two.sided")
+
+t.test(x = df$grade[df$tutor=="Anastasia"], y = df$grade[df$tutor=="Bernadette"], paired = FALSE, mu = mu0, alternative = "two.sided")
+
+#t.test(x = df$grade, y = df$tutor, paired = FALSE, mu = mu0, alternative = #"two.sided")
+-->
+
+<!--
+```{xr}
+#mu0 <- 0
+#x <- c(14, 15, 15, 15, 16, 18, 22, 23, 24, 25, 25)
+#y <- c(10, 12, 14, 15, 18, 22, 24, 27, 31, 33, 34, 34, 34)
+#t.test(x = x, y = y, paired = FALSE, mu = mu0, alternative = "two.sided")
+```
+-->
+
+<!--In fact, since `FALSE` is the default for the paired argument, this would have worked as well (but might have been a bit less clear if you are a novice user).
+```{xr}
+#t.test(x=x, y=y, mu=mu0)
+```
+-->
+
+R kindly tells us that we have been using a Welch test (who says R isn't communicative?), which is known is Statistics 2 as the Welch-Satterthwaite test. This means that we assume the variances are not equal, which is the default setting in the `t.test()` function. 
+
+It's pretty important to be clear on what this confidence interval actually refers to: it is a confidence interval for the difference between the group means. In our example, Anastasia's students had an average grade of 74.5, and Bernadette's students had an average grade of 69.1, so the difference between the two sample means is 5.4. But of course the difference between population means might be bigger or smaller than this. In any case, the difference between the two groups is not significantly different from zero.
+
+As before, you can extract various stuff, but I am not gonna illustrate again.
+
+Anyhow, we find no signifcant difference between both groups.
+
+<!--As it happens, the t.test() function can be used by specifying a formula, a data frame, and-->
+
+Let's suppose that, for Dr Harpo's class, you wanted to see if Anastasia's students had higher grades than Bernadette's. Easy!
+
+```{r}
+t.test(x = subset(x = df, subset = tutor == "Anastasia", select = grade), 
+       y = subset(x = df, subset = tutor == "Bernadette", select = grade),
+       paired = FALSE, 
+       mu = mu0, 
+       alternative = "greater")
+```
+
+There is one argument I have been hiding for you: `var.equal`. As it turns out, the default setting is `FALSE`, so the above command is identical to this:
+
+<!--
+```{xr}
+#t.test(x = x, y = y, paired = FALSE, mu = mu0, alternative = "two.sided", var.equal = FALSE)
+```
+-->
+
+```{r}
+t.test(x = subset(x = df, subset = tutor == "Anastasia", select = grade), 
+       y = subset(x = df, subset = tutor == "Bernadette", select = grade),
+       paired = FALSE, 
+       mu = mu0, 
+       alternative = "greater", 
+       var.equal = FALSE)
+```
+
+##### Using summary data
+
+Afain, we can use `tsum.test()` function to work with the summary data:
+
+```{r}
+library(BSDA)
+xA <- subset(x = df, subset = tutor == "Anastasia", select = grade)
+xB <- subset(x = df, subset = tutor == "Bernadette", select = grade)
+
+meanx <- mean(xA$grade)
+sdx <- sd(xA$grade)
+nx <- length(xA$grade)
+meany <- mean(xB$grade)
+sdy <- sd(xB$grade)
+ny <- length(xB$grade)
+
+tsum.test(mean.x = meanx, 
+          mean.y = meany,
+          s.x = sdx, 
+          s.y = sdy,
+          n.x = nx,
+          n.y = ny,
+          alternative = "greater", 
+          mu = mu0,
+          var.equal = FALSE)
+```
+
+#### Student
+
+Now, of course, you wonder, what would happen if you set `var.equal` to `TRUE`? Wonder no more!
+
+```{r}
+t.test(x = subset(x = df, subset = tutor == "Anastasia", select = grade), 
+       y = subset(x = df, subset = tutor == "Bernadette", select = grade),
+       paired = FALSE, 
+       mu = mu0, 
+       alternative = "two.sided", 
+       var.equal = TRUE)
+```
+
+We are no longer doing a Welch test, but rather a Student test (although R doesn't tell us explicitly. Who on earth has said that R is communicative?).
+
+And just like that, the difference between the two groups has become significant.
+
+<!-- later todo
+```{xr, include = F}
+#mu = mu0
+#t.test(grade ~ tutor, data = df, paired = FALSE, mu = mu0, alternative = "two.sided", var.equal = FALSE)
+
+#t.test(x = df$grade[df$tutor=="Anastasia"], y = df$grade[df$tutor=="Bernadette"], paired = FALSE, mu = mu0, alternative = "two.sided", var.equal = FALSE)
+#t.test(x = df$grade, y = df$tutor, paired = FALSE, mu = mu0, alternative = #"two.sided")
+```
+-->
+
+<!--If you want to perform a Student test, you can. It just involves setting the var.equal argument to TRUE.--> So with the `var.equal` argument, you can indicate whether you want a Student test or a Welch test, depending on whether or not you want to assume that the variances of both groups are equal. Running the Student test can be done by indicating that `var.equal = TRUE`. Running the Welch test can be done by indicating that `var.equal = FALSE`, or, given that `FALSE` is the default for this argument, just leaving it out. 
+
+<!--, then you’d use this command:-->
+
+<!--t.test( formula = x ~ y ) xxx doesnt work. it should, thouhg-->
+
+<!-- later todo
+```{xr, include = F}
+#mu = mu0
+#t.test(grade ~ tutor, data = df, paired = FALSE, mu = mu0, alternative = "two.sided", var.equal = TRUE)
+
+#t.test(x = #df$grade[df$tutor=="Anastasia"], y = #df$grade[df$tutor=="Bernadette"], paired = FALSE, mu = mu0, alternative = "two.sided", var.equal = TRUE)
+```
+-->
+
+<!--
+```{xr}
+mu = mu0
+t.test(x = subset(x = df, subset = tutor == "Anastasia", select = grade), y = subset(x = df, subset = tutor == "Bernadette", select = grade), paired = FALSE, mu = mu0, alternative = "two.sided", var.equal = TRUE)
+```
+-->
+
+##### Using summary data
+
+Not much new or surpising here.
+
+```{r}
+tsum.test(mean.x = meanx, 
+          mean.y = meany,
+          s.x = sdx, 
+          s.y = sdy,
+          n.x = nx,
+          n.y = ny,
+          alternative = "greater", 
+          mu = mu0,
+          var.equal = TRUE)
+```
+
+## Wilcoxon test
+
+Now, let's look at the Wilcoxon test. The structure of the `wilcox.test()` function should feel very familiar to you by now. 
+
+<!--- later todo
+When you have your data organised in terms of an outcome variable and a grouping variable, then you use the formula and data arguments, so your command looks like this:
+wilcox.test( formula = scores ~ group, data = awesome)
+-->
+
+The `wilcox.test()` function allows you to use the `x` and `y` arguments when you have your data stored separately for each group. <!--When your data are organised like this, then you would use a command like this,--> The command is straightforward, where `paired` again indicates whether you want a paired test or not (with the default being unpaired). If `paired` is `TRUE`, a *Wilcoxon signed rank test* <!--or *one sample Wilcoxon test*--> or *paired sample Wilcoxon test* is performed. If `paired` is `FALSE`, a *Wilcoxon rank sum test* or  *independent sample Wilcoxon test* or *Mann-Whitney test* <!--or *two sample Wilcoxon test*--> is performed. Doing any of these test using summary statistics is not possible.
+
+### Two sample: paired aka dependent aka signed rank
+
+Suppose I'm interested in finding out whether taking a statistics class has any effect on the happiness of students, identified by letters. Here's my data:
+
+```{r, echo = F}
+happi <- data.frame(
+  id = c("A", "B", "C", "D", "E", "F", "G", "H", "I", "J"),
+  before = c(30, 43, 21, 24, 23, 40, 29, 56, 38, 16),
+  after  = c(6, 29, 11, 31, 17, 2, 31, 21, 8, 21)
+)
+print(happi)
+```
+
+And here's the test:
+
+```{r}
+mu0 <- 0
+wilcox.test(x = happi$after, 
+            y = happi$before, 
+            paired = TRUE, 
+            mu = mu0, 
+            alternative = "two.sided")
+```
+
+As this shows, we have a significant effect. Evidently, taking a statistics class does have an effect on your happiness.
+
+As with the paired samples t-test, we could also just do a one sample test on the difference:
+
+```{r}
+wilcox.test(x = happi$after - happi$before, 
+            mu = mu0, 
+            alternative = "two.sided")
+```
+
+
+### Two sample test: independent aka rank sum
+
+Suppose we're looking at the scores of 10 people on some test. Since my imagination has now failed me completely, let's pretend it's a "test of awesomeness", and there are two groups of people, A and B. I'm curious to know which group is more awesome. The data are below, and like many of the data sets I've been using, it contains only a single data frame, in this case called awesome. Here's the data:
+
+```{r, echo=F}
+awesome <- data.frame(
+  scores = c(6.4, 10.7, 11.9, 7.3, 10.0, 14.5, 10.4, 12.9, 11.7, 13.0),
+  group  = c("A", "A", "A", "A", "A", "B", "B", "B", "B", "B")
+)
+print(awesome)
+```
+
+And here's the test. Again, the hardest part is selecting the rights `x` and `y`. In fact, it is harder than it should be.
+
+<!--
+```{xr, include=F}
+#mu0 <- 0
+#wilcox.test( formula = scores ~ group, data = awesome, paired = FALSE, mu = mu0, alternative = "two.sided")
+#wilcox.test( x = awesome$scores[awesome$group=="A"], y = awesome$scores[awesome$group=="B"], paired = FALSE, mu = mu0, alternative = "two.sided")
+```
+-->
+
+You would hope the following lines would do the job.
+
+```{r, error =T}
+mu0 <- 0
+wilcox.test( x = subset(x = awesome, subset = group=="A", select = scores),
+             y = subset(x = awesome, subset = group=="B", select = scores),
+             paired = FALSE, 
+             mu = mu0, 
+             alternative = "two.sided")
+```
+
+All hope is lost. There is a savior, though:
+
+```{r}
+wilcox.test( x = subset(x = awesome, subset = group=="A")$scores, 
+             y = subset(x = awesome, subset = group=="B")$scores, 
+             paired = FALSE, 
+             mu = mu0, 
+             alternative = "two.sided")
+```
+
+And another one:
+
+```{r}
+wilcox.test( x = subset(x = awesome$scores, subset = awesome$group=="A"), 
+             y = subset(x = awesome$scores, subset = awesome$group=="B"), 
+             paired = FALSE, 
+             mu = mu0, 
+             alternative = "two.sided")
+```
+
+
+
+Just like we saw with the with many other `xxx.test()` functions, there is an `alternative` argument that you can use to switch between two-sided tests and one-sided tests. Further, there are a few other arguments that we don't need to worry too much about at an introductory level (and I will ignore). 
+
+<!--xxx explain rank vs signed xxx:-->
+
+```{r, include=F}
+#A <- c(4.6, 4.7, 4.9, 5.1, 5.2, 5.5, 5.8, 6.1, 6.5, 7.2)
+#B <- c(5.3, 5.4, 5.6, 6.2, 6.3, 6.8, 7.7, 8, 8.1) #xxx klopt dit toch niet paird
+#mu0 <- 0
+#wilcox.test(x = A, y = B, paired = FALSE, mu = mu0, alternative = "two.sided")
+#X1 <- c(50, 64, 30, 45)
+#X2 <- c(40, 62, 25, 48)
+#mu0 <- 0
+#wilcox.test(x = X1, y = X2, paired = TRUE, mu = mu0, alternative = #"two.sided")
+```
+
+<!--- later
+#Control <- c(1,7,3,0)
+#Treatment <- c(10,9,5,8)
+#mu0=0
+#wilcox.test(x=Control,y=Treatment,mu=mu0) #moet dat niet paired zijn
+
+#X1 <- c(78,24,64,45,64,30,50,64,50,22,84,40,90,72)
+#X2 <- c(78,24,62,48,68,25,44,56,40,36,68,20,58,32)
+#wilcox.test(x=X1,y=X2,alternative="greater",paired=TRUE)
+--->
+
+<!-- later
+As far of running it in R goes, it’s pretty much what you’d expect. For the one-sample version, the command you would use is
+-->
+
+<!--- later staat er meer in lsr--->
+
+<!--
+As long as there are no ties (i.e., people with the exact same awesomeness score), then the test that we want to do is surprisingly simple. All we have to do is construct a table that compares every observation in group A against every observation in group B. Whenever the group A datum is larger, we place a check mark in the table:
+```{xr, include=F}
+A_table <- table(A)
+B_table <- table(B)
+# Create cross-product table (outer)
+cross_tab <- outer(A_table, B_table)
+cross_tab
+comparison_matrix <- outer(A, B, FUN = function(a, b) ifelse(a > b, "  ✅" , ""  ))
+
+# Add dimnames for clarity
+#dimnames(comparison_matrix) <- list(paste0("A[", 1:length(A), "] = ", A),
+#                                    paste0("B[", 1:length(B), "] = ", B))
+#dimnames(comparison_matrix) <- list(paste0(1:length(A), A),
+#                                    paste0(1:length(B),  B))
+
+dimnames(comparison_matrix) <- list(A,                                  B)
+
+
+# View the matrix
+print(comparison_matrix, quote = FALSE)
+```
+
+We then count up the number of checkmarks. This is our test statistic, W.--> <!--The actual sampling distribution for W is somewhat complicated, and I'll skip the details. For our purposes, it's sufficient to note that the interpretation of W is qualitatively the same as the interpretation of t or z. That is, -->
+
+<!--If we want a two-sided test, then we reject the null hypothesis when W is very large or very small; but if we have a directional (i.e., one-sided) hypothesis, then we only use one or the other.-->
+
+<!--- later todo
+xxx for he other 
+The simplest way to think about the test is to construct
+a tabulation. The way to do it this time is to take those change scores that are positive valued, and tabulate them against all the complete sample. What you end up with is a table that looks like this: xxx
+Counting up the tick marks this time, we get a test statistic of V  xxx. As before, if our test is two sided, then we reject the null hypothesis when V is very large or very small.
+-->
+
+<!--
+Just like we saw with the other `xxx.test()` functions, there is an alternative `argument` that you can use to switch between two-sided tests and one-sided tests.
+-->
+
+
+## Sign test 
+
+Instead of using the signed rank test, you could use sign test. The relevant function for that is somewhat annoyingly called `SignTest()`. I guess being consistent and calling the function `sign.test()` would have made your life just a bit too easy, and where's the fun in that? Also, the function is part of the `DescTools` package, so you need to download and install that package first (see Section XXX).
+
+Using it is almost trivial:
+
+```{r}
+library(DescTools)
+SignTest(x = happi$after, y = happi$before, 
+            mu = mu0, 
+            alternative = "two.sided")
+```
+
+Note that we don't need to specify `paired = TRUE`, since the sign test is designed for paired observations only.
+
+Also note that the sign test is nothing but a glorified binomial test where the relevant data are the number of positive differences between both variables out of a total of non-zero differences.
+
+```{r}
+p0 <- 1/2
+binom.test(x = sum((happi$after-happi$before)>0), 
+           n = sum((happi$after-happi$before)>0) + sum((happi$after-happi$before)<0), 
+           p = p0, 
+           alternative = "two.sided")
+```
+
+<!--
+
+## Variance test
+
+#Slide 73
+library(DescTools)
+dd <- c(5.83,11.88, 1.53, 8.20, 9.72, 2.81,4.71, 7.05,16.40, 1.18,1.93,1.96,6.55, 0.20,0.60,3.95,1.38,4.27,1.86,5.32,6.38,16.06,2.20,7.87,1.42)
+var0=7.2^2
+VarTest(dd, alternative="two.sided",sigma.squared=var0)
+var.test(x=dd, y=rnorm(length(dd),0,sqrt(var0)), ratio=1)
+var(x)/var(y)=q
+var(x)=q aka var(x)/q=1
+y=rep(1,length(dd))
+y
+
+By now, you should have the hang of it in that I don't need to explain you anymore what the `var.test()` function does. Okay, I'll tell you this: it can be used to compare variance of two samples.
+
+If not, let's just see what R has to say about it. Let's first generate some data.
+
+```{r}
+set.seed(1)
+d1 <- rnorm(20, mean = 10.5, sd = 3.01)
+d2 <- rnorm(25, mean = 10.3, sd = 2.75)
+d1
+d2
+```
+
+If you want to test whether variances are equal, this is the same as testing whether the ratio of the variances is eqaul to 1. So we specify a ratio:
+
+```{r}
+ratio0 <- 1
+```
+
+Finally, we can test
+```{r}
+var.test(x = d1, y = d2, ratio = ratio0, alternative = "two.sided")
+```
+
+Again the input is fairly simply. The ratio argument tells R which value of the ratio of the two variances we are testing. If we want to test whether the variances are equal, this is equivalent to testing whether their ratio is equal to 1.    
+
+Again, you can extract stuff (but I won't show). The sample estimate is exactly what you think it is:
+```{r}
+var(d1)/var(d2)
+```
+
+Sadly, `var.test()` can not be used to compare the variance of a single sample to a value. Luckily, there is a function that does that, but you will need to install and load the package `DescTools` first.  
+
+```{r}
+library(DescTools) #make sure you have it installed first!
+sample <- c(5.83,11.88, 1.53, 8.20, 9.72, 2.81,4.71, 7.05,16.40, 1.18,1.93,1.96,6.55, 0.20,0.60,3.95,1.38,4.27,1.86,5.32,6.38,16.06,2.20,7.87,1.42)
+s20 <-7.2^2 #specify to value of comparison
+```
+
+Now, let's run the test.
+```{r}
+VarTest(x = sample, alternative = "two.sided", sigma.squared = s20)
+```
+
+Both in input and in output, `VarTest()` is very similar to the other `.test()` functions we have seen.
+
+`VarTest()` can also be used to compare two variances:
+```{r}
+VarTest(x = d1, y = d2, ratio = ratio0, alternative = "two.sided")
+```
+-->
+
+<!--
+## Power xxx
+later todo 
+In the simulation sessions, we computed the power in the following situation:
+the mean assumed by H0 was 810,
+the real mean was assumed to be 830,
+the real standard deviations was assumed to be 50,
+the sample size was 30,
+the significance level as 0.05,
+the test was one-sided.
+Using simulation, we found the power to be equal to 0.689532.
+
+
+pwr.t.test werkt met ES todo utizoekn 
+
+The `power.t.test()` function is a special beast. While most functions require some specific input (e.g., a vector of data) and produce some specific output (e.g., a p-value), this function can take different types of input and produce different types of output. There are 5 different relevant parameters: `n` (the number of observations), `delta` (see below), `power`, `sd` (standard deviation), and `sig.level` (significance level). Exactly one of these parameters be passed as `NULL`, and that parameter is determined from the others. The arguments are pretty self-explanatory, besides maybe `delta`. `?power.t.test` tells me it is the true difference in means, i.e, the mean assumed in H0 and the mean that we assume in H1.
+
+So if you want to compute the power, you should leave `power` empty, and provide input for all 4 other parameters. 
+-->
+
+
+<!--We can do so using the power.t.test() function--> <!--from the stats package--> 
+
+<!--Further, we need to specify whether we want a one sample, a paired or a two sample test, using the `type` argument, and whether we want a two sided or a one sided test, using the `alternative` argument
+
+```{r dt, include=F}
+mu0 = 810
+true_mu = 830
+true_sd=50
+n = 30
+alpha = 0.05
+```
+
+For example, what is the power when we have a one sided one sample test testing whether the true mean is equal to xxx r mu0, a significance level of xxx r alpha, a sample size of `n`, and assuming that the true mean and standard deviation are xxx r true_mu and xxx r true_sd xxxx, respectively.
+
+```{r}
+<<dt>>
+```
+
+xxx
+
+```{r}
+power.t.test(n = n, 
+             delta = true_mu-mu0, 
+             sd = true_sd, 
+             sig.level = alpha, 
+             power = NULL, 
+             type = "one.sample", 
+             alternative = "one.sided") 
+```
+-->
+
+<!--
+The computed power is very close to the simulated power. Note that we set power=NULL to indicate that we want the code to compute the power.
+-->
+
+<!--
+```{r dtp, include=F}
+pwr = .8
+```
+
+
+Power analysis is often used to find a sample size. If you want a specific power (say, xxx pwr xxx) and want to know the associated sample size, you should specify `n = NULL` to tell R you want it to compute the `n` for you:
+
+```{r}
+<<dtp>>
+power.t.test(n = NULL, 
+             delta = true_mu-mu0, 
+             sd = true_sd, 
+             sig.level = alpha, 
+             power = pwr, 
+             type = "one.sample", 
+             alternative = "one.sided") 
+```
+
+So we need roughly 40 data points the achieve a power of xxx r pwr xxx (if we were somewhat correct in our guess of what the true means was!). 
+
+To do power analyses for other test, you obviously need different functions than `power.t.test()`. I am assuming I don't need to explain what `power.prop.test()` does. These other functions follow the same approach in that the argument set to `NULL` is the blank that R will fill in (the power in the first example; the sample size in the second).
+-->
+
+
+<!--
+# Psychometrics
+
+XXX GEEN LEERSTOF XXX
+
+This gives a five-item test, the Satisfaction with Life Scale (SWLS), taken from McDonald. We have data from 10 participants.
+
+(1) I am satisfied with my life.
+(2) The conditions of my life are excellent.
+(3) In most ways my life is close to the ideal.
+(4) So far I have gotten the important things I want from life.
+(5) If I could live my life over, I would change almost nothing.
+These response categories are scored:
+Strongly agree 7
+Agree 6
+Slightly agree 5
+Neither agree nor disagree 4
+Slightly disagree 3
+Disagree 2
+Strongly disagree 1
+Using the general expressions
+
+```{r}
+# Create the data frame
+swl <- data.frame(
+#  Respondent = 1:10,
+  Item1 = c(2, 5, 3, 6, 7, 5, 2, 4, 3, 4),
+  Item2 = c(4, 7, 5, 6, 7, 2, 3, 3, 5, 4),
+  Item3 = c(3, 7, 5, 6, 6, 6, 3, 6, 5, 5),
+  Item4 = c(5, 7, 4, 6, 2, 7, 3, 3, 5, 6),
+  Item5 = c(2, 6, 1, 5, 2, 2, 1, 3, 1, 4)
+#  Total = c(16, 32, 18, 29, 24, 22, 12, 19, 19, 23),
+#  Mean = c(3.2, 6.4, 3.6, 5.8, 4.8, 4.4, 2.4, 3.8, 3.8, 4.6)
+)
+swl
+cov(swl)
+cor(swl)
+apply(swl, MARGIN = 2, FUN = sd)*9/10
+apply(swl, MARGIN = 2, FUN = sd)
+```
+
+ergens staat 215
+
+DataSWL <- read.csv("http://www.da.ugent.be/datasets/DataSWL.csv")
+head(DataSWL)
+summary(DataSWL)
+DataSWL
+-->
+
+

@@ -1,0 +1,10 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# Goodbye {#goodbye}
+
+
+And this, ladies and gentlemen and everybody in between, concludes this book. If you have worked through this book, you have mastered quite a bit of R. That’s no small accomplishment. You have every right to feel none other than <a href="https://www.youtube.com/watch?v=x-FLnQrUGTc&list=RDx-FLnQrUGTc&start_radio=1" target="_blank">this</a>. If you know, you know!
+
+

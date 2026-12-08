@@ -1,0 +1,2365 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# More on variables {#sec-mova}
+
+You've seen vectors all right, but that it just a tip of the Rberg. In this chapter, we encounter matrices, factors, data frames, lists and formulas. But first, we start with ...
+
+```{=html}
+<!--
+> *Form follows function*
+>
+>-- Louis Sullivan
+
+xxx todo later
+
+I'll talk more about what kinds of variables exist in R, and introduce three new kinds of variables: factors, data frames and formulas. 
+
+In Chapter @sec-introR I talked a lot about variables, how they're assigned and some of the things you can do with them, but there's a lot of additional complexities. That's not a surprise of course. However, some of those issues are worth drawing your attention to now. So that's the goal of this section; to cover a few extra topics. As a consequence, this section is basically a bunch of things that I want to briefly mention, but don't really fit in anywhere else. In short, I'll talk about several different issues in this section, which are only loosely connected to one another. xxx
+-->
+```
+
+## Useful things to know about variables {#useful}
+
+### Rules and conventions for naming variables
+
+In the examples that we've seen so far, most of my variable names (such as `sales` and
+`revenue`) have just been English-language words written using lowercase
+letters. However, R allows a lot more flexibility when it comes to
+naming your variables, as the following list of rules illustrates:
+
+-   Variable names can use the upper case alphabetic characters
+    `A`-`Z` as well as the lower case characters `a`-`z`. You can also
+    include numeric characters `0`-`9` in the variable name, as well as
+    the period `.` or underscore `_` character. In other words, you can
+    use `SaL.e_s` as a variable name (though I can't think why you would
+    want to), but you can't use `Sales?`.
+-   Variable names cannot include spaces: therefore `my sales` is not a
+    valid name, but `my.sales` is.
+-   Variable names are case sensitive: that is, `Sales` and `sales` are
+    *different* variable names.
+-   Variable names must start with a letter or a period. You can't use
+    something like `_sales` or `1sales` as a variable name. You can use
+    `.sales` as a variable name if you want, but it's not usually a good
+    idea. By convention, variables starting with a `.` are used for
+    special purposes, so you should avoid doing so.
+-   Variable names cannot be one of the reserved keywords. These are
+    special names that R needs to keep "safe" from us mere users, so you
+    can't use them as the names of variables. The keywords are: `if`,
+    `else`, `repeat`, `while`, `function`, `for`, `in`, `next`, `break`,
+    `TRUE`, `FALSE`, `NULL`, `Inf`, `NaN`, `NA`, `NA_integer_`,
+    `NA_real_`, `NA_complex_`, and finally, `NA_character_`. Don't feel
+    especially obliged to memorise these: if you make a mistake and try
+    to use one of the keywords as a variable name, R will complain about
+    it like the whiny little automaton it is.
+
+<!-- later xxx add exercise xxx-->
+
+In addition to those rules that R enforces, there are some informal
+conventions that people tend to follow when naming variables. One of
+them you've already seen: i.e., don't use variables that start with a
+period. But there are several others. You aren't obliged to follow these
+conventions, and there are many situations in which it's advisable to
+ignore them, but it's generally a good idea to follow them when you can:
+
+-   Use informative variable names. As a general rule, using meaningful
+    names like `sales` and `revenue` is preferred over arbitrary ones
+    like `variable1` and `variable2`. Otherwise, it's very hard to
+    remember what the contents of different variables are, and it
+    becomes hard to understand what your commands actually do.
+-   Use short variable names. Typing is a pain and no-one likes doing
+    it. So we much prefer to use a name like `sales` over a name like
+    `sales.for.this.book.that.you.are.reading`. Obviously, there's a bit
+    of a tension between using informative names (which tend to be long)
+    and using short names (which tend to be meaningless), so use a bit
+    of common sense when trading off these two conventions.
+-   Use one of the conventional naming styles for multi-word variable
+    names. Suppose I want to name a variable that stores "my new
+    salary". Obviously, I can't include spaces in the variable name, so
+    how should I do this? There are three different conventions that you
+    sometimes see R users employing. Firstly, you can separate the words
+    using periods, which would give you `my.new.salary` as the variable
+    name. Alternatively, you could separate words using underscores, as
+    in `my_new_salary`. Finally, you could use capital letters at the
+    beginning of each word (except the first one), which gives you
+    `myNewSalary` as the variable name. I don't think there's any strong
+    reason to prefer one over the other, but it's always nice to be
+    consistent.
+
+### Special values {#sec-specials}
+
+<!--later xxx doe hier na.rm xxx-->
+
+The first thing I want to mention are some of the "special" values that
+you might see R produce. Most likely you'll see them in situations where
+you were expecting a number, but there are quite a few other ways you
+can encounter them. These values are `Inf`, `NaN`, `NA` and `NULL`.
+These values can crop up in various different places, and so it's
+important to understand what they mean.
+
+-   *Infinity* (`Inf`). The easiest of the special values to explain is
+    `Inf`, since it corresponds to a value that is infinitely large. You
+    can also have `-Inf`. The easiest way to get `Inf` is to divide a
+    positive number by 0.
+
+::: question
+
+**Exercise**: Do try yourself:
+
+:::
+
+```{r inf, exercise = TRUE}
+
+```
+
+In most real-world data analysis situations, if you're ending up with
+infinite numbers in your data, then something has gone awry. Hopefully,
+you'll never have to see them.
+
+-   *Not a Number* (`NaN`). The special value of `NaN` is short for "not
+    a number", and it's basically a reserved keyword that means "there
+    isn't a mathematically defined number for this". If you can remember
+    your high school maths, remember that it is conventional to say that
+    $0/0$ doesn't have a proper answer: mathematicians would say that
+    $0/0$ is *undefined*.
+
+::: question
+
+**Exercise**: Check if R says that it's not a number:
+
+:::
+
+```{r nan, exercise = TRUE}
+
+```
+
+Nevertheless, it's still treated as a "numeric" value. To oversimplify,
+`NaN` corresponds to cases where you asked a proper numerical question
+that genuinely has *no meaningful answer*.
+
+-   *Not available* (`NA`). `NA` indicates that the value that is
+    "supposed" to be stored here is missing. To understand what this
+    means, it helps to recognise that the `NA` value is something that
+    you're most likely to see when analysing data from real-world
+    experiments. Sometimes you get equipment failures, or you lose some
+    of the data, or whatever. The point is that some of the information
+    that you were "expecting" to get from your study is just plain
+    missing. Note the difference between `NA` and `NaN`. For `NaN`, we
+    really do know what's supposed to be stored; it's just that it
+    happens to correspond to something like $0/0$ that doesn't make any
+    sense at all. In contrast, `NA` indicates that we actually don't
+    know what was supposed to be there. The information is *missing*.
+
+````{=html}
+<!-- later als we geleerd hebben om x<-NULL te doen; of met een vb dat al in de workspace zit
+<div class = "question"> </ul> 
+**Exercise**: You have come across an example earlier. What if you type `x[1] <- 1` and then `x[2] <- 3`? 
+</ul> </div>
+
+```{r notta, exercise = TRUE}
+
+```
+-->
+````
+
+Here's an example
+
+```{r}
+x <- c(1,4,2)
+x
+x[8] <- 9
+x
+```
+
+R dutifully adds 9 as the 8th element of `x`. But since we have only told R what the first three elements and the 8th element are, it kindly reminds us that it has no idea what we have in mind for elements 4 to 7. 
+
+-   *No value* (`NULL`). The `NULL` value takes this "absence" concept
+    even further. It basically asserts that the variable genuinely has
+    no value whatsoever. This is quite different from both `NaN` and
+    `NA`. For `NaN` we actually know what the value is because it's
+    something insane like $0/0$. For `NA`, we believe that there is
+    supposed to be a value "out there", but a dog ate our homework and
+    so we don't quite know what it is. But for `NULL` we strongly
+    believe that there is *no value at all*.
+
+### Treating special values
+
+How does R treat these special values? Let's see. 
+
+#### Handling missing values {#missing}
+
+<!--There's one last topic that I want to discuss briefly in this chapter, and that's-->
+
+The next topic is the issue of ***missing data***. Real data sets very
+frequently turn out to have missing values: perhaps someone forgot to
+fill in a particular survey question, for instance. Missing data can be
+the source of a lot of tricky issues, most of which I'm going to gloss
+over. However, at a minimum, you need to understand the basics of
+handling missing data in R.
+
+<!--### The single variable case-->
+
+Let's focus on <!--start with--> the simplest case, in which you're
+trying to <!--calculate descriptive statistics for--> work with a single variable which has missing data. In R, this means that there will be `NA` values in your data vector. Let's create a variable like that:
+
+````{=html}
+<!--
+```
+> partial <- c(10, 20, NA, 30)
+```
+-->
+````
+
+```{r par}
+partial <- c(10, 20, NA, 30)
+```
+
+```{r, include=T}
+partial <- c(10, 20, NA, 30)
+```
+
+Let's assume that you want to calculate the mean of this variable. By
+default, R assumes that you want to calculate the mean using all four
+elements of this vector, which is probably the safest thing for a dumb
+automaton to do, but it's rarely what you actually want. Why not? Well,
+remember that the basic interpretation of `NA` is "I don't know what
+this number is". This means that `1 + NA = NA`: if I add 1 to some
+number that I don't know (i.e., the `NA`) then the answer is *also* a
+number that I don't know. As a consequence, if you don't explicitly tell
+R to ignore the `NA` values, and the data set does have missing values,
+then the output will itself be a missing value.
+
+::: question
+
+**Exercise**: Calculate the mean of the `partial` vector (without doing
+anything about the missing value).
+
+:::
+
+```{r partialmean, exercise=TRUE, exercise.setup="par"}
+
+```
+
+```{r partialmean-solution}
+mean(partial)
+```
+
+Technically correct, but deeply unhelpful.
+
+To fix this,
+<!--all of the descriptive statistics functions that I've discussed in this chapter (with the exception of `cor()` which is a special case I'll discuss below) later-->
+some functions have an optional argument called `na.rm`, which is
+shorthand for "remove NA values". By default, `na.rm = FALSE`, so R does
+nothing about the missing data problem. Let's try setting `na.rm = TRUE`
+and see what happens.
+
+In particular, when calculating sums and means when missing data are
+present (i.e., when there are `NA` values) there's actually an
+additional argument to the function that you should be aware of. This
+argument is called `na.rm`, and is a logical value indicating whether R
+should ignore (or "remove") the missing data for the purposes of doing
+the calculations. By default, R assumes that you want to keep the
+missing values, so unless you say otherwise it will set `na.rm = FALSE`.
+However, R assumes that `1 + NA = NA`: if I add 1 to some number that I
+don't know (i.e., the `NA`) then the answer is *also* a number that I
+don't know. As a consequence, if you don't explicitly tell R to ignore
+the `NA` values, and the data set does have missing values, then the
+output will itself be a missing value.
+
+<!--- There is some redundancy here. Two paragraphs about na.rm later todo -->
+
+::: question
+
+**Exercise**: Calculate the mean of the `partial` vector, and set
+`na.rm = TRUE`.
+
+:::
+
+```{r partialmean2, exercise=TRUE, exercise.setup="par"}
+
+```
+
+```{r partialmean2-solution}
+mean(partial, na.rm=TRUE)
+```
+
+Notice that the mean is `20` (i.e., `60 / 3`) and *not* `15` (i.e.,
+`60 / 4`). When R ignores a `NA` value, it genuinely ignores it. In
+effect, the calculation above is identical to what you'd get if you
+asked for the mean of the three-element vector `c(10, 20, 30)`.
+
+Note that this isn't unique to the `mean()` function. Pretty much all of the other functions doing statistical stuff
+<!--that I've talked about in this chapter later--> have an `na.rm`
+argument that indicates whether it should ignore missing values.
+<!--However, its behaviour is the same for all these functions, so I won't waste everyone's time by demonstrating it separately for each one.-->
+
+What about operators? As always, don't wait for me to tell you. Find out by yourself:
+
+```{r, include=T}
+partial < 30
+partial == 10
+```
+
+```{r, include=T}
+x <- c(3, 7, NA, 4, 7)
+y <- c(5, NA, 1, 2, 2)
+x + y
+```
+
+So the basic adage is that once you don't know something (as evidenced by `NA`), you won't suddenly start knowing something. `NA`s don't just disappear.
+
+Sometimes, `NA` can disappear:
+```{r, include=T}
+q <- c(TRUE, FALSE, TRUE, NA, FALSE, TRUE)
+which(q)
+```
+The reason is that, with `which(q)`, we are literally asking R to tell us which elements of `q` are equal to `TRUE`. As indicated by `NA`, we don't know whether the fourth element of `q` is equal to `TRUE`, so it is only fair the answer does *not* include 4.
+
+::: question
+
+**Exercise**: What will the output be of `sum(partial <= 20)` and of `sum(partial <= 20, na.rm = TRUE)`.
+
+:::
+
+```{r partialmean2p, exercise=TRUE, exercise.setup="par"}
+
+```
+
+```{r partialmean2p-solution}
+sum(partial <= 20)
+sum(partial <= 20, na.rm = TRUE)
+```
+
+<!--
+#### Handling other special values {#otherspecial}
+
+later todo
+
+xxx nodig xxx
+-->
+
+## Matrices {#sec-matrix}
+
+### Introducing matrices
+
+<!--todo later add txt-->
+
+```{=html}
+<!--
+In various different places in this chapter, I've made reference to an R data structure called a **_matrix_**, and mentioned that I'd talk a bit more about matrices later on xxx is dat zo xxx. That time has come. Much like a data frame, a 
+-->
+```
+
+### Creating a matrix using `rbind()` and `cbind()`
+
+A not-uncommon task that you might find yourself needing to undertake is
+to combine several vectors. A *matrix* is one way of doing it (we will
+discuss data frames as another in @sec-dataframes). A matrix is basically a big rectangular table of data.
+<!--, and in fact, there are quite a few similarities between the two. However, there are also some key differences, so it's important to talk about matrices in a little detail. xxx klopt dat xxx-->
+
+Let's suppose we have the following two numeric vectors:
+
+```{r}
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+```
+
+The numbers here might represent the amount of each of the two cakes
+that are <!-- or is--> left at five different time points. Apparently,
+the first cake is tastier, since that one gets devoured faster.
+
+Let's start by using the `rbind()` ("row bind") function to create a small matrix: 
+
+```{r, include = F}
+row.1 <- c( 2,3,1 )         # create data for row 1
+row.2 <- c( 5,6,7 )         # create data for row 2
+M <- rbind( row.1, row.2 )  # row bind them into a matrix 
+M                           # and print it out...
+```
+
+```{r}
+Mr <- rbind( cake.1, cake.2 )  # row bind them into a matrix 
+Mr                           # and print it out...
+```
+
+
+```{r mtjeX}
+#row.1 <- c( 2,3,1 )         # create data for row 1
+#row.2 <- c( 5,6,7 )         # create data for row 2
+#M <- rbind( row.1, row.2 )  # row bind them into a matrix 
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+Mr <- rbind( cake.1, cake.2 )  # row bind them into a matrix 
+Mr                           # and print it out...
+M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+M
+```
+
+It quite literally binds stuff together, forming a matrix.
+
+::: question
+
+**Exercise**: The variable `Mr` is a matrix, which we can confirm by
+using the `class()` function.
+
+:::
+
+```{r manclass, exercise = TRUE, exercise.setup="mtjeX"}
+
+```
+
+R is being pedantic right here, and tells me `Mr` is both a matrix and an
+array. Well, R, given that a matrix is a special kind of array (not that
+you should care, really), you are right. Thanks. Note that, although all elements of `Mr` are numeric, R does not tell us that when asked about its class, unlike it would have done if `Mr` had been a vector. `mode(M)` does tell you that, though.
+
+There is another function, the `cbind()` function ("column bind") which
+produces a very similar looking output.
+
+```{r mtjeXr}
+Mc <- cbind( cake.1, cake.2 )  # column bind them into a matrix 
+Mc
+```
+
+The `rbind()` function ("row bind") produces a somewhat different
+output than the `cbind()` function: it binds the vectors together row-wise rather than column-wise.
+
+<!--
+Note that what we have called rows now no longer serve as rows. R does not care about how we have named stuff!
+-->
+
+### Creating a matrix using `matrix()`
+
+<!--
+Let's suppose we have the following two numeric vectors:
+
+```{r}
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+```
+
+The numbers here might represent the amount of each of the two cakes
+that are <!-- or is--> <!--left at five different time points. Apparently,
+the first cake is tastier, since that one gets devoured faster.
+-->
+
+<!--Two other methods that I want to briefly refer to are the `rbind()` and `cbind()` functions, which -->
+
+<!--I'll discuss matrices properly in @sec-matrix but the details don't matter too much for our current purposes.-->
+<!-- to the data frame example.-->
+
+<!--
+::: question
+
+**Exercise**: First, convert the vectors `cake.1` and `cake.2` into a matrix
+using the `cbind()` function. Assign the matrix to a variable named
+`cake.mat1`. Print the result.
+
+:::
+
+```{r cake}
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+```
+
+```{r cbind, exercise=TRUE, exercise.setup="cake"}
+
+```
+
+```{r cbind-solution}
+cake.mat1 <- cbind( cake.1, cake.2 )
+cake.mat1
+```
+
+
+<!--
+Nevertheless, it's important to keep in mind that `cake.mat1` is a matrix rather than a data frame, and so has a few differences from the `cake.df` variable. 
+
+::: question
+
+**Exercise**: Now, bind the vectors `cake.1` and `cake.2` together row-wise
+using the `rbind()` function. Assign the matrix to a variable named
+`cake.mat2`. Print the result.
+
+:::
+
+```{r rbind, exercise=TRUE, exercise.setup="cake"}
+
+```
+
+```{r rbind-solution}
+cake.mat2 <- rbind( cake.1, cake.2 )
+cake.mat2
+```
+
+-->
+
+<!--You can also use the `matrix()` command itself, but I think the "binding" approach is a little more intuitive. -->
+We know from above that the `rbind()` and `cbind()` functions will convert the vectors into a matrix. There's yet another way, using a function called ---R often isn't the eccentric kind--- `matrix()`. Let's see what it does. When creating a matrix using `matrix()`, there are three things to specify: which numbers should be put in the matrix; what should the matrix look like; and how should it be filled. To specify what it looks like, you should, in principle, specify the number of rows AND the number of columns. However, R is smart, and needs only one of those: If you give R 10 elements it should put in matrix, and you only tell it that the matrix should have 2 rows without telling R the number of columns, it is smart enough to figure out that the matrix should have 5 columns. So you only need to specify either the number of row or the number of columns.
+
+So let's put the cake data in a matrix with two columns. There are two ways we could do that:
+
+```{r mbind}
+M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+M
+Mx <- matrix(c(cake.1, cake.2), nrow = 2, byrow = FALSE)
+Mx
+```
+
+As you can see, the `byrow` argument controls how the (in this case 2x5) matrix should be filled with the values from `c(cake.1, cake.2)`. Either by filling up the rows first, or by filling up the columns first. In this case, we clearly want the `byrow=TRUE` version. 
+
+What if we want two columns?
+
+```{r mbind2}
+cake.mat <- matrix(c(cake.1, cake.2), ncol = 2, byrow = FALSE)
+cake.mat
+cake.matx <- matrix(c(cake.1, cake.2), ncol = 2, byrow = TRUE)
+cake.matx
+```
+
+Now, we want the want the `byrow=FALSE` version.
+
+<!--
+Watch out, though. You probably don't want this (but what do I know
+about what you desire from your matrices?):
+
+```{r mbind3}
+cake.mat5 <- matrix(c(cake.1, cake.2), ncol = 2, byrow = T)
+cake.mat5
+```
+
+or
+
+```{r mbind4}
+cake.mat6 <- matrix(c(cake.1, cake.2), nrow = 2, byrow = F)
+cake.mat6
+```
+-->
+
+<!--### Indexing a matrix-->
+
+R can be annoying sometimes, so to restore <a href="https://www.youtube.com/watch?v=HRRLlXl4Pyc&list=PLMQRjg3FWnu2adIU0wWsm2XYRE0xUzqaQ&index=4" target="_blank">karma</a>, you can annoy the R once in a while. This is such a moment. Let's ask R to put the 10 values about our cakes in a ---insert diabolical laughter--- matrix with 3 columns! You might even understand how he escapes our trap: It creates a matrix with 12 empty spots, of which it can easily fill the spots with the 10 cake values we provide. For the remaining 2 spots, it just starts over, and takes the first 2 values of the set of 10 we provided. Yep, that's the recycling rule (see @sec-recycling). 
+
+```{r mbind10}
+cake.matHAHAHA <- matrix(c(cake.1, cake.2), ncol = 3, byrow = TRUE)
+cake.matHAHAHA
+```
+
+The sneaky little munchkin does this (even being fair enough to provide a warning)!
+
+### Working with matrices {#matrixwork}
+
+#### Getting information out of a matrix {#matrixsubset}
+
+You can use square brackets to extract a subset of a matrix,
+<!-- in much the same way that you can for data frames, again-->
+specifying a row index and then a column index. For instance, `M[2,3]`
+pulls out the entry in the 2nd row and 3rd column of the matrix (i.e.,
+`90`). By convention, the row number comes first.
+
+::: question
+
+**Exercise**: Do try!
+
+:::
+
+```{r man, exercise = TRUE, exercise.setup="mtjeX"}
+
+```
+
+We will talk more about this in @sec-mindexing. 
+
+#### Altering the elements of a matrix
+
+What if you want to change a value stored in a matrix? Easy enough. One possibility would be to assign the whole matrix again from the beginning. Also, it's a little wasteful: why should R have to redefine everything, when it is only needed to change a single value? Fortunately, we can tell R to change a specific element only.
+
+```{r}
+M #before
+M[1,2] <- 50
+M #after
+```
+
+This doesn't work
+
+```{r, error = T}
+M[3,2] <- 50
+```
+
+because that element does not exist in `M`.
+
+This neither
+```{r, error = T}
+M[1,2] <- c(10,50)
+```
+
+This time the element does exist in `M`, but R can not replace a single element with two. 
+
+#### A matrix as one big variable, really
+
+At a fundamental level, a matrix really is just *one* variable: it just
+happens that this one variable is formatted into rows and columns. If
+you want a matrix of numeric data, every single element in the matrix
+*must* be a number. If you want a matrix of character strings, every
+single element in the matrix *must* be a character string. If you try to
+mix data of different types together, then R will either spit out an
+error or quietly coerce the underlying data into a list.
+
+::: question
+
+**Exercise**: Let's find out what class R secretly thinks the data
+within the matrix `M` is, by using the `class()` function and indexing
+the first observation.
+
+:::
+
+```{r M}
+#row.1 <- c( 2,3,1 )         # create data for row 1
+#row.2 <- c( 5,6,7 )         # create data for row 2
+#M <- rbind( row.1, row.2 )  # row bind them into a matrix
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+M[1,2] <- 50
+```
+
+<!--#colnames(M) <- c( "col.1", "col.2", "col.3" )-->
+
+```{r classMatrix, exercise=TRUE, exercise.setup="M"}
+
+```
+
+```{r classMatrix-solution}
+class( M[1,2] )
+```
+
+You can't type `class(M)`, because all that will happen is R will tell
+you that `M` is a matrix: we're not interested in the class of the
+matrix itself, we want to know what class the underlying data is assumed
+to be.
+
+Anyway, to give you a sense of how R enforces this, let's try to change
+one of the elements of our numeric matrix into a character string:
+
+```{r}
+M[1,1] <- "text"
+M
+```
+
+It looks as if R has coerced all of the data in our matrix into
+character strings. And in fact, if we now typed in `class(M[1,1])` we'd
+see that this is exactly what has happened. 
+```{r}
+class(M[1,2])
+```
+If you alter the contents of
+one element in a matrix, R will change the underlying data type as
+necessary.
+
+I personally don't have any insight in what R will do when I now turn
+element `M[1,1]` into a number again. I simply don't know enough about the
+inner workings of R to make a reasonable guess about how R will go about
+it. One thing I could do is to look it up in the help file or on the
+internet, or ask somebody who could know. <!--However, paraphrasing Pippi
+Longstocking, me--> Me not knowing what R will do is no good reason not to try it
+out. In fact, it is a very good reason to try it and see what happens:
+
+```{r}
+M[1,1] <- 3
+M
+class(M[1,1])
+```
+
+As it turns out, once we go character, R never goes back. Even though we
+defined `M[1,1]` as a numerical value in the line `<- 3`, once we force it to become part of the matrix environment consisting of nothing but characters, 
+<!--is so that--> its own numerical identity is overridden and it is forced to become part of
+the majority culture (being characters in this case).
+
+### Doing calculations using matrices {#docalmat}
+
+Let's first define `M` again, like in the old days.
+
+```{r}
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+M
+```
+
+xxx matric + getal, vector, matrix en ook maal xxx
+
+#### `sum()` et al. 
+
+You know about `sum()`, right? How would that work on a matrix? Find out!
+
+```{r}
+sum(M)
+```
+
+Quite unsurprisingly, it just summed all values in `M`.
+
+But what if i wanted to sum row-by-row? That is: on the first row, sum all 5 columns; and then, on the second row, sum all 5 columns. R has your back!
+
+```{r}
+rowSums(M)
+```
+
+What about column-by-column? That is, summing both elements of the first column, summing both elements of the second column, etc. Again, easy:
+
+```{r}
+colSums(M)
+```
+
+There's more to life than sums. How does `mean()` work for a matrix? Let's find out!
+
+```{r}
+mean(M)
+```
+
+Quite unsurprisingly, it took the mean of all values in `M`.
+
+But what if i wanted to sum row-by-row? That is: on the first row, take the mean of all 5 columns; and then, on the second row, take the mean of all 5 columns. R has your back!
+
+```{r}
+rowMeans(M)
+```
+
+What about column-by-column? That is, taking the mean of both elements of the first column, taking the mean of both elements of the second column, etc. Again, easy:
+
+```{r}
+colMeans(M)
+```
+
+Many of the other functions we have seen before work on matrices as well. For example:
+```{r}
+max(M)
+```
+finds the biggest element of `M`
+
+And, if you have been paying any attention, you surely predict we also have
+
+```{r, error=T}
+rowMaxs(M)
+rowMins(M)
+colMaxs(M)
+colMins(M)
+```
+
+Haha. Just kidding. If you want that function, you will need to install and load a package 
+```{r, error=T}
+library(matrixStats)
+rowMaxs(M)
+rowMins(M)
+colMaxs(M)
+colMins(M)
+```
+
+#### `apply()` {#sec-appmat}
+
+`rowSums()` and `colSums()` are very convenient, but they are good for only one job. You can achieve the same using a function that is a bit more difficult, but has much broader applicability. Ladies and gentlemen, and everybody in between, please put your hands together for the `apply()` function. This is how it works:
+
+The `apply()` function applies something on a matrix. It should not come as a surprise that, for it to work, you should feed it a matrix and an instruction of what to do. So say we want to take the `sum()` of the elements in `M`. You would think `apply(M, sum)` would do the job. But per above, you know that there are two ways R can go about it: either do a sum row-by-row (leading to 2 values, since we have 2 rows), or do a sum column-by-column (leading to 5 values, since we have 5 columns). So we need to give R some more information beyond the ambiguous instruction to take a `sum`. Telling R whether it should work column-wise or row-wise is governed by the `MARGIN` argument. When it is 1, R works row-wise, when it is 2, it works column-wise.
+
+```{r}
+apply(M, MARGIN = 1, sum)
+```
+
+
+```{r}
+apply(M, MARGIN = 2, sum)
+```
+
+To be complete, the function we ask R to apply could be given an argument name called `FUN` in the `apply()` function. Please take some time to think of a reasonable pun about FUN and learning R. 
+
+```{r}
+apply(M, MARGIN = 1, FUN = sum)
+```
+
+
+```{r}
+apply(M, MARGIN = 2, FUN = sum)
+```
+
+Remember that sometimes you will want to give an extra argument when you run a function. For example, when using the `round()` function, you might wish to use the `digits` argument. Where should that info go if you call a function using `apply`? Easy: any arguments you'd like to use in the function you specify in `FUN` can just be included after the function.
+
+For example, compare these two commands:
+
+```{r}
+apply(M/1000, MARGIN = 2, FUN = round)
+```
+
+```{r}
+apply(M/1000, MARGIN = 2, FUN = round, digits = 1)
+```
+
+The first one uses the default value for the `digits` argument of the `round()` function, the second one follows our wishes and uses `1` for the `digits` argument.
+
+I get it. You are young, and you like to break things. Then R is just for you! Here is an easy way to break R:
+
+```{r}
+#| error: true
+sum <- "UMOEDER"
+apply(M, MARGIN = 2, FUN = sum)
+```
+
+Now, that poor R thing is trying to apply `sum()` to `M`, but due to your juvenile behavior, he now thinks that `sum` is an object, no longer the trusted function we have learned to love. Luckily, the good people who build R have anticipated some of this behavior, and installed a protection program against it, so this still works, despite your best attempts to break things:
+```{r}
+x <- c(6,7) #still childish, I know
+sum(x) 
+```
+
+
+Admittedly, this is not on the same level as flooding a school, but still, let's undo this unholy nonsense:
+```{r}
+rm(sum)
+apply(M, MARGIN = 2, FUN = sum) #works again!
+```
+
+<!--There's a bit more to say about calculations with matrices, but you are in terrible luck this year. I ran out of time and energy to explain all this, so there's nothing more for you to study in this section. 
+-->
+
+<!--
+xxx todo later xxx
+
+nodig? df en liss zijn belangrikjer
+
+sum(M)
+
+colSums(M)
+rowSums(M)
+apply(M,1,sum) 
+apply(M,2,sum) 
+
+mean(M)
+colMeans(M)
+rowMeans(M)
+apply(M,1,mean) 
+apply(M,2,mean) 
+
+max(M)
+colMax(M)
+rowMax(M)
+
+apply(M,1,max) 
+
+apply(M,2,max) 
+
+M + 1
+
+M * 2
+
+M/2
+
+M + t(M)
+
+todo xxx
+
+#### Using a single number
+
+#### Using a vector
+
+How matrix algebra is
+    implemented in R (which I'll admit I initially found odd), is a little beyond the scope of this book. However, since there
+    will be a small proportion of readers that do care, I'll quickly
+    outline the basic thing you need to get used to: when multiplying a
+    matrix by a vector (or one-dimensional array) using the `\%*\%`
+    operator R will attempt to interpret the vector (or 1D array) as
+    either a row-vector or column-vector, depending on whichever one
+    makes the multiplication work. That is, suppose $M$ is the
+    $2\times3$ matrix, and $v$ is a $1 \times 3$ row vector. It is
+    impossible to multiply $Mv$, since the dimensions don't conform, but
+    you *can* multiply by the corresponding column vector, $Mv^t$. So,
+    if I set `v <- M[2,]` and then try to calculate `M \%*\% v`, which
+    you'd think would fail, it actually works because R treats the
+    one-dimensional array as if it were a column vector for the purposes
+    of matrix multiplication. Note that if both objects are
+    one-dimensional arrays/vectors, this leads to ambiguity since $vv^t$
+    (inner product) and $v^tv$ (outer product) yield different answers.
+    In this situation, the `\%*\%` operator returns the inner product,
+    not the outer product. To understand all the details, check out the
+    help documentation.
+
+
+#### Using another matrix
+
+#### Transposing
+-->
+
+<!--One of the main reasons that I wanted to discuss the `rbind()` and `cbind()` functions in the same section as the `data.frame()` function is that it-->
+
+<!--
+Having seen both `rbind()` and `cbind()`, and the different ways to use
+`matrix()` immediately raises the question of how to "flip" a matrix on
+its side. People who like to use fancy words call flipping a matrix
+***transposing***.
+
+Notice that in Section XXX, I was able to produce two different
+matrices, `cake.mat1` and `cake.mat2` xxx that were basically mirror images
+of one another (and similarly `cake.mat3` and `cake.mat4)` xxx. A natural
+question to ask is whether you can directly transform one into another.
+The transpose function `t()` allows us to do this in a straightforward
+fashion.
+-->
+
+````{=html}
+<!--To start with,
+I'll show you how to transpose a matrix. <!--, and then I'll move onto talk about data frames.
+
+<!--Firstly, let's load a matrix I prepared earlier, from the `cakes.Rdata` file xxx nodig xxx:
+
+```{r, include=F, eval=F}
+projecthome <- getwd()
+load(file.path(projecthome,"data","cakes.Rdata"))
+cakes
+```
+Why not transpose `cake.mat1`? And just to make sure you believe me that this is actually a matrix:
+-->
+````
+
+```{r cakie}
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+cake.mat1 <- cbind( cake.1, cake.2 )
+cake.mat2 <- rbind( cake.1, cake.2 )
+```
+
+```{r include=F}
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+cake.mat1 <- cbind( cake.1, cake.2 )
+cake.mat2 <- rbind( cake.1, cake.2 )
+```
+
+````{=html}
+<!--
+```{r, include=F, eval=F}
+class( cake.mat1 )
+```
+-->
+````
+
+<!--
+::: question
+
+**Exercise**: Transpose the matrix `cake.mat1` using the `t()` function.
+Assign the result to a variable named `cake.flipped`, and print the
+result. Check whether the output `cake.flipped` is still a matrix.
+Compare to `cake.mat2`.
+
+:::
+-->
+
+````{=html}
+<!--
+```{r cakes2, include=F, eval=F}
+time.1 <- c(100, 100, 100, 100)
+time.2 <- c(80, 100, 20, 100)
+time.3 <- c(0, 90, 20, 100)
+time.4 <- c(0, 30, 20, 100)
+time.5 <- c(0, 10, 20, 100)
+cakes <- cbind(time.1, time.2, time.3, time.4, time.5)
+rownames(cakes) <- c("cake.1", "cake.2", "cake.3", "cake.4")
+```
+-->
+````
+<!--
+```{r transpose, exercise=TRUE, exercise.setup="cakie"}
+
+```
+
+```{r transpose-solution}
+cake.flipped <- t( cake.mat1 )
+cake.flipped
+class(cake.flipped)
+cake.mat2
+```
+-->
+
+
+
+```{=html}
+<!---
+
+later
+
+https://r.iq.harvard.edu/docs/zelig/3.4-8/Ways_to_create.html
+
+## Arrays
+
+xxx class xxx
+
+xxx later beter vb vinden xxx niet met nightgaden
+
+a matrix is just a special kind of array. xxx
+
+<!--There's only one more thing I want to talk about regarding matrices.-->
+```
+```{=html}
+<!--The concept behind a matrix is very much a mathematical one, and in mathematics, a matrix is a most definitely a two-dimensional object. However, when doing data analysis, we often have reasons to want to use higher-dimensional tables (e.g., sometimes you need to cross-tabulate three variables against each other). You can't do this with matrices, but you can do it with **_arrays_**. An array is just like a matrix, except it can have more than two dimensions if you need it to. In fact, as far as R is concerned a matrix is just a special kind of array. 
+
+
+<!--, in much the same way that a data frame is a special kind of list.-->
+```
+````{=html}
+<!--
+I don't want to talk about arrays too much, but I will very briefly show you an example of what a 3D array looks like. 
+
+xxx al gezien xxx To that end, let's cross-tabulate the `speaker` and `utterance` variables from the `nightgarden.Rdata` data file, but we'll add a third variable to the cross-tabs this time, a logical variable which indicates whether or not I was still awake at this point in the show:
+
+```{r, include=F, eval=F}
+dan.awake <- c( TRUE,TRUE,TRUE,TRUE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE )
+```
+
+Now that we've got all three variables in the workspace (assuming you loaded the `nightgarden.Rdata` data earlier in the chapter xxx) we can construct our three-way cross-tabulation, using the `table()` function. 
+
+```{r, include=F, eval=F}
+projecthome <- getwd()
+load(file.path(projecthome,"data","nightgarden.Rdata"))
+xtab.3d <- table( speaker, utterance, dan.awake )
+xtab.3d
+```
+
+Hopefully, this output is fairly straightforward: because R can't print out text in three dimensions, what it does is show a sequence of 2D slices through the 3D table. That is, the `, , dan.awake = FALSE` part indicates that the 2D table that follows below shows the 2D cross-tabulation of `speaker` against `utterance` only for the `dan.awake = FALSE` instances, and so on.^[I should note that if you type `class(xtab.3d)` you'll discover that this is a `"table"` object rather than an `"array"` object. However, this labelling is only skin deep. The underlying data structure here is actually an array. Advanced users may wish to check this using the command `class(unclass(xtab.3d))`, but it's not important for our purposes. All I really want to do in this section is to show you what the output looks like when you encounter a 3D array.]
+-->
+````
+
+## Factors {#sec-factors}
+
+Now, it's time to start introducing some of the data types that are
+somewhat more specific to statistics. When we assign numbers to possible
+outcomes, these numbers can mean quite different things depending on
+what kind of variable we are attempting to measure. In particular, we
+commonly make the distinction between *nominal*, *ordinal*, *interval*
+and *ratio* scale data. How do we capture this distinction in R?
+Currently, we only seem to have a single numeric data type. That's
+probably not going to be enough, is it?
+
+A little thought suggests that the numeric variable class in R is
+perfectly suited for capturing ratio scale data. For instance, if I were
+to measure response time (RT) for five different events, I could store
+the data in R like this:
+
+```{r}
+RT <- c(342, 401, 590, 391, 554)
+```
+
+where the data here are measured in milliseconds, as is conventional in
+the psychological literature. It's perfectly sensible to talk about
+"twice the response time", $2 \times \mbox{RT}$, or the "response time
+plus 1 second", $\mbox{RT} + 1000$, and so both of the following are
+perfectly reasonable things for R to do:
+
+```{r}
+2 * RT
+RT + 1000
+```
+
+And to a lesser extent, the "numeric" class is okay for interval scale
+data.
+<!--, as long as we remember that multiplication and division aren't terribly interesting for these sorts of variables. That is, if my IQ score is 110 and yours is 120, it's perfectly okay to say that you're 10 IQ points smarter than me^[Taking all the usual caveats that attach to IQ measurement as a given, of course.], but it's not okay to say that I'm only 92% as smart as you are, because intelligence doesn't have a natural zero.^[Or, more precisely, we don't know how to measure it. Arguably, a rock has zero intelligence. But it doesn't make sense to say that the IQ of a rock is 0 in the same way that we can say that the average human has an IQ of 100. And without knowing what the IQ value is that corresponds to a literal absence of any capacity to think, reason or learn, then we really can't multiply or divide IQ scores and expect a meaningful answer.] We might even be willing to tolerate the use of numeric variables to represent ordinal scale variables, such as those that you typically get when you ask people to rank order items (e.g., like we do in Australian elections), though as we will see R actually has a built-in tool for representing ordinal data (see @sec-orderedfactors). later -->
+
+However. When it comes to nominal scale data, it becomes completely
+unacceptable, because almost all of the "usual" rules for what you're
+allowed to do with numbers don't apply to nominal scale data. If your
+data set about soccer contains three forwards and one winger, what's the
+mean position? Indeed. It is for this reason that R has ***factors***.
+
+### Introducing factors
+
+Suppose, I was doing a study in which people could belong to one of
+three different treatment conditions. Each group of people were asked to
+complete the same task, but each group received different instructions.
+Not surprisingly, I might want to have a variable that keeps track of
+what group people were in. So I could type in something like this
+
+```{r}
+group <- c(1,1,1,2,2,2,3,3,3)
+```
+
+```{r grp}
+group <- c(1,1,1,2,2,2,3,3,3)
+```
+
+so that `group[i]` contains the group membership of the `i`-th person in
+my study. Clearly, this is numeric data, but obviously, this is a
+nominal scale variable. There's no sense in which "group 1" plus "group
+2" equals "group 3", but nevertheless if I try to do that, R won't stop
+me because it doesn't know any better.
+
+::: question
+
+**Exercise**: Add the value 2 to `group`.
+
+:::
+
+```{r fact, exercise = TRUE, exercise.setup="grp"}
+
+```
+
+```{r fact-solution}
+group + 2
+```
+
+Apparently, R seems to think that it's allowed to invent "group 4" and
+"group 5", even though they didn't actually exist. Unfortunately, R is
+too stupid to know any better: it thinks that `3` is an ordinary number
+in this context, so it sees no problem in calculating `3 + 2`. But since
+*we're* not that stupid, we'd like to stop R from doing this. We can do
+so by instructing R to treat `group` as a factor. 
+
+### Creating a factor {#introfactor}
+
+Creating a factor is easy. You can do so using the `factor()` function.  
+<!--- later nodig xxx
+`as.factor()` function.[^21]
+[^21]: Once again, this is an example of *coercing* a variable from one
+    class to another. I'll talk about coercion in more detail in Section
+    @sec-coercion.
+-->
+
+```{r}
+group.f <- factor(group)
+group.f
+```
+
+```{r grpf}
+group <- c(1,1,1,2,2,2,3,3,3)
+group.f <- factor(group)
+group.f
+#or in one go:
+group.f <- factor(c(1,1,1,2,2,2,3,3,3))
+group.f
+```
+
+It looks more or less the same as before (though it's not immediately
+obvious what all that `Levels` rubbish is about), but if we ask R to
+tell us what the class of the `group.f` variable is now, it's clear that
+it has done what we asked.
+
+::: question
+
+**Exercise**: Use the `class()` function to give us the class of the
+`group.f` variable.
+
+:::
+
+```{r fact2, exercise = TRUE, exercise.setup="grpf"}
+
+```
+
+```{r fact2-solution}
+class(group.f)
+```
+
+Neat.
+
+### Working with factors {#factorwork}
+
+#### Getting information out of a factor {#factorsubset}
+
+Easy. Just use the [] as with a normal vector.
+
+```{r grpf2}
+group.f[2] 
+```
+
+gives the second element *and*, unlike with a normal vector, tells us the levels of the factor.
+
+#### Altering the elements of a factor {#factoralter}
+
+What if i made a mistake and I want the 7th element to be a 1:
+
+```{r grpf21}
+group.f[7] <- 1 
+group.f
+```
+
+Easy! Changing it to a 4 should be easy too, of course
+
+```{r grpf214}
+group.f[7] <- 4 
+group.f
+```
+
+No it doesn't. There is no level 4, so R just (probably correctly) that you are just taking nonsense.
+
+### Doing calculations using a factor {#factorcalc}
+
+Now that we've converted `group` to a factor, look what happens when you try to add 2 to `group.f`
+
+::: question
+
+**Exercise**: Try it.
+
+:::
+
+```{r fact3, exercise = TRUE, exercise.setup="grpf"}
+
+```
+
+```{r fact3-solution}
+group.f + 2
+```
+
+This time even R is smart enough to know that I'm being an idiot, so it
+tells me off and then produces a vector of missing values (i.e., `NA`:
+see @sec-specials), together with a strongly worded warning. So not much to see here!
+
+### Labelling the factor levels
+
+I have a confession to make. My memory is not infinite in capacity; and
+it seems to be getting worse as I get older. So it kind of annoys me
+when I get data sets where there's a nominal scale variable called
+`gender`, with three levels corresponding to males, females and other.
+But when I go to print out the variable I get something like this:
+
+```{r echo=F}
+gender<-factor(c(1, 1 ,1, 3 ,1, 2, 2, 2, 2))
+```
+
+```{r}
+gender
+```
+
+Okaaaay. That's not helpful at all, and it makes me very sad. Which
+number corresponds to the males, to the females and which one
+corresponds to the other category? Wouldn't it be nice if R could
+actually keep track of this? It's way too hard to remember which number
+corresponds to which gender.
+
+And besides, the problem that this causes is much more serious than a
+single sad nerd... because R has no way of knowing that the `1`s in the
+`group.f` variable are a very different kind of thing to the `1`s in the
+`gender` variable. So if I try to ask which elements of the `group.f`
+variable are equal to the corresponding elements in `gender`, R thinks
+this is totally kosher and gives me this:
+
+```{r error=TRUE}
+group.f
+gender
+group.f == gender
+```
+
+Well, that's ... especially stupid.[^22] The problem here is that R is
+very literal-minded. Even though you've declared both `group.f` and
+`gender` to be factors, it still assumes that a `1` is a `1` no matter
+which variable it appears in.
+
+[^22]: Some users might wonder why R even allows the `==` operator for
+    factors. The reason is that sometimes you really do have different
+    factors that have the same levels. For instance, if I was analysing
+    data associated with football games, I might have a factor called
+    `home.team`, and another factor called `winning.team`. In that
+    situation, I really should be able to ask if
+    `home.team == winning.team`.
+
+To fix both of these problems (my memory problem, and R's infuriating
+literal interpretations), what we need to do is assign meaningful labels
+to the different *levels* of each factor. We can do that like this:
+
+```{r}
+levels(group.f) <- c("group 1", "group 2", "group 3")
+group.f 
+levels(gender) <- c("female", "male", "other")
+gender
+```
+
+Note how the orginal 1,2 and 3s have been rewritten to whatever was in the levels.
+
+That's much easier on the eye, and better yet, R is smart enough to know
+that `"female"` is not equal to `"group 1"`, so now when I try to ask
+which group memberships are "equal to" the gender of the corresponding
+person,
+
+```{r error=TRUE}
+group.f == gender
+```
+
+R correctly tells me that I'm an idiot.
+
+Of course, it is your responsibility to assign the correct meaning to your data, by listing the labels in the correct order. If a `1` in your `gender` variable means "male", and a `2` means "other", you should use 
+
+```{r}
+levels(gender) <- c("male", "other", "female")
+gender
+```
+
+Quite conveniently, you can already define the levels when you create the factor, using the `levels` argument. This doesn't really work, because of the mismatch between the elements and the levels.
+
+```{r}
+gender<-factor(c(1, 1 ,1, 3 ,1, 2, 2, 2, 2), levels = c("male", "other", "female"))
+gender
+```
+
+but this works:
+```{r}
+gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
+gender
+```
+
+and so does this
+```{r}
+gender <- factor(c(1, 1 ,1, 3 ,1, 2, 2, 2, 2), levels = c(1,2,3), labels = c("male", "other", "female"))
+```
+
+and this partially works:
+```{r}
+gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "X", "female"))
+gender
+```
+
+
+### Moving on...
+
+Factors are very useful things
+<!--, and we'll use them a lot in this book later -->: they're *the*
+main way to represent a nominal scale variable. And there are lots of
+nominal scale variables out there. I'll talk more about factors in
+@sec-orderedfactors xxx ja??? xxx, but for now, you know enough to be able
+to get started.
+
+## Data frames {#sec-dataframes}
+
+```{=html}
+<!--
+It's now time to go back and deal with the somewhat confusing thing xxx that happened in Section \@ref(loadingcsv) when we tried to open up a CSV file. Apparently, we succeeded in loading the data, but it came to us in a very odd-looking format. At the time, I told you that this was a **_data frame_**. Now I'd better explain what that means.
+
+xxx later transposing data frame xxx 
+
+-->
+```
+### Introducing data frames {#sec-introdf}
+
+````{=html}
+<!--
+```{r echo=FALSE}
+#rm(books, keeper, profit, RT, x, y)
+```
+-->
+````
+
+In order to understand why R has created this funny thing called a data
+frame, it helps to try to see what problem it solves. So let's go back
+to the little scenario that I used when introducing factors in Section
+@sec-factors. In that section, I recorded the `group.f` and `gender`
+for all 9 participants in my study. Let's also suppose I recorded their
+`age`s and their `score` on "My Terribly Exciting Psychological
+Test":
+
+```{r}
+age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
+score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
+#and just as a reminder, we have
+group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
+group.f
+gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
+gender
+```
+
+```{r, include = F}
+#age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
+#score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
+#gender<-as.factor(c(1, 1 ,3, 1 ,1, 2 ,2, 2 , 2))
+#group <- as.factor(c(1,1,1,2,2,2,3,3,3))
+#group.f<-as.factor(group)
+#levels(group.f) <- c("group 1", "group 2", "group 3")
+#levels(gender) <- c("male", "female","other")
+#gender<-factor(c(1, 1 ,1, 3 ,1, 2, 2, 2, 2), levels = #c("male", "other", "female"))
+#gender
+#expt <- data.frame ( age, gender, group.f, score ) 
+```
+
+
+
+````{=html}
+<!--
+Assuming no other variables are in the workspace, I get this if I type `who()`:
+```{r}
+who()
+```
+-->
+````
+
+So there are four variables in the workspace, `age`, `group.f`, `gender`, and `score`. And it just so happens that all four of them are the same
+size (i.e., they're all vectors with 9 elements). Aaaand it just so
+happens that `age[1]` corresponds to the age of the first person, and
+`gender[1]` is the gender of that very same person, etc. In other words,
+you and I both know that all four of these variables correspond to the
+*same* data set, and all four of them are organised in exactly the same
+way.
+
+However, R *doesn't* know this! As far as it's concerned, there's no
+reason why the `age` variable has to be the same length as the `gender`
+variable; and there's no particular reason to think that `age[1]` has
+any special relationship to `gender[1]` any more than it has a special
+relationship to `gender[4]`. In other words, when we store everything in
+separate variables like this, R doesn't know anything about the
+relationships between things. It doesn't even really know that these
+variables actually refer to a proper data set. The data frame fixes
+this: if we store our variables inside a data frame, we're telling R to
+treat these variables as a single, fairly coherent data set.
+
+### Creating a data frame {#createdf}
+
+To see how they do this, let's create one. So how do we create a data frame?  One way we've already seen: if we import our data from a CSV file, R will store it as a data frame. Sweet! 
+
+A second way is to create it directly from some existing variables using the `data.frame()` function. All you have to do is type a list of variables that you want to include in the data frame. The output of a `data.frame()` command is, well, a data frame, not unlike the `matrix()`
+command can be used to make a matrix. So, if I want to have different variables in a data frame, I can do so like this:
+
+```{r, eval=FALSE}
+dataFrame <- data.frame ( variable1, variable2, variable3, variable4 ) 
+```
+
+```{r df}
+age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
+score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
+#and just as a reminder, we have
+group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
+group.f
+gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
+gender
+expt <- data.frame ( age, gender, group.f, score )
+```
+
+```{r}
+age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
+score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
+#and just as a reminder, we have
+group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
+group.f
+gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
+gender
+expt <- data.frame ( age, gender, group.f, score )
+```
+
+::: question
+
+**Exercise**: Store all four variables from the experiment (`age`, `gender`, `group.f`, `score`) in a data frame called `expt`. You look at what you created by typing `print(expt)` on the next line.
+
+:::
+
+```{r dataframe, exercise = TRUE, exercise.setup = "df"}
+
+```
+
+```{r dataframe-solution}
+expt <- data.frame ( age, gender, group.f, score ) 
+print(expt)
+expt
+```
+
+<!--First a note. We will be creating data frames, and give it names like `expt`.--> XXX NOG NODIG IN QUARTO XXX Here is a brief note I wish I didn't have to write. You might be wondering why I asked you to run `print(expt)` instead of just `expt`. When working in R(Studio), just typing `expt` would have been more than enough to have R print the data frame out for you. But for some reason I don't (care to) comprehend, in the `learnr` environment this document is made in (so that you can make this exercises in the browser environment), just typing `expt` works, in the sense that R will print `expt` for you, but it looks ugly. There's enough ugly in this world, and maybe I can not provide a lot of beauty, but at least let me not generate more ugliness. To make things look nice, I have used and will use the command `print(expt)` if I want to inspect `expt`, and probably you should do too! This is only needed for data frames. You can have a beautiful printing out of vectors or matrices without using `print()` but just typing the name of the variable.
+
+Note that `expt` is a completely self-contained variable. Once you've
+created it, it no longer depends on the original variables from which it
+was constructed. Because this is such an important point, I want you so
+see it for yourself: make a change to `age`, and check the `expt`
+variable.
+
+```{r dataframe2, exercise = TRUE, exercise.setup = "df"}
+
+```
+
+```{r dataframe2-solution}
+age[5] <- 19 #for example. make any changes to the age variable you like 
+print(expt)
+```
+
+You will see that if we make changes to the original `age` variable, it
+will *not* lead to any changes to the age data stored in `expt`. This is
+a common (and stupid) mistake I would hate you to make.
+
+Say you want to add new entries to the data frame, the variable storing
+the number of hours slept:
+
+```{r}
+slept <- c(6, 7, 8, 7, 6, 5, 4, 3, 10)
+```
+
+You could of course just use the data.frame() command again,
+`data.frame ( age, gender, group.f, score, slept)`
+
+The easiest way to do so, however, is to use `$`, as the following
+example illustrates. If I type a command like this
+
+```{r}
+hoursslept <- c(6, 7, 8, 7, 6, 5, 4, 3, 10)
+expt$hrslept <- hoursslept
+print(expt)
+```
+
+then R creates a new entry to the end of the list called `hrslept`, and
+assigns it the numerical values.
+<!-- huh later Using `print()` to print data frame out, you see a new entry at the bottom of the printout.-->
+Note that the name we give the variable on its own (`hoursslept`) should
+not necessarily be identical to how we call it inside the data frame 
+(`hrslept`), but it can be, if you want. R is happy either way.
+<!-- Note how a variable is called living in R workspace should not be at all related to how the variable is called in the data frame.-->
+
+Of course, you can do this in a single step.
+
+```{r}
+expt$hrslept <- c(6, 7, 8, 7, 6, 5, 4, 3, 20)
+print(expt)
+```
+
+Note how I changed the last element to a record-breaking 20, to
+highlight that by the new assignment of `hrslept`, the previous values
+are overwritten in `expt`.
+
+Alternatively, you could go like this
+
+```{r}
+expt[, "zzz"] <- hoursslept
+print(expt)
+```
+
+Note the use of `""`, to indicate that `"zzz"` is a string (being the name of the column).
+
+<!--of zelfs expt2["nogeen"] maar dat is helemaal klote -->
+
+A final thing to note is that, when defining the data frame, I have
+unlimited freedom of choosing the names of the variables:
+
+```{r dataframe22}
+expt2 <- data.frame ( wisdom = age, hmmm = gender, grrrr = group.f, booyah = score ) 
+print(expt2)
+```
+
+or, if you haven't defined your variables yet, you can do while defining the data frame
+
+```{r dataframe223}
+expt3 <- data.frame ( wisdom = c(1,2,3), hmmm = c("M","M","X") ) 
+print(expt3)
+```
+
+<!-- later: dropping a row-->
+
+class xxx xxx funnily mode(expt) gives list
+
+
+### Working with data frames 
+
+#### Accessing the content of the data frame using `$` 
+
+```{r echo=FALSE}
+##rm(age, gender, group.f, score)
+```
+
+At this point, <!--our workspace contains only--> we have all we need to
+know in the one variable, a data frame called `expt`. But as we can see
+when we told R to print the variable out, this data frame contains 5
+variables, each of which has 9 observations. So how do we get this
+information out again? After all, there's no point in storing
+information if you don't use it, and there's no way to use information
+if you can't access it. So let's talk a bit about how to pull
+information out of a data frame.
+
+The first thing we might want to do is pull out one of our stored
+variables, let's say `hrslept`. One thing you might try to do is ignore
+the fact that `hrslept` is locked up inside the `expt` data frame. For
+instance, you might try to print it out like this:
+<!--xxx huh??? is dat gedelete geweest xxx dit gaat toch alleen maar over het geval dat het als csv is in ingelezen of dat we expt$nog=c(1,2,3) ehheb gedaan?
+-->
+
+```{r error=TRUE}
+hrslept
+```
+
+This doesn't work, because R doesn't go "peeking" inside the data frame
+unless you explicitly tell it to do so.
+<!--- later welke There's actually a very good reason for this, which I'll explain in a moment xxx, but for now, let's just assume R knows what it's doing.-->
+How do we tell R to look inside the data frame? As is always the case
+with R there are several ways. The simplest way is to use the `$`
+operator to extract the variable you're interested in, like this:
+
+```{r}
+expt$hrslept
+```
+
+<!--
+But you could also use square brackets
+```{r}
+expt[,"zzz"]
+```
+-->
+
+````{=html}
+<!--
+<div class = "question"> </ul> 
+**Exercise**: Extract a different variable from the data frame `expt` (i.e., age, gender or group.f).
+</ul> </div>
+
+```{r dataframe3, exercise = TRUE, exercise.setup = "df"}
+
+```
+-->
+````
+
+We will talk a bit more about this in @sec-subsetdataframe. 
+
+#### Altering the content of a data frame
+
+If you want to restore the 20 hours slept to a more reasonable 10 hours, you could do so as follows:
+
+```{r}
+expt$hrslept[9] <- 10
+print(expt)
+```
+
+If all people would sleep exactly the same number of hours, you can change all values at once:
+
+```{r}
+expt$hrslept <- 10
+print(expt)
+```
+
+This, for example, won't work
+
+```{r, error = T}
+expt$hrslept <- c(9,10)
+print(expt)
+```
+
+R can't possibly know what it should change all 9 values to if you only provide two values!
+
+This won't work either:
+
+```{r, error = T}
+expt$hrslept[10] <- 11
+print(expt)
+```
+
+The reason is that R has no problem adding the 11 as the 10th value for `hrslept` but doesn't know what the corresponding values should be for 
+`age`, `gender`, `group.f` and `score`.
+
+### Doing calculations using data frames {#docaldf}
+
+<!--You are, once more, in terrible luck this year. I ran out of time and energy to explain all this, so there's nothing here for you to study in this section.--> 
+One thing I want to share is that the `apply()` function when encountered with matrices (see @sec-appmat) also applies to data frames, in the exact same way.
+
+For example:
+```{r}
+apply(expt, MARGIN = 2, head)
+```
+
+For example:
+```{r}
+apply(expt, MARGIN = 2, max)
+```
+
+<!--- later todo ook met het n arg voor head -->
+
+You might have observed that the numbers have been turned characters, which is reminiscent of the behavior we observed with matrices. The reason is that, strictly speaking, `apply()` only works on matrices. So if we supply `apply()` with a data frame, R silently converts it to a matrix (but does not do the re-conversion). As long as your data frame consists of numeric variables, you probably won't even notice, though.
+
+What about, `mean()`, `sum()` and the row-wise and column-wise versions?
+
+```{r, error = T}
+sum(expt)
+```
+
+No luck, but it does make sense. After all, `expt` contains a column with `male`, `female` and `other`, and there is no way you could sum those, so you shouldn't expect R to do it? 
+
+So let's, for the sake of experiment, construct a data frame with only numerical variables and see if the functions flourish again:
+
+<!-- later
+expt_num <- expt[c("age", "score")] #xxx hebben we dat al gezien op dit moment
+-->
+
+```{r}
+expt_num <- data.frame(age = expt$age, score = expt$score)
+print(expt_num)
+```
+
+```{r}
+sum(expt_num)
+rowSums(expt_num)
+rowMeans(expt_num)
+colSums(expt_num)
+colMeans(expt_num)
+```
+
+Yeah, baby, on a roll! Let's push our luck:
+
+```{r, error = T}
+rowMaxs(expt_num)
+colMaxs(expt_num)
+```
+
+And of course, at some point we are out. `rowMaxs` does not work on a data frame, which is, in hindsight, not surprising given that is a function from the package called `matrixStats` and not `matrixanddataframesandafewotherclassesyoumightcareaboutStats`.
+
+Help is on the way in the form of `pmax` and friends:
+
+```{r}
+pmax(expt$age, expt$score)
+pmin(expt$age, expt$score)
+```
+
+<!--
+xxxx werkt rowsums enzo hier ook xxx ja, maar een df heeft vaak niet alleen ggetallen,m en wat is dan sum?
+-->
+
+<!--
+xxx todo xxx
+
+sum(expt)
+
+colSums(expt)
+rowSums(expt)
+
+apply(expt,1,sum) 
+
+apply(expt,2,sum) 
+
+mean(expt)
+colMeans(expt)
+rowMeans(expt)
+
+apply(expt,1,mean) 
+
+apply(expt,2,mean) 
+
+max(expt)
+colMax(expt)
+rowMax(expt)
+
+apply(expt,1,max) 
+
+apply(expt,2,max) 
+
+expt + 1
+
+expt * 2
+
+expt/2
+
+expt + t(expt)
+
+todo xxx
+
+
+apply xxx
+-->
+
+<!--todo xxx zoals bij matrices-->
+
+## Data frames vs matrices
+
+So now we know two ways for binding or merging two or more vectors
+together: into the data frame or into the matrix.
+<!--Again, pretty straightforward. We've already seen one method for combining these vectors: we could use the `data.frame()` function to convert them into a data frame with two variables, like so: xxx
+
+```{r}
+cake.df <- data.frame( cake.1, cake.2 )
+cake.df
+```
+-->
+<!--The reason for these differences is that for this is that, for both data frames and matrices, the "row and column" version exists to allow the human user to interact with the object in the psychologically meaningful way: since both data frames and matrices are basically just tables of data, it's the same in each case. However, the single-index version is really a method for you to interact with the object in terms of its internal structure, and the -->
+If you are thinking now that the `expt` data frame looks a lot like a
+matrix, you are right. In fact, in this particular case, we could have
+stored all info quite nearly into such a matrix, for example as follows:
+
+```{r dfs}
+exptM <- cbind( age, gender, group.f, score, hoursslept ) #put everything in a matrix 
+exptM #show matrix
+print(expt) #show dataframe
+```
+
+The critical difference between a data frame and a matrix is that, in a
+data frame, we have this notion that each of the columns corresponds to
+a different variable: as a consequence, the columns in a data frame can
+be of different data types. The first column could be numeric, and the
+second column could contain character strings, and the third column
+could be logical data. In that sense, there is a fundamental asymmetry
+build into a data frame, because of the fact that columns represent
+variables (which can be qualitatively different to each other) and rows
+represent cases (which cannot). Matrices are intended to be thought of
+in a different way. All elements are of the same type (in this case,
+numerical values).
+
+Note that this difference is also reflected in how the data frame `expt`
+and the matrix `exptM` treat the factors `gender` and `group.f`: in the
+matrix, their values are represented as numbers (with all the problems
+it entails, as I discussed when arguing for the need for factors),
+whereas in the data frame, they are represented with their more
+meaningful labels.
+
+To drive home this point, suppose I want to store the seasons in which I
+have collected the data.
+
+```{r, error=T}
+collection <- c("win", "win", "win", "sum", "win", "sum", "win", "sum", "sum") #winter or summer
+exptM <- cbind( age, gender, group.f, score, hoursslept, collection ) 
+exptM
+expt$col <- collection
+print(expt)
+```
+
+You notice that all numerical values have been characterized [^23] when
+being put into a matrix together with character variables. This did not
+happen when they were put together in a data frame. It shows how the
+internals for data frames and matrices are quite different.
+
+[^23]: Well, that's not the best word, but you know what I mean.
+
+<!--names of the three different groups footnote: better practice would be to use these names as the levels of the group.f variable. but let's use this to illustrate the point. xxx-->
+
+Another glimpse of the different internal workings of matrices and data
+frames is offered when we try to add yet another variable that has a
+different number of elements from the others. I just want to remember
+data collection occurred in winter and in summer, but I don't want to
+store that my first data point was collected in the winter, my second in
+summer, and so on. I just want to store two names of two seasons.
+
+```{r, error=T}
+collection.short <- c("win", "sum") #winter or summer
+exptM <- cbind( age, gender, group.f, score, hoursslept, collection.short ) 
+exptM
+expt$season <- collection.short
+print(expt)
+```
+
+```{=html}
+<!--#expt2 <- data.frame ( age, gender, group.f, score, collection ) 
+#print(expt2)
+-->
+```
+The fact that the new variables has only 2 elements, whereas the others
+have 9, lead to a mere warning when being put together into a matrix.
+(Note the use of the recycling rule explained in @sec-recycling). When
+trying to add this odd-one-out variable into a data frame, R balks and
+produces an error, so nothing is changed to the `expt` data frame (i.e.,
+the additional `season` variable we asked for has not been added to the
+data frame). No can do. As we we'll soon see, lists will solve this
+rather restrictive behavior.
+
+Overall, by comparing the matrix and the data frame output, I guess most
+of you will appreciate that the data frame looks more neat and is easier
+to interpret. So we will mostly be using that, especially when doing statistical analyses.
+
+```{=html}
+<!--
+xxx this also means they don't need to be of equal length xxx like matrix? xxx recycling rule
+-->
+```
+
+After having stressed how big the difference is between a matrix and a data frame, let me tone down a bit and stress how they are similar too. In fact, they are so similar you can combine them in an operation like addition, of course provided that the elements can be summed:
+
+```{r, error=T}
+#let's remind ourselve about this cute litte data frame
+print(expt_num)
+#let's make a matrix
+Mas <- cbind(age,score)
+Mas
+#now do some seriously messed up stuff
+#and sum a matrix and a data frame
+#prepare to get blown away
+s <- Mas + expt_num
+s
+#what is this weird object you ask?
+class(s)
+#it's a data frame!
+```
+
+### Looking for more on data frames?
+
+There's a lot more that can be said about data frames: they're fairly
+complicated beasts, and the longer you use R the more important it is to
+make sure you really understand them. We'll talk a bit more about them
+in Chapter @sec-datahandling.
+
+## Lists {#sec-lists}
+
+### Introducing lists
+
+The next kind of data I want to mention are ***lists***. Lists are an
+extremely fundamental data structure in R, and as you start making the
+transition from a novice to a savvy R user you will use lists all the
+time. I don't use lists very often in this book -- not directly -- but
+most of the advanced data structures in R are built from lists. In fact,
+as far as R is concerned a data frame is actually a special kind of
+list, or a list is like a data frame on steroids.
+<!--, in much the same way that a matrix is just a special kind of array. (e.g., data frames are actually a specific type of list).-->
+Because lists are so important to how R stores things, it's useful to
+have a basic understanding of them.
+
+Okay, so what is a list, exactly? Like data frames, lists are just
+"collections of variables." However, unlike data frames -- which are
+basically supposed to look like a nice "rectangular" table of data --
+there are no constraints on what kinds of variables we include, and no
+requirement that the variables have any particular relationship to one
+another.
+
+
+
+### Creating lists {#introlist}
+
+In order to understand what this actually *means*, the best thing to do
+is create a list, which, R being the good sports that it is, let's you do using the `list()` function, just like
+we used the `matrix()` function and the `data.frame()` function to
+create a matrix or a data frame. Ain't life grand.
+
+If I type this as my command:
+
+```{r}
+Dan <- list( age = 34,
+            nerd = TRUE,
+            parents = c("Joe","Liz") 
+)
+```
+
+R creates a new list variable called `Dan`, which is a bundle of three
+different variables: `age`, `nerd` and `parents`. Notice, that the
+`parents` variable is longer than the others. 
+
+If we now print out the variable, you can see the way that R stores the list:
+
+```{r}
+Dan 
+```
+
+class xxx mode geeft ook list
+
+
+As you might have guessed from those `$` symbols everywhere, the
+variables are stored in exactly the same way that they are for a data
+frame (again, this is not surprising: data frames *are* a type of list).
+So you will (I hope) be entirely unsurprised and probably quite bored
+when I tell you that you can extract the variables from the list using
+the `$` operator, like so:
+
+```{r}
+Dan$nerd
+```
+
+If you need to add new entries to the list, the easiest way to do so is
+to again use `$`, as the following example illustrates. If I type a
+command like this
+
+```{r}
+Dan$children <- "Alex"
+```
+
+then R creates a new entry to the end of the list called `children`, and
+assigns it a value of `"Alex"`. If I were now to `print()` this list
+out, you'd see a new entry at the bottom of the printout.
+
+Finally, it's actually possible for lists to contain other lists, so
+it's quite possible that I would end up using a command like
+`Dan$partner$age` to find out how old my partner is.
+
+```{r}
+Dan$partner <- list(name = "You know this, don't you", age = 45)
+Dan
+```
+
+Or I could try to remember it myself I suppose.
+
+Note that the `parents` variable was longer than the others. This is perfectly
+acceptable for a list, but it wouldn't be for a data frame! If we would have entered the same information in a data frame, R thinks there are two 34 year old nerds, one with a parent Joe and one with a parent Liz. 
+
+```{r}
+DanDF <- data.frame( age = 34,
+            nerd = TRUE,
+            parents = c("Joe","Liz") 
+)
+print(DanDF)
+```
+
+### Data frames as lists
+
+I have said before that a data frame is just a special case of a list.
+However, it is good to take your time to appreciate that it's a very
+special kind of list: one where all the variables are of the same
+length, and the first element in each variable happens to correspond to
+the first "case" in the data set. Let's look at our data frame again.
+
+```{r}
+print( expt )
+```
+
+Note that, despite `expt` being a list (on account of being a data
+frame), it is printed differently then `Dan`. No-one ever wants to see a
+data frame printed out in the default "list-like" way that I've shown in
+the extract above when printing `Dan`. If you want to see how R would show `expt` to you if it respected its list-like identity, you can see it here, and be appreciative that R focuses on its data frame identity instead.
+
+```{r}
+as.list(expt)
+```
+
+<!--(There will *always* be someone
+who does want to see the list-like print: well, this is especially for
+you; don't worry if you don't understand why it works yet; we will look
+into that in Section \@ref(xxx). The point here is that while `expt` is a list,
+it is a special kind of list and is treated differently to the more
+mundane lists:)
+
+```{r}
+print.default( expt )
+```
+-->
+
+## Tables/Tabulating data xxx {#sec-freqtables} 
+<!--## Tabulating and cross-tabulating data {#sec-freqtables}-->
+
+### Introducing tables
+
+A very common task when analysing data is the construction of frequency tables or cross-tabulation of one variable against another. There are several functions that you can use in R for that purpose. In this section I'll illustrate the use of the `table()` and `xtabs()` functions (and will end with a brief shout out to `tabulate()`), though there are other options available, such as `ftable()` (not discussed in this book).
+ <!--(discussed in Section \@ref(xxx)))-->
+
+<!--xxx todo subset table xxx later nodig -->
+
+### Creating a table from a vector
+
+To illustrate what this is all about, I will make use of the
+<!--`nightgarden.Rdata`--> `speaker` vector from the nightgarden data set.
+<!--If you're reading this whole chapter in one sitting, then you should already have this data set loaded. If not, don't forget to use the `load("nightgarden.Rdata")` command. For this section, let's ignore the `itng` data frame that we created earlier, and focus instead on the two vectors `speaker` and `utterance` (see @sec-freqtables if you've forgotten what those vectors look like).-->
+With these as my data, one task I might find myself needing to do is
+construct a frequency count of the number of words each character speaks
+during the show. The `table()` function provides a simple way to do to
+this. The basic usage of the `table()` function is as follows:
+
+```{r}
+table(speaker)
+```
+
+The output here tells us on the first line that what we're looking at is
+a tabulation of the `speaker` variable. On the second line, it lists all
+the different speakers that exist in the data, and on the third line, it
+tells you how many times that speaker appears in the data. In other
+words, it's a frequency table
+
+As usual, you can assign this output to a variable. If you type
+`speaker.freq <- table(speaker)` at the command prompt R will store
+the table as a variable. If you then type `class(speaker.freq)`
+you'll see that the output is actually of class `table`. 
+
+```{r}
+speaker.freq <- table(speaker)
+class(speaker.freq)
+```
+
+The key thing to note about a table object is that it's basically a named vector:
+<!-- matrix
+(see @sec-matrix.-->
+
+```{r}
+speaker.freq[3]
+names(speaker.freq)
+speaker.freq + 3
+```
+
+
+::: question
+
+Notice that in the command above I
+didn't name the argument, since `table()` is a function that makes
+use of unnamed arguments. You just type in a list of the variables that
+you want R to tabulate, and it tabulates them. For instance, if I type
+in the name of two variables, what I get as the output is a
+cross-tabulation.
+
+**Exercise**: Obtain the cross-tabulation for `speaker` and `utterance`.
+
+:::
+
+```{r table, exercise = TRUE, exercise.setup = "alldata"}
+
+```
+
+```{r table-solution}
+table(speaker, utterance)
+```
+
+When interpreting this table, remember that these are counts: so the
+fact that the first row and second column corresponds to a value of 2
+indicates that Makka-Pakka (row 1) says "onk" (column 2) twice in this
+data set. As you'd expect, you can produce three-way or higher-order
+cross-tabulations just by adding more objects to the list of inputs.
+However, I won't discuss that in this section.
+
+```{=html}
+<!--
+### Converting a table of counts to a table of proportions
+-->
+```
+The tabulation commands discussed so far all construct a table of raw
+frequencies: that is, a count of the total number of cases that satisfy
+certain conditions. However, often you want your data to be organised in
+terms of proportions rather than counts. This is where the
+`prop.table()` function comes in handy. 
+
+<!--later xxx It has two arguments:
+
+-   `x`. The frequency table that you want to convert.
+-   `margin`. Which "dimension" do you want to calculate proportions
+    for. By default, R assumes you want the proportion to be expressed
+    as a fraction of all possible events. Only relevant if there is more
+    than 1 dimension. See examples for details.
+-->
+
+Let's see how this works. Note that we need to first call `table()` before we can call `prop.table()`.
+
+```{r, error = T}
+prop.table(speaker) # doesn't work!!!
+```
+
+
+```{r}
+prop.table(table(speaker)) #does work
+```
+
+
+We see that all proportions sum to 1, as they should.
+
+
+
+Of course, this is identical to
+
+```{r}
+n <- length(speaker) #number of cases
+table(speaker)/n
+```
+
+so it is not entirely useful so far. But we are still glad to have you around, `prop.table()`!
+
+<!-- later
+Now, what about cross-tabulating?
+
+```{r}
+prop.table(table(speaker, utterance))
+```
+
+xxx nodig xxx
+
+Notice that there were 10 observations in our original data set, so all
+that R has done here is divide all our raw frequencies by 10. That's a
+sensible default, but more often you actually want to calculate the
+proportions separately by row (`margin = 1`) or by column
+(`margin = 2`). Again, this is most clearly seen by looking at examples:
+
+```{r}
+prop.table(table(speaker, utterance), margin = 1)
+```
+
+Notice that each row now sums to 1, but that's not true for each column.
+What we're looking at here is the proportions of utterances made by each
+character. In other words, 50% of Makka-Pakka's utterances are "onk",
+and the other 50% are "pip".
+
+Let's contrast this with the following command:
+
+```{r}
+prop.table(table(speaker, utterance), margin = 2)
+```
+
+Now the columns all sum to 1 but the rows don't. In this version, what
+we're seeing is the proportion of characters associated with each
+utterance. For instance, whenever the utterance "ee" is made (in this
+data set), 100% of the time it's a Tombliboo saying it.
+-->
+
+```{=html}
+<!--
+### Low-level tabulation
+-->
+```
+<!--- later mss dit eerst doen en dan zeggen waarom table nicer is, maar dan moet speaker eerst een factor zijn, en wat heeft dat allemaal voor gevolgen) xxx -->
+
+One final function I want to mention is the `tabulate()` function, since
+this is actually the low-level function that does most of the hard work.
+It takes a numeric vector as input, and outputs frequencies as outputs:
+
+```{r}
+some.data <- c(1,2,3,1,1,3,1,1,2,8,3,1,2,4,2,3,5,2)
+tabulate(some.data)
+```
+
+<!-- todo verschil uoitleggen met table: the names. en ook dat je de names kan vinden pie_labels <- paste0(names(percentages), " (", percentages,"%)")
+-->
+
+```{=html}
+<!--
+who #to use this, you need to install the lsr package. no worries if you dont know what it means xxx gewoon toevoegen xxx 
+-->
+```
+
+### Creating a table from a matrix {#freqtablesM}
+
+<!--This is work in progress you won't need to study.-->
+
+The `table()` function also works on a matrix, but I see limited use for this:
+
+```{r}
+#as a reminder, let's have a look at the good ol' exptM again
+exptM
+```
+
+
+```{r}
+table(exptM)
+```
+
+### Creating a table from a data frame {#freqtablesZ}
+
+A very common task when analysing data is the construction of frequency
+tables or cross-tabulation of one variable against another. We have seen
+how we can use the `table()` and `prop.table()` function. The major take
+home of this section is that you can use these functions for data frames
+as well. Additionally, I'll show you how to use the `xtabs()` function.
+
+There's a couple of options under these circumstances. Firstly, if you
+just want to cross-tabulate all of the variables in the data frame, then
+it's really easy, as you can just use the `table()` function.
+
+::: question
+
+**Exercise**: Use the `table()` function to cross-tabulate all variables in the data frame `itng`.
+
+:::
+
+```{r dataframe_table2, exercise = TRUE, exercise.setup = "alldata"}
+
+```
+
+```{r dataframe_table2-solution}
+table(itng)
+```
+
+However, it's often the case that you want to select particular
+variables from the data frame to tabulate. For example, it you want to cross-tabulate `speaker` and `utterance` in the `garden` data set, `table()` goes full TMI.
+
+```{r}
+table(garden)
+```
+
+This is where the `xtabs()` function is useful. In this function, you input a <!--one-sided--> `formula` in order to list all the variables you want to cross-tabulate, and the name of the `data` frame that stores the data:
+
+<!--
+```{r}
+xtabs( formula =  ~ speaker + utterance, data = itng )
+```
+Clearly, this is a totally unnecessary command in the context of the `itng` data frame, but in most 
+-->
+
+There are many situations when you're analysing real data where this is actually extremely useful since your data set will almost certainly contain lots of variables and you'll only want to tabulate a few of them at a time.
+
+For example, with the `garden` data, we can use
+
+```{r}
+xtabs( formula =  ~ speaker + utterance, data = garden )
+```
+Notice how the left hand side of the formula has been left empty.
+
+<!-- later todo nosig?
+```{r}
+xtabs( formula =  mood ~ speaker + utterance, data = garden )
+```
+-->
+
+<!--
+### Converting a table of counts to a table of proportions
+-->
+
+As I mentioned in Section \@ref(xxx), the tabulation commands discussed so far all construct a table of raw frequencies: that is, a count of the total number of cases that satisfy certain conditions. However, often you want your data to be organised in terms of proportions rather than counts. This is where the `prop.table()` function comes in handy. And yes, it
+also works for data frames!
+
+```{=html}
+<!--
+To see how this works:
+-->
+```
+::: question
+
+**Exercise**: Create the proportion table of `itng`, and assign it to a variable called `itng.table`. Display the table again, just as a reminder.
+
+:::
+
+```{r proptable, exercise = TRUE, exercise.setup = "alldata"}
+
+```
+
+```{r proptable-solution}
+itng.table <- prop.table(table(itng))    # create the table, and assign it to a variable
+itng.table                   # display the table again, as a reminder
+```
+
+```{r include = FALSE}
+itng.table <- prop.table(table(itng))
+```
+
+````{=html}
+<!---
+<div class = "question"> </ul> 
+**Exercise**: Express the data in proportions, by assigning the variable `itng.table` variable to the argument `x` of the `prop.table()` function.
+</ul> </div>
+
+```{r, proptable2, exercise = TRUE, exercise.setup = "alldata"}
+
+```
+
+```{r, proptable2-solution}
+prop.table( x = itng.table )  # express in proportions
+```
+-->
+````
+
+So we can express the data in proportions, by <!--assigning the variable
+`itng.table` variable to the argument `x` of the `prop.table()`
+function.
+```{r}
+prop.table( itng.table )  # express in proportions
+```
+-->
+feeding a table into `prop.table()`. It works similarly from the `xtabs()` output:
+
+```{r}
+garden.table <- xtabs( formula =  ~ speaker + utterance, data = garden )
+garden.table
+prop.table( garden.table )  # express in proportions
+```
+
+<!--- later
+Notice that there were 10 observations in our original data set, so all
+that R has done here is divide all our raw frequencies by 10. That's a
+sensible default, but more often you actually want to calculate the
+proportions separately by row (`margin = 1`) or by column
+(`margin = 2`). Again, this is most clearly seen by looking at examples:
+
+```{r}
+prop.table(x = itng.table, margin = 1)
+```
+
+Notice that each row now sums to 1, but that's not true for each column.
+What we're looking at here is the proportions of utterances made by each
+character. In other words, 50% of Makka-Pakka's utterances are "pip",
+and the other 50% are "onk". Let's contrast this with the following
+command:
+
+```{r}
+prop.table(x = itng.table, margin = 2)
+```
+
+Now the columns all sum to 1 but the rows don't. In this version, what
+we're seeing is the proportion of characters associated with each
+utterance. For instance, whenever the utterance "ee" is made (in this
+data set), 100% of the time it's a Tombliboo saying it.
+-->
+
+### Working with tables
+
+xxx todo xxx
+
+#### Accessing elements of a table
+#### Altering elements of a table
+
+### Doing calculations with tables
+
+xxx todo xxx
+
+
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them.
+
+
+

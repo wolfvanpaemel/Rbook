@@ -1,0 +1,1195 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# Basic programming {#sec-scripting}
+
+<!--
+# More advanced R {#advanced}
+-->
+
+<!--
+> *Machine dreams hold a special vertigo.*
+>
+> --William Gibson[^39]
+
+[^39]: The quote comes from *Count Zero* (1986)
+-->
+
+```{r ph, include=F}
+ #used as exercise.setup
+ # specify path to root folder in platform independent way.
+ # later on, use: file.path(projecthome,"subfolder","filename")
+ #projecthome <- getwd()
+```
+
+```{r, include=F}
+ #not used as exercise.setup; no idea why we need it, but it turns out to be the case
+ # specify path to root folder in platform independent way.
+ # later on, use: file.path(projecthome,"subfolder","filename")
+ #projecthome <- getwd()
+```
+
+Up to this point in the book, I've tried hard to avoid using the word
+"programming" too much because -- at least in my experience -- it's a
+word that can cause a lot of fear. For one reason or another,
+programming (like mathematics and statistics) is often perceived by
+people on the "outside" as a black art, a magical skill that can be
+learned only by some kind of super-nerd. I think this is a shame. It's
+certainly true that advanced programming is a very specialised skill:
+several different skills actually since there's quite a lot of different
+kinds of programming out there. However, the *basics* of programming
+aren't all that hard, and you can accomplish a lot of very impressive
+things just using those basics.
+
+With that in mind, the goal of this chapter is to discuss a few basic
+programming concepts and how to apply them in R. However, before I do, I
+want to make one further attempt to point out just how non-magical
+programming really is, via one very simple observation: *you already
+know how to do it*. Stripped to its essentials, programming is nothing
+more (and nothing less) than the process of writing out a bunch of
+instructions that a computer can understand. To phrase this slightly
+differently, when you write a computer program, you need to write it in
+a ***programming language*** that the computer knows how to interpret. R
+is one such language. Although I've been having you type all your
+commands at the command prompt, and all the commands in this book so far
+have been shown as if that's what I was doing, it's also quite possible
+(and as you'll see shortly, shockingly easy) to write a program using
+these R commands. In other words, if this is the first time reading this
+book, then you're only one short chapter away from being able to
+legitimately claim that you can program in R, albeit at a beginner's
+level.
+
+## More on functions {#sec-functions}
+
+### Writing your own functions {#wfunctions}
+
+
+In this section, I want to talk about functions again. Functions were
+introduced in @sec-usingfunctions <!--, discussed more deeply in
+@sec-usingfunctions xxx later --> but since you are a programmer now,
+<!--you've learned a lot about R since then, so--> we can talk about
+them in more detail. In particular, I want to show you how to create
+your own. After this you will no longer be the meager peasant who is
+forced to work with whatever function the R developers (or the package
+developers) have found the grace to provide to you, but you will be the
+king of your own little universe.
+
+<!--To stick with the same basic framework that I used to describe loops and
+conditionals, here's -->
+
+Here's the syntax that you use to create a function:
+
+```         
+     FNAME <- function ( ARG1, ARG2, ETC ) {
+        STATEMENT1
+        STATEMENT2
+        ETC
+        return( VALUE )
+     }
+```
+
+What this does is create a function with the name FNAME, which has
+arguments ARG1, ARG2 and so forth. Whenever the function is called, R executes the statements in the curly braces and then outputs the
+contents of VALUE to the user.
+<!-- later todo Note, however, that R does not execute the commands inside the function in the workspace. Instead, what it does is create a temporary local environment: all the internal statements in the body of the function are executed there, so they remain invisible to the user. Only the final results in the VALUE are returned to the workspace. -->
+
+To give a simple example of this, let's create a function called
+`quadruple()` which multiplies its inputs by four.
+<!--In keeping with the approach taken in the rest of the chapter, I'll use a script to do this:-->
+
+```{r}
+ ## --- functionexample.R
+quadruple <- function(x) {
+  y <- x*4
+  return(y)
+} 
+```
+
+::: question
+
+**Exercise**: Run the code and see what happens.
+
+:::
+
+```{r functionF, exercise = TRUE}
+quadruple <- function(x) {
+  y <- x*4
+  return(y)
+} 
+```
+
+Nothing appears to have happened! You can't see it in the browser, but
+what did happen is that there is a new object created in the workspace
+called `quadruple`.
+
+::: question
+
+**Exercise**: Ask R to tell us what kind of object `quadruple` is using
+the `class()` function.
+
+:::
+
+```{r function2, exercise = TRUE, exercise.setup = "functionF"}
+
+```
+
+```{r function2-solution}
+class(quadruple)
+```
+
+It tells us that it is a function.
+
+And now that we've created the `quadruple()` function, we can call it
+just like any other function. And if I want to store the output as a
+variable, we can do this:
+
+```{r}
+my.var <- quadruple(10)
+my.var
+```
+
+Functions are another place where the print() function might prove its right to exist. Say we want to have a glimpse of the internal workings and see what `x` is (which is weird, because we provided is as input, but hey). Let's try two things.
+
+```{r}
+quadruple2 <- function(x) {
+  y <- x*4
+  x
+  return(y)
+} 
+```
+
+```{r}
+quadruple3 <- function(x) {
+  y <- x*4
+  print(x)
+  return(y)
+} 
+```
+
+
+```{r}
+quadruple2(10)
+quadruple3(10)
+```
+
+Unlike in your console, adding `x` to the function does not show said `x`. You need `print(x)` for that.
+
+### Seeing sources
+
+Now that we know how to create our own functions in R, it's probably a
+good idea to talk a little more about some of the other properties of
+functions that I've been glossing over.
+
+::: question
+
+**Exercise**: To start with, let's take this opportunity to type the
+name of the function **without** the parentheses.
+
+:::
+
+```{r function4, exercise = TRUE, exercise.setup = "functionF"}
+
+```
+
+As you can see, when you type the name of a function, R prints out the
+underlying source code that we used to define the function in the first
+place. In the case of the `quadruple()` function, this is quite helpful
+to us -- we can read this code and actually see what the function does. Besides studying the help files, searching google, and talking to a friendly AI assistant, this is another way of trying to make sense of what R does.
+<!--- later For other functions, this is less helpful, as we saw back in @sec-usingfunctions when we tried typing `citation` xxx rather than `citation()` xxx. hebben we dat gedaan -->
+
+### The ins and outs
+<!--### Functions and the workspace {#funws}-->
+
+
+An important thing to recognise here is that the two internal variables that the `quadruple()` function makes use of, `x` and `y`, stay internal. 
+
+```{r message=FALSE}
+##rm(list = ls()) #remove all TERUGZETTEN XXX
+quadruple <- function(x) {
+  y <- x*4
+  return(y)
+} 
+my.var <- quadruple(10)
+my.var
+ls()
+```
+
+<!--We see everything--> In our workspace, we see <!--from this chapter including--> the `quadruple()` function itself, as well as the `my.var` variable that we just created. But no trace of `x` or `y`. 
+
+<!--That is, if we inspect the contents of the workspace, xxxx nog geen pakketten en library gezeon who xxx laat y zien. dat hij het niet kent   maar wel my'var
+-->
+
+<!-- later todo
+### The need for print xxx
+-->
+
+<!--Now we know what the workspace is,--> It is time for some hard talk  about the funny relation functions have with the workspace.
+
+```{r, error = T}
+##rm(list=ls()) #clear the workspace XXXX TERUGZETTEN
+afun1 = function(x) { 
+  y <- 3
+  result <- x + y
+  return( result )
+} 
+afun1(x=10)
+x
+y
+```
+
+When running `afun1(x=10)`, we ask to add `x` and `y`. We supply `x` as input the the function (10, in this case), and have defined `y` inside the function (3 in this case). Since R returns 13, R has access to the correct `x` and `y`. The result is 13, since we supply `x=10` as input and have set `y<-3` inside the function. Yet, when we ask R whatever `x` and `y` are, R just blanks. The reason is the our `x=10` is only defined within the function argument, and the `y<-3 `only in the function code. Both instances don't enter the workspace.  R can not produce `x` or `y`, since `x` was defined as part of the input and `y` was defined inside the function.
+
+
+<!--- later todo
+[^142] 
+
+[^142] Well, this is not entirely true. Check this:
+```{r}
+afun1(x <- 10)
+x
+```
+--->
+
+```{r, include=F}
+#rm(x)
+```
+
+<!-- later todo dus wat uit een funcite gedef is wordt in een functie gebruikt. je moet het dus niet als arg meegeven. wat in een fucntie geded wordt, kan niet uit de functie gebruikt worden And -->
+
+What is happening that, every time you call a function, R briefly creates a temporary environment in which the function itself can work, which is then deleted after the calculations are complete. Note, however, that R does not execute the commands inside the function in the workspace. Instead, what it does is create a temporary local environment: all the internal statements in the body of the function are executed there, so they remain invisible to the user. Only the final results that are inside `return()` <!--in the VALUE xxx--> are returned to the workspace.
+
+You might be surprised to learn that this still produces 13!
+```{r, error = T}
+y <- 5
+afun1(x = 10)
+x
+y
+```
+
+<!--15. Inside the function, when R needs to use `y`, it uses the `y` as defined inside the function. xxx niet echt maar het is wel overwritten -->
+
+Despite having defined `y<-5` outside of the function, R uses the `y<-3` from within the function, since, unlike `x` we haven't supplied our value of `5` to the function! But also keep in mind that, outside the function, R thinks `y<-5`. So the `y<-3` is temporarily used while executing the function is cleared from its memory! What happens in a function, stays in a function. So go wild!
+
+Now consider this:
+```{r, error = T}
+#rm(y)
+afun2 = function(x) { 
+  result <- x + y
+  return( result )
+} 
+afun2(x=10)
+x
+y
+```
+
+R cannot execute this function, because it needs an `y` to do so and we have not supplied one as input or as part of the funciton definition.
+
+This, however, does work. 
+
+```{r, error = T}
+y <- 5
+afun2(x = 10)
+x
+y
+```
+
+So while R will go looking for an `y` inside the function when needed, when it can not find one, it will go look elsewhere. Despite not being shipped as input the the function, it does use the `y<-5` defined outside of the function.
+
+This is however, very bad practice. This is much cleaner and safer: 
+```{r}
+afun3 <- function(x, y) {
+  result <- x + y
+  return(result)
+}
+afun3(x = 10, y = 5)
+```
+
+<!--todo xxx als er geen wordt gedefinieerd in de fun gevruikt R gewoon die uit de functie-->
+
+
+<!--
+```{r, eval =  F, message=FALSE}
+strng = "this exam" 
+foo1 = function() { 
+  paste(strng, "is fun") 
+} 
+foo1()
+result1 = foo1() #xxx snap ik niet
+result1
+strng
+
+#compare to
+#rm(strng)
+foo2 = function() { 
+strng = "this exam" 
+ paste(strng, "is fun") 
+} 
+result2 = foo2() #xxx snap ik niet
+result2
+strng #doesn't work
+```
+-->
+
+
+### Function arguments revisited {#sec-dotsargument}
+
+Okay, now that we are starting to get a sense for how functions are
+constructed, let's have a look at two, slightly more complicated
+functions that I've created. Let's start by looking at the first one:
+
+```{r powfun}
+ ## --- functionexample2.R
+pow <- function( x, y = 1) {
+  out <- x^y  # raise x to the power y
+  return( out )
+}
+```
+
+```{r, include=T}
+## --- functionexample2.R
+pow <- function( x, y = 1) {
+  out <- x^y  # raise x to the power y
+  return( out )
+}
+```
+
+
+As you can see from looking at the code for this function, it has two
+arguments `x` and `y`, and all it does is raise `x` to the power of `y`.
+For instance, this command
+
+```{r}
+pow(x=3, y=2)
+```
+
+calculates the value of $3^2$. The interesting thing about this function
+isn't what it does, since R already has perfectly good mechanisms for
+calculating powers. Rather, notice that when I defined the function, I
+specified `y=1` when listing the arguments? That's the default value for
+`y`. So if we enter a command without specifying a value for `y`, then
+the function assumes that we want `y=1`:
+
+```{r}
+pow( x=3 )
+```
+
+However, since I didn't specify any default value for `x` when I defined the `pow()` function, we always need to input a value for `x`. If we don't, R will spit out an error message. Try it!
+
+::: question
+
+**Exercise**: Try it!
+
+:::
+
+
+```{r function5r, exercise = TRUE, exercise.setup = "powfun"}
+
+```
+
+So now you know how to specify default values for an argument. 
+
+<!--- todo is dit hetzelfde
+```{r, error = T}
+afun2 = function(x) { 
+  result <- x + y
+  return( result )
+} 
+afun2(x=10)
+x
+y
+```
+werkt niet want we kennen y niet 
+-->
+
+The other
+thing I should point out while I'm on the topic of function arguments is the use of the `...`
+argument. The `...` argument is a special construct in R which is only
+used within functions. It is used as a way of matching against multiple
+user inputs: in other words, `...` is used as a mechanism to allow the
+user to enter as many inputs as they like. I won't talk at all about the
+low-level details of how this works, but I will show you a simple
+example of a function that makes use of it. To that end, consider the
+following function:
+
+```{r}
+ ## --- functionexample3.R
+doubleMax <- function( ... ) {  
+  max.val <- max( ... )   # find the largest value in ... 
+  out <- 2 * max.val      # double it
+  return( out )
+}
+```
+
+```{r dM, exercise = F}
+ ## --- functionexample3.R
+doubleMax <- function( ... ) {  
+  max.val <- max( ... )   # find the largest value in ... 
+  out <- 2 * max.val      # double it
+  return( out )
+}
+```
+
+You can type in as many inputs as you like. The `doubleMax()` function
+identifies the largest value in the inputs, by passing all the user
+inputs to the `max()` function, and then doubles it.
+
+::: question
+
+**Exercise**: Enter a few different values in the `doubleMax()` function
+to see what it does.
+
+:::
+
+```{r function5, exercise = TRUE, exercise.setup = "dM"}
+
+```
+
+```{r function5-hint-1}
+ # for example:
+doubleMax(1, 2, 5)
+```
+
+### 2many exes
+
+The fact that the arguments don't enter the workspace can have consequences that for novices are either deeply confusing or straight up hilarious, depending on your sense of humor.
+
+For example, this code should be easy to follow:
+```{r}
+a <- rep(x = 6.66, times = 9)
+round(x = a)
+```
+Both functions `rep()` and `round()` have an argument called `x`. Noice.
+
+This code, however, *seems* wrong, but isn't 
+```{r}
+round(x = rep(x = 6.66, times = 9))
+```
+There are two different `x`'s being used as the argument, but since they don't enter the workspace, there is no clash of exes. 
+
+Of course, this also works, if you want to avoid the 2 many exes problem. 
+```{r}
+round(rep(6.66, 9))
+```
+My only point is that 2 many exes should never be a problem. Don't let anyone shame you for your bodycount!
+
+
+### There's more to functions than this
+
+There's a lot of other details to functions that I've hidden in my
+description in this chapter. Experienced programmers will wonder exactly
+how the "scoping rules" work in R,[^43] or want to know how to use a
+function to create variables in other environments[^44], or will wonder
+if function objects can be assigned as elements of a list[^45] and
+probably hundreds of other things besides. However, I don't want to have
+this discussion get too cluttered with details, so I think it's best --
+at least for the purposes of the current book -- to stop here.
+
+[^43]: Lexical scope.
+
+[^44]: The `assign()` function.
+
+[^45]: Yes.
+
+## Loops {#sec-loops}
+
+<!--xxx print later expliciet maken -->
+
+Remember long time ago I gave a description on how a script works? Well, it was a tiny bit of a lie. Specifically, it's not necessarily the case that R starts at the
+top of the file and runs straight through to the end of the file. For all the scripts that we've seen so far, that's exactly what happens, and unless you insert some commands to explicitly alter how the script runs, that is what will *always* happen. However, you actually have quite a lot of flexibility in this respect. Depending on how you write the script, you can have R repeat several commands, or skip over different commands, and so on. This topic is referred to as ***flow control***, and the first concept to discuss in this respect is the idea of a ***loop***. The basic idea is very simple: a loop is a block of code (i.e., a sequence of commands) that R will execute over and over again until some termination criterion is met. Looping is a very powerful idea. There are three different ways to construct a loop in R, based on the `while`, `for` and `repeat` functions. I'll only discuss the first two in this book.
+
+### The `while` loop
+
+A `while` loop is a simple thing. The basic format of the loop looks
+like this:
+
+```         
+     while ( CONDITION ) {
+        STATEMENT1
+        STATEMENT2
+        ETC
+     }
+```
+
+The code corresponding to CONDITION needs to produce a logical value,
+either `TRUE` or `FALSE`. Whenever R encounters a `while` statement, it
+checks to see if the CONDITION is `TRUE`. If it is, then R goes on to
+execute all of the commands inside the curly brackets, proceeding from
+top to bottom as usual. However, when it gets to the bottom of those
+statements, it moves back up to the `while` statement. Then, like the
+mindless automaton it is, it checks to see if the CONDITION is `TRUE`.
+If it is, then R goes on to execute all ... well, you get the idea. This
+continues endlessly until at some point the CONDITION turns out to be
+`FALSE`. Once that happens, R jumps to the bottom of the loop (i.e., to
+the `}` character), and then continues on with whatever commands appear
+next in the script.
+
+To start with, let's keep things simple, and use a `while` loop to
+calculate the smallest multiple of 17 that is greater than or equal to
+1000. This is a very silly example since you can actually calculate it
+using simple arithmetic operations, but the point here isn't to do
+something novel. The point is to show how to write a `while` loop.
+Here's the script:
+
+```{r eval=FALSE}
+## --- whileexample.R
+x <- 0
+while ( x < 1000 ) {
+  x <- x + 17
+}
+x 
+```
+
+When we run this script, R starts at the top and creates a new variable
+called `x` and assigns it a value of 0. It then moves down to the loop,
+and "notices" that the condition here is `x < 1000`. Since the current
+value of `x` is zero, the condition is true, so it enters the body of
+the loop (inside the curly braces). There's only one command here[^40]
+which instructs R to increase the value of `x` by 17. R then returns to
+the top of the loop and rechecks the condition. The value of `x` is now
+17, but that's still less than 1000, so the loop continues. This cycle
+will continue for a total of 59 iterations, until finally `x` reaches a
+value of 1003 (i.e., $59 \times 17 = 1003$). At this point, the loop
+stops, and R finally reaches line 5 of the script, prints out the value
+of `x` on screen, and then halts.
+
+[^40]: As an aside: if there's only a single command that you want to
+    include inside your loop, then you don't actually need to bother
+    including the curly braces at all. However, until you're comfortable
+    programming in R I'd advise *always* using them, even when you don't
+    have to.
+
+::: question
+
+**Exercise**: Run the while loop and watch what happens.
+
+:::
+
+```{r whileLoop, exercise = TRUE}
+x <- 0
+while ( x < 1000 ) {
+  x <- x + 17
+}
+x 
+```
+
+Truly fascinating stuff.
+
+### The `for` loop {#sec-for}
+
+The `for` loop is also pretty simple, though not quite as simple as the
+`while` loop. The basic format of this loop goes like this:
+
+```         
+     for ( VAR in VECTOR ) {
+        STATEMENT1
+        STATEMENT2
+        ETC
+     }
+```
+
+In a `for` loop, R runs a fixed number of iterations. We have a VECTOR
+which has several elements, each one corresponding to a possible value
+of the variable VAR. In the first iteration of the loop, VAR is given a
+value corresponding to the first element of VECTOR; in the second
+iteration of the loop VAR gets a value corresponding to the second value
+in VECTOR; and so on. Once we've exhausted all of the values in VECTOR,
+the loop terminates and the flow of the program continues down the
+script.
+
+Once again, let's use some very simple examples. Firstly, here is a
+program that just prints out the word "hello" three times and then
+stops:
+
+```{r eval=FALSE}
+ ## --- forexample.R
+for ( i in 1:3 ) {
+  print( "hello" )
+}
+```
+
+This is the simplest example of a `for` loop. The vector of possible
+values for the `i` variable just corresponds to the numbers from 1 to 3.
+Not only that, the body of the loop doesn't actually depend on `i` at
+all. Not surprisingly, here's what happens when we run it.
+
+::: question
+
+**Exercise**: Run the for loop and watch what happens.
+
+:::
+
+```{r forLoop, exercise = TRUE, exercise.setup = "ph"}
+for ( i in 1:3 ) {
+  print( "hello" )
+}
+```
+
+However, there's nothing that stops you from using something non-numeric
+as the vector of possible values, as the following example illustrates.
+This time around, we'll use a character vector to control our loop,
+which in this case will be a vector of `words`. And what we'll do in the
+loop is get R to convert the word to upper case letters, calculate the
+length of the word, and print it out. Here's the script (note that it
+uses the `toupper()` function, which converts a lowercase to an
+uppercase):
+
+```{r eval=FALSE}
+ ## --- forexample2.R
+ #the words
+words <- c("it","was","the","dirty","end","of","winter")
+ #loop over the words
+for ( w in words ) {
+  w.length <- nchar( w )     # calculate the number of letters_
+  W <- toupper( w )          # convert the word to upper case letters_
+  msg <- paste( W, "has", w.length, "letters" )   # a message to print_
+  print( msg )               # print it
+}
+```
+
+::: question
+
+**Exercise**: Run the for loop and watch what happens.
+
+:::
+
+```{r forLoop2, exercise = TRUE, exercise.setup = "ph"}
+ #the words
+words <- c("it","was","the","dirty","end","of","winter")
+ #loop over the words_
+for ( w in words ) {
+  w.length <- nchar( w )     # calculate the number of letters
+  W <- toupper( w )          # convert the word to upper case letters_
+  msg <- paste( W, "has", w.length, "letters" )   # a message to print
+  print( msg )               # print it
+  
+}
+```
+
+Again, pretty straightforward I hope.
+
+Note that we can use whatever we want as index (i.e., `VAR`)
+
+```{r}
+for ( i in c(2,4,6)) {
+  print(3 + i)
+}
+```
+
+is exactly the same as
+
+```{r}
+for ( dude_can_you_play_a_song_with_a_flipping_beat in c(2,4,6)) {
+  print(3 + dude_can_you_play_a_song_with_a_flipping_beat)
+}
+```
+
+The `i`, which is often used in a `for` loop,  is just a dumb letter.
+
+Note how on the above example, we asked R to do a computation for every `i` or <a href="https://youtu.be/hyr4HDOeC9k?si=xZT3FLR5Xjj9Ockt&t=153" target="_blank">`dude_can_you_play_a_song_with_a_flipping_beat`</a>, and we asked to print the result. However, if we would like to store that result, we would not want to copy and paste the output from the console, which can be fun in its on way, but not recommend. So let's see how we can change the `for` loop to make it store stuff.
+
+```{r}
+for ( i in c(2,4,6)) {
+  x <- 3 + i
+}
+x
+```
+
+Nice, but not quite. `x` has only stored the last result, not the full history. At each iteration of the loop, `x` is overwritten, so the final `x` is the one corresponding to the final `i`. 
+
+Maybe we could try this:
+```{r, error = T}
+#rm(x) #first remove x
+for ( i in c(2,4,6)) {
+  x[i] <- 3 + i
+}
+x
+```
+
+Mmmmh. R balks. At the first iteration of the loop, `i` is 2. So what we ask R to do in the statement `x[i] <- 3 + i` is to compute 3 + 2, and store that as the second element of `x`. What is this `x`, you speak of, says R? It's like me asking you to put your laptop in the second room of house X. You surely can not do that if I don't first tell you what house X is.
+
+So let's tell R what `x` is. In fact, we are playing it cool, and only tell R that is exists, which, by a fancy word, could be referred to as initializing it, but don't tell what it is. The reason is that R will find out itself what it is, each time it executes the `x[i] <- 3 + i` line. Saying someting without saying anything can be done using `NULL`.
+
+```{r}
+x <- NULL
+for ( i in c(2,4,6)) {
+  x[i] <- 3 + i
+}
+x
+```
+
+Yeah! Sort of. `x` now stores all the results of the `x[i] <- 3 + i` line. But it stores it at weird places. Just like we asked, it stores it at the 2nd, 4th and 6th place. It would be nicer if it would store it at the 1st, 2nd and 3rd place. Here's how to do that:
+
+```{r}
+x <- NULL
+vec <- c(2,4,6)
+for ( i in 1:length(vec)) {
+  x[i] <- 3 + vec[i]
+}
+x
+```
+
+Hurray! 
+
+::: question
+
+**Exercise**: Now it's your turn. Write a for loop that iterates from 1
+to 6, printing the square of each number using the `print()` function.
+
+:::
+
+```{r forLoop3, exercise = TRUE}
+
+```
+
+```{r forLoop3-hint-1}
+ # Start by merely writing the framework of the for loop, before moving on to the calculation that will be done inside the loop
+```
+
+```{r forLoop3-hint-2}
+for (i in 1:6) {
+  
+}
+```
+
+```{r forLoop3-hint-3}
+ # Remember how to calculate the square of a number in R? How do we generalise this for all iterations inside the loop?
+```
+
+```{r forLoop3-solution}
+for (i in 1:6) {
+  print(i^2)
+}
+```
+
+We will be doing a lot more of these `for` loops when we are doing simulations.
+
+### A more realistic example of a loop
+
+To give you a sense of how you can use a loop in a more complex
+situation, let's write a simple script to simulate the progression of a
+mortgage. Suppose we have a nice young couple who borrow \$300000 from
+the bank, at an annual interest rate of 5%. The mortgage is a 30-year
+loan, so they need to pay it off within 360 months total. Our happy
+couple decides to set their monthly mortgage payment at \$1600 per
+month. Will they pay off the loan in time or not? Only time will
+tell.[^41] Or, alternatively, we could
+<!--simulate the whole process and--> get R to tell us. The script to
+run this is a fair bit more complicated. <!--, and uses `cat()` to tell you
+where it's at.-->
+
+To make the code easier we need to make a few calculations. The couple is making monthly payments of \$1600, at an annual interest rate of 5%. <!--, which corresponds to a *monthly*
+interest rate of about 0.4%.--> 
+This means that, each month, their outstanding balance is to be multiplied with 1.05^(1/12).
+^[You don't need to understand how I converted the annual percentage interest into a monthly multiplier. But if you care, here's how. The number that you have to multiply the current balance by each
+month in order to produce an annual interest rate of 5%. An annual
+interest rate of 5% implies that, if no payments were made over 12
+months the balance would end up being $1.05$ times what it was
+originally, so the *annual* multiplier is $1.05$. To calculate the
+monthly multiplier, we need to calculate the 12th root of 1.05 (i.e., raise 1.05 to the power of 1/12). As it happens, this corresponds to a value of about 1.004. All of which is a rather long-winded way of saying that the *annual* interest rate of 5% corresponds to a *monthly* interest rate of about 0.4%.]
+
+[^41]: Okay, fine. This example is still a bit ridiculous, in three
+    respects. Firstly, the bank absolutely will not let the couple pay
+    less than the amount required to terminate the loan in 30 years.
+    Secondly, a constant interest rate of 30 years is hilarious.
+    Thirdly, you can solve this much more efficiently than through brute
+    force simulation. However, we're not exactly in the business of
+    being realistic or efficient here.
+
+```{r eval=FALSE}
+ ## --- mortgage.R
+ # set up
+month <- 0        # count the number of months
+balance <- 300000 # initial mortgage balance
+total.paid <- 0   # track what you've paid the bank
+payment <- 1600  # monthly payment
+interest <- 0.05  # 5% interest rate per year
+ # convert annual interest to a monthly multiplier
+monthly.multiplier <- (1+interest) ** (1/12)
+
+
+# keep looping until the loan is paid off...
+while ( balance > 0 ) {
+  
+  # do the calculations for this month
+  month <- month + 1  # one more month
+  balance <- balance * monthly.multiplier  # add the interest
+  balance <- balance - payment  # make the payment
+  total.paid <- total.paid + payment # track the total paid
+
+
+} # end of loop
+total.paid
+month
+```
+
+<!--
+  # print the results on screen
+  #cat( "month", month, ": balance", round(balance), "\n")
+ # print the total payments at the end
+#cat("total payments made", total.paid, "\n" )
+-->
+
+To explain what's going on, let's go through it carefully. In the first
+block of code (under `#set up`) all we're doing is specifying all the
+variables that define the problem. The loan starts with a `balance` of
+\$300,000 owed to the bank on `month` zero, and at that point in time
+the `total.paid` money is nothing. The couple is making monthly
+`payments` of \$1600, at an annual `interest` rate of 5% and the associated `monthly.multiplier`. <!--We recode this info in the
+`monthly.multiplier` variable.-->
+
+<!--Anyway... all of that is really just setting the stage. It's not the
+interesting part of the script.--> The interesting part (such as it is) is
+the loop. The `while` statement on tells R that it needs to keep looping
+until the `balance` reaches zero (or less, since it might be that the
+final payment of \$1600 pushes the balance below zero). Then, inside the
+body of the loop, we have two different blocks of code. In the first
+bit, we do all the number crunching. Firstly we increase the value
+`month` by 1. Next, the bank charges the interest, so the `balance` goes
+up. Then, the couple makes their monthly payment and the `balance` goes
+down. Finally, we keep track of the total amount of money that the
+couple has paid so far, by adding the `payment` to the running tally.
+<!--After having done all this number crunching, we tell R to issue the
+couple with a very terse monthly statement, which just indicates how
+many months they've been paying the loan and how much money they still
+owe the bank. Which is rather rude of us really.--> <!--I've grown attached to
+this couple and I really feel they deserve better than that.--> <!--But, that's
+banks for you.-->
+
+<!--In any case, the--> The key thing here is the tension between the increase in
+`balance` (in the line `balance <- balance * monthly.multiplier`) and
+the decrease in `balance` (in the line `balance <- balance - payment`).
+<!-- later the tension between the decrease in balance due to the monthly installments and its increase because of the accumulating interest rate-->
+As long as the decrease is bigger, then the balance will eventually drop
+to zero and the loop will eventually terminate. If not, the loop will
+continue forever! This is actually very bad programming on my part: I
+really should have included something to force R to stop if this goes on
+too long. However, I haven't shown you how to evaluate "if" statements
+yet (you have to wait till Section XXX), so we'll just have to hope that I have rigged
+the example so that the code actually runs. <!--Hm. I wonder what the odds
+of that are?--> Anyway, assuming that the loop does eventually terminate,
+there's one last line of code that prints out the total amount of money
+that the couple handed over to the bank over the lifetime of the loan and the number of months it took.
+
+Now that I've explained everything in the code in tedious detail...
+
+::: question
+
+**Exercise**: Run the for loop and see what happens.
+
+:::
+
+```{r forLoop4, exercise = TRUE}
+ # set up
+month <- 0        # count the number of months
+balance <- 300000 # initial mortgage balance
+payments <- 1600  # monthly payments
+interest <- 0.05  # 5% interest rate per year
+total.paid <- 0   # track what you've paid the bank
+ # convert annual interest to a monthly multiplier
+monthly.multiplier <- (1+interest) ** (1/12)
+ # keep looping until the loan is paid off...
+while ( balance > 0 ) {
+  
+  # do the calculations for this month
+  month <- month + 1  # one more month
+  balance <- balance * monthly.multiplier  # add the interest
+  balance <- balance - payments  # make the payments
+  total.paid <- total.paid + payments # track the total paid
+
+} # end of loop
+total.paid
+month
+```
+
+So our nice young couple has paid off their \$300,000 loan in just 4
+months shy of the 30-year term of their loan, at a bargain-basement
+price of \$569600 <!--568,046 (since 569600 - 1554 = 568046).--> A happy ending!
+
+### Implicit loops {#vectorised}
+
+<!--There's one last topic I want to discuss in this chapter.-->
+
+In addition to providing the explicit looping structures via `while` and `for`, R also provides a collection of functions for ***implicit
+loops***. What I mean by this is that these are functions that carry out operations very similar to those that you'd normally use a loop for. However, instead of typing out the whole loop, the whole thing is done with a single command. The main reason why this can be handy is that -- due to the way that R is written -- these implicit looping functions are usually about to do the same calculations much faster than the corresponding explicit loops. In most applications that beginners might want to undertake, this probably isn't very important, since most beginners tend to start out working with fairly small data sets and don't usually need to undertake extremely time-consuming number crunching. However, because you often see these functions referred to in other contexts, it may be useful to very briefly discuss a few of them.
+
+In fact, I can be very brief about it, since we have been discussing this in Section XXX. For example, consider the `by` function. We have used it as follows:
+
+```{r, include = F, eval = T}
+gender <- c( "male","male","female","female","male" )
+age <- c( 10,12,9,11,13 )
+```
+
+
+```{r}
+age
+gender
+by( data = age, INDICES = gender, FUN = mean )
+```
+
+In some sense, `by()` had been doing a loop for us:
+
+```{r}
+unique_genders <- unique(gender)
+mean_ages <- NULL
+# loop over each unique gender
+for (i in 1:length(unique_genders)) {
+  mean_ages[i] <- mean(age[gender==unique_genders[i]])
+}
+mean_ages
+```
+
+So, yeah, thanks, `by()`.
+
+## Conditional statements {#sec-if}
+
+A second kind of flow control that programming languages provide is the
+ability to evaluate ***conditional statements***. Unlike loops, which
+can repeat over and over again, a conditional statement only executes
+once, but it can switch between different possible commands depending on
+a CONDITION that is specified by the programmer. The power of these
+commands is that they allow the program itself to make choices, and in
+particular, to make different choices depending on the context in which
+the program is run. The most prominent example of a conditional
+statement is the `if` statement, and the accompanying `else` statement.
+The basic format of an `if` statement in R is as follows:
+
+```         
+     if ( CONDITION ) {
+        STATEMENT1
+        STATEMENT2
+        ETC
+     }
+```
+
+And the execution of the statement is pretty straightforward. If the
+CONDITION is true, then R will execute the statements contained in the
+curly braces. If the CONDITION is false, then it does not. If you want
+to, you can extend the `if` statement to include an `else` statement as
+well, leading to the following syntax:
+
+```         
+     if ( CONDITION ) {
+        STATEMENT1
+        STATEMENT2
+        ETC
+     } else {
+        STATEMENT3
+        STATEMENT4
+        ETC
+     }     
+```
+
+As you'd expect, the interpretation of this version is similar. If the
+CONDITION is true, then the contents of the first block of code (i.e.,
+STATEMENT1, STATEMENT2, ETC) are executed; but if it is false, then the
+contents of the second block of code (i.e., STATEMENT3, STATEMENT4, ETC)
+are executed instead.
+
+You can expand this logic as follows:
+
+```         
+     if ( CONDITION ) {
+        STATEMENT1
+        STATEMENT2
+        ETC
+     } else if (ANOTHER CONDITION) {
+        STATEMENT3
+        STATEMENT4
+        ETC
+     }  else if (YET ANOTHER CONDITION) {
+        STATEMENT5
+        STATEMENT6
+        ETC
+     }  else      
+     {
+        STATEMENT7
+        STATEMENT8
+        ETC
+     }
+```
+
+What will you see in this example? <!--- make it an exercise-->
+
+```{r}
+score1 <- 60
+score2 <- 40
+if (score2 > score1 & score1 < 40){
+  result <- "Ha"
+} else if (score2 > score1 & score1 > 40){ 
+  result <- "Ku"
+} else if (score1 > score2 | score1 == 40){
+  result <- "Na"
+} else {
+result <- "Ma"
+}
+result
+```
+
+
+<!--- later todo
+To give you a feel for how you can use `if` and `else` to do something
+useful, the example that I'll show you is a script that prints out a
+different message depending on what day of the week you run it. We can
+do this making use of some of the tools that R provides to work with
+dates and we didn't discuss, but are pretty self-explanatory.
+-->
+<!--that we discussed in @sec-dates-->
+
+<!--
+Here's the script:
+
+```{r}
+ ## --- ifelseexample.R
+ # find out what day it is...
+today <- Sys.Date()       # pull the date from the system clock
+day <- weekdays( today )  # what day of the week it is
+ # now make a choice depending on the day...
+if ( day == "maandag" ) {
+  print( "I don't like Mondays" )
+} else {
+  print( "I'm a happy little automaton" )
+}
+```
+-->
+
+```{=html}
+<!--
+Since today happens to be a xxx weekdays( today ) xxx...
+later taal aanpassen
+-->
+```
+
+<!--
+::: question
+
+**Exercise**: Run the script and see what happens.
+
+:::
+
+```{r ifelse, exercise = TRUE}
+ # find out what day it is...
+today <- Sys.Date()       # pull the date from the system clock
+day <- weekdays( today )  # what day of the week it is_
+ # now make a choice depending on the day...
+if ( day == "maandag" ) {
+  print( "I don't like Mondays" )
+} else {
+  print( "I'm a happy little automaton" )
+}
+```
+-->
+
+A particularly useful function to make conditional statements is the
+`ifelse()` function. I low key forgot how it exactly works, so I looked
+it up in the R help file, `?ifelse`. Here is what it says in the
+description: *ifelse returns a value with the same shape as test which
+is filled with elements selected from either yes or no depending on
+whether the element of test is TRUE or FALSE.* Even though I sort of
+know what it does, this is mostly gibberish. So I looked at the examples
+in that very same help file:
+
+```{r, include = TRUE}
+x <- c(6:-4)
+sqrt(x)  #- gives warning
+sqrt(ifelse(x >= 0, x, NA))  # no warning
+```
+
+Oh, please, dear R. Why do you have to make things so complicated? This
+isn't gonna help. Let's cook up our own example.
+
+```{r, include = TRUE}
+x <- -6:6
+ifelse(x >= 0, x, x^2)  
+```
+
+So yeah, this gives me an idea of what it does. The `ifelse()` function
+takes three arguments, `test`, `yes` and `no`. If the first argument is `TRUE`, the function
+returns whatever is specified in the second or `yes` argument. If the first
+argument is `FALSE`, the function returns whatever is specified in the
+third or `no` argument.
+
+So the full statement is as follows
+
+```{r, include = TRUE}
+x <- -6:6
+ifelse(test = x >= 0, yes = x, no = x^2)  
+#or
+ifelse(test = x >= 0, no = x^2, yes = x)  
+```
+
+We can do the same with the `if` ... `else` structure, combined in a `for` loop:
+
+```{r}
+x <- -6:6
+result <- NULL
+for (i in 1:length(x)){
+if ( x[i] >= 0 ) {
+  result[i] <- x[i]
+} else {
+  result[i] <- x[i]^2
+}
+}
+result
+```
+
+
+There <!--are other ways--> is another way of making conditional
+statements in R. In particular, <!--the `ifelse()` function and--> the
+`switch()` function can be very useful in different contexts. However,
+my main aim in this chapter is to briefly cover the very basics, so I'll
+move on.
+
+```{=html}
+<!--
+## Summary 
+
+xxx aan te passen 
+
+In this chapter I talked about several key programming concepts, things that you should know about if you want to start converting your simple scripts into full-fledged programs:
+-->
+```
+```{=html}
+<!--
+- Writing and using scripts (@sec-scripts).
+-->
+```
+````{=html}
+<!--
+- Using loops (@sec-loops) and implicit loops (Section \@ref(vectorised)).
+- Making conditional statements (@sec-if)
+- Writing your own functions (@sec-functions)
+
+As always, there are *lots* of things I'm ignoring in this chapter. It takes a lot of work to become a proper programmer, just as it takes a lot of work to be a proper psychologist or a proper statistician, and this book is certainly not going to provide you with all the tools you need to take that step. However, you'd be amazed at how much you can achieve using only the tools that I've covered up to this point. Loops, conditionals and functions are very powerful things, especially when combined with the various tools discussed in Chapters @sec-introR, \@ref(mechanics) and @sec-datahandling xxx. Believe it or not, you're off to a pretty good start just by having made it to this point. 
+
+If you want to keep going, there are (as always!) several other books you might want to look at. One that I've read and enjoyed is "A first course in statistical programming with R" (Braun & Murdoch, 2007), but quite a few people have suggested to me that "The art of programming with R" (Matloff, 2011) is worth the effort too. 
+
+We still haven't arrived at anything that resembles a "data set", of course. Maybe the next Chapter will get us a bit closer...
+
+```{r, include=FALSE, eval=F}
+##rm(list=ls())
+```
+
+xxx Taken together, Chapters @sec-introR and \@ref(mechanics) xxx provide enough of a background that you can finally get started doing some statistics! Yes, there's a lot more R concepts that you ought to know (and we'll talk about some of them in Chapters@sec-datahandling and@sec-scripting) xxx, but I think that we've talked quite enough about programming for the moment. It's time to see how your experience with programming can be used to do some data analysis...
+-->
+````
+
+````{=html}
+<!-- later
+## Summary 
+
+xxx aan te passen 
+
+And learned how to use logical indexing. (Section \@ref(indexing))
+
+There are a number of books out there that extend this discussion. A couple of my favourites are "Data Manipulation with R" (Spector, 2008) and "R Cookbook" (Teetor, 2011). 
+
+
+```{r, include=FALSE, eval=F}
+##rm(list=ls())
+```
+-->
+````
+
+
+

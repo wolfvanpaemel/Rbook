@@ -1,0 +1,1326 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# Getting started with R {#sec-introR}
+
+<!--
+> *Robots are nice to work with.*
+>
+> --Roger Zelazny[^1]
+
+[^1]: Source: *Dismal Light* (1968).
+-->
+
+<!--
+In this chapter, I'll discuss how to get started in R. Most of the chapter will be focused on getting you started typing R commands.
+
+To do this, we'll spend a bit of time using R as a simple calculator, since that's the easiest thing to do with R. In doing so, you'll get a bit of a feel for what it's like to work in R. From there I'll introduce some very basic programming ideas: in particular, I'll talk about the idea of defining *variables* to store information, and a few things that you can do with these variables. xxx expand xxx
+-->
+
+## Typing commands {#sec-firstcommand}
+
+One of the easiest things you can do with R is to use it as a simple calculator, so it's a good place to start.
+
+::: question
+
+**Exercise**: type `10 + 20` in the box below, run the code. 
+
+:::
+
+```{r sum, exercise=TRUE}
+
+```
+
+Congrats! When you have done this, you've entered a ***command***, and R will "execute" that command. 
+
+Not a lot of surprises in this extract. But there are a few things worth talking about, even with such a simple example. 
+
+Firstly, it's important that you understand how to read the extract. In this example, what *you*
+typed was the `10 + 20` part. You didn't type the `[1] 30` part. That's
+what R printed out in response to your command.
+
+Secondly, it's important to understand how the output is formatted.
+Obviously, the correct answer to the sum `10 + 20` is `30`, and not
+surprisingly R has printed that out as part of its response. But it's
+also printed out this `[1]` part, which probably doesn't make a lot of
+sense to you right now. You're going to see that a lot. I'll talk about
+what this means in a bit more detail later on, but for now, you can
+think of `[1] 30` as if R were saying "the answer to the 1st question
+you asked is 30". That's not quite the truth, but it's close enough for
+now. And in any case, it's not really very interesting at the moment: we
+only asked R to calculate one thing, so obviously, there's only one
+answer printed on the screen. Later on, this will change, and the `[1]`
+part will start to make a bit more sense. For now, I just don't want you
+to get confused or concerned by it.
+
+### Be very careful to avoid typos
+
+Before we go on to talk about other types of calculations that we can do
+with R, there are a few other things I want to point out. The first
+thing is that, while R is good software, it's still software. It's
+pretty stupid, and because it's stupid it can't handle typos. It takes
+it on faith that you meant to type *exactly* what you did type. For
+example, suppose that you forgot to hit the shift key when trying to
+type `+`, and as a result, your command ended up being `10 = 20` rather
+than `10 + 20`.
+
+::: question
+
+**Exercise**: Run the command `10 = 20` and see what happens.
+
+:::
+
+```{r equal, exercise=TRUE}
+
+```
+
+What's happened here is that R has attempted to interpret `10 = 20` as a
+command, and spits out an error message because the command doesn't make
+any sense to it. When a *human* looks at this, and then looks down at
+his or her keyboard and sees that `+` and `=` are on the same key, it's
+pretty obvious that the command was a typo. But R doesn't know this, so
+it gets upset. And, if you look at it from its perspective, this makes
+sense. All that R "knows" is that `10` is a legitimate number, `20` is a
+legitimate number, and `=` is a legitimate part of the language too. In
+other words, from its perspective, this really does look like the user
+meant to type `10 = 20`, since all the individual parts of that
+statement are legitimate and it's too stupid to realise that this is
+probably a typo. Therefore, R takes it on faith that this is exactly
+what you meant ... . It only "discovers" that the command is nonsense when
+it tries to follow your instructions, typo and all. And then it whinges
+and spits out an error.
+
+Even more subtle is the fact that some typos won't produce errors at
+all, because they happen to correspond to "well-formed" R commands. For
+instance, suppose that not only did I forget to hit the shift key when
+trying to type `10 + 20`, I also managed to press the key next to the
+one I meant to. The resulting typo would produce the command `10 - 20`.
+Clearly, R has no way of knowing that you meant to *add* 20 to 10, not
+*subtract* 20 from 10.
+
+::: question
+
+**Exercise**: Run the command `10 - 20` and see what happens.
+
+:::
+
+```{r min, exercise = TRUE}
+
+```
+
+In this case, R produces the right answer, but to the wrong question.
+
+To some extent, I'm stating the obvious here, but it's important. The
+people who wrote R are smart. You, the user, are smart. But R itself is
+dumb. And because it's dumb, it has to be mindlessly obedient. It does
+*exactly* what you ask it to do. There is no equivalent to "autocorrect"
+in R, and for good reason. When doing advanced stuff -- and even the
+simplest of statistics is pretty advanced in a lot of ways -- it's
+dangerous to let a mindless automaton like R try to overrule the human
+user. But because of this, it's your responsibility to be careful.
+Always make sure you type *exactly what you mean*. When dealing with
+computers, it's not enough to type "approximately" the right thing. In
+general, you absolutely *must* be precise in what you say to R ... like
+all machines it is too stupid to be anything other than absurdly literal
+in its interpretation.
+
+### R is (a bit) flexible with spacing
+
+Of course, now that I've been so uptight about the importance of always
+being precise, I should point out that there are some exceptions. Or,
+more accurately, there are some situations in which R does show a bit
+more flexibility than my previous description suggests. <!--The first thing-->
+R is smart enough to <!--do is ignoring--> ignore redundant spacing. What I mean by
+this is that, when I typed `10 + 20` before, I could equally have done
+this
+
+```{r, eval=F}
+10    + 20
+```
+
+or this
+
+```{r, eval=F}
+10+20
+```
+
+::: question
+
+**Exercise**: Try it!
+
+:::
+
+```{r sumpapap, exercise=TRUE}
+
+```
+
+You get exactly the same answer!
+
+However, that doesn't mean that you can insert spaces in any old place.
+<!--When we looked at the startup documentation in the document 'Installing R and RStudio' xxx correct xxx it suggested that-->
+For example, you could type `citation()` to get some information about
+how to cite R.
+
+::: question
+
+**Exercise**: Run the command `citation()`.
+
+:::
+
+```{r spacing, exercise=TRUE}
+
+```
+
+It tells you how to cite the R manual. Let's see what happens when you try
+changing the spacing.
+
+::: question
+
+**Exercise**: Type `citation()` with spaces in between the word and the
+parentheses, or inside the parentheses themselves.
+
+:::
+
+```{r spacing2, exercise=TRUE}
+
+```
+
+`citation ()` and `citation( )` will produce exactly the same response.
+However, what you can't do is insert spaces in the middle of the word.
+
+::: question
+
+**Exercise**: Run the command `citation()`, with spaces in the middle of
+the word.
+
+:::
+
+```{r spacing3, exercise=TRUE}
+
+```
+
+`citat ion()` gives an error.
+
+```{=html}
+<!--
+Throughout this book I'll vary the way I use spacing a little bit, just to give you a feel for the different ways in which spacing can be used. I'll try not to do it too much though since it's generally considered to be good practice to be consistent in how you format your commands. 
+-->
+```
+
+## Doing calculations with numbers {#arithmetic}
+
+Okay, now that we've discussed some of the tedious details associated
+with typing R commands, let's move forward. <!--get back to learning how to use the most
+powerful piece of statistical software in the world as a \$2 calculator.-->
+So far, all we know how to do is addition. Clearly, a calculator that
+only did addition would be a bit stupid, so I should tell you about how
+to perform other simple calculations using R. But first, some more
+terminology.
+
+Addition is an example of an "operation" that you can perform
+(specifically, an arithmetic operation), and the ***operator*** that
+performs it is `+`. To people with a programming or mathematics
+background, this terminology probably feels pretty natural, but to other
+people it might feel like I'm trying to make something very simple
+(addition) sound more complicated than it is (by calling it an
+arithmetic operation). To some extent, that's true: if addition was the
+only operation that we were interested in, it'd be a bit silly to
+introduce all this extra terminology. However, as we go along, we'll
+start using more and more different kinds of operations, so it's
+probably a good idea to get the language straight now, while we're still
+talking about very familiar concepts like addition!
+
+### Adding, subtracting, multiplying and dividing
+
+So, now that we have the terminology, let's learn how to perform some
+arithmetic operations in R. To that end, @tbl-arithmetic1 lists (among others)
+the operators that correspond to the basic arithmetic we learned in
+primary school: addition, subtraction, multiplication and division.
+
+```{r tbl-arithmetic1, echo=FALSE}
+knitr::kable(rbind(
+              c("addition", "`+`", "10 + 2", 12),
+              c("subtraction", "`-`", "9 - 3", 6),
+              c("multiplication", "`*`", "5 * 5", 25),
+              c("division", "`/`", "9 / 3", 3),
+              c("power", "`^`", "5 ^ 2", 25),
+              c("power", "`**`", "4 ** 2", 16)
+),
+caption = 'Basic arithmetic operations in R. These five operators are used very frequently throughout the text, so it\'s important to be familiar with them at the outset.',col.names = c("operation", "operator", "example input" , "example output"), align="lccc",
+  booktabs = TRUE)
+```
+
+As you can see, R uses fairly standard symbols to denote each of the
+different operations you might want to perform: addition is done using
+the `+` operator, subtraction is performed by the `-` operator, and so
+on.
+
+::: question
+
+**Exercise**: Find out what 57 times 61 is using R.
+
+:::
+
+```{r multiplication, exercise=TRUE}
+
+```
+
+```{r multiplication-solution}
+57 * 61
+```
+
+So that's handy.
+
+### Taking powers
+
+The first four operations listed in Table @tbl-arithmetic1 are things we all learned in
+primary school, but they aren't the only arithmetic operations built
+into R. There are three other arithmetic operations that I should
+probably mention: taking powers, doing integer division, and calculating
+a modulus. Of the three, the only one that is of any real importance for
+the purposes of this book is taking powers, so I'll discuss that one
+here: the other two are not discussed. Grace!
+<!-- in Chapter **X** xxx. xxx of evt later for completeness xxx-->
+
+For those of you who can still remember your high school maths, this
+should be familiar. But for some people high school maths was a long
+time ago, and others of us didn't listen very hard in high school. It's
+not complicated. As I'm sure everyone will probably remember the moment
+they read this, the act of multiplying a number $x$ by itself $n$ times
+is called "raising $x$ to the $n$-th power". Mathematically, this is
+written as $x^n$. Some values of $n$ have special names: in particular,
+$x^2$ is called $x$-squared (x kwadraat, in Dutch), and $x^3$ is called
+$x$-cubed. So, the 4th power of 5 is calculated like this:
+
+$$
+5^4 = 5 \times 5 \times 5 \times 5 
+$$
+
+One way that we could calculate $5^4$ in R would be to type in the
+complete multiplication as it is shown in the equation above. That is,
+we could do this
+
+```{r}
+5 * 5 * 5 * 5
+```
+
+but it does seem a bit tedious. It would be very annoying indeed if you
+wanted to calculate $5^{15}$, since the command would end up being quite
+long. Therefore, to make our lives easier, we use the power operator
+instead. When we do that, our command to calculate $5^4$ goes like this:
+
+```{r}
+5 ^ 4
+```
+
+Much easier. Another way to do this is by using `**` instead of `^`.
+
+::: question
+
+**Exercise**: Use `**` to obtain the 4th power of 5.
+
+:::
+
+```{r power, exercise=TRUE}
+
+```
+
+### Doing calculations in the right order {#bedmas}
+
+In most situations where you would want to use a calculator, you might
+want to do multiple calculations. R lets you do this, just by typing in
+longer commands. In fact, we've already seen an example of this earlier,
+when I typed in `5 * 5 * 5 * 5`. However, let's try a slightly different
+example:
+
+```{r}
+1 + 2 * 4
+```
+
+Clearly, this isn't a problem for R either. However, it's worth stopping
+for a second, and thinking about what R just did. Clearly, since it gave
+us an answer of `9` it must have multiplied `2 * 4` (to get an interim
+answer of 8) and then added 1 to that. But, suppose it had decided to
+just go from left to right: if R had decided instead to add `1+2` (to
+get an interim answer of 3) and then multiplied by 4, it would have come
+up with an answer of `12`. To answer this, you need to know the ***order
+of operations*** that R uses.
+
+If you remember back to your high school maths classes, it's actually
+the same order that you got taught when you were at school. In some
+English speaking countries, this is known as the "***BEDMAS***"
+order[^2]. That is, first calculate things inside **B**rackets `()`,
+then calculate **E**xponents `^`, then **D**ivision `/` and
+**M**ultiplication `*`, then **A**ddition `+` and **S**ubtraction `-`.
+So, to continue the example above, if we want to force R to calculate
+the `1+2` part before the multiplication, all we would have to do is
+enclose it in brackets:
+
+[^2]: For advanced users: if you want a table showing the complete order
+    of operator precedence in R, type `?Syntax`. I haven't included it
+    in this book since there are quite a few different operators, and we
+    don't need that much detail. Besides, in practice most people seem
+    to figure it out from seeing examples: until writing this book I
+    never looked at the formal statement of operator precedence for any
+    language I ever coded in, and never ran into any difficulties.
+
+```{r}
+(1 + 2) * 4 
+```
+
+This is a fairly useful thing to be able to do. 
+
+The only other thing I
+should point out about order of operations is what to expect when you
+have two operations that have the same priority: that is, how does R
+resolve ties? For instance, multiplication and division are actually the
+same priority, but what should we expect when we give R a problem like
+`4 / 2 * 3` to solve? If it evaluates the multiplication first and then
+the division, it would calculate a value of two-thirds. But if it
+evaluates the division first it calculates a value of 6. The answer, in
+this case, is that R goes from *left to right*, so in this case, the
+division step would come first:
+
+```{r}
+4 / 2 * 3
+```
+
+All of the above being said, it's helpful to remember that *brackets
+always come first*. So, if you're ever unsure about what order R will do
+things in, an easy solution is to enclose the thing *you* want it to do
+first in brackets. There's nothing stopping you from typing
+`(4 / 2) * 3`. By enclosing the division in brackets we make it clear
+which thing is supposed to happen first. In this instance, you wouldn't
+have needed to, since R would have done the division first anyway, but
+when you're first starting out it's better to make sure R does what you
+want!
+
+::: question
+
+**Exercise**: A good learning trick is to try typing in a few different
+variations on what I've done here. Experiment a bit with your commands,
+to learn what works and what doesn't.
+
+:::
+
+```{r order, exercise = TRUE}
+
+```
+
+## Variables: Single elements variables {#sec-svariables}
+
+R wouldn't be fun useful if it only allowed you to do calculations with numbers. In order to do more, we need learn about variables. We will start simple.
+
+Okay. At this point, you know how to take one of the most powerful
+pieces of statistical software in the world, and use it as a \$2
+calculator.
+<!--And as a bonus, you've learned a few very basic programming concepts xxx is dat zo xxx-->.
+That's not nothing (you could argue that you've just saved yourself \$2)
+but on the other hand, it's not very much either. In order to use R more
+effectively, we need to introduce more programming concepts.
+
+One of the most important things to be able to do in R (or any
+programming language, for that matter) is to store information in
+***variables***.
+<!--Variables in R aren't exactly the same thing as the variables we talked about in the last chapter on research methods, but they are similar xxx later-->
+At a conceptual level, you can think of a variable as *label* for a certain piece of information, or even several different pieces of information.
+<!-- later When doing statistical analysis in R all of your data (the variables you measured in your study) will be stored as variables in R, but as well see later in the book you'll find that you end up creating variables for other things too. However, before we delve into all the messy details of data sets and statistical analysis, let's-->
+Let's look at the very basics for how we create variables and how to work with
+them. We will focus on numerical variables for now (i.e., where the data are numbers) but will soon see (@sec-text and @sec-logicals) that R can also handle other types of data (e.g., text, dates, etc.).
+
+### Storing a number as a single element variable {#sec-assign}
+
+<!--### Variable assignment using `<-` and `->`-->
+
+Since we've been working with numbers so far, let's start by creating
+variables to store our numbers. And since most people like concrete
+examples, let's invent one. Suppose I'm trying to calculate how much
+money I'm going to make from this book. There are several different
+numbers I might want to store. Firstly, I need to figure out how many
+copies I'll sell. This isn't exactly *Harry Potter*, so let's assume I'm
+only going to sell one copy per student in my class. That's 350 sales,
+so let's create a variable called `sales`. What I want to do is assign a
+***value*** to my variable `sales`, and that value should be `350`. We
+do this by using the ***assignment operator***, which is `<-`. Here's
+how we do it:
+
+```{r}
+sales <- 350
+```
+
+When you would run this command in R, R doesn't print out any output. This, however, does not mean all your efforts were in vain and nothing happened. Behind the scenes, you did make an impact. By typing that line, R has created a variable called `sales` and given it a value of `350`. 
+
+You don't believe me? Good for you. But you can check that this has happened by asking R to print the variable on screen. The simplest way to do *that* is to type the name of the variable and hit ctrl + enter.
+<!---later: explain that just defining stuff doesn't show it, but that you need to type it to have it shown; also don't do the ctrl enter but just run-->
+
+::: question
+
+**Exercise**: Type the variable `sales` and run the code.
+
+:::
+
+```{r sales}
+sales <- 350
+royalty <- 7
+```
+
+```{r sales_ex, exercise=TRUE, exercise.setup = "sales"}
+
+```
+
+So that's nice to know. Anytime you can't remember what R has got stored
+in a particular variable, you can just type the name of the variable and
+hit enter.
+
+Okay, so now we know how to assign variables. Actually, there's a bit
+more you should know. Firstly, one of the curious features of R is that
+there are several different ways of making assignments. In addition to
+the `<-` operator, we can also use `->` and `=`. Note, however, that the `<-` operator is by far the most widely used and that is is hard to spot a `->` operator in the wild.
+
+<!--, and it's pretty important to understand the differences between them.-->
+
+Let's start by considering `->`, since that's the easy one.
+<!-- (we'll discuss the use of `=` in @sec-functionarguments).-->
+As you might expect from just looking at the symbol, it's almost
+identical to `<-`. It's just that the arrow (i.e., the assignment) goes
+from left to right. So if I wanted to define my `sales` variable using
+`->`, I would write it like this:
+
+```{r}
+350 -> sales
+```
+
+This has the same effect: and it *still* means that I'm only going to
+sell `350` copies. Sigh. Apart from this superficial difference, `<-`
+and `->` are identical. In fact, as far as R is concerned, they're
+actually the same operator, just in a "left form" and a "right form".
+
+A quick reminder: when using operators like `<-` and `->` that span
+multiple characters, you can't insert spaces in the middle. That is, if
+you type `- >` or `< -`, R will interpret your command the wrong way.
+
+::: question
+
+**Exercise**: Wanna try? Run `s < - 3`  
+
+:::
+
+```{r sales_exxW, exercise=TRUE}
+
+```
+
+Now `=`. Although it is not visible in the symbol itself, `=` does have a
+direction.
+
+```{r}
+sales = 350
+```
+
+works, whereas
+
+```{r, error=T}
+350 = sales
+```
+
+doesn't work.
+
+### Working with single element variables {#worvary}
+
+One final thing you need to understand about creating variables (for
+now, that is) is how R *overwrites* stuff. You *could* imagine, that if I
+would now write `sales <- 450`, R would balk, and complain that sales
+has already been defined and that I should make up my mind, for once in
+my life, and stop being the fickle person that I am and grow a backbone.
+Let's find out:
+
+::: question
+
+**Exercise**: Assign a new value to the variable `sales` and let R show
+it.
+
+:::
+
+```{r sales_exx, exercise=TRUE, exercise.setup = "sales"}
+
+```
+
+R graciously accepts my whims, and just pretends nothing has happened. R
+has overwritten the earlier value we had for `sales`. There is no memory
+left of the `350`. Check it in the box above.
+
+### Doing calculations with single element variables {#calvary}
+
+Okay, let's get back to my original story. In my quest to become rich,
+I've written this textbook. To figure out how good this strategy is, I've
+started creating some variables in R. In addition to defining a `sales`
+variable that counts the number of copies I'm going to sell, I can also
+create a variable called `royalty`, indicating how much money I get per
+copy. Let's say that my royalties are about \$7 per book:
+<!---later notice how i redefined sales to be 350 again-->
+
+```{r}
+sales <- 350
+royalty <- 7
+```
+
+The nice thing about variables (in fact, the whole point of having
+variables) is that we can do anything with a variable that we ought to
+be able to do with the information that it stores. That is, R allows the
+multiplication of `350` by `7`
+
+```{r}
+350 * 7
+```
+
+The good news is that it also allows the multiplication of `sales` by
+`royalty`.
+
+::: question
+
+**Exercise**: Multiply `sales` by `royalty`.
+
+:::
+
+```{r sales3, exercise=TRUE, exercise.setup = "sales"}
+
+```
+
+As far as R is concerned, the `sales * royalty` command is the same as
+the `350 * 7` command.
+
+Not surprisingly, I can assign the output of this calculation to a new
+variable, which I'll call `revenue`. And when we do this, the new
+variable `revenue` gets the value `2450`. So let's do that, and then get
+R to print out the value of `revenue` (by just typing `revenue`) 
+so that we can verify that it's done what we asked:
+
+```{r}
+revenue <- sales * royalty
+revenue
+```
+
+That's fairly straightforward. A slightly more subtle thing we can do is
+reassign the value of my variable, based on its current value. For
+instance, suppose that one of my students (no doubt under the influence
+of psychotropic drugs) loves the book so much that he or she donates me
+an extra \$550. The simplest way to capture this is by a command like
+this:
+
+```{r}
+revenue <- revenue + 550
+revenue
+```
+
+In this calculation, R has taken the old value of `revenue` (i.e., 2450)
+and added 550 to that value, producing a value of 3000. This new value
+is assigned to the `revenue` variable, overwriting its previous value.
+In any case, we now know that I'm expecting to make \$3000 off this.
+<!--Pretty sweet, I think to myself. Or at least, that's what I think until
+I do a few more calculations and work out what the implied hourly wage
+I'm making off this looks like.-->
+
+## Variables: Vectors {#sec-vectors}
+
+Let's continue our discussion of variables. When I introduced variables
+in @sec-svariables, I showed you how we can use variables to store
+a single number. In this section, we'll extend this idea and look at how
+to store multiple numbers within the one variable. (And, as mentioned above, we will extend our use of variables quite soon by looking at variables that don't hold just numbers.) In R, the name for a
+variable that can store multiple values is a ***vector***. So let's
+create one.
+
+### Storing many numbers as a vector {#sec-stovectors}
+
+<!--
+At this point, we've covered functions in enough detail to get us safely through the next couple of chapters (with one small exception: see @sec-generics, so let's 
+-->
+
+<!--### Creating a vector-->
+
+Let's stick to my silly "get rich quick by textbook writing" example.
+Suppose the textbook company (if I actually had one, that is) sends me
+sales data on a monthly basis. Since my class starts in late February, we
+might expect most of the sales to occur towards the start of the year.
+Let's suppose that I have 100 sales in February, 200 sales in March and
+50 sales in April, and no other sales for the rest of the year. What I
+would like to do is have a variable -- let's call it `sales.by.month` --
+that stores all this sales data. The first number stored should be `0`
+since I had no sales in January, the second should be `100`, and so on.
+The simplest way to do this in R is to use the ***combine*** function, `c()`.[^3] To do so, all we have to do is type all the numbers you want to store in a comma-separated list, like this:
+
+[^3]: Don't get thrown off by the use of the term function. We'll get into functions quite soon, and it will all start to make sense. Talking about great prospects!
+
+```{r}
+sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+sales.by.month
+```
+
+```{r sbm}
+sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+sales.by.month
+```
+
+To use the correct terminology here, we have a single variable here
+called `sales.by.month`: this variable is a vector that consists of 12
+***elements***.
+
+R is rather flexible in how you use the `c()` function. It works on both numbers and vectors at the same time. Say that you want to create a new variable with sales in even more months, where you add sales in a new month. It works like this:
+
+```{r sm}
+sales.by.month.extended <- c(sales.by.month, 99) 
+sales.by.month.extended
+```
+
+You ask R to combine the vector we have and appreciate (`sales.by.month`) with a new number (99). No biggie for R. 
+
+Worse, or better, yet, you can even define a variable by using that variable (if it exists, of course):
+
+```{r bsm}
+sales.by.month.extended <- c(sales.by.month.extended, 299)
+sales.by.month.extended
+```
+
+<!--
+To some extent, you would hope this works: sales.by.month.extended[13]=99
+But I have to crush your dreams. You ask R to add 99 as the 13th element of a variable called sales.by.month.extended
+-->
+
+R is most emphatically not flexible about whether or not you should use `c()`. It is a very common beginner mistake to forget it, but R is unforgiving if you do any of this:
+
+```{r bsmX, error = T}
+sales.by.month <- (0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+sales.by.month <- 0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0
+sales.by.month <- [0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0]
+```
+
+### Working with vectors {#vectorw}
+
+#### Extracting information out of a vector {#vectorsubset}
+
+Let's consider the problem of how to get information out of a vector. At
+this point, you might have a sneaking suspicion that the answer has
+something to do with the `[1]` thing that R has been printing out. And
+of course, you are correct. Suppose I want to pull out the February
+sales data only. February is the second month of the year, so let's try
+this:
+
+```{r}
+sales.by.month[2]
+```
+
+Yep, that's the February sales all right. The bottom line is that we can
+use *square brackets* [] to get info out of a vector.
+
+But there's a subtle detail to be aware of here: notice that R outputs
+`[1] 100`, *not* `[2] 100`. This is because R is being extremely
+literal. When we typed in `sales.by.month[2]`, we asked R to find
+exactly *one* thing, and that one thing happens to be the second element
+of our `sales.by.month` vector. So, when it outputs `[1] 100` what R is
+saying is that the first number *that we just asked for* is `100`.
+
+This behaviour makes more sense when you realise that we can use this
+trick to create new variables. For example, I could create a
+`february.sales` variable like this:
+
+```{r}
+february.sales <- sales.by.month[2]
+february.sales
+```
+
+Obviously, the new variable `february.sales` should only have one
+element and so when I print it out this new variable, the R output
+begins with a `[1]` because `100` is the value of the first (and only)
+element of `february.sales`. The fact that this also happens to be the
+value of the second element of `sales.by.month` is irrelevant. 
+<!--We'll pick this topic up again (Section \@ref(indexing)).-->
+
+In the previous example, we only used a single number (i.e., `2`) to indicate which element we wanted. Alternatively, we can use a vector. Of course, you can access more elements. For example, the sales from the first three months are extracted as follows:
+
+```{r}
+sales.by.month[c(1,2,3)]
+```
+
+Or, the sales from months 7 and 9:
+
+```{r}
+sales.by.month[c(7,9)]
+```
+
+
+#### Altering elements of a vector
+
+Sometimes you'll want to change the values stored in a vector. Imagine
+my surprise when the publisher rings me up to tell me that the sales
+data for May are wrong. There were actually an additional 25 books sold
+in May, but there was an error or something so they hadn't told me about
+it. How can I fix my `sales.by.month` variable? One possibility would be
+to assign the whole vector again from the beginning, using `c()`. But
+that's a lot of typing. Also, it's a little wasteful: why should R have
+to redefine the sales figures for all 12 months, when only the 5th one
+is wrong? Fortunately, we can tell R to change only the 5th element,
+using this trick[^4]:
+
+[^4]: Another way to edit variables is to use the `edit()` or `fix()`
+    functions. I won't discuss them, but you can
+    check them out on your own.
+
+```{r}
+sales.by.month[5] <- 25
+sales.by.month
+```
+
+::: question
+
+**Exercise**: It is always interesting to see how a program (or a human,
+for that matter) behaves when confronted with something unexpected or
+impossible. Try to change an unexisting element of sales.by.month.
+First, let's try to assign the 13th element to 22. 
+
+:::
+
+```{r sumz, exercise=TRUE, exercise.setup="sbm"}
+
+```
+
+<!--Then, assign the 22nd to 13.-->
+
+<!--
+`sales.by.month[13] <- 22` and `sales.by.month[22] <- 13` work without
+problem. The second command introduces a lot of elements with NA,
+indicating that R doesn't know what you mean with the 14th, 15th, and so
+on element. We will say more about NA later, in @sec-specials.
+-->
+
+#### Using a shorthand to access a vector {#sec-sh}
+
+R somewhat kindly provides you with handy shortcuts for very common
+situations. For instance, suppose that I wanted to use the vector
+`c(2,3,4,5,6,7,8)`. I could do
+
+```{r}
+c(2,3,4,5,6,7,8)
+```
+
+but it's kind of a lot of typing. To help make this easier, R lets you
+use `2:8` as shorthand for `c(2,3,4,5,6,7,8)`, which makes things a lot
+simpler.
+
+::: question
+
+**Exercise**: You don't have to believe me (in fact, I rather have you
+not!). Let's just check that this is true
+
+:::
+
+```{r sumdp, exercise=TRUE}
+
+```
+
+This shorthand is especially useful for accessing elements from a
+vector. For example, the sales from the first six months are extracted
+as follows:
+
+```{r}
+sales.by.month[c(1,2,3,4,5,6)]
+```
+
+but more conveniently using
+
+```{r}
+sales.by.month[1:6]
+```
+
+And yes, you can also use it to alter elements of a vector.
+
+```{r}
+sales.by.month[3:7] <- 2
+sales.by.month
+```
+
+Any idea why the next line doesn't work?
+
+```{r}
+sales.by.month[1:3] <- c(9, 19)
+```
+
+Well, you tell R to replace elements 1, 2 and 3 with some numbers. You even tell R which numbers the new ones should be, by specifying `c(9, 19)`. But you don't give enough: you want 3 numbers to be replaced, but you only provide 2. R thinks you are a bully, but still responds quite nicely.
+
+It might, then, come as a surprise that this does work:
+
+```{r}
+sales.by.month[1:4] <- c(9, 19)
+sales.by.month
+```
+
+So you want 4 numbers to be replaced and you only provide 2? The reason this does work is because of the recycling rule, discussed below (in @sec-recycling). 
+
+Because we will use it later, I will restore the OG `sales.by.month`
+
+```{r}
+sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+```
+
+<!--### xxx Useful things to know about vectors{#veclength}-->
+
+### Doing calculations with vectors {#docal}
+
+#### Using a single number
+
+You often want to alter all of the elements of a vector at once. For
+instance, suppose I wanted to figure out how much money I made in each
+month. Since I'm earning an exciting \$7 per book (no seriously, that's
+actually pretty close to what authors get on the very expensive
+textbooks that you're expected to purchase), what I want to do is
+multiply each element in the `sales.by.month` vector by `7`. R makes
+this pretty easy, as the following example shows:
+
+```{r}
+sales.by.month * 7
+```
+
+In other words, when you multiply a vector by a single number, all
+elements in the vector get multiplied. The same is true for addition,
+subtraction, division and taking powers. So that's neat.
+
+This works equally fine:
+
+```{r}
+7 * sales.by.month 
+```
+
+
+#### Using another vector
+
+Sometimes my (non-existing) publisher is in a good mood, and they decide to give me a bonus. In January, I get a 1 dollar bonus, in February 2, and so on.
+```{r}
+bonus <- 1:12
+bonus
+```
+
+Computing my total profit is easily done:
+```{r}
+profit <- sales.by.month * 7
+profit
+bonus
+profit_bonus <- profit + bonus
+profit_bonus
+```
+
+So the *n*th element of `bonus` is added to the *n*th element of `profit`. <!-- later raise th-->
+
+On the other hand, suppose I wanted to know how much money I was making
+per day, rather than per month (dropping the bonus, which only existed in my imagination anyways). Since not every month has the same number of days, I need to do something slightly different. Firstly, I'll
+create two new vectors:
+
+```{r}
+days.per.month <- c(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+```
+
+<!--Obviously, the `profit` variable is the same one we created earlier, and
+the--> The `days.per.month` variable is pretty straightforward. What I want to
+do is divide every element of `profit` by the *corresponding* element of
+`days.per.month`. Again, R makes this pretty easy:
+
+```{r}
+profit / days.per.month
+```
+
+<!--I still don't like all those zeros, but that's not what matters here.-->
+
+Notice that the second element of the output is 25 because R has divided
+the second element of `profit` (i.e. 700) by the second element of
+`days.per.month` (i.e. 28). Similarly, the third element of the output
+is equal to 1400 divided by 31, and so on.
+
+<!--We'll talk more about calculations involving vectors later on (and in particular a thing called the "recycling rule"; @sec-recycling) xxx, but that's enough detail for now xxx.
+-->
+
+<!--
+### The recycling rule {#sec-recycling}
+-->
+
+#### The recycling rule {#sec-recycling}
+
+There's one semi-advanced thing that I should mention about how vector
+arithmetic works in R, and that's the ***recycling rule***. It is fairly
+straightforward, but can be confusing to novices. The easiest way to
+explain it is to give a simple example. Suppose I have two vectors of
+different length, `x` and `y`, and I want to add them together. It's not
+obvious what that actually means, so let's have a look at what R does:
+
+```{r}
+x <- c(1,1,1,1,1,1)  
+y <- c(0,1)          
+x + y                  
+```
+
+Try to understand what's going on, from looking at this output.
+
+As you can see, what R has done is "recycle" the value of the shorter
+vector (in this case `y`, of length 2, as compared to `x` of length 6)
+several times. That is, the first element of `x` is added to the first
+element of `y`, and the second element of `x` is added to the second
+element of `y`. However, when R reaches the third element of `x` there
+isn't any corresponding element in `y`, so it returns to the beginning:
+thus, the third element of `x` is added to the *first* element of `y`.
+This process continues until R reaches the last element of `x`. And
+that's all there is to it really. The same recycling rule also applies
+for subtraction, multiplication and division.
+
+Someone paying close attention might wonder what happens if the length of the longer
+vector (5, in this example) isn't an exact multiple of the length of the
+shorter one (2, in this example). Let'see: 
+
+```{r}
+x <- c(1,1,1,1,1)    
+y <- c(0,1)          
+x + y                  
+```
+
+R still does it, but also gives you a warning message. Warnings are highly important, and shouldn’t be ignored. Despite this, we will ignore the warning, but will say a bit more about it in @sec-erwar.
+
+## Using functions to do calculations {#sec-usingfunctions}
+
+The symbols `+`, `-`, `*` and so on are examples of operators. As we've
+seen, you can do quite a lot of calculations just by using these
+operators. However, in order to do more advanced calculations (and later
+on, to do actual statistics), you're going to need to start using
+***functions***.<!--- later get the ticks right ^[A side note for students with a programming background. Technically speaking, operators *are* functions in R: the addition operator `+` is actually a convenient way of calling the addition function ` `+`() `. Thus `10+20` is equivalent to the function call ``+`(20, 30)`. Not surprisingly, no-one ever uses this version. Because that would be stupid.]-->
+I'll talk in more detail about functions and how they work in Section
+@sec-functions, but for now let's just dive in and use a few.
+
+### On a number
+
+To get started, suppose I wanted to take the square root
+(vierkantswortel, in Dutch) of 225. The square root, in case your high
+school maths is a bit rusty, is just the opposite of squaring a number.
+So, for instance, since "5 squared is 25" I can say that "5 is the
+square root of 25". The usual notation for this is $\sqrt{25} = 5$.
+
+<!--
+Sometimes you'll also see it written like this $25^{0.5} = 5.$
+For this second way of writing it is kind of useful to "remind" you of
+the mathematical fact that "square root of $x$" is actually the same as
+"raising $x$ to the power of 0.5". Personally, I've never found this to
+be terribly meaningful psychologically, though I have to admit it's
+quite convenient mathematically. Anyway, it's not important. What is
+important is that you remember what a square root is, since we're going
+to need it later on.-->
+
+To calculate the square root of 25, I can do it in my head pretty
+easily, since I memorised my multiplication tables when I was a kid. It
+gets harder when the numbers get bigger, and pretty much impossible if
+they're not whole numbers. This is where something like R comes in very
+handy. Let's say I wanted to calculate $\sqrt{225}$, the square root of
+225. <!--There are two ways--> Here is how I could do this using R. 
+
+<!--
+Firstly, since the square root of 225 is the same thing as raising 225 to the power of 0.5,
+I could use the power operator `^`, just like we did earlier:
+
+```{r}
+225 ^ 0.5
+```
+
+However, there's a second way that we can do this since R also -->
+
+R provides a ***square root function***, `sqrt()`[^5]. To calculate the square root of
+225 using this function, what I do is insert the number `225` in the
+parentheses.
+
+[^5]: A note for the mathematically inclined: R does support complex
+    numbers, but unless you explicitly specify that you want them it
+    assumes all calculations must be real-valued. By default, the square
+    root of a negative number is treated as undefined: `sqrt(-9)` will
+    produce `NaN` (not a number) as its output. To get complex numbers,
+    you would type `sqrt(-9+0i)` and R would now return `0+3i`. However,
+    since we won't have any need for complex numbers in this book, I
+    won't refer to them again.
+
+
+::: question
+
+**Exercise**: Calculate the square root of 225 using the `sqrt()`
+function.
+
+:::
+
+```{r sqrt, exercise = TRUE}
+
+```
+
+When we use a function to do something, we generally refer to this as
+***calling*** the function, and the values that we type into the
+function (in general, there can be more than one) are referred to as the
+***arguments*** of that function.
+
+Note how we provide the arguments inside the round brackets. What happens if you would inadvertently use square brackets?
+
+```{r sqrtBR, exercise = TRUE}
+
+```
+
+If you type `sqrt[225]`, R will think you want the 225th element of the `sqrt` object. Since that object does not exist (since you didn't define it), R thinks you are being unreasonable.
+
+<!--
+Obviously, the `sqrt()` function doesn't really give us any new
+functionality, since we already knew how to do square root calculations
+by using the power operator `^`, though I do think it looks nicer when
+we use `sqrt()`. However, there 
+-->
+
+The party is hardly over! There are lots of other functions in R: in
+fact, almost everything of interest that I'll talk about in this book is
+an R function of some kind. For example, one function that we will need
+to use in this book is the ***absolute value function***. Compared to
+the square root function, it's extremely simple: it just converts
+negative numbers to positive numbers and leaves positive numbers alone.
+Mathematically, the absolute value of $x$ is written $|x|$.
+<!-- or sometimes $\mbox{abs}(x)$.--> Calculating absolute values in R
+is pretty easy since R provides the `abs()` function that you can use
+for this purpose.
+
+::: question
+
+**Exercise**: Feed the `abs()` function a *positive* number (e.g., 21).
+
+:::
+
+```{r abs, exercise = TRUE}
+
+```
+
+Here, the absolute value function does nothing to it at all.
+
+::: question
+
+**Exercise**: Feed the `abs()` function a *negative* number (e.g., -13).
+
+:::
+
+```{r abs2, exercise = TRUE}
+
+```
+
+It now spits out the positive version of the same number.
+
+```{=html}
+<!--
+In all honesty, there's nothing that the absolute value function does that you couldn't do just by looking at the number and erasing the minus sign if there is one. However, there are a few places later in the book where we have to use absolute values, so I thought it might be a good idea to explain the meaning of the term early on.
+xxx is dat zo -->
+```
+
+<!--Before moving on, I want to mention a couple of other things about vectors. Firstly,-->
+
+### On a single element variable
+
+The examples above only took a single number as input. Some of you might
+be wondering whether you can also input a variable. Yes, R can: sqrt sales xxx   
+
+### On a vector
+
+What if the variable is a vector? Can we still use functions?
+
+::: question
+
+**Exercise**: Wonder no more! Just try. Give a vector, e.g., c(25, 49,
+36), as input to the sqrt() function.
+
+:::
+
+```{r sumV, exercise=TRUE}
+
+```
+
+If you did everything right (for example, if you didn't forget the `c()`),
+you will have seen that the `sqrt()` function just does whatever it does
+(taking the square root, in this case) on each element separately. So this function works on a vector element-wise. 
+
+Not every function works on a vector element-wise. You often find
+yourself wanting to know how many elements there are in a vector
+(usually because you've forgotten). You can use the `length()` function
+to do this. It's quite straightforward:
+
+```{r}
+length(sales.by.month) 
+```
+
+```{=html}
+<!--
+## Summary 
+
+xxx todo later 
+
+Every book that tries to introduce basic programming ideas to novices has to cover roughly the same topics and in roughly the same order. Mine is no exception, and so in the grand tradition of doing it just the same way everyone else did it, this chapter covered the following topics:
+
+- [Basic commands](#arithmetic). We talked a bit about the logic of how R works and in particular how to type commands (Section \@ref(#firstcommand)), and in doing so learned how to perform basic calculations using the arithmetic operators `+`, `-`, `*`, `/` and `^`.
+
+- [Introduction to functions](#usingfunctions). We saw several different functions that are used to perform numeric calculations (`sqrt()`, `abs()`, and (`length()`; Section \@ref(veclength)).  xxx `round()`) xxx
+
+- Introduction to variables. We learned the basic idea behind variables, and how to assign values to variables using the assignment operator `<-` (@sec-assign). We also learned how to create vectors using the combine function `c()` (@sec-vectors).
+-->
+```
+
+### Combining stuff 
+
+The real power of R only comes to shine when all this stuff is getting combined. For example, you might want to take the square root of 20 + 5. You can combine both operations (adding and taking the square root) in a single line:
+
+
+```{r}
+sqrt(20 + 5)
+```
+
+<!--Before moving on, it's--> It is also worth noting that -- in the same way that R
+allows us to put multiple operations together into a longer command,
+like `1 + 2*4` for instance -- it also lets us put functions together.
+Say you want to take the square root of the absolute value of -25. You can do that in two steps
+```{r}
+abs.val <- abs(-25)
+sqrt( abs.val )
+```
+but more conveniently in one:
+```{r}
+sqrt( abs(-25) )
+```
+
+
+R can even combine functions with operators if we so desire. For example,
+the following is a perfectly legitimate command:
+
+```{r, eval=F}
+sqrt( 1 + abs(-8) )
+```
+
+::: question
+
+**Exercise**: What is the result of this computation? Use R to confirm.
+
+:::
+
+```{r sumABS, exercise=TRUE}
+
+```
+
+When R executes this command, it starts out by calculating the value of
+`abs(-8)`, which produces an intermediate value of `8`. Having done so,
+the command simplifies to `sqrt( 1 + 8 )`. To solve the square root it first needs to add `1 + 8` to get `9`, at which point it evaluates `sqrt(9)`, and so it finally outputs a value of `3`.
+
+## Some tips and caveats
+
+### The work-from-within-rule
+
+Combining functions and operators can be very powerful, but it can also be confusing. The longer the expression, the more is happening, but also the harder stuff is to understand. Unlike in English, where you read from left to right, in R, it often pays to read from within, especially when brackets are involved. So when you want to understand `sqrt( abs(-25) )`, you *could* read it from left to right as *i take the square root of the absolute value of -25*, but I have the impression that most students prefer the from-within approach: *i first take the absolute value of -25 and then take the square root*.
+
+### Brackets
+
+We have seen two types of brackets: round brackets `()` and square brackets `[]`. Later in this book, we will encounter curly brackets `{}` (and the dreaded double square brackets `[[]]`). Functions require round brackets. Vectors (and, as we will later see, matrices and data frames too) require square brackets. 
+
+So this doesn't work to compute the square root of 25
+```{r, error = T}
+sqrt[25]
+```
+because R thinks you want the 25th element of the (non-existing) vector called  `sqrt`. 
+
+This doesn't work either for accessing the second element of `x`
+```{r, error = T}
+x <- c(1, 2, 3)
+x(2)
+```
+because R thinks you want to compute the (non-existing) function called `x` when the input is 2. 
+
+Of course, square brackets *can* appear close to a function, for example like this:
+```{r}
+sqrt(c(1,4,9,25))[2]
+```
+What happens is that the function `sqrt` acts on the input `c(1,4,9,25)`, which is included between round brackets as it should. The function then produces a vector, of which we then select the 2nd element, using square brackets, as it should. You can see it in two steps below, but people seldom use this 2-step approach:
+
+```{r}
+temp <- sqrt(c(1,4,9,25))
+temp[2]
+```
+
+## Using comments {#sec-comments}
+
+Before discussing any of the more complicated R stuff, I want to introduce
+the ***comment*** character, `#`. It has a simple meaning: it tells R to
+ignore everything else you've written after it. You won't have much
+need of the `#` character immediately, but it's very useful later on
+when writing scripts (see @sec-RStudio). However, while you
+don't need to use it, I want to be able to include comments in my R
+extracts. For instance, if you read this:
+
+```{=html}
+<!--^[Notice that I used `print(keeper)` rather than just typing `keeper`. Later on in the text, I'll sometimes use the `print()` function to display things because I think it helps make clear what I'm doing, but in practice people rarely do this.]
+#print( keeper )            # print out the value of 'keeper'
+-->
+```
+```{r}
+seeker <- 3.1415           # create the first variable
+lover <- 2.7183            # create the second variable
+keeper <- seeker * lover   # now multiply them to create a third one
+keeper # print out the value of 'keeper'
+```
+
+it's a lot easier to understand what I'm doing than if I just write
+this:
+
+```{r}
+seeker <- 3.1415
+lover <- 2.7183
+keeper <- seeker * lover
+keeper
+```
+
+```{=html}
+<!--
+You might have already noticed that the code extracts in Chapter @sec-introR included the `#` character, but from now on, you'll-->
+```
+You'll start seeing `#` characters appearing in the extracts, with some
+human-readable explanatory remarks next to them. These are still
+perfectly legitimate commands since R knows that it should ignore the
+`#` character and everything after it. But hopefully, they'll help make
+things a little easier to understand.
+
+::: question
+
+**Exercise**: Double check that R really doesn't read what's behind
+the #. For example, run `10 + 20 #I HATE YOU, R` in the box below, and
+check whether R is still your faithful servant, despite you expressing
+your negative feelings.
+
+:::
+
+```{r sumH, exercise=TRUE}
+
+```
+
+You will see that R is completely nonplussed by your comment.
+
+::: question
+
+**Exercise**: Ok, this isn't quite the bullet proof test. R might have
+actually read your comment, but just doesn't care about the feelings of
+a human, or might be used to their abuse. As a better test, do this.
+Double check that R really doesn't read what's behind the #. For
+example, run the following two lines in the box below: on the first
+line, type `10 + 20 #x <- 40`; in the second line, check whether R knows
+the value of x, by typing `x`.
+
+:::
+
+```{r sumx, exercise=TRUE}
+
+```
+
+R will tell you `x` can not be found. So either R didn't read the
+comment, or R is very good at denying it did.
+
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. You can use this box to make the exercises for Chapter 2.  Note that there are two documents: one with only the questions, and one with the questions as well as some suggested solutions.
+
+```{r play, exercise=TRUE}
+
+```
+
+

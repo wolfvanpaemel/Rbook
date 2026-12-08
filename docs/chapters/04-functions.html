@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; More on functions in R – Introduction to R: Basics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/05-rstudio.html" rel="next">
+<link href="../chapters/03-more-fun.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/04-functions.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on functions in R</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Introduction to R: Basics</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Off we go!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Getting started with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-more-fun.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">More fun with R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-functions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on functions in R</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-rstudio.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">More on variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-data-handling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Data handling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-more-data-handling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">More data handling</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-basic-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Basic programming</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-drawing-graphs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Drawing basic graphs</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Hey, R! Let me do some statistics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-inferential-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Inferential statistics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-goodbye.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Goodbye</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#args" id="toc-args" class="nav-link active" data-scroll-target="#args"><span class="header-section-number">4.1</span> Function arguments</a>
+  <ul class="collapse">
+  <li><a href="#functionarguments" id="toc-functionarguments" class="nav-link" data-scroll-target="#functionarguments"><span class="header-section-number">4.1.1</span> Argument names</a></li>
+  <li><a href="#functionargumentsB" id="toc-functionargumentsB" class="nav-link" data-scroll-target="#functionargumentsB"><span class="header-section-number">4.1.2</span> Argument defaults</a></li>
+  <li><a href="#morenames" id="toc-morenames" class="nav-link" data-scroll-target="#morenames"><span class="header-section-number">4.1.3</span> More about argument names</a></li>
+  <li><a href="#pipes" id="toc-pipes" class="nav-link" data-scroll-target="#pipes"><span class="header-section-number">4.1.4</span> Pipes</a></li>
+  </ul></li>
+  <li><a href="#mathfunc" id="toc-mathfunc" class="nav-link" data-scroll-target="#mathfunc"><span class="header-section-number">4.2</span> A few more mathematical functions</a>
+  <ul class="collapse">
+  <li><a href="#rrround" id="toc-rrround" class="nav-link" data-scroll-target="#rrround"><span class="header-section-number">4.2.1</span> Rounding a number</a></li>
+  <li><a href="#logarithms-and-exponentials" id="toc-logarithms-and-exponentials" class="nav-link" data-scroll-target="#logarithms-and-exponentials"><span class="header-section-number">4.2.2</span> Logarithms and exponentials</a></li>
+  <li><a href="#the-sum-the-mean-and-the-cumsum" id="toc-the-sum-the-mean-and-the-cumsum" class="nav-link" data-scroll-target="#the-sum-the-mean-and-the-cumsum"><span class="header-section-number">4.2.3</span> The <code>sum()</code>, the <code>mean()</code>, and the <code>cumsum()</code></a></li>
+  <li><a href="#sum-and-mean-with-logical-data" id="toc-sum-and-mean-with-logical-data" class="nav-link" data-scroll-target="#sum-and-mean-with-logical-data"><span class="header-section-number">4.2.4</span> <code>sum()</code> and <code>mean()</code> with logical data</a></li>
+  </ul></li>
+  <li><a href="#genfun" id="toc-genfun" class="nav-link" data-scroll-target="#genfun"><span class="header-section-number">4.3</span> A few more general functions</a>
+  <ul class="collapse">
+  <li><a href="#rep-and-seq" id="toc-rep-and-seq" class="nav-link" data-scroll-target="#rep-and-seq"><span class="header-section-number">4.3.1</span> <code>rep()</code> and <code>seq()</code></a></li>
+  <li><a href="#head-and-tail" id="toc-head-and-tail" class="nav-link" data-scroll-target="#head-and-tail"><span class="header-section-number">4.3.2</span> <code>head()</code> and <code>tail()</code></a></li>
+  <li><a href="#diff" id="toc-diff" class="nav-link" data-scroll-target="#diff"><span class="header-section-number">4.3.3</span> <code>diff()</code></a></li>
+  <li><a href="#max-and-min" id="toc-max-and-min" class="nav-link" data-scroll-target="#max-and-min"><span class="header-section-number">4.3.4</span> <code>max()</code> and <code>min()</code></a></li>
+  <li><a href="#which-and-which.max" id="toc-which-and-which.max" class="nav-link" data-scroll-target="#which-and-which.max"><span class="header-section-number">4.3.5</span> <code>which()</code> and <code>which.max()</code></a></li>
+  <li><a href="#unique" id="toc-unique" class="nav-link" data-scroll-target="#unique"><span class="header-section-number">4.3.6</span> <code>unique()</code></a></li>
+  <li><a href="#toupper" id="toc-toupper" class="nav-link" data-scroll-target="#toupper"><span class="header-section-number">4.3.7</span> <code>toupper()</code></a></li>
+  <li><a href="#startswith-and-endswith" id="toc-startswith-and-endswith" class="nav-link" data-scroll-target="#startswith-and-endswith"><span class="header-section-number">4.3.8</span> <code>startsWith()</code> and <code>endsWith()</code></a></li>
+  <li><a href="#paste-and-paste0-for-pasting-strings-together" id="toc-paste-and-paste0-for-pasting-strings-together" class="nav-link" data-scroll-target="#paste-and-paste0-for-pasting-strings-together"><span class="header-section-number">4.3.9</span> <code>paste()</code> and <code>paste0()</code> for pasting strings together</a></li>
+  <li><a href="#the-any-function" id="toc-the-any-function" class="nav-link" data-scroll-target="#the-any-function"><span class="header-section-number">4.3.10</span> The <code>any()</code> function</a></li>
+  <li><a href="#the-all-function" id="toc-the-all-function" class="nav-link" data-scroll-target="#the-all-function"><span class="header-section-number">4.3.11</span> The <code>all()</code> function</a></li>
+  <li><a href="#the-all.equal-function-aka-the-problem-with-floating-point-arithmetic" id="toc-the-all.equal-function-aka-the-problem-with-floating-point-arithmetic" class="nav-link" data-scroll-target="#the-all.equal-function-aka-the-problem-with-floating-point-arithmetic"><span class="header-section-number">4.3.12</span> The <code>all.equal()</code> function aka the problem with floating-point arithmetic</a></li>
+  <li><a href="#the-print-function" id="toc-the-print-function" class="nav-link" data-scroll-target="#the-print-function"><span class="header-section-number">4.3.13</span> the <code>print()</code> function</a></li>
+  </ul></li>
+  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">4.4</span> Go out and play</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="moronfun" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on functions in R</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- later xxx-->
+<section id="args" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="args"><span class="header-section-number">4.1</span> Function arguments</h2>
+<p>In <a href="#sec-usingfunctions" class="quarto-xref"><span class="quarto-unresolved-ref">sec-usingfunctions</span></a> you were introduced to the basics of functions, like <code>sqrt()</code> and <code>length()</code>. There are two more fairly important things that you need to understand about functions in R, and that’s the use of “named” arguments and “default values” for arguments. Further, I will introduce you to the somewhat bizarre world of pipes. <!-- and the fact that they are generic.--> Not surprisingly, that’s not to say that this is the last we’ll hear about how functions work, but they are the last things we desperately need to discuss in order to get you started.</p>
+<section id="functionarguments" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="functionarguments"><span class="header-section-number">4.1.1</span> Argument names</h3>
+<p>To understand what the first two concepts are all about, I’ll introduce a new function to you. The <code>round()</code> function can be used to round some value to the nearest whole number.</p>
+<div class="question">
+
+<p><strong>Exercise</strong>: Use the <code>round()</code> function for the value 3.1415.</p>
+
+</div>
+<p>Pretty straightforward, really. However, suppose I only wanted to round it to two decimal places: that is, I want to get <code>3.14</code> as the output. The <code>round()</code> function supports this, by allowing you to input a second argument to the function that specifies the number of decimal places that you want to round the number to. In other words, I could do this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="fl">3.14165</span>, <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>What’s happening here is that I’ve specified <em>two</em> arguments: the first argument is the number that needs to be rounded (i.e., <code>3.1415</code>), the second argument is the number of decimal places that it should be rounded to (i.e., <code>2</code>), and the two arguments are separated by a comma. In this simple example, it’s quite easy to remember which one argument comes first and which one comes second, but for more complicated functions this is not easy. Fortunately, most R functions make use of <strong><em>argument names</em></strong>. For the <code>round()</code> function, for example the number that needs to be rounded is specified using the <code>x</code> argument, and the number of decimal points that you want it rounded to is specified using the <code>digits</code> argument. Because we have these names available to us, we can specify the arguments to the function by name. We do so like this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digits =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>Notice that this is kind of similar in spirit to variable assignments (<a href="#sec-assign" class="quarto-xref"><span class="quarto-unresolved-ref">sec-assign</span></a>), except that I used <code>=</code> here, rather than <code>&lt;-</code>. In both cases, we’re specifying specific values to be associated with a label. However, there are some differences between what I was doing earlier on when creating variables, and what I’m doing here when specifying arguments, and so as a consequence, it’s important that you use <code>=</code> in this context.</p>
+<p>As you can see, specifying the arguments by name involves a lot more typing, but it’s also a lot easier to read. Because of this, the commands in this book will usually specify arguments by name,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> since that makes it clearer to you what I’m doing.</p>
+<p>One important thing to note is that when specifying the arguments using their names, it doesn’t matter what order you type them in. But if you don’t use the argument names, then you have to input the arguments in the correct order. In other words, these commands all produce the same output…</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="fl">3.14165</span>, <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digits =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">x =</span> <span class="fl">3.1415</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>but this one does not…</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="dv">2</span>, <span class="fl">3.14165</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+</div>
+<p>What does R do when you provide names for some arguments but not for others? Let’s see</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(  <span class="dv">2</span>, <span class="at">x =</span> <span class="fl">3.1415</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">digits =</span> <span class="dv">2</span>, <span class="fl">3.1415</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>The named argument is easy, of course. If you use <code>x = 3.1415</code> you literally tell R that <code>3.1415</code> should serve as <code>x</code>. For the unnamed argument, R needs to decide what you mean with it. R uses the first argument that is different from the named one. So in the first example, it knows that <code>2</code> serves as a value for <code>digits</code>, because <code>round()</code> expect arguments in the <code>x</code> and <code>digits</code> order. Since we have provided <code>x</code>, the first argument that has not been assigned a value is <code>digits</code>. In the second example, <code>3.1415</code> serves as <code>x</code>, because that’s the first argument <code>round()</code> expects, and that wasn’t assigned a value.</p>
+<p>So if you want to use names for the arguments, you are basically free to do what you want. If you don’t want to use names, you have to be very careful about order! How do you find out what the correct order is? There’s a few different ways, but the easiest one is to look at the help documentation for the function (see <a href="#sec-help" class="quarto-xref"><span class="quarto-unresolved-ref">sec-help</span></a>). However, if you’re ever unsure, it’s probably best to type in the argument name. To know the correct name, you also need to consult the help documentation, but at least, these names are often easier to remember than the order, so you will probably have to visit the help file less using the name approach than when you are using the order approach.</p>
+<!--Finally, I should point out that some functions have unnamed arguments. We will encounter some below, like `sum()` and `table()` xxx.-->
+<!-- later I'll talk about unnamed arguments later in Section
+    \@ref(dotsargument), but for now, let's just ignore this detail. maar sum(x = c(1,2)) werkt, dus toch niet echt later-->
+<p>Now here is something weird. All of this works!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digit =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digi =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">d =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>The reason is that R (somewhat controversially) does partial matching with names arguments. Since with <code>round()</code>, there is only one names argument that starts with <code>d</code>, <code>digi</code>, or <code>digit</code>, R sort of auto-complete these bits to <code>digits</code>.</p>
+<p>You have to do something right, though. This doesn’t work:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digitjes =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `round()`:
+! unused argument (digitjes = 2)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">Digits =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `round()`:
+! unused argument (Digits = 2)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">getalletjes =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `round()`:
+! unused argument (getalletjes = 2)</code></pre>
+</div>
+</div>
+<p>and R tells you why it balks (or at least it tells you something is going wrong on the argument department).</p>
+</section>
+<section id="functionargumentsB" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="functionargumentsB"><span class="header-section-number">4.1.2</span> Argument defaults</h3>
+<p>Okay, so that’s the first thing I said you’d need to know: argument names. The other thing you need to know about arguments is that they can have default values. Notice that the first time I called the <code>round()</code> function, <code>round( 3.14165 )</code> I didn’t actually specify the <code>digits</code> argument at all, and yet R somehow knew that this meant it should round to the nearest whole number. How did that happen? The answer is that the <code>digits</code> argument has a <strong><em>default value</em></strong> of <code>0</code>, meaning that if you decide not to specify a value for <code>digits</code> then R will act as if you had typed <code>digits = 0</code>. This is quite handy: the vast majority of the time when you want to round a number you want to round it to the nearest whole number, and it would be pretty annoying to have to specify the <code>digits</code> argument every single time. On the other hand, sometimes you actually do want to round to something other than the nearest whole number, and it would be even more annoying if R didn’t allow this! Thus, by having <code>digits = 0</code> as the default value, we get the best of both worlds.</p>
+<p>How do you find out what the default values are? Again, the easiest one is to look at the help documentation for the function (see <a href="#sec-help" class="quarto-xref"><span class="quarto-unresolved-ref">sec-help</span></a>). Or try to reverse engineer stuff by trying things out!</p>
+</section>
+<section id="morenames" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="morenames"><span class="header-section-number">4.1.3</span> More about argument names</h3>
+<p>Perhaps unsurprisingly, assigning values to an argument can be done using variables. With this cryptic sentence, I mean that these commands do exactly the same:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digits =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">=</span> <span class="fl">3.1415</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">=</span> <span class="dv">2</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> y, <span class="at">digits =</span> d )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>Functionally, there is a difference, however. Using the first strategy, we have no access to <code>x</code>. Its value is only known to the function, not outside it. Since in the second approach, <code>y</code> is defined outside the function, it is also available outside of it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digits =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">+</span> <span class="dv">1</span> <span class="co">#doesn't work </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">=</span> <span class="fl">3.1415</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">=</span> <span class="dv">2</span></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> y, <span class="at">digits =</span> d )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>x <span class="sc">+</span> <span class="dv">1</span> <span class="co">#doesn't work</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>y <span class="sc">+</span> <span class="dv">1</span> <span class="co">#does work</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4.1415</code></pre>
+</div>
+</div>
+<p>Some people are overargumentative. If you are like that, let’s see how R reacts. For example, you might (mistakenly) think that <code>round()</code> has an argument which tells you both the rounding down and rounding up result, called <code>upndown</code>, which can be set to <code>TRUE</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">upndown =</span> <span class="cn">TRUE</span>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `round()`:
+! unused argument (upndown = TRUE)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">3.1415</span>, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">upndown =</span> <span class="cn">TRUE</span>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `round()`:
+! unused argument (upndown = TRUE)</code></pre>
+</div>
+</div>
+<p>R complains twice, giving you a different reason in each case.</p>
+</section>
+<section id="pipes" class="level3" data-number="4.1.4">
+<h3 data-number="4.1.4" class="anchored" data-anchor-id="pipes"><span class="header-section-number">4.1.4</span> Pipes</h3>
+<p>A final nugget of wisdom about using function I would like to share with you is piping. By now, you should know how easy it is to call a function. If you want to take the square root of something, you write down the function to that, which is <code>sqrt()</code>, and include the something between the brackets, like this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="dv">225</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 15</code></pre>
+</div>
+</div>
+<p>Somewhat counterintuitively, there is a different, more complicated way of doing exactly the same thing. It makes uses of the forward pipe operator, which look like this: <code>|&gt;</code>. What it does is that it “pipes” (i.e., puts) everything to its left inside the function to its right, as the first argument in the call. Come take a look:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="dv">225</span> <span class="sc">|&gt;</span> <span class="fu">sqrt</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 15</code></pre>
+</div>
+</div>
+<p>So the above code does exactly the same as <code>sqrt(225)</code>! Weird or wonderful? Your call!</p>
+<p>Piping with additional arguments is fairly straightforward:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fl">3.1415</span> <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">digits=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>is functionally identical to</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">3.1415</span>, <span class="at">digits=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.14</code></pre>
+</div>
+</div>
+<p>and</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="at">x =</span> <span class="fl">12.345</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 12.35</code></pre>
+</div>
+</div>
+<p>is identical to</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">2</span>, <span class="at">x =</span> <span class="fl">12.345</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 12.35</code></pre>
+</div>
+</div>
+<p>I won’t be using the piping approach much (or maybe even at all) in this book, but since it is gaining popularity in the R world, I thought I should get it on your radar. Personally, I don’t see the appeal of calling functions like this, but maybe that’s a very boomer thing to say.</p>
+<!--- later: to get help, use ?pipeOp--->
+</section>
+</section>
+<section id="mathfunc" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="mathfunc"><span class="header-section-number">4.2</span> A few more mathematical functions</h2>
+<!--In Section @ref(transform) xxx I discussed the ideas behind variable transformations and showed-->
+<p>As I’ve mentioned earlier, R has an incredible range of mathematical functions built into it, and there really wouldn’t be much point in trying to describe or even list all of them. <!--For the most part, I've focused--> I will focus only on those functions that are strictly necessary for this book. When doing statistics, you will find that you will be doing a lot of transformations. Also, you will find that a lot of the transformations that you might want to apply to your data are based on fairly simple mathematical functions and operations. <!--, of the kind that we discussed in
+Chapter \@ref(introR).--> In this section, I want to return to that discussion, and mention several other mathematical functions and arithmetic operations that I didn’t bother to mention when introducing you to R, but are actually quite useful for a lot of real-world data analysis. Table @ref(tab:mathfunctab) gives a brief overview of the various mathematical functions I want to talk about (and some that I already have talked about). Obviously, this doesn’t even come close to cataloguing the range of possibilities available in R, but it does cover a very wide range of functions that are used in day to day data analysis.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Some of the mathematical functions available in R.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">mathematical.function</th>
+<th style="text-align: left;">R.function</th>
+<th style="text-align: left;">example.input</th>
+<th style="text-align: left;">answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">square root</td>
+<td style="text-align: left;">sqrt()</td>
+<td style="text-align: left;">sqrt(25)</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">absolute value</td>
+<td style="text-align: left;">abs()</td>
+<td style="text-align: left;">abs(-23)</td>
+<td style="text-align: left;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rounding to nearest</td>
+<td style="text-align: left;">round()</td>
+<td style="text-align: left;">round(1.32)</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rounding down</td>
+<td style="text-align: left;">floor()</td>
+<td style="text-align: left;">floor(1.32)</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rounding up</td>
+<td style="text-align: left;">ceiling()</td>
+<td style="text-align: left;">ceiling(1.32)</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">logarithm (base 10)</td>
+<td style="text-align: left;">log10()</td>
+<td style="text-align: left;">log10(1000)</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">logarithm (base e)</td>
+<td style="text-align: left;">log()</td>
+<td style="text-align: left;">log(1000)</td>
+<td style="text-align: left;">6.908</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exponentiation</td>
+<td style="text-align: left;">exp()</td>
+<td style="text-align: left;">exp(6.908)</td>
+<td style="text-align: left;">1000.245</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sum</td>
+<td style="text-align: left;">sum()</td>
+<td style="text-align: left;">sum(c(2,1,6))</td>
+<td style="text-align: left;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mean</td>
+<td style="text-align: left;">mean()</td>
+<td style="text-align: left;">mean(c(2,1,6))</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cumsum</td>
+<td style="text-align: left;">cumsum()</td>
+<td style="text-align: left;">cumsum(c(2,1,6))</td>
+<td style="text-align: left;">2 3 9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="rrround" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="rrround"><span class="header-section-number">4.2.1</span> Rounding a number</h3>
+<p>One very simple transformation that crops up surprisingly often is the need to round a number to the nearest whole number, or to a certain number of significant digits. To start with, let’s assume that we want to round to a whole number. To that end, there are three useful functions in R you want to know about: <code>round()</code>, <code>floor()</code> and <code>ceiling()</code>.</p>
+<p>You are already familiar with the <code>round()</code> function from XXX. It just rounds to the <em>nearest</em> whole number. So if you round the number 4.3, it “rounds down” to <code>4</code>, like so:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">4.3</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<p>In contrast, if we want to round the number 4.7, we would round upwards to 5. In everyday life, when someone talks about “rounding”, they usually mean “round to nearest”, so this is the function we use most of the time. However, sometimes you have reasons to want to always round up or always round down. If you want to always round down, use the <code>floor()</code> function instead; and if you want to force R to round up, then use <code>ceiling()</code>. That’s the only difference between the three functions.</p>
+<p>What if you want to round to a certain number of digits? Let’s suppose you want to round to a fixed number of decimal places, say 2 decimal places. If so, what you need to do is specify the <code>digits</code> argument to the <code>round()</code> function, as was discussed in Section XXX.</p>
+<div class="question">
+
+<p><strong>Exercise</strong>: Round the value 0.0123 to 2 decimal places. Specify the arguments <code>x</code> and <code>digits</code>.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>( <span class="at">x =</span> <span class="fl">0.0123</span>, <span class="at">digits =</span> <span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.01</code></pre>
+</div>
+</div>
+<!--
+The only subtlety that you need to keep in mind is that sometimes what you want to do is round to 2 **_significant digits_** and not to two decimal places. The difference is that, when determining the number of significant digits, zeros don't count. To see this, let's apply the `signif()` function instead of the `round()` function.
+
+<div class = "question"> </ul> 
+**Exercise**: Round the value 0.0123 to 2 significant digits. Again, specify the arguments `x` and `digits`.
+</ul> </div>
+
+
+::: {.cell exercise='true'}
+
+:::
+
+
+
+::: {.cell}
+
+```{.r .cell-code}
+signif( x = 0.0123, digits = 2 )
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 0.012
+```
+
+
+:::
+:::
+
+
+This time around, we get an answer of 0.012 because the zeros don't count as significant digits. Quite often scientific journals will ask you to report numbers to two or three significant digits, so it's useful to remember the distinction.
+
+later
+
+-->
+</section>
+<section id="logarithms-and-exponentials" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="logarithms-and-exponentials"><span class="header-section-number">4.2.2</span> Logarithms and exponentials</h3>
+<!--However, I do want to make an exception for-->
+<!-- later o    Maybe it’s worth mentioning that exponentiation is to the base of e (maybe this is clear for everyone, but just to make sure -->
+<p>Next up are logarithms and exponentials. Although they aren’t needed anywhere else in this book, they are <em>everywhere</em> in statistics more broadly, and not only that, there are a <em>lot</em> of situations in which it is convenient to analyse the logarithm of a variable (i.e., to take a “log-transform” of the variable). I suspect that many (maybe most) readers of this book will have encountered logarithms and exponentials before, but from past experience, I know that there’s a substantial proportion of students who take a social science statistics class who haven’t touched logarithms since high school, and would appreciate a bit of a refresher.</p>
+<p>In order to understand logarithms and exponentials, the easiest thing to do is to actually calculate them and see how they relate to other simple calculations. There are three R functions in particular that I want to talk about, namely <code>log()</code>, <code>log10()</code> and <code>exp()</code>. To start with, let’s consider <code>log10()</code>, which is known as the “logarithm in base 10”. The trick to understanding a <strong><em>logarithm</em></strong> is to understand that it’s basically the “opposite” of taking a power. Specifically, the logarithm in base 10 is closely related to the powers of 10. So let’s start by noting that 10-cubed is 1000. Mathematically, we would write this:</p>
+<p><span class="math display">\[
+10^3 = 1000
+\]</span></p>
+<p>and in R we’d calculate it by using the command <code>10^3</code>. The trick to understanding a logarithm is to recognise that the statement that “10 to the power of 3 is equal to 1000” is <!--equivalent to--> the mirror image of the statement that “the logarithm (in base 10) of 1000 is equal to 3”. Mathematically, we write this as follows,</p>
+<p><span class="math display">\[
+\log_{10}( 1000 ) = 3
+\]</span></p>
+<div class="question">
+
+<p><strong>Exercise</strong>: Calculate the base-10 logarithm of 1000 using the <code>log10()</code> function.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log10</span>(<span class="dv">1000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>Obviously, since you already know that <span class="math inline">\(10^3 = 1000\)</span> there’s really no point in getting R to tell you that the base-10 logarithm of 1000 is 3. However, most of the time you probably don’t know what the right answer is. For instance, I can honestly say that I didn’t know that <span class="math inline">\(10^{2.69897} = 500\)</span>, so it’s rather convenient for me that I can use R to calculate the base-10 logarithm of 500.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log10</span>( <span class="dv">500</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.69897</code></pre>
+</div>
+</div>
+<p>Or at least it would be convenient if I had a pressing need to know the base-10 logarithm of 500.</p>
+<p>Okay, since the <code>log10()</code> function is related to the powers of 10, you might expect that there are other logarithms (in bases other than 10) that are related to other powers too. And of course, that’s true: there’s not really anything mathematically special about the number 10. You and I happen to find it useful because decimal numbers are built around the number 10, but the big bad world of mathematics scoffs at our decimal numbers. Sadly, the universe doesn’t actually care how we write down numbers. Anyway, the consequence of this cosmic indifference is that there’s nothing particularly special about calculating logarithms in base 10. You could, for instance, calculate your logarithms in base 2, and in fact, R does provide a function for doing that, which is (not surprisingly) called <code>log2()</code>. Since we know that <span class="math inline">\(2^3 = 2 \times 2 \times 2 = 8\)</span>, it’s no surprise to see that</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log2</span>( <span class="dv">8</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>Alternatively, a third type of logarithm – and one we see a lot more of in statistics than either base 10 or base 2 – is called the <strong><em>natural logarithm</em></strong>, and corresponds to the logarithm in base <span class="math inline">\(e\)</span>. Since you might one day run into it, I’d better explain what <span class="math inline">\(e\)</span> is. The number <span class="math inline">\(e\)</span>, known as <strong><em>Euler’s number</em></strong>, is one of those annoying “irrational” numbers whose decimal expansion is infinitely long and is considered one of the most important numbers in mathematics. The first few digits of <span class="math inline">\(e\)</span> are:</p>
+<p><span class="math display">\[
+e = 2.718282
+\]</span></p>
+<p>There are quite a few situations in statistics that require us to calculate powers of <span class="math inline">\(e\)</span>. <!--- later, though none of them appear in this book.--> Raising <span class="math inline">\(e\)</span> to the power <span class="math inline">\(x\)</span> is called the <strong><em>exponential</em></strong> of <span class="math inline">\(x\)</span>, and so it’s very common to see <span class="math inline">\(e^x\)</span> written as <span class="math inline">\(\exp(x)\)</span>. And so it’s no surprise that R has a function that calculates exponentials, called <code>exp()</code>. For instance, suppose I wanted to calculate <span class="math inline">\(e^3\)</span>. I could try typing in the value of <span class="math inline">\(e\)</span> manually, like this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fl">2.718282</span> <span class="sc">^</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20.08554</code></pre>
+</div>
+</div>
+<p>but it’s much easier to do the same thing using the <code>exp()</code> function.</p>
+<div class="question">
+
+<p><strong>Exercise</strong>: Calculate the exponential of 3 using the <code>exp()</code> function.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 20.08554</code></pre>
+</div>
+</div>
+<p>Anyway, because the number <span class="math inline">\(e\)</span> crops up so often in statistics, the natural logarithm (i.e., logarithm in base <span class="math inline">\(e\)</span>) also tends to turn up. Mathematicians often write it as <span class="math inline">\(\log_e(x)\)</span> or <span class="math inline">\(\ln(x)\)</span>, or sometimes even just <span class="math inline">\(\log(x)\)</span>. In fact, R works the same way: the <code>log()</code> function corresponds to the natural logarithm<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Anyway, as a quick check, let’s calculate the natural logarithm of 20.08554 using R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">log</span>( <span class="fl">20.08554</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<p>And with that, I think we’ve had quite enough exponentials and logarithms for this book!</p>
+<!--
+### Modulus and integer division
+
+
+::: {.cell}
+::: {.cell-output-display}
+
+
+Table: Two more arithmetic operations that sometimes come in handy
+
+|operation        |operator |example.input |answer |
+|:----------------|:--------|:-------------|:------|
+|integer division |%/%      |42 %/% 10     |4      |
+|modulus          |%%       |42 %% 10      |2      |
+
+
+:::
+:::
+
+
+Since we're on the topic of simple calculations, there are two other arithmetic operations that I should mention, since they can come in handy when working with real data. These operations are calculating a modulus and doing integer division. They don't come up anywhere else in this book, but they are worth knowing about. First, let's consider **_integer division_**. Suppose I have \$42 in my wallet and want to buy some sandwiches, which are selling for \$10 each. How many sandwiches can I afford^[The real answer is 0: \$10 for a sandwich is a total ripoff so I should go next door and buy noodles.] to buy? The answer is of course 4. Note that it's not 4.2, since no shop will sell me one-fifth of a sandwich. That's integer division. In R we perform integer division by using the `%/%` operator:
+
+
+::: {.cell}
+
+```{.r .cell-code}
+42 %/% 10
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 4
+```
+
+
+:::
+:::
+
+
+Okay, that's easy enough. What about the **_modulus_**? Basically, a modulus is the remainder after integer division, and it's calculated using the `%%` operator. For the sake of argument, let's suppose I buy four overpriced \$10 sandwiches. If I started out with \$42, how much money do I have left? 
+
+<div class = "question"> </ul> 
+**Exercise**: Obtain the modulus after buying four overpriced \$10 sandwiches with \$42.
+</ul> </div>
+
+
+::: {.cell exercise='true'}
+
+:::
+
+
+
+::: {.cell}
+
+```{.r .cell-code}
+42 %% 10
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 2
+```
+
+
+:::
+:::
+
+
+The answer, as both R and common sense tells us, is \$2. So that's also pretty easy. There is, however, one subtlety that I need to mention, and this relates to how negative numbers are handled. Firstly, what would happen if I tried to do an integer division with a negative number? Let's have a look:
+
+
+::: {.cell}
+
+```{.r .cell-code}
+-42 %/% 10
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] -5
+```
+
+
+:::
+:::
+
+
+This might strike you as counterintuitive: why does `42 %/% 10` produce an answer of `4`, but `-42 %/% 10` gives us an answer of `-5`? Intuitively you might think that the answer to the second one should be `-4`. The way to think about it is like this. Suppose I *owe* the sandwich shop \$42, but I don't have any money. How many sandwiches would *I* have to give *them* in order to stop them from calling security? The answer^[Again, I doubt that's the right "real world" answer. I suspect that most sandwich shops won't allow you to pay off your debts to them in sandwiches. But you get the idea.] here is 5, not 4. If I handed them 4 sandwiches, I'd still owe them \$2, right? So I actually have to give them 5 sandwiches. And since it's *me* giving them the sandwiches, the answer to `-42 %/% 10` is `-5`. As you might expect, the behaviour of the modulus operator has a similar pattern. If I've handed 5 sandwiches over to the shop in order to pay off my debt of \$42, then *they* now owe me \$8. So the modulus is now:
+
+
+::: {.cell}
+
+```{.r .cell-code}
+-42 %% 10
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 8
+```
+
+
+:::
+:::
+
+-->
+</section>
+<section id="the-sum-the-mean-and-the-cumsum" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="the-sum-the-mean-and-the-cumsum"><span class="header-section-number">4.2.3</span> The <code>sum()</code>, the <code>mean()</code>, and the <code>cumsum()</code></h3>
+<!--### Calculating the mean in R-->
+<p>Although I will defer all true statistical content to <a href="#sec-stats" class="quarto-xref"><span class="quarto-unresolved-ref">sec-stats</span></a>, I make one exception here, and that is using R to compute the mean. <!-- because i need it eg when disucssing by()--></p>
+<p>As a recap, here’s what you should do to compute the mean: add all the values up and then divide by the total number of values. Okay, how do we get the magic computing box to do the work for us? If you really wanted to, you could do this calculation directly in R.</p>
+<p>To make things a bit concrete, let’s use some data. <!--
+There are two variables here, `afl.finalists` and `afl.margins`. We'll focus a bit on these two variables in this chapter, so I'd better tell you what they are.--> Unlike most data sets in this book, these are actually real data, relating to the Australian Football League (AFL).<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The <code>afl.margins</code> variable contains the winning margin (which is just the difference between the number of points, so if one team scores 26 and the other 21, the margin is 5) for all 176 home and away games played during the 2010 season. <!--The `afl.finalists` variable contains the names of all 400 teams that played in all 200 finals matches played during the period 1987 to 2010.  Let's have a look at the `afl.margins` variable:--></p>
+<!--- xxx as numeric nodig xxx-->
+<p>Here is what the first couple of scores look like (in a moment, I will show how I could use the <code>head()</code> function for that)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>afl.margins[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 56 31 56  8 32</code></pre>
+</div>
+</div>
+<div class="question">
+
+<p><strong>Exercise</strong>: For the first 5 AFL margins (<code>56, 31, 56, 8, 32</code>), calculate the mean just by typing it in as if R were a calculator.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>(<span class="dv">56</span> <span class="sc">+</span> <span class="dv">31</span> <span class="sc">+</span> <span class="dv">56</span> <span class="sc">+</span> <span class="dv">8</span> <span class="sc">+</span> <span class="dv">32</span>) <span class="sc">/</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 36.6</code></pre>
+</div>
+</div>
+<p>… in which case R outputs the answer 36.6, just as if it were a calculator.</p>
+<p>However, that’s not the only way to do the calculations, and when the number of observations starts to become large, it’s easily the most tedious. Besides, in almost every real-world scenario, you’ve already got the actual numbers stored in a variable of some kind, just like we have with the <code>afl.margins</code> variable. Under those circumstances, what you want is a function that will just add up all the values stored in a numeric vector. That’s what the <code>sum()</code> function does.</p>
+<p>If we want to add up all 176 winning margins in the data set, we can do so using the following command: <!--[^14]--></p>
+<!--
+[^14]: Note that, just as we saw with the combine function `c()` and the
+    remove function `#rm()` xxx, the `sum()` function has unnamed arguments.
+    I'll talk about unnamed arguments later in Section
+    \@ref(dotsargument), but for now, let's just ignore this detail.
+
+-->
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>( afl.margins )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6213</code></pre>
+</div>
+</div>
+<div class="question">
+
+<p><strong>Exercise</strong>: Take the sum of the first five observations of <code>afl.margins</code>, using the <code>sum()</code> function.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>( afl.margins[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 183</code></pre>
+</div>
+</div>
+<div class="question">
+
+<p><strong>Exercise</strong>: Now calculate the mean, by telling R to divide the output of the summation of the first five observations by 5. Use the <code>sum()</code> function.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>( afl.margins[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] ) <span class="sc">/</span> <span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 36.6</code></pre>
+</div>
+</div>
+<p>Although it’s pretty easy to calculate the mean using the <code>sum()</code> function, we can do it in an even easier way, since R also provides us with the <code>mean()</code> function.</p>
+<div class="question">
+
+<p><strong>Exercise</strong>: Calculate the mean of all 176 games using the <code>mean()</code> function. <!--Specify the `x` argument.--></p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>( afl.margins )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 35.30114</code></pre>
+</div>
+</div>
+<!--However, since `x` is the first argument to the function, I could have
+omitted the argument name. In any case, just-->
+<p>Just to show you that there’s nothing funny going on, here’s what we would do to calculate the mean for the first five observations:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>( afl.margins[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 36.6</code></pre>
+</div>
+</div>
+<p>As you can see, this gives exactly the same answers as the previous calculations.</p>
+<p>Fairly easy, huh?</p>
+<p>Sometimes, you don’t want just the sum, but you want the cumulative sum: <!-- xxx later explain.--> Again, R helps you out here. It sort of speaks for itself:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">cumsum</span>( afl.margins[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>] )</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  56  87 143 151 183</code></pre>
+</div>
+</div>
+<p>The first element of <code>y</code> is simply the first element of <code>afl.margins</code>. The second element of <code>y</code> (87) is th sum of the first 2 elements of <code>afl.margins[1:5]</code> (56 and 31). The third element of <code>y</code> is the sum of the first 3 elements of <code>afl.margins</code> (56, 31, and 56), and so on.</p>
+</section>
+<section id="sum-and-mean-with-logical-data" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="sum-and-mean-with-logical-data"><span class="header-section-number">4.2.4</span> <code>sum()</code> and <code>mean()</code> with logical data</h3>
+<p>The <code>sum()</code> function is especially useful in combination with logical data, by virtue of <code>TRUE</code>s and <code>FALSE</code>s doubling as 1s and 0s, as you discovered in Section @ref(WWLD). It makes it quiet easy to count how many cases of something are in your data set.</p>
+<p>Suppose we want to know how many AFL margins in our data set are larger than 100? Let’s ask R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>afl.margins<span class="sc">&gt;</span><span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE
+ [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [37] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE
+ [49] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [61] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [73] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [85] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [97] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[109] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[121] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[133] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[145] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[157]  TRUE FALSE FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE FALSE
+[169] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</code></pre>
+</div>
+</div>
+<p>This doesn’t quite give the answer we are after. It gives us a bunch of <code>TRUE</code>s and <code>FALSE</code>s, where a <code>TRUE</code> indicates that the margin is larger than 100. So what we need to do to get to our answer, is to count the number of <code>TRUE</code>s. Somewhat surprisingly, the <code>sum()</code> function helps us out here. Why is that?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(afl.margins<span class="sc">&gt;</span><span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4</code></pre>
+</div>
+</div>
+<p>The reason that it works is that, as I discussed in Section @ref(WWLD), <code>TRUE</code> and <code>FALSE</code> act as 0 and 1, so when summing the collection of <code>FALSE</code>s and <code>TRUE</code>s, we are just summing 0s and 1s. Since adding a 0 doesn’t really do anything, what this boils down to is just summing the 1s. And summing a number of 1s is of course identical to just counting the number of 1s. So the end result of the sum operation is the number of 1s we had, or the number of <code>TRUE</code>s.</p>
+<p>Once we have the number of <code>TRUE</code>s, it is of course very easy to turn this frequency into a <em>proportion</em>. Using <code>length()</code>, we count the total number of games. And the proportion of games with a margin&gt;100 is nothing more than the number of games with a margin&gt;100 divided by the total number of games.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(afl.margins)</span>
+<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(afl.margins<span class="sc">&gt;</span><span class="dv">100</span>)<span class="sc">/</span>n</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.02272727</code></pre>
+</div>
+</div>
+<p>Now if you really want to be badass, you could even use the <code>mean()</code> function to compute the proportion of interest:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(afl.margins<span class="sc">&gt;</span><span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.02272727</code></pre>
+</div>
+</div>
+<p>So, in sum, what I mean is that in some cases, we can use <code>mean()</code> to compute a proportion! This might seem tricky at first, but is nothing magical, really. Remember that the mean just adds up all things and then divides it by the total number. As per above, that is exactly what we need to do if we want to compute the proportion.</p>
+<div class="question">
+
+<p><strong>Exercise</strong>: What proportion of games has a winning margin of exactly 3?</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(afl.margins<span class="sc">==</span><span class="dv">3</span>)<span class="sc">/</span><span class="fu">length</span>(afl.margins) <span class="co">#one way </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.04545455</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(afl.margins<span class="sc">==</span><span class="dv">3</span>) <span class="co">#another way</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.04545455</code></pre>
+</div>
+</div>
+<p>This is a feature we will be using quite a bit, so it is a good idea to familiarize yourself. Often, it will help to use the work-from-within strategy. For example, can you make sense of this line?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="sc">-</span><span class="dv">3</span>, <span class="sc">-</span><span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">2</span>)</span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">abs</span>(x)<span class="sc">&gt;</span><span class="dv">2</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7</code></pre>
+</div>
+</div>
+<p>It counts the proportion of elements in x for which the absolute value is larger than 2. In that single statement, no less than 3 things are happening, starting from within and eating yourself to the outside:</p>
+<p>1: compute the absolute value of <code>x</code></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="fu">abs</span>(x)  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 7 3 6 4 4 1 0 8 9 2</code></pre>
+</div>
+</div>
+<p>2: compute which elements of the absolute value of <code>x</code> are larger than 2</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="fu">abs</span>(x)  <span class="sc">&gt;</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  TRUE  TRUE  TRUE  TRUE  TRUE FALSE FALSE  TRUE  TRUE FALSE</code></pre>
+</div>
+</div>
+<p>3: compute the proportion of <code>TRUE</code>s in this vector</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">abs</span>(x)  <span class="sc">&gt;</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="genfun" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="genfun"><span class="header-section-number">4.3</span> A few more general functions</h2>
+<!--- later alles van stat 1--->
+<p>There are a few quite convenient functions you will be happy to know. As most of them take quite long to describe and just seeing what they do is much easier for all parties involved, I will often be brief on the description. As the saying goes, an R command is worth a thousands words.</p>
+<section id="rep-and-seq" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="rep-and-seq"><span class="header-section-number">4.3.1</span> <code>rep()</code> and <code>seq()</code></h3>
+<p>For example, here is how you can <code>rep</code>eat stuff:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="dv">2</span>,<span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2 2 2 2 2 2 2 2 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb113"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="st">"z"</span>,<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "z" "z" "z" "z"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">4</span>),<span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 3 4 3 4 3 4 3 4 3 4 3 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb117"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">2</span>,<span class="st">"q"</span>),<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "2" "q" "2" "q" "2" "q" "2" "q" "2" "q"</code></pre>
+</div>
+</div>
+<p>Note how in the last example, 2 was “characterized”.</p>
+<p>I <em>always</em> forget whether rep(2,9) creates 9 2s or 2 9s. <!--But that's no biggie: whenever I
+need it, I just look at the output, and then I see what R did (reading
+the help file would have been another, less efficient strategy).--> Using names arguments would also solve this first-world problem.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="at">x =</span> <span class="dv">2</span>, <span class="at">times =</span> <span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2 2 2 2 2 2 2 2 2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rep</span>(<span class="at">times =</span> <span class="dv">9</span>, <span class="at">x =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2 2 2 2 2 2 2 2 2</code></pre>
+</div>
+</div>
+<p>Here’s another cool function, if you find yourself in that <code>seq</code>uence making mood:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">2</span>,<span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  2  3  4  5  6  7  8  9 10 11 12</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="dv">2</span>,<span class="dv">12</span>,<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  2  5  8 11</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb127"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from=</span><span class="dv">2</span>,<span class="at">to=</span><span class="dv">12</span>,<span class="at">by=</span><span class="dv">3</span>) <span class="co">#same as above</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  2  5  8 11</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a><span class="fu">seq</span>(<span class="at">from=</span><span class="dv">2</span>,<span class="at">to=</span><span class="dv">12</span>,<span class="at">length.out=</span><span class="dv">6</span>) <span class="co">#not same as above</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  2  4  6  8 10 12</code></pre>
+</div>
+</div>
+<p>So that’s a nice way to generate a sequence.</p>
+</section>
+<section id="head-and-tail" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="head-and-tail"><span class="header-section-number">4.3.2</span> <code>head()</code> and <code>tail()</code></h3>
+<!-- later str, maar dan moeten we data frame-->
+<!--Notice that afl2 data frame xxx is pretty big. It contains 4296 xxx games, which is far more than I want to see printed out on my computer screen. To that end, R provides you with a few useful functions to print out only a few of the row in the data frame. 
+-->
+<p>Some variables are pretty big. For example that <code>afl.margins</code> variable contains 176 games, which is a lot of info to digest if it is printed out on my computer screen. To that end, R provides you with a few useful functions to print out only a few of elements. The first of these is <code>head()</code> which prints out the first couple <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> elements, like this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>( afl.margins )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 56 31 56  8 32 14</code></pre>
+</div>
+</div>
+<p>You can also use the <code>tail()</code> function to print out the last couple <a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> of rows. <!--The car package xxx also provides a handy little function called some() which prints out a random subset of the rows.
+--></p>
+<p>As always, R serves every whim you might have. If you want more than the default number of first entries, you do you!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>( afl.margins, <span class="at">n =</span> <span class="dv">10</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 56 31 56  8 32 14 36 56 19  1</code></pre>
+</div>
+</div>
+<p>Looking at the last entries can be done by <code>tail()</code>.</p>
+<!--
+### table()
+
+xxx we will go in more details in Section XXX, but just to give you a quick idea yet:
+
+-->
+<!--- later order ook aantal -->
+<!-- later todo
+### `round()` 
+
+We have encountered the `round()` function before, but I left out some intricate details because I did not want to overwhelm you. Here are some more fun facts about `round()`.
+
+xxx todo
+
+round zie mail laura luyten daarover en wouter
+
+round to even
+
+round(2.675, 2)
+# 2.67   <- "wrong"?
+Why not 2.68?
+
+Because internally:
+
+2.675 == 2.6749999999999998
+-->
+</section>
+<section id="diff" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="diff"><span class="header-section-number">4.3.3</span> <code>diff()</code></h3>
+<p>Try to understand what <code>diff()</code> does</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">9</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2 6</code></pre>
+</div>
+</div>
+<p>Good boy! It computes the <code>diff</code>erence between elements 1 and 2, between elements 2 and 3, and so on.</p>
+</section>
+<section id="max-and-min" class="level3" data-number="4.3.4">
+<h3 data-number="4.3.4" class="anchored" data-anchor-id="max-and-min"><span class="header-section-number">4.3.4</span> <code>max()</code> and <code>min()</code></h3>
+<p>People are fond of extremes. Maybe you are, too. What’s the biggest difference in scores, you wonder? You can ask R. It’s easy <!-- later: remind people they don't need to compute the difference themselves, but that the data are already the difference-->:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(afl.margins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 116</code></pre>
+</div>
+</div>
+<p>I am sure you are bright enough to guess what <code>min()</code> does and how to use it.</p>
+</section>
+<section id="which-and-which.max" class="level3" data-number="4.3.5">
+<h3 data-number="4.3.5" class="anchored" data-anchor-id="which-and-which.max"><span class="header-section-number">4.3.5</span> <code>which()</code> and <code>which.max()</code></h3>
+<p>One function that can be handy is the <code>which()</code> function; it takes as input a vector of logicals and outputs the indices of the <code>TRUE</code> cases. <!--This is particularly useful in the current context.--></p>
+<div class="question">
+
+<p><strong>Exercise</strong>: Apply the <code>which()</code> function to find the values of <code>afl.margins</code> that are larger than 100.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>( afl.margins <span class="sc">&gt;</span> <span class="dv">100</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  12  46 157 163</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb141"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb141-1"><a href="#cb141-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Or:</span></span>
+<span id="cb141-2"><a href="#cb141-2" aria-hidden="true" tabindex="-1"></a>large.cases <span class="ot">&lt;-</span> afl.margins <span class="sc">&gt;</span> <span class="dv">100</span></span>
+<span id="cb141-3"><a href="#cb141-3" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>( large.cases )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  12  46 157 163</code></pre>
+</div>
+</div>
+<p>What this has done is shown us that the large cases correspond to games 12, 46, 157, and 163.</p>
+<!--- later; nog niet gezien
+Then, we find the recorded margin for those
+games:
+
+::: question
+</ul>
+
+**Exercise**: Find the recorded margin for the large margin games.
+
+</ul>
+:::
+
+
+::: {.cell exercise='true' exercise.setup='alldata'}
+
+:::
+
+
+
+::: {.cell}
+
+```{.xr .cell-code}
+#afl.margins[c(12, 46, 137, 157, 163)]
+#or, more generally
+#afl.margins[which( afl.margins > 100 )]
+```
+:::
+
+-->
+<p>We know from above that the highest margin was a whopping 116. But which game has this monster score?</p>
+<p>Of course, we could do this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb143"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>(afl.margins <span class="sc">==</span> <span class="fu">max</span>(afl.margins))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 163</code></pre>
+</div>
+</div>
+<p>But also of course, R wants you to know it is vastly smarter than you, so you could also do this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb145"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which.max</span>(afl.margins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 163</code></pre>
+</div>
+</div>
+<!--- later if you like your things complicated, you cna use whcih and lenghtr to do sum
+
+
+::: {.cell}
+
+```{.xr .cell-code}
+#sum(afl.margins>100)
+```
+:::
+
+
+
+::: {.cell}
+
+```{.xr .cell-code}
+#length(which((afl.margins>100)))
+```
+:::
+
+-->
+<p>I don’t think I should tell you what <code>which.min()</code> does, do I?</p>
+</section>
+<section id="unique" class="level3" data-number="4.3.6">
+<h3 data-number="4.3.6" class="anchored" data-anchor-id="unique"><span class="header-section-number">4.3.6</span> <code>unique()</code></h3>
+<p>Sometimes you wanna go full Marie Kondo and remove all ballast. <code>unique()</code> does exactly that and removes all duplicate elements:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb147"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb147-1"><a href="#cb147-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(afl.margins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  56  31   8  32  14  36  19   1   3 104  43  44  72   9  28  25  27  55  20
+[20]  16   7  23  40  48  64  22  95  15  49  52  50  10  65  12  39  26 108  53
+[39]  38   4  13  66  67  61  29  81  37  70  35  54  47   2  41  24  11  71  18
+[58]   0  60  57  83  84  30  68  75  63  82  73  33  76   5  94  98  89 101  21
+[77]  42 116   6</code></pre>
+</div>
+</div>
+<p>Make good use of it.</p>
+<!-- later load xxx-->
+</section>
+<section id="toupper" class="level3" data-number="4.3.7">
+<h3 data-number="4.3.7" class="anchored" data-anchor-id="toupper"><span class="header-section-number">4.3.7</span> <code>toupper()</code></h3>
+<p>A task that comes up quite often is making transformations to text. A simple example of this would be converting text to lower case or upper case, which you can do using the <code>toupper()</code> and <code>tolower()</code> functions. Both of these functions have a single argument <code>x</code> which contains the text that needs to be converted. Imagine we have the following <code>text</code> vector.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a>text <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"lIfe"</span>, <span class="st">"Impact"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="question">
+
+<strong>Exercise</strong>: Convert the text in <code>text</code> to lower case.
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a>text <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"lIfe"</span>, <span class="st">"Impact"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb151"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb151-1"><a href="#cb151-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tolower</span>( <span class="at">x =</span> text )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "life"   "impact"</code></pre>
+</div>
+</div>
+<!--
+### `cat()`
+
+toch niet xxx
+-->
+</section>
+<section id="startswith-and-endswith" class="level3" data-number="4.3.8">
+<h3 data-number="4.3.8" class="anchored" data-anchor-id="startswith-and-endswith"><span class="header-section-number">4.3.8</span> <code>startsWith()</code> and <code>endsWith()</code></h3>
+<p>This is pretty self-explanatory. See for yourself.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb153"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb153-1"><a href="#cb153-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">"KDB"</span></span>
+<span id="cb153-2"><a href="#cb153-2" aria-hidden="true" tabindex="-1"></a><span class="fu">startsWith</span>(x, <span class="st">"K"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb155"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb155-1"><a href="#cb155-1" aria-hidden="true" tabindex="-1"></a><span class="fu">startsWith</span>(x, <span class="st">"L"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb157"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb157-1"><a href="#cb157-1" aria-hidden="true" tabindex="-1"></a><span class="fu">startsWith</span>(x, <span class="st">"KD"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb159"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb159-1"><a href="#cb159-1" aria-hidden="true" tabindex="-1"></a><span class="fu">startsWith</span>(x, <span class="st">"KC"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+</div>
+<p>What happens, you wonder, when the input is not a character? Wonder no more:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb161"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb161-1"><a href="#cb161-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb161-2"><a href="#cb161-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  1  2  3  4  5  6  7  8  9 10</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb163"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb163-1"><a href="#cb163-1" aria-hidden="true" tabindex="-1"></a><span class="fu">startsWith</span>(x, <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `startsWith()`:
+! non-character object(s)</code></pre>
+</div>
+</div>
+<p>So we need a character as input really. This also means that</p>
+<p>with</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb165"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb165-1"><a href="#cb165-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="st">"KDB17"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb166"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb166-1"><a href="#cb166-1" aria-hidden="true" tabindex="-1"></a><span class="fu">endsWith</span>(x, <span class="st">"6"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb168"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb168-1"><a href="#cb168-1" aria-hidden="true" tabindex="-1"></a><span class="fu">endsWith</span>(x, <span class="st">"7"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb170"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb170-1"><a href="#cb170-1" aria-hidden="true" tabindex="-1"></a><span class="fu">endsWith</span>(x, <span class="dv">7</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>Error in `endsWith()`:
+! non-character object(s)</code></pre>
+</div>
+</div>
+<p>The first two commands run without problem, because the numbers 6 and 7 are, by virtue of the ““’s treated as text. When we, however, start treating the 7 as the number it is, like in the last line, R spits out an error.</p>
+</section>
+<section id="paste-and-paste0-for-pasting-strings-together" class="level3" data-number="4.3.9">
+<h3 data-number="4.3.9" class="anchored" data-anchor-id="paste-and-paste0-for-pasting-strings-together"><span class="header-section-number">4.3.9</span> <code>paste()</code> and <code>paste0()</code> for pasting strings together</h3>
+<!--Much more commonly, -->
+<p>Sometimes, you will need either to glue several character strings together or to pull them apart. To glue several strings together, the <code>paste()</code> function is very useful. There are two important <!--three--> arguments to the <code>paste()</code> function:</p>
+<ul>
+<li><code>...</code> <!--As usual,--> These dots refer to an unnamed argument, and “match” up against any number of inputs. In this case, the inputs should be the various different strings you want to paste together.</li>
+<li><code>sep</code>. This argument should be a string, indicating what characters R should use as separators, in order to keep each of the original strings separate from each other in the pasted output. By default, the value is a single space, <code>sep = " "</code>. This is made a little clearer when we look at the examples. &lt;!–</li>
+<li><code>collapse</code>. This is an argument indicating whether the <code>paste()</code> function should interpret vector inputs as things to be collapsed, or whether a vector of inputs should be converted into a vector of outputs. The default value is <code>collapse = NULL</code> which is interpreted as meaning that vectors should not be collapsed. If you want to collapse vectors into a single string, then you should specify a value for <code>collapse</code>. Specifically, the value of <code>collapse</code> should correspond to the separator character that you want to use for the collapsed inputs. Again, see the examples below for more details. –&gt; That probably doesn’t make much sense yet, so let’s start with a simple example. First, let’s try to paste two words together.</li>
+</ul>
+<div class="question">
+
+<p><strong>Exercise</strong>: Paste together the words “hello” and “world” using the <code>paste()</code> function, without specifying any other arguments.</p>
+
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb172"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb172-1"><a href="#cb172-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>( <span class="st">"hello"</span>, <span class="st">"world"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "hello world"</code></pre>
+</div>
+</div>
+<p>Notice that R has inserted a space between the <code>"hello"</code> and <code>"world"</code>. Suppose that’s not what I wanted. Instead, I might want to use <code>.</code> as the separator character, or to use no separator at all. To do either of those, I would need to specify <code>sep = "."</code> or <code>sep = ""</code>. For instance:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb174"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb174-1"><a href="#cb174-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>( <span class="st">"hello"</span>, <span class="st">"world"</span>, <span class="at">sep =</span> <span class="st">"."</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "hello.world"</code></pre>
+</div>
+</div>
+<p>To be honest, it does bother me a little that the default value of <code>sep</code> is a space. Normally when I want to paste strings together I don’t want any separator character, so I’d prefer it if the default were <code>sep=""</code>. To that end, it’s worth noting that there’s also a <code>paste0()</code> function, which is identical to <code>paste()</code> except that it always assumes that <code>sep=""</code>. <!--Type `?paste` for more
+    information about this.--></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb176"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb176-1"><a href="#cb176-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>( <span class="st">"hello"</span>, <span class="st">"world"</span>, <span class="at">sep =</span> <span class="st">""</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "helloworld"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb178"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb178-1"><a href="#cb178-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste0</span>( <span class="st">"hello"</span>, <span class="st">"world"</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "helloworld"</code></pre>
+</div>
+</div>
+<!-- later todo paste0( c("hello", "world" ), "X") paste0( c("hello", "world" ), c("X","Y")) paste0( c("hello", "world" ), c("X","Y","Z")) paste0( c("hello", "world" ), c("X","Y"), c("A","B"))-->
+<!-- later todo
+
+Now let's consider a slightly more complicated example. Suppose I have
+two vectors that I want to `paste()` together. Let's say something like
+this:
+
+
+::: {.cell}
+
+```{.r .cell-code}
+hw <- c( "hello", "world" )
+ng <- c( "nasty", "government" )
+```
+:::
+
+
+And suppose I want to paste these together. However, if you think about
+it, this statement is kind of ambiguous. It could mean that I want to do
+an "element-wise" paste, in which all of the first elements get pasted
+together (`"hello nasty"`) and all the second elements get pasted
+together (`"world government"`). Or, alternatively, I might intend to
+collapse everything into one big string
+(`"hello nasty world government"`).
+
+::: question
+</ul>
+
+**Exercise**: Paste together the vectors `hw` and `ng`.
+
+</ul>
+:::
+
+
+::: {.cell}
+
+```{.r .cell-code}
+hw <- c( "hello", "world" )
+ng <- c( "nasty", "government" )
+```
+:::
+
+
+
+::: {.cell exercise='true' exercise.setup='pasteVecX'}
+
+:::
+
+
+
+::: {.cell}
+
+```{.r .cell-code}
+paste( hw, ng )
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] "hello nasty"      "world government"
+```
+
+
+:::
+:::
+
+
+By default, the `paste()` function assumes that you want to do an
+element-wise paste. However, there's nothing stopping you from
+overriding this default. All you have to do is specify a value for the
+`collapse` argument, and R will chuck everything into one dirty big
+string. To give you a sense of exactly how this works, what we'll do in
+this next example is specify *different* values for `sep` and
+`collapse`.
+
+::: question
+</ul>
+
+**Exercise**: Paste together the vectors `hw` and `ng`. Specify `"."`
+for the argument `sep` and `":::"` for the argument `collapse`.
+
+</ul>
+:::
+
+
+::: {.cell exercise='true' exercise.setup='pasteVecX'}
+
+:::
+
+
+
+::: {.cell}
+
+```{.r .cell-code}
+paste( hw, ng, sep = ".", collapse = ":::")
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] "hello.nasty:::world.government"
+```
+
+
+:::
+:::
+
+
+-->
+<!--
+### Dates
+
+Everybody likes dates, right? R is here to make your wildest dreams come true:
+
+Sys.Date() xxx
+
+add date fig xxx
+-->
+</section>
+<section id="the-any-function" class="level3" data-number="4.3.10">
+<h3 data-number="4.3.10" class="anchored" data-anchor-id="the-any-function"><span class="header-section-number">4.3.10</span> The <code>any()</code> function</h3>
+<p>In the <code>afl.margin</code> data, is there at least one game with a margin of 8? You can use <code>any()</code> to find out!</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb180"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb180-1"><a href="#cb180-1" aria-hidden="true" tabindex="-1"></a><span class="fu">any</span>( afl.margins <span class="sc">==</span> <span class="dv">8</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>We also learn there is no game with a margin of 117.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb182"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb182-1"><a href="#cb182-1" aria-hidden="true" tabindex="-1"></a><span class="fu">any</span>( afl.margins <span class="sc">==</span> <span class="dv">117</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+</div>
+<p>Sweet.</p>
+</section>
+<section id="the-all-function" class="level3" data-number="4.3.11">
+<h3 data-number="4.3.11" class="anchored" data-anchor-id="the-all-function"><span class="header-section-number">4.3.11</span> The <code>all()</code> function</h3>
+<p>Do you also feel we are living in an age where mankind is longing for everything to be true? If you are one of those people, I proudly present to you the <code>all()</code> function. If the input is a logical vector, it checks whether all elements are <code>TRUE</code>. See for yourself:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb184"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb184-1"><a href="#cb184-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb184-2"><a href="#cb184-2" aria-hidden="true" tabindex="-1"></a>x5 <span class="ot">&lt;-</span> x<span class="sc">&gt;</span><span class="dv">5</span></span>
+<span id="cb184-3"><a href="#cb184-3" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(x5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb186"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb186-1"><a href="#cb186-1" aria-hidden="true" tabindex="-1"></a>x0 <span class="ot">&lt;-</span> x<span class="sc">&gt;</span><span class="dv">0</span></span>
+<span id="cb186-2"><a href="#cb186-2" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(x0)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<!--
+I specified the input should be a logical vector. The curious cat in you is now wondering what happens if you'd provide a numeric vector. Wonder no longer:
+
+::: {.cell}
+
+```{.r .cell-code}
+all(x)
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] TRUE
+```
+
+
+:::
+:::
+
+alles wat niet 0 is wordt T denk ik
+-->
+</section>
+<section id="the-all.equal-function-aka-the-problem-with-floating-point-arithmetic" class="level3" data-number="4.3.12">
+<h3 data-number="4.3.12" class="anchored" data-anchor-id="the-all.equal-function-aka-the-problem-with-floating-point-arithmetic"><span class="header-section-number">4.3.12</span> The <code>all.equal()</code> function aka the problem with floating-point arithmetic</h3>
+<p>If I’ve learned nothing else about transfinite arithmetic (and I haven’t) it’s that infinity is a tedious and inconvenient concept. Not only is it annoying and counterintuitive at times, but it has nasty practical consequences. As we were all taught in high school, there are some numbers that <em>cannot</em> be represented as a decimal number of finite length, nor can they be represented as any kind of fraction between two whole numbers; <span class="math inline">\(\sqrt{2}\)</span>, <span class="math inline">\(\pi\)</span> and <span class="math inline">\(e\)</span>, for instance. In everyday life, we mostly don’t care about this. I’m perfectly happy to approximate <span class="math inline">\(\pi\)</span> as 3.14, quite frankly. Sure, this does produce some rounding errors from time to time, and if I’d used a more detailed approximation like 3.1415926535 I’d be less likely to run into those issues, but in all honesty, I’ve never needed my calculations to be <em>that</em> precise. In other words, although our pencil and paper calculations cannot represent the number <span class="math inline">\(\pi\)</span> exactly as a decimal number, we humans are smart enough to realise that we don’t care. Computers, unfortunately, are dumb … and you don’t have to dig too deep in order to run into some very weird issues that arise because they can’t represent numbers perfectly. Here is my favourite example:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb188"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb188-1"><a href="#cb188-1" aria-hidden="true" tabindex="-1"></a><span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">==</span> <span class="fl">0.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] FALSE</code></pre>
+</div>
+</div>
+<p>Obviously, R has made a mistake here, because this is definitely the wrong answer. Your first thought might be that R is broken, and you might be considering switching to some other language. But you can reproduce the same error in dozens of different programming languages, so the issue isn’t specific to R. Your next thought might be that it’s something in the hardware, but you can get the same mistake on any machine. It’s something deeper than that.</p>
+<p>The fundamental issue at hand is <strong><em>floating point arithmetic</em></strong>, which is a fancy way of saying that computers will <em>always</em> round a number to a fixed number of significant digits. The exact number of significant digits that the computer stores isn’t important to us:<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> what matters is that whenever the number that the computer is trying to store is very long, you get rounding errors. That’s actually what’s happening with our example above. There are teeny tiny rounding errors that have appeared in the computer’s storage of the numbers, and these rounding errors have in turn caused the internal storage of <code>0.1 + 0.2</code> to be a tiny bit different from the internal storage of <code>0.3</code>.</p>
+<p>How big are these differences? Let’s ask R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb190"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb190-1"><a href="#cb190-1" aria-hidden="true" tabindex="-1"></a><span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">-</span> <span class="fl">0.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5.551115e-17</code></pre>
+</div>
+</div>
+<p>Knowing that e-17 should be read as 10^(-17) or 0.00000000000000001, this is very tiny indeed. No sane person would care about differences that small. But R is not a sane person, and the equality operator <code>==</code> is very literal-minded. It returns a value of <code>TRUE</code> only when the two values that it is given are absolutely identical to each other. And in this case, they are not.</p>
+<p>However, this only answers half of the question. The other half of the question is, why are we getting these rounding errors when we’re only using nice simple numbers like 0.1, 0.2 and 0.3? This seems a little counterintuitive. The answer is that, like most programming languages, R doesn’t store numbers using their <em>decimal</em> expansion (i.e., base 10: using digits 0, 1, 2 …, 9). We humans like to write our numbers in base 10 because we have 10 fingers. But computers don’t have fingers, they have transistors; and transistors are built to store 2 numbers, not 10. So you can see where this is going: the internal storage of a number in R is based on its <em>binary</em> expansion (i.e., base 2: using digits 0 and 1). And unfortunately, here’s what the binary expansion of 0.1 looks like:</p>
+<p><span class="math display">\[
+.1 \mbox{(decimal)} = .00011001100110011... \mbox{(binary)}
+\]</span></p>
+<p>and the pattern continues forever. In other words, from the perspective of your computer, which likes to encode numbers in binary,<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> 0.1 is not a simple number at all. To a computer, 0.1 is actually an infinitely long binary number! As a consequence, the computer can make minor errors when doing calculations here.</p>
+<p>Hopefully, it is now clear that the problem is the result of the twin facts that (1) we usually think in decimal numbers and computers usually compute with binary numbers, and (2) computers are finite machines and can’t store infinitely long numbers. The only questions that remain are when you should care and what you should do about it. Thankfully, you don’t have to care very often: because the rounding errors are small, the only practical situation that I’ve seen this issue arise is when you want to test whether an arithmetic fact holds exactly numbers are identical (e.g., is someone’s response time equal to <em>exactly</em> <span class="math inline">\(2 \times 0.33\)</span> seconds?) This is pretty rare in real-world data analysis, but just in case it does occur, it’s better to use a test that allows for a small <em>tolerance</em>. That is, if the difference between the two numbers is below a certain threshold value, we deem them to be equal for all practical purposes.</p>
+<p>Okay, the problem is clear, but what about the solution? For instance, you could do something like this, which asks whether the difference between the two numbers is less than tolerance of <span class="math inline">\(10^{-10}\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb192"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb192-1"><a href="#cb192-1" aria-hidden="true" tabindex="-1"></a><span class="fu">abs</span>( <span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.2</span> <span class="sc">-</span> <span class="fl">0.3</span> ) <span class="sc">&lt;</span> <span class="dv">10</span><span class="sc">^-</span><span class="dv">10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>Neat, but clumsy. R, do you have something else up your sleeve? <!--To deal with
+this problem,--> Most definitely, you are too kind to ask! There is a function called <code>all.equal()</code> that lets you test for equality but allows a small tolerance for rounding errors:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb194"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb194-1"><a href="#cb194-1" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>( <span class="fl">0.1</span> <span class="sc">+</span> <span class="fl">0.2</span>, <span class="fl">0.3</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<!-- later
+## Summary 
+
+xxx aan te passen
+
+In doing so, we talked a bit about  how argument names work, and learned about default values for arguments. (Section \@ref(functionarguments))
+
+
+
+-->
+</section>
+<section id="the-print-function" class="level3" data-number="4.3.13">
+<h3 data-number="4.3.13" class="anchored" data-anchor-id="the-print-function"><span class="header-section-number">4.3.13</span> the <code>print()</code> function</h3>
+<p>The <code>print()</code> function displays things. That’s easy enough. The difficult bit is that it seems unnecessary. Consider the following code</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb196"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb196-1"><a href="#cb196-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb196-2"><a href="#cb196-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10</code></pre>
+</div>
+</div>
+<p>This code has printed <code>x</code>, without using the <code>print()</code> function. Who on earth had so much time on their hands or that much need for validation to spend time making the <code>print()</code> function?</p>
+<!--In all honesty, I don't know, but I can give a bit of insight on why there can be need for a function like `print()`.-->
+<p>First off, it doesn’t hurt. In the code below, it doesn’t really do anything, but it helps make clear what I’m doing.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb198"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb198-1"><a href="#cb198-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb198-2"><a href="#cb198-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10</code></pre>
+</div>
+</div>
+<!-- but in practice people rarely do this.-->
+<p>Second, it can be useful if you are sourcing a script (as I will discuss in <a href="#sec-RStudio" class="quarto-xref"><span class="quarto-unresolved-ref">sec-RStudio</span></a>). If you source a script, just having <code>x</code> in your script won’t show <code>x</code>, but <code>print(x)</code> will.</p>
+<p>Third, if you want to have something printed while running a function (see <a href="#sec-functions" class="quarto-xref"><span class="quarto-unresolved-ref">sec-functions</span></a>) or a loop (see <a href="#sec-loops" class="quarto-xref"><span class="quarto-unresolved-ref">sec-loops</span></a>), you will need <code>print()</code>.</p>
+<p>Finally, it sometimes makes things look nicer. One example we will encounter in Section XXX is that, if you want to look at a data frame in the browser environment we are using, using <code>print()</code> will make the data frame look nice. Weirdly, it is not needed for anything other than data frames, and even not needed for data frames if you are using R in RStudio instead of in the browser environment. Don’t worry if this sounds like gibberish now. You will see in due time.</p>
+<!--
+xxx todo
+
+x<-5
+x
+print(x) #print voegt niks toe
+
+“hello”
+print(“hello”) #print voegt wel iets toe
+
+for ( w in words ) {
+  w.length <- nchar( w )     # calculate the number of letters
+  W <- toupper( w )          # convert the word to upper case letters_
+  msg <- paste( W, "has", w.length, "letters" )   # a message to print
+  print( msg )               # print it
+}
+
+hier is print wel nodig todo xxx
+
+
+::: {.cell}
+
+```{.r .cell-code}
+for ( i in c(2,4,6)) {
+  print(3 + i)
+}
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+[1] 5
+[1] 7
+[1] 9
+```
+
+
+:::
+:::
+
+
+hier ook
+
+print(5)
+5
+
+print(“hello”)
+“hello”
+
+Do you always have to use print() when you’re done with writing your command or is it not necessarily wrong if you don’t do it? 
+
+xxx todo
+-->
+<!--- later: add it is needed in a function, as we will see below-->
+<!--xxx isn't there a better reason? eg for other data types-->
+</section>
+</section>
+<section id="go-out-and-play" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="go-out-and-play"><span class="header-section-number">4.4</span> Go out and play</h2>
+<p>If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. You can use this box to make the exercises for Chapter 4. Note that there are two documents: one with only the questions, and one with the questions as well as some suggested solutions.</p>
+<div style="page-break-after: always;"></div>
+<!--# The R sphere {#REnv}-->
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>The two functions discussed previously, <code>sqrt()</code> and <code>abs()</code>, both only have a single argument, <code>x</code>. So I could have typed something like <code>sqrt(x = 225)</code> or <code>abs(x = -13)</code> earlier. The fact that all these functions use <code>x</code> as the name of the argument that corresponds to the “main” variable that you’re working with is no coincidence. That’s a fairly widely used convention. Quite often, the writers of R functions will try to use conventional names like this to make your life easier. Or at least that’s the theory. In practice, it doesn’t always work as well as you’d hope.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Actually, that’s a bit of a lie: the <code>log()</code> function is more flexible than that and can be used to calculate logarithms in <em>any</em> base. The <code>log()</code> function has a <code>base</code> argument that you can specify, which has a default value of <span class="math inline">\(e\)</span>. Thus <code>log10(1000)</code> is actually equivalent to <code>log(x = 1000, base = 10)</code>. Note that the calculator you have used for Statistics 1 and 2 uses <code>log()</code> for the base-10 logarithm (and <code>ln()</code> for the base-e logarithm).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Note for non-Australians: the AFL is an Australian rules football competition. You don’t need to know anything about Australian rules in order to follow this section.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>6, to be precise<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>well, 6, again<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>For advanced users: type <code>?double</code> for more information.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Or at least, that’s the default. If all your numbers are integers (whole numbers), then you can explicitly tell R to store them as integers by adding an <code>L</code> suffix at the end of the number. That is, an assignment like <code>x &lt;- 2L</code> tells R to assign <code>x</code> a value of 2 and to store it as an integer rather than as a binary expansion. Type <code>?integer</code> for more details.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/03-more-fun.html" class="pagination-link" aria-label="More fun with R">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">More fun with R</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/05-rstudio.html" class="pagination-link" aria-label="Working in RStudio">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

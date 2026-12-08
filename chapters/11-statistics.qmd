@@ -1,0 +1,583 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# Hey, R! Let me do some statistics {#sec-stats}
+
+By now, you almost know the basics of R. I didn't talk about statistics
+much, apart from the visualisation side of it. There are a bunch of
+built-in R functions that are ideally suited for doing statistical
+analyses. One of those was the `mean()` function to, well, compute the
+mean. I have collected the most commonly used statistical functions in @tbl-statfunctab. These functions are relatively easy to use, with little nuts
+and bolts, so I am not going over them in detail. If you do need to know
+these details --- knowing what the default values for the arguments are
+comes to mind, or knowing the exact definition --- remember that you can
+find out yourself by trial-and-error, by reading the R help (e.g.,
+`?sd`) or by looking for help online.
+
+<!-- later evt nog interpretatie uit Which measure to use? in de tabel toevoegen-->
+
+```{r}
+#| label: tbl-statfunctab
+#| tbl-cap: "Common statistical functions in R."
+#| echo: false
+
+knitr::kable(data.frame(stringsAsFactors=FALSE,
+`statistical function` = c("mean", 
+                            "median", 
+                            "range", 
+                            "quantile", 
+                            "interquartile range", 
+                            "standard deviation", 
+                            "variance", 
+                            "covariance",
+                            "correlation"),
+`R function` = c("mean()", "median()", "range()", "quantile()", "IQR()", "sd()", "var()", "cov()","cor()")))
+```
+
+While both the meaning and the usage of these functions are pretty
+self-explanatory, there a couple of things I'd like to draw your
+attention to.
+
+## Fooled by easiness {#FNM}
+
+```{=html}
+<!-- To n or not to n-1
+So let's start with the "what". What R is doing is evaluating a slightly different formula to the one I showed you above. Instead of averaging the squared deviations, which requires you to divide by the number of data points $N$, 
+-->
+```
+
+@tbl-statfunctab should show how easy it is to use R to do a lot of useful
+statistical things, like computing means, medians and the likes. There
+is, however, a sense in which things have become almost *too* easy, in
+that they hide what R is actually doing. So you might think you know
+what R is doing, but in reality you don't. I present two examples.
+
+First, the variance (and its close square rooted cousin, the standard
+deviation). You probably think you know what R does when computing the
+variance, but you might be wrong. In the `var()` function, R has chosen
+to divide by $n-1$ rather than by $n$. Of course, if for some reason you
+would need the divide-by-n version, that's easy to compute, using
+`(n-1)*var(x)/n`. 
+
+The more general point is that you can't just assume you know
+what R is doing. To be fair, R makes it explicit in the help file. If
+you type `?var` and scroll down a bit, you will read somewhere:
+`The denominator n-1 is used which gives an unbiased estimator of the (co)variance for i.i.d. observations.`
+And in this particular case, it's just something you need to remember
+that R does it the way it does.
+
+Second, the quantile. If you would bother to read the associated help
+file, you will see there are no less than 9 different algorithms in R
+that could be used in `quantile()`. I am not going the explain what the
+differences are (from lack of knowledge and desire), but if at some
+point you do care about these different versions, you need to know which
+one you want and which one R is using. Strictly FYI: If you don't make a choice, R defaults to type 7, whatever that may be; and what you have learned in Statistics 1 was type 2. 
+
+````{=html}
+<!-- later
+In other words, the formula that R is using is this one  
+$$
+\frac{1}{N-1} \sum_{i=1}^N \left( X_i - \bar{X} \right)^2
+$$
+It's easy enough to verify that this is what's happening, as the following command illustrates:
+
+```{r , include=F, eval=F}
+sum( (X-mean(X))^2 ) / 4
+```
+
+This is the same answer that R gave us originally when we calculated `var(X)` originally. So that's the *what*. The real question is *why* R is dividing by $N-1$ and not by $N$. After all, the variance is supposed to be the *mean* squared deviation, right? So shouldn't we be dividing by $N$, the actual number of observations in the sample? Well, yes, we should. However, as we'll discuss in Chapter \@ref(estimation), there's a subtle distinction between "describing a sample" and "making guesses about the population from which the sample came". Up to this point, it's been a distinction without a difference. Regardless of whether you're describing a sample or drawing inferences about the population, the mean is calculated exactly the same way. Not so for the variance, or the standard deviation, or for many other measures besides. What I outlined to you initially (i.e., take the actual average, and thus divide by $N$) assumes that you literally intend to calculate the variance of the sample. Most of the time, however, you're not terribly interested in the sample *in and of itself*. Rather, the sample exists to tell you something about the world. If so, you're actually starting to move away from calculating a "sample statistic", and towards the idea of estimating a "population parameter". However, I'm getting ahead of myself. For now, let's just take it on faith that R knows what it's doing, and we'll revisit the question later on when we talk about estimation in Chapter \@ref(estimation). 
+-->
+````
+
+<!-- later align it with stats 1 and stats 2-->
+
+## Keeping it real {#real}
+
+If one day, you forget that you can compute the median using `median()`,
+for example because you are now deeply ingrained with the knowledge that
+with R, things are never *that* simple, here are two other ways you can
+compute it. If you don't know why this works, look up the
+definition of quantiles and median in your Statistics course.
+
+```{r aflmarginsZW, include=F}
+afl.margins <- as.numeric(c(56,31,56,8,32,14,36,56,19,1,3,104,43,44,72,9,28,25,27,55,20,16,16,7,23,40,48,64,22,55,95,15,49,52,50,10,65,12,39,36,3,26,23,20,43,108,53,38,4,8,3,13,66,67,50,61,36,38,29,9,81,3,26,12,36,37,70,1,35,12,50,35,9,54,47,8,47,2,29,61,38,41,23,24,1,9,11,10,29,47,71,38,49,65,18,0,16,9,19,36,60,24,25,44,55,3,57,83,84,35,4,35,26,22,2,14,19,30,19,68,11,75,48,32,36,39,50,11,0,63,82,26,3,82,73,19,33,48,8,10,53,20,71,75,76,54,44,5,22,94,29,8,98,9,89,1,101,7,21,52,42,21,116,3,44,29,27,16,6,44,3,28,38,29,10,10))
+```
+
+```{r}
+median( afl.margins )
+quantile( afl.margins, probs = .5)
+mean(c(sort(afl.margins)[length(afl.margins)/2],sort(afl.margins)[length(afl.margins)/2+1]))
+```
+
+<!-- (sort(afl.margins)[length(afl.margins)/2]+sort(afl.margins)[length(afl.margins)/2+1])/2 -->
+
+Similarly, what was the name of the function again to compute the range?
+It's on the tip of my tongue, but it keeps escaping me! Well, I'll just
+compute it myself.
+
+```{r}
+range(afl.margins)
+c(min(afl.margins),max(afl.margins))
+```
+
+And sorry, how on earth I am supposed to remember the name of the
+function of that interquartile range? <!--Beat me!--> But I can pull
+this off by myself, no worries.
+
+```{r}
+IQR(afl.margins)
+quantile( afl.margins, probs = .75)-quantile( afl.margins, probs = .25)
+```
+
+So there's nothing magical or even smart going on in most of these functions. They are just developed to make your life a little easier. 
+
+## There's more than meets the eye {#eye}
+
+While all these functions are pleasantly simple, they run the risk of
+being deceptively simple, in that they might hide all the cool stuff you
+can do with it. As an illustration `cor()` can be used to compute a
+correlation, but there's more you can do with it!
+
+```{=html}
+<!--
+However, the `cor()` function is a bit more powerful than this simple example suggests. -->
+```
+For example, you can also calculate a complete "correlation matrix",
+between all pairs of variables in the data frame (at least if all these
+variables are numeric).[^46]
+
+[^46]: An alternative usage of `cor()` is to correlate one set of
+    variables with another subset of variables. If `X` and `Y` are both
+    data frames with the same number of rows, then `cor(x = X, y = Y)`
+    will produce a correlation matrix that correlates all variables in
+    `X` with all variables in `Y`.
+
+::: question
+
+**Exercise**: Correlate all pairs of variables in `parenthood` by
+providing the whole data set as input to the `cor()` function.
+
+:::
+
+```{r PAcor2, exercise=TRUE, exercise.setup="alldata"}
+
+
+```
+
+```{r PAcor2-solution}
+cor( parenthood )  
+```
+
+As another example, it doesn't just compute the Pearson correlation ---
+i.e., that stuff we have been calling correlation, colloquially. For
+ordinal data, the pearson correlation is not useful, and you should use,
+for example, the ***Spearman's rank-order correlation*** instead.
+<!-- usually denoted $\rho$ to distinguish it from the Pearson correlation $r$.-->
+We can calculate Spearman's $\rho$ using R:
+<!--It's much easier to just--> It only involves specifying the `method`
+argument of the `cor()` function. I won't illustrate that here. This is
+just to pique your interest and to instill the idea that these functions often can do more than meets the eye. <!--- later: illustrate
+
+isn't totally clear why spearman is appropriate here xxx
+
+```{r effort}
+ #hours <- c(2, 76, 40, 6, 16, 28, 27, 59, 46, 68)
+ #grade <- c(13, 91, 79, 14, 21, 74, 47, 85, 84, 88)
+ #effort <- data.frame(hours, grade)
+```
+
+<div class = "question"> </ul> 
+**Exercise**: Calculate the Spearman's rank order correlation between `hours` and `grade`, by specifying `"spearman"` as our `method`.
+</ul> </div>
+
+```{r EFcor2, exercise=TRUE, exercise.setup="effort"}
+
+```
+
+```{r EFcor2-solution}
+ #cor( effort$hours, effort$grade, method = "spearman")
+```
+
+Of course, if you want to do it hard way, you can: You can use the `rank()` function to construct the rankings, and then calculate the Pearson correlation on these ranks: xxx 
+--> The default value of the `method` argument is `"pearson"`, which is
+why we didn't have to specify it earlier on when we were doing Pearson
+correlations.
+
+## Doing Everything Everywhere All at Once {#atonce}
+
+Up to this point in the chapter, I've mentioned several different
+summary statistics that are commonly used when analysing data, along
+with specific functions that you can use in R to calculate each one.
+However, it's kind of annoying to have to separately calculate means,
+medians, standard deviations, <!--skews--> etc. Wouldn't it be nice if R
+had some helpful functions that would do all these tedious calculations
+at once? Something like `summary()`, <!--or `describe()`,--> perhaps?
+Well yes, yes it would. So much so that
+<!--both of these functions exist--> this function exists. The
+`summary()` function is in the `base` package, which means that it comes
+with every installation of R.
+<!--The `describe()` function is part of the `psych` package, which we loaded earlier in the chapter.-->
+
+<!--### "Summarising" a variable-->
+
+The `summary()` function is an easy thing to use, but a tricky thing to
+understand in full, since it's a generic function (see Section
+@sec-generics), meaning that its behaviour changes depending on what kind of
+input you give it. The basic idea behind the `summary()` function is that
+it prints out some useful information about whatever object (i.e., a
+variable, as far as we're concerned) you specify as the `object`
+argument. As a consequence, the behaviour of the `summary()` function
+differs quite dramatically depending on the class of the object that you
+give it. Which is a feature not a bug, since what is interesting or even relevant about you isn't necessarily interesting or relevant about me. 
+
+Let's start by giving it a *numeric* object.
+
+::: question
+
+**Exercise**: Summarize the numeric object `afl.margins` using the
+`summary()` function.
+
+:::
+
+```{r AFLsummarize, exercise=TRUE, exercise.setup="alldata"}
+ 
+```
+
+```{r AFLsummarize-solution}
+summary( afl.margins ) 
+```
+
+For numeric variables, we get a whole bunch of useful descriptive
+statistics. It gives us the minimum and maximum values (i.e., the
+range), the first and third quartiles (25th and 75th percentiles; i.e.,
+the IQR), the mean and the median. In other words, it gives us a pretty
+good collection of descriptive statistics related to the central
+tendency and the spread of the data.
+
+Okay, what about if we feed it a logical vector instead? Let's say I
+want to know something about how many "blowouts" there were in the 2010
+AFL season. I operationalise the concept of a blowout (see Chapter
+\@ref(studydesign)) as a game in which the winning margin exceeds 50
+points. Let's create a logical variable `blowouts` in which the *i*-th
+element is `TRUE` if the *i*-th game was a blowout according to my
+definition:
+
+```{r}
+blowouts <-  afl.margins > 50
+head(blowouts)
+```
+
+So that's what the `blowouts` variable looks like. Now let's ask R for a
+`summary()`
+
+```{r}
+summary( blowouts )
+```
+
+In this context, the `summary()` function gives us a count of the number
+of `TRUE` values and the number of `FALSE` values.
+<!-- , and the number of missing values (i.e., the `NA`s).--> Pretty
+reasonable behaviour.
+
+Next, let's try to give it a factor. If you recall, I've defined the
+`afl.finalists` vector as a factor, so let's use that.
+
+::: question
+
+**Exercise**: Summarize the factor object `afl.finalists` using the
+`summary()` function.
+
+:::
+
+```{r AFLsummarize2, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLsummarize2-solution}
+summary( afl.finalists )
+```
+
+For factors, we get a frequency table, just like we got when we used the
+`table()` function.
+
+::: question
+
+**Exercise**: Interestingly, however, if we convert this to a character
+vector using the `as.character()` function (see @sec-coercion,
+we don't get the same results. Do try.
+
+:::
+
+```{r AFLsummarize2C, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r AFLsummarize2C-solution}
+f2 <- as.character( afl.finalists )
+summary( f2 )
+```
+
+<!-- later This is one of those situations I was referring to in @sec-factors, in which it is helpful to declare your nominal scale variable as a factor rather than a character vector. xxx did i--->
+
+Not really useful, but thanks anyway. Because I've defined
+`afl.finalists` as a factor, R *knows* that it should treat it as a
+nominal scale variable, and so it gives you a much more detailed (and
+helpful) summary than it would have if I'd left it as a character
+vector.
+
+### "Summarising" a data frame
+
+Okay, what about data frames? When you pass a data frame to the
+`summary()` function, it produces a slightly condensed summary of each
+variable inside the data frame.
+
+To give you a sense of how this can be useful, let's try this for a new
+data set, one that you've never seen before. The data is stored in the
+`clinicaltrial.Rdata` file. <!--, and we'll use it a lot in Chapter
+\@ref(anova) (you can find a complete description of the data at the
+start of that chapter).--> Let's <!--load it, and--> see what we've got:
+
+````{=html}
+<!--
+```{r, include=F, eval=F}
+load( "./data/clinicaltrial.Rdata" )
+who(TRUE)
+```
+-->
+````
+
+```{r}
+print(clin.trial)
+```
+
+There's a single data frame called `clin.trial` which contains three
+variables, `drug`, `therapy` and `mood.gain`. Presumably, this data is
+from a clinical trial of some kind, in which people were administered
+different drugs; and the researchers looked to see what the drugs did to
+their mood. Let's see if the `summary()` function sheds a little more
+light on this situation.
+
+::: question
+
+**Exercise**: Summarize `clin.trial` using the `summary()` function.
+
+:::
+
+```{r CTsummarize, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r CTsummarize-solution}
+summary( clin.trial )
+```
+
+Evidently, there were three drugs: a placebo, something called
+"anxifree" and something called "joyzepam"; and there were 6 people
+administered each drug. There were 9 people treated using cognitive
+behavioural therapy (CBT) and 9 people who received no psychological
+treatment. And we can see from looking at the summary of the `mood.gain`
+variable that most people did show a mood gain (mean $=.88$), though
+without knowing what the scale is here, it's hard to say much more than
+that. Still, that's not too bad. Overall, I feel that I learned
+something from that.
+
+### Descriptive statistics separately for each group {#groupdescriptives}
+
+<!--
+It is very commonly the case that you find yourself needing to look at
+descriptive statistics, broken down by some grouping variable. This is
+pretty easy to do in R, and we will discuss two--> <!--there are three-->
+<!--functions in particular that are worth knowing about: `by()`-->
+<!--`describeBy()`--> <!--and `aggregate()`. xxx tapply xxx-->
+
+````{=html}
+<!--
+Let's start with the `describeBy()` function, which is part of the `psych` package. The `describeBy()` function is very similar to the `describe()` function, except that it has an additional argument called `group` which specifies a grouping variable.
+
+<div class = "question"> </ul> 
+**Exercise**: Let's say, we want to look at the descriptive statistics for the `clin.trial` data, broken down separately by `therapy` type. Use the `describeBy()` function and specify the arguments `x` and `group`. For the latter argument, you will need to index `therapy` from the `clin.trial` data.
+</ul> </div>
+
+```{r CTdescribeBy, exercise=TRUE, exercise.setup="alldata"}
+
+```
+
+```{r CTdescribeBy-hint-1 , include=F, eval=F}
+ Use the $ for indexing
+```
+
+```{r CTdescribeBy-solution}
+describeBy( x=clin.trial, group=clin.trial$therapy )
+```
+
+As you can see, the output is essentially identical to the output that the `describe()` function produces, except that the output now gives you means, standard deviations etc. separately for the `CBT` group and the `no.therapy` group. Notice that, as before, the output displays asterisks for factor variables, in order to draw your attention to the fact that the descriptive statistics that it has calculated won't be very meaningful for those variables. Nevertheless, this command has given us some really useful descriptive statistics `mood.gain` variable, broken down as a function of `therapy`.
+
+A somewhat more general solution is offered by the `by()` function. There are three arguments that you need to specify when using this function: the `data` argument specifies the data set, the `INDICES` argument specifies the grouping variable, and the `FUN` argument specifies the name of a function that you want to apply separately to each group. To give a sense of how powerful this is, you can reproduce the `describeBy()` function by using a command like this:
+
+```{r, include=F, eval=F}
+by( data=clin.trial, INDICES=clin.trial$therapy, FUN=describe )
+```
+
+This will produce the exact same output as the command shown earlier. However, there's nothing special about the `describe()` function. 
+-->
+````
+
+Let's say, we want to look at the descriptive statistics for the
+`clin.trial` data, broken down separately by `therapy` type. Since `summary` is just another function (but probably one of the hardest working functions in R business), we can use the strategies discussed in Section XXX. <!--^[Well, almost. The `tapply()` approach only works in limited cases which I am not going to describe.]-->
+
+<!--Use the `describeBy()` function and specify the arguments `x` and `group`. For the latter argument, you will need to index `therapy` from the `clin.trial` data.-->
+<!--A--> <!--somewhat more general--> <!--solution is offered by the `by()`
+function. There are three arguments that you need to specify when using
+this function: the `data` argument specifies the data set, the `INDICES`
+argument specifies the grouping variable, and the `FUN` argument
+specifies the name of a function that you want to apply separately to
+each group. To give a sense of how powerful this is, you can reproduce
+the `summary()`--> <!--`describeBy()`--> <!--function by using a command like
+this:-->
+<!--You could just as easily use the `by()` function in conjunction with the `summary()` function. For example:
+-->
+
+First, by `by()`:
+
+```{r}
+by( data=clin.trial, INDICES=clin.trial$therapy, FUN=summary )
+```
+
+Neat. As you can see, the output is essentially identical to the output that
+the `summary()` <!--`describe()`--> function produces, except that the
+output now gives you the info like means, medians, etc. separately for the
+`CBT` group and the `no.therapy` group. It's the output of the
+`summary()` function, applied separately to `CBT` group and the
+`no.therapy` group. For the two factors (`drug` and `therapy`) it prints
+out a frequency table, whereas for the numeric variable (`mood.gain`) it
+prints out the range, interquartile range, mean and median.
+
+For `tapply()`, we would hope this would do the job
+
+```{r, error=T, cache=F}
+tapply( X = clin.trial, INDEX = clin.trial$therapy, FUN = summary )
+```
+
+but alas, this does not work. If we want the information for each therapy type separately, we need to use `tapply()` twice:
+
+```{r}
+#one time (for mood gain)
+tapply( X = clin.trial$mood.gain, INDEX = clin.trial$therapy, FUN = summary )
+#and again a second time (for drug)
+tapply( X = clin.trial$drug, INDEX = clin.trial$therapy, FUN = summary )
+```
+
+Similarly for `aggregate()`: 
+
+```{r}
+print(aggregate( x = mood.gain ~ therapy,                # mood.gain by therapy 
+            data = clin.trial,                     # data is in the clin.trial data frame
+            FUN = summary                          # print out group means
+))
+
+print(aggregate( x = drug ~ therapy,                     # drug by therapy 
+            data = clin.trial,                     # data is in the clin.trial data frame
+            FUN = summary                          # print out group means
+))
+```
+
+
+What if you have multiple grouping variables? Suppose, for example, you
+would like to look at the descriptives of mood gain separately for all possible
+combinations of drug and therapy? 
+
+<!--
+It is actually possible to do this
+using the `by()`--> <!--and `describeBy()` functions--> <!--function, but I
+usually find it more convenient to use the `aggregate()` function in
+this situation. There are again three arguments that you need to
+specify. The `x` argument is used to indicate which variable you want to
+analyse, and which variables are used to specify the groups. For
+instance, if you want to look at `mood.gain` separately for each
+possible combination of `drug` and `therapy`, you can specify this using
+a formula, like this: `mood.gain ~ drug + therapy`. The `data` argument
+is used to specify the data frame containing all the data, and the `FUN`
+argument is used to indicate what function you want to calculate for
+each group (e.g., the `mean`).-->
+
+Here is one way:
+
+```{r}
+by( data = clin.trial$mood.gain, INDICES = list(clin.trial$drug, clin.trial$therapy), FUN = summary )
+```
+
+And here's another:
+
+```{r aname, echo=TRUE, include=TRUE, results='markup'}
+print(aggregate(  x = mood.gain ~ drug + therapy,  # mood.gain by drug/therapy combination
+            data = clin.trial,                     # data is in the clin.trial data frame
+            FUN = summary                             #make a summary
+))
+```
+
+
+Here's no way:
+
+```{r}
+tapply( X = clin.trial$mood.gain, INDEX = list(clin.trial$drug, clin.trial$therapy), FUN = summary )
+```
+
+In case you wonder (but you don't need to understand, remember or study this; I only included it because it bugs me and might bug you), you can sort of make it work as follows (but you only get the numbers, without labels telling you what these numbers mean. So it's not really helpful.)
+
+```{r}
+print.table(tapply( X = clin.trial$mood.gain, INDEX = list(clin.trial$drug, clin.trial$therapy), FUN = summary ))
+#or
+print.listof(tapply( X = clin.trial$mood.gain, INDEX = list(clin.trial$drug, clin.trial$therapy), FUN = summary ))
+```
+
+<!--
+::: question
+
+**Exercise**: Obtain the group means using the `aggregate()` function.
+Specify the `formula`, `data` and `FUN` arguments.
+
+:::
+
+```{r CTaggregateT, exercise=TRUE, exercise.setup="alldata"}
+```
+-->
+
+<!--
+Or, alternatively, if you want to calculate the standard deviations for
+each group, you would use the following command
+-->
+<!--(argument names omitted this time)-->
+
+<!--
+```{r}
+ag1<-aggregate( x = mood.gain ~ drug + therapy, data = clin.trial, FUN = "sd" )
+print(ag1)
+```
+-->
+
+<!--There are a couple of additional things I'd like you to know. Some of those are some nifty little extensions of stuff I introduced earlier. I didn't introduce it earlier not avoid brain overload. Other things are newer, and start to touch on using R as a tool for doing statistics.-->
+
+<!--or, what the heck, why not just have it all-->
+
+<!--
+```{r}
+ ag2<-aggregate( x = mood.gain ~ drug + therapy, data = clin.trial, FUN = "summary" )
+ print(ag2)
+```
+-->
+
+<!--
+## Sampling
+
+todo later
+-->
+
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them. 
+
+
+
+
+

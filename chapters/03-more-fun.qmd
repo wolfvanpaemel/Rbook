@@ -1,0 +1,1084 @@
+```{r shared-setup, include=FALSE}
+source("../R/setup.R")
+```
+
+# More fun with R {#morefun}
+
+<!--Broadly speaking, the chapter comes in two parts.-->
+
+```{=html}
+<!-- later
+xxx I will be talking a little bit about the help documentation in R as well as some other avenues for finding assistance. 
+-->
+```
+
+## Errors and warnings {#sec-erwar}
+
+Before discussing any of the more complicated R stuff, I want to talk a bit about errors and warnings that R, sometimes helpfully, sometimes spitefully, throws at you. We've come across some of these already, but I feel I should give it a bit more attention, as they are cries for helps, and as a good psychologist, you should be trained to recognize and act upon cries for help. 
+
+Both errors and warnings signal that something is off. The difference is that, when R throws an error, it means you are done for. R couldn't do what you asked it to do, so it stopped, producing no output. With a warning, in contrast, it powered through and produced output, but it thinks something could be off, so you should look at the code and the output with extra care.
+
+It would be equal measure impossible and maddening to explain all the errors and warning messages R produces. My general advice is to read them carefully, as they sometimes make sense. In the other cases where they don't, the warning or error message at least gives you something you could use when looking for help.
+
+Just to get an idea, here are a few:
+
+```{r, error=TRUE, warning=TRUE}
+#example 1
+y <- z + 2
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 2
+sqrt(225))
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 3
+sqrt{225}
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 4
+skwairroet(225)
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 5
+1:5 + 1:6   
+```
+
+<!--
+#example 2
+#x <- c(2,3)
+#x[3] <- c(8,9)
+vec <- c("50", "200", "1,000", "10", "1200", "2,100")
+as.numeric(vec)
+-->
+
+
+<!--- mss later xxx
+## Deleting stuff {#del}
+
+#rm() xxx
+-->
+
+## Text data {#sec-text}
+
+A lot of the time your data will be numeric in nature, but not always.
+Sometimes your data really needs to be described using text, not using
+numbers.
+
+### Storing text data (single element) {#stosimpletext}
+
+To address this, we need to consider the situation where our variables
+store text. To create a variable that stores the word "hello", we can
+type this:
+
+```{r greet}
+greeting <- "hello"
+greeting
+```
+
+```{r}
+greeting <- "hello"
+greeting
+```
+
+When interpreting this, it's important to recognise that the quote marks
+here *aren't* part of the string itself. They're just something that we
+use to make sure that R knows to treat the characters that they enclose
+as a piece of text data, known as a ***character string***. In other
+words, R treats `"hello"` as a string containing the word "hello"; but
+if I had typed `hello` instead, R would go looking for a variable by
+that name! You can also use `'hello'` to specify a character string.
+
+Okay, so that's how we store the text. Next, it's important to recognise
+that when we do this, R stores the entire word `"hello"` as a *single*
+element: our `greeting` variable is *not* a vector of five different
+letters. Rather, it has only one element, and that element
+corresponds to the entire character string `"hello"`.
+
+::: question
+
+**Exercise**: Just to be sure, ask R how many elements `greeting` has.
+
+:::
+
+```{r sumHH, exercise=TRUE, exercise.setup = "greet"}
+
+```
+
+If you typed `length(greeting)`, which you should have, you see that as
+far as R is concerned, `greeting` consist of a single element only.
+
+::: question
+
+**Exercise**: What could that be, you surely wonder?
+
+:::
+
+```{r sumHZ, exercise=TRUE, exercise.setup = "greet"}
+
+```
+
+You see that if you actually ask R to find the first element of
+`greeting`, by typing `greeting[1]`, it prints the whole string.
+
+### Storing text data (vector) {#stosimpletext2}
+
+Of course, there's no reason why I can't create a vector of character
+strings, just like you can create a vector of numerical elements. For
+instance, if we were to continue with the example of my attempts to look
+at the monthly sales data for my book, one variable I might want would
+include the names of all 12 `months`. To do so, I could type in a
+command like this, again using the combine function c()
+
+```{r}
+months <- c("January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", 
+            "December")
+```
+
+This is a ***character vector*** containing 12 elements, each of which
+is the name of a month.
+
+::: question
+
+**Exercise**: Get R to tell you the name of the fourth month. You know
+the answer to that question, so you will know if you did it right.
+
+:::
+
+```{r month}
+months <- c("January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", 
+            "December")
+```
+
+```{r month_ex, exercise=TRUE, exercise.setup = "month"}
+
+```
+
+```{r month_ex-hint-1}
+# selecting the ith element can be done using [i]
+```
+
+```{r month_ex-solution}
+months[4]
+```
+
+::: question
+
+**Exercise**: Get R to tell you how many months there are in a year. You
+know the answer to that question, so you will know if you did it right.
+
+:::
+
+```{r month_ex2, exercise=TRUE, exercise.setup = "month"}
+
+```
+
+```{r month_ex-hint-12}
+# counting the number of elements can be done using length()
+```
+
+```{r month_ex2-solution}
+length(months)
+```
+
+### Working with text data {#sec-simpletext}
+
+Working with text data is somewhat more complicated than working with
+numeric data.
+<!-- and I discuss some of the basic ideas in @sec-textprocessing, but for purposes of the current chapter we only need this bare-bones sketch. The only other thing I want to do before moving on is to show you an example of a function that can be applied to text data. xxxlater -->
+So far, most of the numerical operations (addition, etc) and functions
+(i.e., `sqrt()`, `abs()`) <!-- and `round()`)--> that we have seen only
+make sense when applied to numeric data. <!-- (e.g., you can't calculate the
+square root of "hello").-->
+
+Here's a question you never thought you would ask: For example, can you do numerical
+operations to a character vector? And can you take the square root of
+months?
+
+::: question
+
+**Exercise**: Well, can you?
+
+:::
+
+```{r char, exercise=TRUE, exercise.setup = "month"}
+
+```
+
+No. `months + 1`, `months * 3`, `months + months`, `months^2` and
+`sqrt(months)` are all meaningless. R agrees, and throws an error.
+
+We've seen one function that can be applied to pretty much any variable
+or vector (i.e., `length()`). It might be nice to see another example of
+a function that can be applied to text. The function I'm going to
+introduce you to is called `nchar()`, and what it does is count the
+number of individual characters that make up a string. Recall earlier
+that when we tried to calculate the `length()` of our `greeting`
+variable it returned a value of `1`: the `greeting` variable contains
+only one string, which happens to be `"hello"`. But what if I want
+to know how many letters there are in the word? Sure, I could *count*
+them, but that's boring, and more to the point it's a terrible strategy
+if what I wanted to know was the number of letters in *War and Peace*.
+That's where the `nchar()` function is helpful:
+
+```{r}
+nchar( greeting ) 
+```
+
+That makes sense, since there are in fact 5 letters in the string
+`"hello"`. Better yet, you can apply `nchar()` to whole vectors. So, for
+instance, if I want R to tell me how many letters there are in the names
+of each of the 12 months, I can do this:
+
+```{r}
+nchar( months )  
+```
+
+So that's nice to know. The `nchar()` function can do a bit more than
+this, and there are a lot of other functions that you can do to extract
+more information from text or do all sorts of fancy things. However, the
+goal here is not to teach any of that! The goal right now is just to see
+an example of a function that actually does work when applied to text.
+
+Note that `nchar()` also works on numerics. Exhibit 1:
+
+```{r}
+a.number.i.like <- 17
+nchar( a.number.i.like )  
+```
+
+
+## Logical data aka "true" or "false" data {#sec-logicals}
+
+Time to move onto a third type <!--kind--> of data. A key concept that a lot of R
+relies on is the idea of a ***logical value***. A logical value is an
+assertion about whether something is true or false. This is implemented
+in R in a pretty straightforward way. There are two logical values,
+namely `TRUE` and `FALSE`. Despite the simplicity, logical values are
+very useful things. Let's see how they work.
+
+### Assessing mathematical truths
+
+In George Orwell's classic book *1984*, one of the slogans used by the
+totalitarian Party was "two plus two equals five", the idea being that
+the political domination of human freedom becomes complete when it is
+possible to subvert even the most basic of truths. It's a terrifying
+thought, especially when the protagonist Winston Smith finally breaks
+down under torture and agrees to the proposition. "Man is infinitely
+malleable", the book says. I'm pretty sure that this isn't true of
+humans but it's definitely not true of R. R is not infinitely malleable.
+It has rather firm opinions on the topic of what is and isn't true, at
+least as regards basic mathematics. If I ask it to calculate `2 + 2`, it
+always gives the same answer, and it's not bloody 5:
+
+```{r}
+2 + 2
+```
+
+Of course, so far R is just doing the calculations. I haven't asked it
+to explicitly assert that $2+2 = 4$ is a true statement. If I want R to
+make an explicit judgement, I can use a command like this:
+
+```{r}
+2 + 2 == 4
+```
+
+What I've done here is use the ***equality operator***, `==`, to force R
+to make a "true or false" judgement.[^7] Note that this is very different from, and should not be confused with the ***assignment operator***, `=`, which we use the make sure a variable takes a values. With `==`, we ask R the question *whether* a variable takes a certain value.
+
+
+Okay, let's see what R thinks of the Party slogan:
+
+[^7]: Note that this is a very different operator to the assignment
+    operator `=` that I talked about in @sec-assign. A common
+    typo that people make when trying to write logical commands in R (or
+    other languages, since the "`=` versus `==`" distinction is
+    important in most programming languages) is to accidentally type `=`
+    when you really mean `==`. Be especially cautious with this -- I've
+    been programming in various languages since I was a teenager, and I
+    *still* screw this up a lot. Hm. I think I see why I wasn't cool as
+    a teenager. And why I'm still not cool.
+
+```{r}
+2 + 2 == 5
+```
+
+Booyah! Freedom and ponies for all! Or something like that.
+
+Anyway, it's worth having a look at what happens if I try to *force* R
+to believe that two plus two is five by making an assignment statement
+like <!--`2 + 2 = 5` or--> `2 + 2 <- 5`. When I do this, here's what
+happens:
+
+```{r error=TRUE}
+2 + 2 <- 5
+```
+
+R doesn't like this very much. It recognises that `2 + 2` is *not* a
+variable (that's what the "non-language object" part is saying), and it
+won't let you try to "reassign" it. While R is pretty flexible and
+actually does let you do some quite remarkable things to redefine parts
+of R itself, there are just some basic, primitive truths that it refuses
+to give up. It won't change the laws of addition, and it won't change
+the definition of the number `2`.
+
+That's probably for the best.
+
+<!--### Storing and using logical data-->
+
+### Storing logical data (single element) {#stosimplelog}
+
+Up to this point, I've introduced *numeric data* (in Sections
+@sec-assign and @sec-vectors) and *character data* (in Section
+@sec-text). So you might not be surprised to discover that these
+`TRUE` and `FALSE` values that R has been producing are actually a third
+kind of data, called *logical data*. That is, when I asked R if
+`2 + 2 == 5` and it said `[1] FALSE` in reply, it was actually producing
+information that we can store in variables. For instance, I could create
+a variable called `is.the.Party.correct`, which would store R's opinion:
+
+```{r}
+is.the.Party.correct <- 2 + 2 == 5
+is.the.Party.correct
+```
+
+Alternatively, you can assign the value directly, by typing `TRUE` or
+`FALSE` in your command. Like this:
+
+```{r}
+is.the.Party.correct <- TRUE
+is.the.Party.correct
+```
+
+Note that, again, R is totally chillax about this inconsistency. It
+just overwrites the previous value, without pain, grief or warning.
+
+Better yet, because it's kind of tedious to type `TRUE` or `FALSE` over
+and over again, R provides you with a shortcut: you can use `T` and `F`
+instead (but it's case sensitive: `t` and `f` won't work). Anyway, the
+long and short of it is that it's safer to use `TRUE` and `FALSE`. So
+this works:
+
+```{r}
+is.the.Party.correct <- F
+is.the.Party.correct
+```
+
+but this doesn't:
+
+```{r error=TRUE}
+is.the.Party.correct <- f
+```
+
+I can't let you go without a small warning: `TRUE` and `FALSE` are
+reserved keywords in R, so you can trust that they always mean what they
+say they do. Unfortunately, the shortcut versions `T` and `F` do not
+have this property. It's even possible to create variables that set up
+the reverse meanings, by typing commands like `T <- FALSE` and
+`F <- TRUE`. This is kind of insane, and something that is generally
+thought to be a design flaw in R.
+
+<!--### Vectors of logicals-->
+
+### Storing logical data (vector) {#stosimplelog2}
+
+The next thing to mention is that you can store vectors of logical
+values in exactly the same way that you can store vectors of numbers
+(@sec-vectors) and vectors of text data (@sec-text).
+Again, we can define them directly via the `c()` function, like this:
+
+```{r}
+x <- c(TRUE, TRUE, FALSE)
+x
+```
+
+More interestingly, you can produce a vector of logicals by applying a logical operator (such as the equality operator)
+to a vector. This might not make a lot of sense to you, so let's unpack
+it slowly.
+
+First, let's suppose we have a vector of numbers. <!--(i.e., a "non-logical vector").--> 
+For instance, we could use the `sales.by.month` vector that we
+were using earlier:
+
+```{r}
+sales.by.month
+```
+
+Suppose I wanted R to tell me, for each month of the year, whether it
+was a slow month in that no books were sold.
+<!--I actually sold a book in that month.--> I can do that by typing
+this:
+
+```{r}
+sales.by.month == 0
+```
+
+and again, I can store this in a vector if I want, as the example below
+illustrates:
+
+```{r}
+no.sales.this.month <- sales.by.month == 0
+no.sales.this.month
+```
+
+```{r nsms, include=F}
+no.sales.this.month <- sales.by.month == 0
+```
+
+In other words, `no.sales.this.month` is a logical vector whose elements
+are `TRUE` only if the corresponding element of `sales.by.month` is
+equal to zero. For instance, since I sold zero books in January, the
+first element is `TRUE`.
+
+
+Let's do second example, but now with text. Suppose that -- to continue the saga of the textbook sales -- I find out that the bookshop only had sufficient stocks for a few months of the year. They tell me that early in the year they had `"high"` stocks, which then dropped to `"low"` levels, and in fact for
+two months they were `"out"` of copies of the book for a while before
+they were able to replenish them. Thus I might have a variable called
+`stock.levels` which looks like this:
+
+```{r}
+stock.levels <- c("high", "high", "low", "out", "out", "high",
+                "high", "high", "high", "high", "high", "high")
+stock.levels
+```
+
+```{r stl}
+stock.levels <- c("high", "high", "low", "out", "out", "high",
+                "high", "high", "high", "high", "high", "high")
+```
+
+
+If I want to know whether or not book is out of stock, I can ask R as follows:
+
+```{r}
+stock.levels == "out"
+```
+
+However, what you need to keep in mind is that R is not at all
+tolerant when it comes to grammar and spacing. If two strings differ in any way whatsoever, R will say that they're not equal to each other, as the following examples indicate:
+
+```{r}
+stock.levels == "high"
+stock.levels == "High"
+stock.levels == "h igh"
+```
+
+### Working with logical data {#sec-WWLD}
+
+Above, we created the logical vector `no.sales.this.month` whose
+elements are `TRUE` or `FALSE`. Life is full of surprises, and so is R.
+As it turns out, you can do numerical operations with this logical vector. Can
+you find out how it works?
+
+::: question
+
+**Exercise**: Run the following commands: `no.sales.this.month + 0`,
+`no.sales.this.month * 1`, `no.sales.this.month^2` and `no.sales.this.month + no.sales.this.month`, `no.sales.this.month + c(2,4)` and compare it to `no.sales.this.month`. What do you notice?
+
+:::
+
+```{r nsm}
+sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+no.sales.this.month <- sales.by.month == 0
+```
+
+```{r sumlol, exercise=TRUE, exercise.setup="nsm"}
+
+```
+
+Every TRUE plays the role of a 1, and every FALSE plays the role of a 0.
+
+````{=html}
+<!--- later
+We can (and will) abuse this property because it make life very easy if you want to compute proportions. 
+
+<div class = "question"> </ul> 
+**Exercise**: Can you explain why the following command computes the proportion of months where no sales were made? `mean(no.sales.this.month)`
+</ul> </div>
+
+```{r}
+mean(no.sales.this.month)
+```
+-->
+````
+
+Later, in @sec-mova, I'll show you why these logical
+operations and logical vectors are so handy.
+<!--For now, let's see what stuff we can do to them.-->
+
+### More logical operations
+
+So now we've seen logical operations at work, but so far we've only seen
+the simplest possible example, the equality operator. You probably won't be surprised to
+discover that we can combine logical operations with other operations
+and functions in a more complicated way, like this:
+
+```{r}
+3*3 + 4*4 == 5*5
+```
+
+or this
+
+```{r}
+sqrt(25) == 5
+```
+
+Not only that, but as @tbl-logicals illustrates, there are several other
+logical operators that you can use, corresponding to some basic
+mathematical concepts.
+
+```{r tbl-logicals, echo=FALSE}
+knitr::kable(rbind(
+                    c("less than ", "<", "2 < 3", "`TRUE`"),
+                    c("less than or equal to", "<=", "2 <= 2", "`TRUE`"),
+                    c("greater than", ">", "2 > 3", "`FALSE`"),
+                    c("greater than or equal to", ">=", "2 >= 2" , "`TRUE`"), 
+                    c("equal to", "==", "2 == 3" , "`FALSE`"),
+                    c("not equal to", "!=", "2 != 3" , "`TRUE`")),
+              caption = 'Some logical operators. Technically I should be calling these "binary relational operators", but quite frankly I don\'t want to. It\'s my book so no-one can make me.',
+              col.names = c("operation", "operator", "example input", "answer"),
+  booktabs = TRUE
+)
+```
+
+Hopefully, these are all pretty self-explanatory: for example, the
+***less than*** operator `<` checks to see if the number on the left is
+less than the number on the right. If it's less, then R returns an
+answer of `TRUE`:
+
+```{r}
+99 < 100
+```
+
+but if the two numbers are equal, or if the one on the right is larger,
+then R returns an answer of `FALSE`, as the following two examples
+illustrate:
+
+```{r}
+100 < 100
+100 < 99
+```
+
+In contrast, the ***less than or equal to*** operator `<=` will do
+exactly what it says. It returns a value of `TRUE` if the number of the
+left-hand side is less than or equal to the number on the right-hand
+side. So if we repeat the previous two examples using `<=`, here's what
+we get:
+
+```{r}
+100 <= 100
+100 <= 99
+```
+
+And at this point I hope it's pretty obvious what the ***greater than***
+operator `>` and the ***greater than or equal to*** operator `>=` do!
+
+Next on the list of logical operators is the ***not equal to*** operator
+`!=` which -- as with all the others -- does what it says it does. It
+returns a value of `TRUE` when things on either side are not identical
+to each other. Therefore, since $2+2$ isn't equal to $5$, we get:
+
+```{r}
+2 + 2 != 5
+```
+
+### Even more logical operations
+
+We're not quite done yet. There are three more logical operations that
+are worth knowing about, listed in @tbl-logicals2.
+
+```{r tbl-logicals2, echo=FALSE}
+knitr::kable(rbind(
+                    c("not", "!", "!(1==1)", "`FALSE`"),
+                    c("or", "|", "(1==1) | (2==3)", "`TRUE`"),
+                    c("and", "&", "(1==1) & (2==3)", "`FALSE`")),
+              caption = 'Some more logical operators.',
+              col.names = c("operation", "operator", "example input", "answer"),
+  booktabs = TRUE
+)
+```
+
+These are the ***not*** operator `!`, the ***and*** operator `&`, and
+the ***or*** operator `|`. Like the other logical operators, their
+behaviour is more or less exactly what you'd expect given their names.
+For instance, if I ask you to assess the claim that "either $2+2 = 4$
+*or* $2+2 = 5$" you'd say that it's true. Since it's an "either-or"
+statement, all we need is for one of the two parts to be true. That's
+what the `|` operator does:
+
+```{r}
+(2+2 == 4) | (2+2 == 5)
+```
+
+On the other hand, if I ask you to assess the claim that "both $2+2 = 4$
+*and* $2+2 = 5$" you'd say that it's false. Since this is an *and*
+statement we need both parts to be true. And that's what the `&`
+operator does:
+
+```{r}
+(2+2 == 4) & (2+2 == 5)
+```
+
+To be clear, the `|` operator does not want exactly one statement to be true. 
+If both parts are true, it will judge the combined statement as true as well:
+
+```{r}
+(2+2 == 4) | (3+3 == 6)
+```
+
+Finally, there's the *not* operator, which is simple but annoying to
+describe in English. If I ask you to assess my claim that "it is not
+true that $2+2 = 5$" then you would say that my claim is true; because
+my claim is that "$2+2 = 5$ is false". And I'm right. If we write this
+as an R command we get this:
+
+```{r}
+! (2+2 == 5)
+```
+
+In other words, since `2+2 == 5` is a `FALSE` statement, it must be the
+case that `!(2+2 == 5)` is a `TRUE` one. Essentially, what we've really
+done is to claim that "not false" is the same thing as "true".
+Obviously, this isn't really quite right in real life. But R lives in a
+much more black or white world: for R everything is either true or
+false. No shades of grey are allowed. We can actually see this much more
+explicitly, like this:
+
+```{r}
+! FALSE
+```
+
+Of course, in our $2+2 = 5$ example, we didn't really need to use "not"
+`!` and "equals to" `==` as two separate operators. We could have just
+used the "not equals to" operator `!=` like this:
+
+```{r}
+2+2 != 5
+```
+
+But there are many situations where you really do need to use the `!`
+operator. <!--We'll see some later on xxx later.-->
+
+Let's get some more practice with combining these operations. Looking back at the stock levels, 
+suppose I want to focus only on those cases when the stock level is
+either "out" or "low". One simple way to do to this is:
+
+```{r}
+stock.levels == "out" | stock.levels == "low"
+```
+
+What this does is return `TRUE` for those elements of `stock.levels`
+that are either `"out"` or `"low"` and returns `FALSE` for all the
+others.
+
+Neat. But there's an even neater way. To send you off, I will leave you
+with a useful trick to be aware of, which is the `%in%` operator[^8].
+It's actually very similar to the `==` operator, except that you can
+supply a collection of acceptable values, so you can look for a match of
+multiple cases. The best way to learn about it is to see it at work:
+
+[^8]: It's also worth checking out the `match()` function
+
+````{=html}
+<!--
+For instance, suppose I wanted to keep only those cases when the utterance is either "pip" or "oo". One simple way to do to this is:
+```{r, include=F, eval=F}
+utterance %in% c("pip","oo") 
+```
+What this does if return `TRUE` for those elements of `utterance` that are either `"pip"` or `"oo"` and returns `FALSE` for all the others.
+-->
+````
+
+```{r}
+stock.levels %in% c("out","low") 
+```
+
+You see that, again, it returns `TRUE` for those elements of
+`stock.levels` that are either `"out"` or `"low"` and returns `FALSE`
+for all the others. You could verbalize the above statement as “stock.levels is part of either out or low” or “stock.levels is at least one of the values in the vector consisting of `out` and `low` ”. 
+
+````{=html}
+<!--
+<div class = "question"> </ul> 
+**Exercise**: Mimic the output of `stock.levels %in% c("out","low")` using the == operator.
+</ul> </div>
+
+```{r int, exercise=TRUE, exercise.setup="stl"}
+
+```
+-->
+````
+
+::: question
+
+**Exercise**: Is there a difference between `stock.levels=="high"` and
+`stock.levels %in% "high"`
+
+:::
+
+```{r inZ, exercise=TRUE, exercise.setup="stl"}
+
+```
+
+No. You could see the %in% operator as a multiple case extension of the
+== operator.
+
+<!--
+### Applying logical operation to text {#sec-logictext}
+-->
+
+<!--### Working with logical data{#sec-logictext}-->
+
+<!--
+I want to very briefly point out that you can apply logical operations
+to text, but I will not bother you with the details for this.
+-->
+
+````{=html}
+<!--
+as well as to logical data xxx numerical??? xxx. It's just that we need to be a bit more careful in understanding how R interprets the different operations. In this section, I'll mostly talk about how the equal to operator `==` applies to text, since this is the most important one. Obviously, the not equal to operator `!=` gives the exact opposite answers to `==` so I'm implicitly talking about that one too, but I won't give specific commands showing the use of `!=`.
+
+Okay, let's see how it works. In one sense, it's very simple. For instance, I can ask R if the word `"cat"` is the same as the word `"dog"`, like this:
+
+```{r}
+"cat" == "dog"
+```
+
+That's pretty obvious, and it's good to know that even R can figure that out. 
+
+<div class = "question"> </ul> 
+**Exercise**: Find out whether R recognises that a `"cat"` is a `"cat"`.
+</ul> </div>
+
+```{r eqaul, exercise=TRUE}
+
+```
+
+```{r equal-solution}
+"cat" == "cat"
+```
+
+Again, that's exactly what we'd expect. However, what you need to keep in mind is that R is not at all tolerant when it comes to grammar and spacing. If two strings differ in any way whatsoever, R will say that they're not equal to each other, as the following examples indicate:
+
+```{r}
+" cat" == "cat"
+"cat" == "CAT"
+"cat" == "c a t"
+```
+
+<div class = "question"> </ul> 
+**Exercise**: You can use R to check whether the famous saying[xxx] there must be a language somewhere which has this expression. and if not: humanity, you are missing out. "A cat is bigger than a cat" actually makes sense: `"cat" > "cat"`.
+</ul> </div>
+
+```{r sumcat, exercise=TRUE}
+
+```
+
+Computer says no. Which makes sense. Maybe the two of you *can* become friends after all.
+
+<!--### Applying logical operations to text {#logictext2}-->
+````
+
+<!--In @sec-logictext we discussed a very basic text processing tool, namely the ability to -->
+
+```{=html}
+<!--
+However, just like we can use the equality operator `==` to test to see if two strings are identical to each other, <!-- . However, you can also use other logical operators too.-->
+```
+````{=html}
+<!--
+the other logical operators really do something. For instance, R also allows you to use the `<` and `>` operators to determine which of two strings comes first, alphabetically speaking. Sort of. Actually, it's a bit more complicated than that, but let's start with a simple example:
+
+```{r}
+"cat" < "dog"
+```
+
+In this case, we see that `"cat"` does come before `"dog"` alphabetically, so R judges the statement to be true. However, if we ask R to tell us if `"cat"` comes before `"anteater"`, 
+
+```{r}
+"cat" < "anteater"
+``` 
+
+It tells us that the statement is false. So far, so good. But text data is a bit more complicated than the dictionary suggests. What about `"cat"` and `"CAT"`? Which of these comes first?
+
+<div class = "question"> </ul> 
+**Exercise**: Find out whether `"CAT"` or `"cat"` comes first.
+</ul> </div>
+
+```{r orderText, exercise=TRUE}
+
+```
+
+```{r orderText-solution}
+"CAT" < "cat"
+```
+
+In other words, R assumes that uppercase letters come before lowercase ones. Fair enough. No-one is likely to be surprised by that. What you might find surprising is that R assumes that *all* uppercase letters come before *all* lowercase ones. That is, while `"anteater" < "zebra"` is a true statement, and the uppercase equivalent `"ANTEATER" < "ZEBRA"` is also true, it is *not* true to say that `"anteater" < "ZEBRA"`, as the following extract illustrates: xxx huh xxx is well true xxx
+
+```{r}
+ "anteater" < "ZEBRA"
+```
+
+This may seem slightly counterintuitive. With that in mind, it may help to have a quick look @tbl-asciiorder, which lists various text characters in the order that R uses. 
+
+```{xr asciiorder, echo=FALSE}
+ knitr::kable(data.frame(stringsAsFactors=FALSE,
+            Characters = c("! \" # $ % & ’ ( ) * + , - . / 0 1 2 3 4 5 6 7 8 9 : ; < = > ? @ A B C D E F G H I J K L M N O #P Q R S T U V W X Y Z [ \ ] ^ _ ‘ a b c d e f g h i j k l m n o p q r s t u v w x y z } | {")
+ ), caption = "The ordering of various text characters used by the < and > operators, as well as by the sort() function  #discussed in Section \@ref(xxx). Not shown is the “space” character, which actually comes ﬁrst on the list.")
+```
+-->
+````
+
+### The order of logical operators
+
+Just like algebraic operators have an order (e.g., multiplication before addition), logical operators have one too.
+
+This one is easy
+
+```{r}
+(TRUE | TRUE) & FALSE
+```
+
+`(TRUE | TRUE)` gives `TRUE`, so we end up with `TRUE & FALSE` which yields `FALSE`.
+
+This one is harder if you encounter it for the first time
+
+```{r}
+TRUE | TRUE & FALSE
+```
+
+This expression is not evaluated left-to-right. Instead, R follows operator precedence rules, holding that `&` has higher precedence than `|`. So it’s really interpreted as:
+
+```{r}
+TRUE | (TRUE & FALSE)
+```
+
+```{=html}
+<!-- later
+## Summary
+
+This chapter continued where Chapter @sec-introR xxx left off. The focus was still primarily on introducing basic R concepts, 
+
+xxx but this time at least you can see how those concepts are related to data analysis:
+
+- Data types. Learned the distinction between numeric, character and logical data; including the basics of how to enter and use each of them. xxx (Sections @sec-assign to \@ref(logicals)) xxx
+
+- [Logical operations](#logicals). Learned how to use the logical operators `==`, `!=`, `<`, `>`, `<=`, `=>`, `!`, `&` and `|`. 
+
+- We met a few new functions along the way, such as one that applies to text (`nchar()`; @sec-simpletext), and one that works on any variable xxx wlength
+
+- [Getting help](#help). Assuming that you're not looking for counselling, @sec-help covers several possibilities. If you are looking for counselling, well, this book really can't help you there. Sorry. 
+
+
+-->
+```
+
+
+```{r play3, exercise=TRUE}
+
+```
+
+
+## Formulas {#formulas}
+
+Another kind of variable that I want to introduce
+<!--before finally being able to start talking about statistics--> is
+the ***formula***. Formulas were originally introduced into R as a
+convenient way to specify a particular type of statistical model (see @sec-infstats) xxx gebruik ik dat xxx, but they're such handy things that they've spread. Formulas are now used in a lot of different contexts, so it makes sense to introduce them early.
+
+xxx en ook bij aggregate denk ik xxx
+
+Stated simply, a formula object is a variable, but it's a special type
+of variable that specifies a relationship between other variables. A
+formula is specified using the "tilde operator" `~`. A very simple
+example of a formula is shown below:[^24]
+
+[^24]: Note that, when I write out the formula, R doesn't check to see
+    if the `out` and `pred` variables actually exist: it's only later on
+    when you try to use the formula for something that this happens.
+
+```{r}
+formula1 <- out ~ pred
+formula1
+```
+
+The *precise* meaning of this formula depends on exactly what you want
+to do with it, but in broad terms, it means "the `out` (outcome)
+variable, analysed in terms of the `pred` (predictor) variable". That
+said, although the simplest and most common form of a formula uses the
+"one variable on the left, one variable on the right" format, there are
+others. For instance, the following examples are all reasonably common
+
+```{r}
+formula2 <-  out ~ pred1 + pred2   # more than one variable on the right
+formula3 <-  out ~ pred1 * pred2   # different relationship between predictors 
+formula4 <-  ~ var1 + var2         # a 'one-sided' formula
+```
+
+and there are many more variants besides. Formulas are pretty flexible
+things, and so different functions will make use of different formats,
+depending on what the function is intended to do. We will encounter formulas later. <!-- later when we  xxx-->. 
+
+## Getting help {#sec-help}
+
+```{=html}
+<!--
+It might surprise you but the most important programming skill has nothing to do with programming. Half of the time you will be looking at help. Here's some help on getting help.
+xxx moet na functie komen maar best al hoger xxx The very last topic I want to mention in this chapter is where to go to find help. Obviously, I've tried to make this book as helpful as possible, but it's not even close to being a comprehensive guide, and there are thousands of things it doesn't cover. So where should you go for help? later 
+-->
+```
+<!--In section xxx, we will see how to call and read the help files that come with R.-->
+
+The single most important skill you need to learn as a programmer (or, to a lesser extent, being a data analysist) is getting help. I have somewhat mixed feelings about the help documentation in R. On the plus side, there’s a lot of it, and it’s very thorough. On the minus side, there’s a lot of it, and it’s very thorough. There’s so much help documentation that it sometimes doesn’t help, and most of it is written with an advanced user in mind. Often it feels like most of the help ﬁles work on the assumption that the reader already understands everything about R except for the speciﬁc topic that it’s providing help for. What that means is that, once you’ve been using R for a long time and are beginning to get a feel for how to use it, the help documentation is awesome. These days, I ﬁnd myself really liking the help ﬁles (most of them anyway). But when I first started using R I found it very dense.
+
+To some extent, there’s not much I can do to help you with this. You just have to work at it yourself; once you’re moving away from being a pure beginner and are becoming a skilled user, you’ll start ﬁnding the help documentation more and more helpful. 
+
+<!--In the meantime, I’ll help as much as I can by trying to explain to you what you’re looking at when you open a help ﬁle. 
+
+To that end, let’s look at the help documentation for the `load()` function.--> <!--We will encounter this function in Section XXX. -->
+
+If you want to read the help file of, say, `startsWith()` function, you can use either of the following:
+
+```{r eval=FALSE}
+help("startsWith")
+?startsWith 
+```
+
+When I do that, R goes looking for the help ﬁle for the "startsWith" topic. 
+
+<div class = "question"> </ul> 
+**Exercise**: You can also use the `help()` function in this document, look up the help documentation for the `startsWith()` function.
+</ul> </div>
+
+```{r help, exercise = TRUE}
+
+```
+
+Alternatively, you can try a fuzzy search for a help topic, meaning that it will not just look for the exact search term, but also at search terms that are similar to your search term.
+
+```{r eval=FALSE}
+help.search("startsWith")
+??startsWith
+```
+If you try it (for example, in the box of the previous exercise), this will bring up a list of possible topics that you might want to follow up in. 
+
+
+<!--
+### How to read the help documentation
+
+Regardless, at some point you’ll ﬁnd yourself looking at an actual help ﬁle. And when you do, you’ll see there’s a quite a lot of stuff written down there, and it comes in a pretty standardised format. So let’s go through it slowly, using the "`load`" topic as our example. Firstly, at the very top we see some stuff.
+-->
+
+<!--
+```{block2} type='rmdnote'
+<table width="100%" summary="page for load {base}"><tr><td>load {base}</td><td style="text-align: right;">R Documentation</td></tr></table>
+<h4>Reload Saved Datasets</h4>
+<h5>Description</h5>
+<p>Reload datasets written with the function <code>save</code>.
+</p>
+```
+-->
+
+<!--### Other help-->
+
+<!--In @sec-help, I have talked about how to use the help documentation that come with R, but--> I want to mention a few other resources besides the R documentation already here.
+
+-   The first help resource is your own brain and creativity. If you
+    don't know what some code does, just run it, and see what it does.
+    Just (carefully) looking at it might already be enough.
+    <!--For example, xxx later ---> The main message is that you will
+    learn, discover and understand by playing around with the code.
+    Playing for the win!
+
+-   The [Rseek website](www.rseek.org). One thing that I really find
+    annoying about the R help documentation is that it's hard to search
+    properly. When coupled with the fact that the documentation is dense
+    and highly technical, it's often a better idea to search or ask
+    online for answers to your questions. With that in mind, the Rseek
+    website is great: it's an R specific search engine. I find it really
+    useful, and it used to be my first port of call when I'm
+    looking around.
+
+-   Not so long ago, google is your best friend. Whatever
+    problem you run into with R, it is very likely that someone else ran
+    into the same problem before you. Stack Overflow, for example, is a
+    large Q&A platform where coders help each other with their
+    programming issues (this is not only limited to R). Imagine we have
+    [^6] a data frame of which we want to convert one column from
+    character to numeric class, however, we can't exactly remember how
+    to do this. If you look up something in the trend of 'convert data
+    frame column character to numeric in R', you will get plenty of
+    results that can help you with this - including answers on Stack
+    Overflow
+    (<https://stackoverflow.com/questions/37707060/converting-data-frame-column-from-character-to-numeric/37707117>).
+
+-   **Perhaps most importantly**, LLMs, like ChatGPT, are scarily good at writing, understanding and explaining code. They are remarkably good at writing code, and remarkably
+    bad at making good jokes. One take away from this is that you
+    shouldn't despair: it is easier to be a good programmer than to be
+    funny. A second take away is that you can ask ChatGPT for input
+    whenever you are stuck. Do treat whatever it comes up with with some
+    caution. With some luck, the code it produces will be a useful
+    starting point. It is your responsibility, still, to make sure the
+    code actually works as intended. So you need to read it, understand
+    it, and check both intermediate steps and final output. It is great at explaining code, and on top of that, it is very, very patient.
+
+-   If you are becoming a more advanced R user, you might consider
+    joining the R-help mailing list (see
+    <http://www.r-project.org/mail.html> for details). It won't be needed for the purposes of this course, and it is unclear how long it will continue to be around since the AI burst.       This is the official R help mailing list. It can be very helpful, but it's
+    *very* important that you do your homework before posting a
+    question. The list gets a lot of traffic. While the people on the
+    list try as hard as they can to answer questions, they do so for
+    free, and you *really* don't want to know how much money they could
+    charge on an hourly rate if they wanted to apply market rates. In
+    short, they are doing you a favour, so be polite. Don't waste their
+    time asking questions that can be easily answered by a quick search
+    on Rseek (it's rude), make sure your question is clear, and all of
+    the relevant information is included. In short, read the posting
+    guidelines carefully
+    (<http://www.r-project.org/posting-guide.html>), and make use of the
+    `help.request()` function that R provides to check that you're
+    actually doing what you're expected.
+
+-   Keep in mind, though, that by using these routes, you are quite likely to have your R problem solved. You are, however, not just in the business of problem solving, but of *learning*. So try to make sure to understand why the solution is a solution. This is especially easy when using ChatGPT: you can just let explain what the proposed code is doing, so that you actually understand it!
+
+[^6]: I will be using a few words that will totally sound gibberish to
+    your ears, but that's ok for the point I want to make. So don't
+    fret.
+
+```{r, include=FALSE, eval=F}
+##rm(list=ls())
+```
+
+## Packages {#sec-packages}
+
+A lot of R's functionality is built-in and comes with simply installing R. For most of what we will be using in this book, that will suffice. But even more of R's functionality is not built-in, and one of the benefits of R is the availability of this endless and growing list of advanced functionalities. So while it might be a bit premature to talks about them when you just started to learn R, what I am gonna explain you know if so fundamental to R I want to talk about them already now, even if you won't start using it till much later.
+
+The additional functionality I am talking about is provided in a thing called  **packages**. <!--In this section, I discuss R **_packages_**, since almost all of the functions you might want to use in R come in packages.--> A package is basically just a big collection of functions, data sets and other R objects that are all grouped together under a common name. Some R packages are already installed when you put R on your computer, but the vast majority of them are out there on the internet, waiting for you to download, install and use them. <!--We will cover how to install later.--> 
+
+One of the main selling points for R is that there are thousands of packages that have been written for it, and these are all available online. So whereabouts online are these packages to be found, and how do we download and install them? There is a big repository of packages called the "Comprehensive R Archive Network" (CRAN). 
+
+<!--However, before we get started,-->
+There's a critical distinction that you need to understand, which is the difference between having a package **_installed_** on your computer, and having a package **_loaded_** in R. As of this writing, there are just over 5000 R packages freely available "out there" on the internet.^[More precisely, there are 5000 or so packages on CRAN, the Comprehensive R Archive Network.] When you install R on your computer, you don't get all of them: only about 30 or so come bundled with the basic R installation. So right now there are about 30 packages "installed" on your computer, and another 5000 or so that are not installed. So that's what installed means: it means "it's on your computer somewhere". The critical thing to remember is that just because something is on your computer doesn't mean R can use it. In order for R to be able to *use* one of your 30 or so installed packages, that package must also be "loaded". Generally, when you open up R, only a few of these packages (about 7 or 8) are actually loaded. 
+
+So there are two things you need to remember about packages: <!--Basically what it boils down to is this:--> 1) A package must be installed before it can be loaded. 2) A package must be loaded before it can be used. This two-step process might seem a little odd at first, but the designers of R had very good reasons to do it this way. Basically, the reason is that there are 5000 packages, and probably about 4000 authors of packages, and no-one really knows what all of them do. Keeping the installation separate from the loading minimizes the chances that two packages will interact with each other in a nasty way. But don't worry, you get the hang of it pretty quickly. We will talk about the specifics of installing and loading packages in @sec-RStudio.  
+
+
+## Go out and play
+
+If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. You can use this box to make the exercises for Chapter 3.  Note that there are two documents: one with only the questions, and one with the questions as well as some suggested solutions.
+
+```{r play6, exercise=TRUE}
+
+```
+
+
+
