@@ -1,3 +1,8 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
 
 ```{r shared-setup, include=FALSE}
@@ -74,9 +79,11 @@ than `10 + 20`.
 
 :::
 
-```{r equal, exercise=TRUE}
+```{webr}
+#| exercise: equal
 
 ```
+
 
 What's happened here is that R has attempted to interpret `10 = 20` as a
 command, and spits out an error message because the command doesn't make
@@ -108,7 +115,8 @@ Clearly, R has no way of knowing that you meant to *add* 20 to 10, not
 
 :::
 
-```{r min, exercise = TRUE}
+```{webr}
+#| exercise: min
 
 ```
 
@@ -154,7 +162,8 @@ or this
 
 :::
 
-```{r sumpapap, exercise=TRUE}
+```{webr}
+#| exercise: sumpapap
 
 ```
 
@@ -171,7 +180,8 @@ how to cite R.
 
 :::
 
-```{r spacing, exercise=TRUE}
+```{webr}
+#| exercise: spacing
 
 ```
 
@@ -185,7 +195,8 @@ parentheses, or inside the parentheses themselves.
 
 :::
 
-```{r spacing2, exercise=TRUE}
+```{webr}
+#| exercise: spacing2
 
 ```
 
@@ -199,7 +210,8 @@ the word.
 
 :::
 
-```{r spacing3, exercise=TRUE}
+```{webr}
+#| exercise: spacing3
 
 ```
 
@@ -265,7 +277,8 @@ on.
 
 :::
 
-```{r multiplication, exercise=TRUE}
+```{webr}
+#| exercise: multiplication
 
 ```
 
@@ -325,7 +338,8 @@ Much easier. Another way to do this is by using `**` instead of `^`.
 
 :::
 
-```{r power, exercise=TRUE}
+```{webr}
+#| exercise: power
 
 ```
 
@@ -407,7 +421,8 @@ to learn what works and what doesn't.
 
 :::
 
-```{r order, exercise = TRUE}
+```{webr}
+#| exercise: order
 
 ```
 
@@ -468,7 +483,15 @@ sales <- 350
 royalty <- 7
 ```
 
-```{r sales_ex, exercise=TRUE, exercise.setup = "sales"}
+```{webr}
+#| setup: true
+#| exercise: sales_ex
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: sales_ex
 
 ```
 
@@ -509,7 +532,8 @@ you type `- >` or `< -`, R will interpret your command the wrong way.
 
 :::
 
-```{r sales_exxW, exercise=TRUE}
+```{webr}
+#| exercise: sales_exxW
 
 ```
 
@@ -544,7 +568,15 @@ it.
 
 :::
 
-```{r sales_exx, exercise=TRUE, exercise.setup = "sales"}
+```{webr}
+#| setup: true
+#| exercise: sales_exx
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: sales_exx
 
 ```
 
@@ -585,7 +617,15 @@ The good news is that it also allows the multiplication of `sales` by
 
 :::
 
-```{r sales3, exercise=TRUE, exercise.setup = "sales"}
+```{webr}
+#| setup: true
+#| exercise: sales3
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: sales3
 
 ```
 
@@ -792,7 +832,15 @@ First, let's try to assign the 13th element to 22.
 
 :::
 
-```{r sumz, exercise=TRUE, exercise.setup="sbm"}
+```{webr}
+#| setup: true
+#| exercise: sumz
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: sumz
 
 ```
 
@@ -826,7 +874,8 @@ not!). Let's just check that this is true
 
 :::
 
-```{r sumdp, exercise=TRUE}
+```{webr}
+#| exercise: sumdp
 
 ```
 
@@ -1058,7 +1107,8 @@ function.
 
 :::
 
-```{r sqrt, exercise = TRUE}
+```{webr}
+#| exercise: sqrt
 
 ```
 
@@ -1069,7 +1119,8 @@ function (in general, there can be more than one) are referred to as the
 
 Note how we provide the arguments inside the round brackets. What happens if you would inadvertently use square brackets?
 
-```{r sqrtBR, exercise = TRUE}
+```{webr}
+#| exercise: sqrtBR
 
 ```
 
@@ -1099,7 +1150,8 @@ for this purpose.
 
 :::
 
-```{r abs, exercise = TRUE}
+```{webr}
+#| exercise: abs
 
 ```
 
@@ -1111,7 +1163,8 @@ Here, the absolute value function does nothing to it at all.
 
 :::
 
-```{r abs2, exercise = TRUE}
+```{webr}
+#| exercise: abs2
 
 ```
 
@@ -1141,7 +1194,8 @@ What if the variable is a vector? Can we still use functions?
 
 :::
 
-```{r sumV, exercise=TRUE}
+```{webr}
+#| exercise: sumV
 
 ```
 
@@ -1201,7 +1255,8 @@ sqrt( 1 + abs(-8) )
 
 :::
 
-```{r sumABS, exercise=TRUE}
+```{webr}
+#| exercise: sumABS
 
 ```
 
@@ -1308,7 +1363,8 @@ your negative feelings.
 
 :::
 
-```{r sumH, exercise=TRUE}
+```{webr}
+#| exercise: sumH
 
 ```
 
@@ -1326,7 +1382,8 @@ the value of x, by typing `x`.
 
 :::
 
-```{r sumx, exercise=TRUE}
+```{webr}
+#| exercise: sumx
 
 ```
 
@@ -1337,7 +1394,8 @@ comment, or R is very good at denying it did.
 
 If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. You can use this box to make the exercises for Chapter 2.  Note that there are two documents: one with only the questions, and one with the questions as well as some suggested solutions.
 
-```{r play, exercise=TRUE}
+```{webr}
+#| exercise: play
 
 ```
 

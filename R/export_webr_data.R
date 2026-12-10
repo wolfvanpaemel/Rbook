@@ -17,7 +17,9 @@ webr_objects <- c(
   "afl.margins",
   "sales.by.month",
   "parenthood",
-  "clin.trial"
+  "clin.trial",
+  "sales",
+  "royalty"
 )
 
 stopifnot(
