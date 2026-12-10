@@ -3,6 +3,10 @@ project:
   output-dir: docs
   pre-render: R/export_webr_data.R
 
+webr:
+  packages:
+    - psych
+
 book:
   title: "Introduction to R: Basics"
   author: "Wolf Vanpaemel"

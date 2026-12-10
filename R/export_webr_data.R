@@ -19,7 +19,11 @@ webr_objects <- c(
   "parenthood",
   "clin.trial",
   "sales",
-  "royalty"
+  "royalty",
+  "greeting",
+  "months",
+  "no.sales.this.month",
+  "stock.levels"
 )
 
 stopifnot(

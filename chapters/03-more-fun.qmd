@@ -1,3 +1,10 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
@@ -54,7 +61,15 @@ corresponds to the entire character string `"hello"`.
 
 :::
 
-```{r sumHH, exercise=TRUE, exercise.setup = "greet"}
+```{webr}
+#| setup: true
+#| exercise: sumHH
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: sumHH
 
 ```
 
@@ -67,7 +82,15 @@ far as R is concerned, `greeting` consist of a single element only.
 
 :::
 
-```{r sumHZ, exercise=TRUE, exercise.setup = "greet"}
+```{webr}
+#| setup: true
+#| exercise: sumHZ
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: sumHZ
 
 ```
 
@@ -99,13 +122,15 @@ the answer to that question, so you will know if you did it right.
 
 :::
 
-```{r month}
-months <- c("January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", 
-            "December")
+```{webr}
+#| setup: true
+#| exercise: month_ex
+
+load("data/webr-data.RData")
 ```
 
-```{r month_ex, exercise=TRUE, exercise.setup = "month"}
+```{webr}
+#| exercise: month_ex
 
 ```
 
@@ -113,9 +138,13 @@ months <- c("January", "February", "March", "April", "May", "June",
 # selecting the ith element can be done using [i]
 ```
 
-```{r month_ex-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 months[4]
 ```
+
+:::
 
 ::: question
 
@@ -124,7 +153,15 @@ know the answer to that question, so you will know if you did it right.
 
 :::
 
-```{r month_ex2, exercise=TRUE, exercise.setup = "month"}
+```{webr}
+#| setup: true
+#| exercise: month_ex2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: month_ex2
 
 ```
 
@@ -132,9 +169,13 @@ know the answer to that question, so you will know if you did it right.
 # counting the number of elements can be done using length()
 ```
 
-```{r month_ex2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 length(months)
 ```
+
+:::
 
 ### Working with text data {#sec-simpletext}
 
@@ -156,7 +197,15 @@ months?
 
 :::
 
-```{r char, exercise=TRUE, exercise.setup = "month"}
+```{webr}
+#| setup: true
+#| exercise: char
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: char
 
 ```
 
@@ -437,7 +486,15 @@ sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
 no.sales.this.month <- sales.by.month == 0
 ```
 
-```{r sumlol, exercise=TRUE, exercise.setup="nsm"}
+```{webr}
+#| setup: true
+#| exercise: sumlol
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: sumlol
 
 ```
 
@@ -658,7 +715,15 @@ for all the others. You could verbalize the above statement as “stock.levels i
 **Exercise**: Mimic the output of `stock.levels %in% c("out","low")` using the == operator.
 </ul> </div>
 
-```{r int, exercise=TRUE, exercise.setup="stl"}
+```{webr}
+#| setup: true
+#| exercise: int
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: int
 
 ```
 -->
@@ -671,7 +736,15 @@ for all the others. You could verbalize the above statement as “stock.levels i
 
 :::
 
-```{r inZ, exercise=TRUE, exercise.setup="stl"}
+```{webr}
+#| setup: true
+#| exercise: inZ
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: inZ
 
 ```
 
@@ -705,13 +778,18 @@ That's pretty obvious, and it's good to know that even R can figure that out.
 **Exercise**: Find out whether R recognises that a `"cat"` is a `"cat"`.
 </ul> </div>
 
-```{r eqaul, exercise=TRUE}
+```{webr}
+#| exercise: equalx
 
 ```
 
-```{r equal-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 "cat" == "cat"
 ```
+
+:::
 
 Again, that's exactly what we'd expect. However, what you need to keep in mind is that R is not at all tolerant when it comes to grammar and spacing. If two strings differ in any way whatsoever, R will say that they're not equal to each other, as the following examples indicate:
 
@@ -725,7 +803,8 @@ Again, that's exactly what we'd expect. However, what you need to keep in mind i
 **Exercise**: You can use R to check whether the famous saying[xxx] there must be a language somewhere which has this expression. and if not: humanity, you are missing out. "A cat is bigger than a cat" actually makes sense: `"cat" > "cat"`.
 </ul> </div>
 
-```{r sumcat, exercise=TRUE}
+```{webr}
+#| exercise: sumcat
 
 ```
 
@@ -760,13 +839,18 @@ It tells us that the statement is false. So far, so good. But text data is a bit
 **Exercise**: Find out whether `"CAT"` or `"cat"` comes first.
 </ul> </div>
 
-```{r orderText, exercise=TRUE}
+```{webr}
+#| exercise: orderText
 
 ```
 
-```{r orderText-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 "CAT" < "cat"
 ```
+
+:::
 
 In other words, R assumes that uppercase letters come before lowercase ones. Fair enough. No-one is likely to be surprised by that. What you might find surprising is that R assumes that *all* uppercase letters come before *all* lowercase ones. That is, while `"anteater" < "zebra"` is a true statement, and the uppercase equivalent `"ANTEATER" < "ZEBRA"` is also true, it is *not* true to say that `"anteater" < "ZEBRA"`, as the following extract illustrates: xxx huh xxx is well true xxx
 
@@ -829,7 +913,8 @@ xxx but this time at least you can see how those concepts are related to data an
 ```
 
 
-```{r play3, exercise=TRUE}
+```{webr}
+#| exercise: play3
 
 ```
 
@@ -960,7 +1045,8 @@ When I do that, R goes looking for the help ﬁle for the "startsWith" topic.
 **Exercise**: You can also use the `help()` function in this document, look up the help documentation for the `startsWith()` function.
 </ul> </div>
 
-```{r help, exercise = TRUE}
+```{webr}
+#| exercise: help
 
 ```
 
@@ -1077,7 +1163,8 @@ So there are two things you need to remember about packages: <!--Basically what 
 
 If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. You can use this box to make the exercises for Chapter 3.  Note that there are two documents: one with only the questions, and one with the questions as well as some suggested solutions.
 
-```{r play6, exercise=TRUE}
+```{webr}
+#| exercise: play6
 
 ```
 

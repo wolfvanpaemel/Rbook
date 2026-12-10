@@ -524,18 +524,19 @@ Figure&nbsp;5.5: The RStudio Environment panel shows you the contents of the wor
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "afl.finalists"     "afl.margins"       "age"              
- [4] "baby.sleep"        "clin.trial"        "dan.grump"        
- [7] "dan.sleep"         "day"               "drug"             
-[10] "expt"              "exptM"             "fnl"              
-[13] "fnl1"              "fnl2"              "freq"             
-[16] "garden"            "gender"            "group"            
-[19] "group.f"           "itng"              "keeper"           
-[22] "lover"             "missing_packages"  "mood.gain"        
-[25] "parenthood"        "required_packages" "royalty"          
-[28] "sales"             "sales.by.month"    "score"            
-[31] "seeker"            "speaker"           "teams"            
-[34] "therapy"           "utterance"        </code></pre>
+<pre><code> [1] "afl.finalists"       "afl.margins"         "age"                
+ [4] "baby.sleep"          "clin.trial"          "dan.grump"          
+ [7] "dan.sleep"           "day"                 "drug"               
+[10] "expt"                "exptM"               "fnl"                
+[13] "fnl1"                "fnl2"                "freq"               
+[16] "garden"              "gender"              "greeting"           
+[19] "group"               "group.f"             "itng"               
+[22] "keeper"              "lover"               "missing_packages"   
+[25] "months"              "mood.gain"           "no.sales.this.month"
+[28] "parenthood"          "required_packages"   "royalty"            
+[31] "sales"               "sales.by.month"      "score"              
+[34] "seeker"              "speaker"             "stock.levels"       
+[37] "teams"               "therapy"             "utterance"          </code></pre>
 </div>
 </div>
 <!--(Ignore the "dput_to_string", this is not a variable we created but it is apparently necessary for making this document in this format).-->
@@ -565,42 +566,46 @@ who()
 ::: {.cell-output .cell-output-stdout}
 
 ```
-   -- Name --          -- Class --   -- Size --
-   afl.finalists       factor        400       
-   afl.margins         numeric       176       
-   age                 numeric       9         
-   baby.sleep          numeric       100       
-   clin.trial          data.frame    18 x 3    
-   dan.grump           numeric       100       
-   dan.sleep           numeric       100       
-   day                 numeric       100       
-   drug                factor        18        
-   expt                data.frame    9 x 4     
-   exptM               matrix        9 x 4     
-   fnl                 character     400       
-   fnl1                character     130       
-   fnl2                character     270       
-   freq                integer       16        
-   garden              data.frame    10 x 3    
-   gender              factor        9         
-   group               factor        9         
-   group.f             factor        9         
-   itng                data.frame    10 x 2    
-   keeper              numeric       1         
-   lover               numeric       1         
-   missing_packages    character     0         
-   mood.gain           numeric       18        
-   parenthood          data.frame    100 x 4   
-   required_packages   character     11        
-   royalty             numeric       1         
-   sales               numeric       1         
-   sales.by.month      numeric       12        
-   score               numeric       9         
-   seeker              numeric       1         
-   speaker             character     10        
-   teams               character     16        
-   therapy             factor        18        
-   utterance           character     10        
+   -- Name --            -- Class --   -- Size --
+   afl.finalists         factor        400       
+   afl.margins           numeric       176       
+   age                   numeric       9         
+   baby.sleep            numeric       100       
+   clin.trial            data.frame    18 x 3    
+   dan.grump             numeric       100       
+   dan.sleep             numeric       100       
+   day                   numeric       100       
+   drug                  factor        18        
+   expt                  data.frame    9 x 4     
+   exptM                 matrix        9 x 4     
+   fnl                   character     400       
+   fnl1                  character     130       
+   fnl2                  character     270       
+   freq                  integer       16        
+   garden                data.frame    10 x 3    
+   gender                factor        9         
+   greeting              character     1         
+   group                 factor        9         
+   group.f               factor        9         
+   itng                  data.frame    10 x 2    
+   keeper                numeric       1         
+   lover                 numeric       1         
+   missing_packages      character     0         
+   months                character     12        
+   mood.gain             numeric       18        
+   no.sales.this.month   logical       12        
+   parenthood            data.frame    100 x 4   
+   required_packages     character     11        
+   royalty               numeric       1         
+   sales                 numeric       1         
+   sales.by.month        numeric       12        
+   score                 numeric       9         
+   seeker                numeric       1         
+   speaker               character     10        
+   stock.levels          character     12        
+   teams                 character     16        
+   therapy               factor        18        
+   utterance             character     10        
 ```
 
 
@@ -631,18 +636,19 @@ But for the purposes of writing a textbook, I found it handy to have a nice text
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] "afl.finalists"     "afl.margins"       "age"              
- [4] "baby.sleep"        "clin.trial"        "dan.grump"        
- [7] "dan.sleep"         "day"               "drug"             
-[10] "expt"              "exptM"             "fnl"              
-[13] "fnl1"              "fnl2"              "freq"             
-[16] "garden"            "gender"            "group"            
-[19] "group.f"           "itng"              "keeper"           
-[22] "lover"             "missing_packages"  "mood.gain"        
-[25] "parenthood"        "required_packages" "royalty"          
-[28] "sales"             "sales.by.month"    "score"            
-[31] "seeker"            "speaker"           "teams"            
-[34] "therapy"           "utterance"        </code></pre>
+<pre><code> [1] "afl.finalists"       "afl.margins"         "age"                
+ [4] "baby.sleep"          "clin.trial"          "dan.grump"          
+ [7] "dan.sleep"           "day"                 "drug"               
+[10] "expt"                "exptM"               "fnl"                
+[13] "fnl1"                "fnl2"                "freq"               
+[16] "garden"              "gender"              "greeting"           
+[19] "group"               "group.f"             "itng"               
+[22] "keeper"              "lover"               "missing_packages"   
+[25] "months"              "mood.gain"           "no.sales.this.month"
+[28] "parenthood"          "required_packages"   "royalty"            
+[31] "sales"               "sales.by.month"      "score"              
+[34] "seeker"              "speaker"             "stock.levels"       
+[37] "teams"               "therapy"             "utterance"          </code></pre>
 </div>
 </div>
 <p>I see that there’s only the <code>keeper</code> variable left. As you can see, <code>#rm()</code> can be very handy for keeping the workspace tidy. If you want to clear the entire workspace, the following command can be used:</p>

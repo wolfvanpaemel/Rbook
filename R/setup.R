@@ -169,10 +169,19 @@ clin.trial <- data.frame(drug, therapy, mood.gain)
 stopifnot(exists("afl.margins"))
 print(length(afl.margins))
 
-  
-  
-  
+# Shared objects for exercises in More fun with R
 
+greeting <- "hello"
 
+months <- c(
+  "January", "February", "March", "April",
+  "May", "June", "July", "August",
+  "September", "October", "November", "December"
+)
 
+no.sales.this.month <- sales.by.month == 0
 
+stock.levels <- c(
+  "high", "high", "low", "out", "out", "high",
+  "high", "high", "high", "high", "high", "high"
+)
