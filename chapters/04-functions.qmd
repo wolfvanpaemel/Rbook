@@ -1,3 +1,10 @@
+---
+resources:
+  - ../data/webr-afl.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
@@ -775,14 +782,37 @@ So, in sum, what I mean is that in some cases, we can use `mean()` to compute a 
 </ul>
 :::
 
-```{r propmean, exercise = TRUE, exercise.setup = "alldata"}
+```{webr}
+#| setup: true
+#| exercise: propmean
+
+load("data/webr-afl.RData")
+```
+
+```{webr}
+#| exercise: propmean
 
 ```
 
-```{r propmean-solution}
-sum(afl.margins==3)/length(afl.margins) #one way 
-mean(afl.margins==3) #another way
+::: {.solution exercise="propmean"}
+
+**Solution**
+
+```r
+sum(afl.margins == 3) / length(afl.margins) # one way
+mean(afl.margins == 3)                       # another way
 ```
+
+:::
+
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
+sum(afl.margins == 3) / length(afl.margins) # one way
+mean(afl.margins == 3)                       # another way
+```
+
+:::
 
 This is a feature we will be using quite a bit, so it is a good idea to familiarize yourself. Often, it will help to use the work-from-within strategy. For example, can you make sense of this line?
 
