@@ -27,6 +27,10 @@ format:
     number-sections: true
     code-copy: true
     css: css/style.css
+  typst:
+    toc: true
+  live-html:
+    toc: false
 
 execute:
    warning: false

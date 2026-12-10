@@ -82,7 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -110,6 +112,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -141,10 +145,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -205,7 +208,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-rstudio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -261,64 +264,7 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#useful" id="toc-useful" class="nav-link active" data-scroll-target="#useful"><span class="header-section-number">6.1</span> Useful things to know about variables</a>
-  <ul class="collapse">
-  <li><a href="#rules-and-conventions-for-naming-variables" id="toc-rules-and-conventions-for-naming-variables" class="nav-link" data-scroll-target="#rules-and-conventions-for-naming-variables"><span class="header-section-number">6.1.1</span> Rules and conventions for naming variables</a></li>
-  <li><a href="#sec-specials" id="toc-sec-specials" class="nav-link" data-scroll-target="#sec-specials"><span class="header-section-number">6.1.2</span> Special values</a></li>
-  <li><a href="#treating-special-values" id="toc-treating-special-values" class="nav-link" data-scroll-target="#treating-special-values"><span class="header-section-number">6.1.3</span> Treating special values</a></li>
-  </ul></li>
-  <li><a href="#sec-matrix" id="toc-sec-matrix" class="nav-link" data-scroll-target="#sec-matrix"><span class="header-section-number">6.2</span> Matrices</a>
-  <ul class="collapse">
-  <li><a href="#introducing-matrices" id="toc-introducing-matrices" class="nav-link" data-scroll-target="#introducing-matrices"><span class="header-section-number">6.2.1</span> Introducing matrices</a></li>
-  <li><a href="#creating-a-matrix-using-rbind-and-cbind" id="toc-creating-a-matrix-using-rbind-and-cbind" class="nav-link" data-scroll-target="#creating-a-matrix-using-rbind-and-cbind"><span class="header-section-number">6.2.2</span> Creating a matrix using <code>rbind()</code> and <code>cbind()</code></a></li>
-  <li><a href="#creating-a-matrix-using-matrix" id="toc-creating-a-matrix-using-matrix" class="nav-link" data-scroll-target="#creating-a-matrix-using-matrix"><span class="header-section-number">6.2.3</span> Creating a matrix using <code>matrix()</code></a></li>
-  <li><a href="#matrixwork" id="toc-matrixwork" class="nav-link" data-scroll-target="#matrixwork"><span class="header-section-number">6.2.4</span> Working with matrices</a></li>
-  <li><a href="#docalmat" id="toc-docalmat" class="nav-link" data-scroll-target="#docalmat"><span class="header-section-number">6.2.5</span> Doing calculations using matrices</a></li>
-  </ul></li>
-  <li><a href="#sec-factors" id="toc-sec-factors" class="nav-link" data-scroll-target="#sec-factors"><span class="header-section-number">6.3</span> Factors</a>
-  <ul class="collapse">
-  <li><a href="#introducing-factors" id="toc-introducing-factors" class="nav-link" data-scroll-target="#introducing-factors"><span class="header-section-number">6.3.1</span> Introducing factors</a></li>
-  <li><a href="#introfactor" id="toc-introfactor" class="nav-link" data-scroll-target="#introfactor"><span class="header-section-number">6.3.2</span> Creating a factor</a></li>
-  <li><a href="#factorwork" id="toc-factorwork" class="nav-link" data-scroll-target="#factorwork"><span class="header-section-number">6.3.3</span> Working with factors</a></li>
-  <li><a href="#factorcalc" id="toc-factorcalc" class="nav-link" data-scroll-target="#factorcalc"><span class="header-section-number">6.3.4</span> Doing calculations using a factor</a></li>
-  <li><a href="#labelling-the-factor-levels" id="toc-labelling-the-factor-levels" class="nav-link" data-scroll-target="#labelling-the-factor-levels"><span class="header-section-number">6.3.5</span> Labelling the factor levels</a></li>
-  <li><a href="#moving-on" id="toc-moving-on" class="nav-link" data-scroll-target="#moving-on"><span class="header-section-number">6.3.6</span> Moving on…</a></li>
-  </ul></li>
-  <li><a href="#sec-dataframes" id="toc-sec-dataframes" class="nav-link" data-scroll-target="#sec-dataframes"><span class="header-section-number">6.4</span> Data frames</a>
-  <ul class="collapse">
-  <li><a href="#sec-introdf" id="toc-sec-introdf" class="nav-link" data-scroll-target="#sec-introdf"><span class="header-section-number">6.4.1</span> Introducing data frames</a></li>
-  <li><a href="#createdf" id="toc-createdf" class="nav-link" data-scroll-target="#createdf"><span class="header-section-number">6.4.2</span> Creating a data frame</a></li>
-  <li><a href="#working-with-data-frames" id="toc-working-with-data-frames" class="nav-link" data-scroll-target="#working-with-data-frames"><span class="header-section-number">6.4.3</span> Working with data frames</a></li>
-  <li><a href="#docaldf" id="toc-docaldf" class="nav-link" data-scroll-target="#docaldf"><span class="header-section-number">6.4.4</span> Doing calculations using data frames</a></li>
-  </ul></li>
-  <li><a href="#data-frames-vs-matrices" id="toc-data-frames-vs-matrices" class="nav-link" data-scroll-target="#data-frames-vs-matrices"><span class="header-section-number">6.5</span> Data frames vs matrices</a>
-  <ul class="collapse">
-  <li><a href="#looking-for-more-on-data-frames" id="toc-looking-for-more-on-data-frames" class="nav-link" data-scroll-target="#looking-for-more-on-data-frames"><span class="header-section-number">6.5.1</span> Looking for more on data frames?</a></li>
-  </ul></li>
-  <li><a href="#sec-lists" id="toc-sec-lists" class="nav-link" data-scroll-target="#sec-lists"><span class="header-section-number">6.6</span> Lists</a>
-  <ul class="collapse">
-  <li><a href="#introducing-lists" id="toc-introducing-lists" class="nav-link" data-scroll-target="#introducing-lists"><span class="header-section-number">6.6.1</span> Introducing lists</a></li>
-  <li><a href="#introlist" id="toc-introlist" class="nav-link" data-scroll-target="#introlist"><span class="header-section-number">6.6.2</span> Creating lists</a></li>
-  <li><a href="#data-frames-as-lists" id="toc-data-frames-as-lists" class="nav-link" data-scroll-target="#data-frames-as-lists"><span class="header-section-number">6.6.3</span> Data frames as lists</a></li>
-  </ul></li>
-  <li><a href="#sec-freqtables" id="toc-sec-freqtables" class="nav-link" data-scroll-target="#sec-freqtables"><span class="header-section-number">6.7</span> Tables/Tabulating data xxx</a>
-  <ul class="collapse">
-  <li><a href="#introducing-tables" id="toc-introducing-tables" class="nav-link" data-scroll-target="#introducing-tables"><span class="header-section-number">6.7.1</span> Introducing tables</a></li>
-  <li><a href="#creating-a-table-from-a-vector" id="toc-creating-a-table-from-a-vector" class="nav-link" data-scroll-target="#creating-a-table-from-a-vector"><span class="header-section-number">6.7.2</span> Creating a table from a vector</a></li>
-  <li><a href="#freqtablesM" id="toc-freqtablesM" class="nav-link" data-scroll-target="#freqtablesM"><span class="header-section-number">6.7.3</span> Creating a table from a matrix</a></li>
-  <li><a href="#freqtablesZ" id="toc-freqtablesZ" class="nav-link" data-scroll-target="#freqtablesZ"><span class="header-section-number">6.7.4</span> Creating a table from a data frame</a></li>
-  <li><a href="#working-with-tables" id="toc-working-with-tables" class="nav-link" data-scroll-target="#working-with-tables"><span class="header-section-number">6.7.5</span> Working with tables</a></li>
-  <li><a href="#doing-calculations-with-tables" id="toc-doing-calculations-with-tables" class="nav-link" data-scroll-target="#doing-calculations-with-tables"><span class="header-section-number">6.7.6</span> Doing calculations with tables</a></li>
-  </ul></li>
-  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">6.8</span> Go out and play</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -524,6 +470,7 @@ xxx nodig xxx
 <h2 data-number="6.2" class="anchored" data-anchor-id="sec-matrix"><span class="header-section-number">6.2</span> Matrices</h2>
 <section id="introducing-matrices" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="introducing-matrices"><span class="header-section-number">6.2.1</span> Introducing matrices</h3>
+<p>xxx</p>
 <!--todo later add txt-->
 <!--
 In various different places in this chapter, I've made reference to an R data structure called a **_matrix_**, and mentioned that I'd talk a bit more about matrices later on xxx is dat zo xxx. That time has come. Much like a data frame, a 
@@ -800,7 +747,7 @@ cake.mat6
 
 -->
 <!--### Indexing a matrix-->
-<p>R can be annoying sometimes, so to restore <a href="https://www.youtube.com/watch?v=HRRLlXl4Pyc&amp;list=PLMQRjg3FWnu2adIU0wWsm2XYRE0xUzqaQ&amp;index=4" target="_blank">karma</a>, you can annoy the R once in a while. This is such a moment. Let’s ask R to put the 10 values about our cakes in a —insert diabolical laughter— matrix with 3 columns! You might even understand how he escapes our trap: It creates a matrix with 12 empty spots, of which it can easily fill the spots with the 10 cake values we provide. For the remaining 2 spots, it just starts over, and takes the first 2 values of the set of 10 we provided. Yep, that’s the recycling rule (see <a href="02-getting-started.html#sec-recycling" class="quarto-xref"><span>Section 2.4.3.3</span></a>).</p>
+<p>R can be annoying sometimes, so to restore <a href="https://www.youtube.com/watch?v=HRRLlXl4Pyc&amp;list=PLMQRjg3FWnu2adIU0wWsm2XYRE0xUzqaQ&amp;index=4">karma</a>, you can annoy R once in a while. This is such a moment. Let’s ask R to put the 10 values about our cakes in a —insert diabolical laughter— matrix with 3 columns! You might even understand how he escapes our trap: It creates a matrix with 12 empty spots, of which it can easily fill the spots with the 10 cake values we provide. For the remaining 2 spots, it just starts over, and takes the first 2 values of the set of 10 we provided. Yep, that’s the recycling rule (see <a href="02-getting-started.html#sec-recycling" class="quarto-xref"><span>Section 2.4.3.3</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>cake.matHAHAHA <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(cake<span class="fl">.1</span>, cake<span class="fl">.2</span>), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>cake.matHAHAHA</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -822,7 +769,7 @@ cake.mat6
 <div class="question">
 <p><strong>Exercise</strong>: Do try!</p>
 </div>
-<p>We will talk more about this in <a href="07-data-handling.html#sec-mindexing" class="quarto-xref"><span>Section 7.3</span></a>.</p>
+<p>We will talk more about this in <a href="07-data-handling.html#sec-mindexing" class="quarto-xref"><span>Section 7.4</span></a>.</p>
 </section>
 <section id="altering-the-elements-of-a-matrix" class="level4" data-number="6.2.4.2">
 <h4 data-number="6.2.4.2" class="anchored" data-anchor-id="altering-the-elements-of-a-matrix"><span class="header-section-number">6.2.4.2</span> Altering the elements of a matrix</h4>
@@ -1892,7 +1839,7 @@ expt[,"zzz"]
 :::
 
 -->
-<p>We will talk a bit more about this in <a href="07-data-handling.html#sec-subsetdataframe" class="quarto-xref"><span>Section 7.4</span></a>.</p>
+<p>We will talk a bit more about this in <a href="07-data-handling.html#sec-subsetdataframe" class="quarto-xref"><span>Section 7.5</span></a>.</p>
 </section>
 <section id="altering-the-content-of-a-data-frame" class="level4" data-number="6.4.3.2">
 <h4 data-number="6.4.3.2" class="anchored" data-anchor-id="altering-the-content-of-a-data-frame"><span class="header-section-number">6.4.3.2</span> Altering the content of a data frame</h4>
@@ -2517,9 +2464,17 @@ attr(,"class")
 </section>
 <section id="creating-a-table-from-a-vector" class="level3" data-number="6.7.2">
 <h3 data-number="6.7.2" class="anchored" data-anchor-id="creating-a-table-from-a-vector"><span class="header-section-number">6.7.2</span> Creating a table from a vector</h3>
-<p>To illustrate what this is all about, I will make use of the <!--`nightgarden.Rdata`--> <code>speaker</code> vector from the nightgarden data set. <!--If you're reading this whole chapter in one sitting, then you should already have this data set loaded. If not, don't forget to use the `load("nightgarden.Rdata")` command. For this section, let's ignore the `itng` data frame that we created earlier, and focus instead on the two vectors `speaker` and `utterance` (see @sec-freqtables if you've forgotten what those vectors look like).--> With these as my data, one task I might find myself needing to do is construct a frequency count of the number of words each character speaks during the show. The <code>table()</code> function provides a simple way to do to this. The basic usage of the <code>table()</code> function is as follows:</p>
+<p>To illustrate what this is all about, I will make use of the <!--`nightgarden.Rdata`--> <code>speaker</code> vector from the nightgarden data set. <!--If you're reading this whole chapter in one sitting, then you should already have this data set loaded. If not, don't forget to use the `load("nightgarden.Rdata")` command. For this section, let's ignore the `itng` data frame that we created earlier, and focus instead on the two vectors `speaker` and `utterance` (see @sec-freqtables if you've forgotten what those vectors look like).--></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb271"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb271-1"><a href="#cb271-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(speaker)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb271"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb271-1"><a href="#cb271-1" aria-hidden="true" tabindex="-1"></a>speaker</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "upsydaisy"  "upsydaisy"  "upsydaisy"  "upsydaisy"  "tombliboo" 
+ [6] "tombliboo"  "makkapakka" "makkapakka" "makkapakka" "makkapakka"</code></pre>
+</div>
+</div>
+<p>With these as my data, one task I might find myself needing to do is construct a frequency count of the number of words each character speaks during the show. The <code>table()</code> function provides a simple way to do to this. The basic usage of the <code>table()</code> function is as follows:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb273"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb273-1"><a href="#cb273-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(speaker)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>speaker
 makkapakka  tombliboo  upsydaisy 
@@ -2529,8 +2484,8 @@ makkapakka  tombliboo  upsydaisy
 <p>The output here tells us on the first line that what we’re looking at is a tabulation of the <code>speaker</code> variable. On the second line, it lists all the different speakers that exist in the data, and on the third line, it tells you how many times that speaker appears in the data. In other words, it’s a frequency table</p>
 <p>As usual, you can assign this output to a variable. If you type <code>speaker.freq &lt;- table(speaker)</code> at the command prompt R will store the table as a variable. If you then type <code>class(speaker.freq)</code> you’ll see that the output is actually of class <code>table</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb273"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb273-1"><a href="#cb273-1" aria-hidden="true" tabindex="-1"></a>speaker.freq <span class="ot">&lt;-</span> <span class="fu">table</span>(speaker)</span>
-<span id="cb273-2"><a href="#cb273-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(speaker.freq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb275"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb275-1"><a href="#cb275-1" aria-hidden="true" tabindex="-1"></a>speaker.freq <span class="ot">&lt;-</span> <span class="fu">table</span>(speaker)</span>
+<span id="cb275-2"><a href="#cb275-2" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(speaker.freq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "table"</code></pre>
 </div>
@@ -2538,16 +2493,16 @@ makkapakka  tombliboo  upsydaisy
 <p>The key thing to note about a table object is that it’s basically a named vector: <!-- matrix
 (see @sec-matrix.--></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb275"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb275-1"><a href="#cb275-1" aria-hidden="true" tabindex="-1"></a>speaker.freq[<span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb277"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb277-1"><a href="#cb277-1" aria-hidden="true" tabindex="-1"></a>speaker.freq[<span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>upsydaisy 
         4 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb277"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb277-1"><a href="#cb277-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(speaker.freq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb279"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb279-1"><a href="#cb279-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(speaker.freq)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "makkapakka" "tombliboo"  "upsydaisy" </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb279"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb279-1"><a href="#cb279-1" aria-hidden="true" tabindex="-1"></a>speaker.freq <span class="sc">+</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb281"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb281-1"><a href="#cb281-1" aria-hidden="true" tabindex="-1"></a>speaker.freq <span class="sc">+</span> <span class="dv">3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>speaker
 makkapakka  tombliboo  upsydaisy 
@@ -2559,7 +2514,7 @@ makkapakka  tombliboo  upsydaisy
 <p><strong>Exercise</strong>: Obtain the cross-tabulation for <code>speaker</code> and <code>utterance</code>.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb281"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb281-1"><a href="#cb281-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(speaker, utterance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb283"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb283-1"><a href="#cb283-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(speaker, utterance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            utterance
 speaker      ee onk oo pip
@@ -2583,14 +2538,14 @@ speaker      ee onk oo pip
 -->
 <p>Let’s see how this works. Note that we need to first call <code>table()</code> before we can call <code>prop.table()</code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb283"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb283-1"><a href="#cb283-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(speaker) <span class="co"># doesn't work!!!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb285"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb285-1"><a href="#cb285-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(speaker) <span class="co"># doesn't work!!!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `sum()`:
 ! invalid 'type' (character) of argument</code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb285"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb285-1"><a href="#cb285-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(speaker)) <span class="co">#does work</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb287"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb287-1"><a href="#cb287-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(speaker)) <span class="co">#does work</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>speaker
 makkapakka  tombliboo  upsydaisy 
@@ -2600,8 +2555,8 @@ makkapakka  tombliboo  upsydaisy
 <p>We see that all proportions sum to 1, as they should.</p>
 <p>Of course, this is identical to</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb287"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb287-1"><a href="#cb287-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(speaker) <span class="co">#number of cases</span></span>
-<span id="cb287-2"><a href="#cb287-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(speaker)<span class="sc">/</span>n</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb289"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb289-1"><a href="#cb289-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(speaker) <span class="co">#number of cases</span></span>
+<span id="cb289-2"><a href="#cb289-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(speaker)<span class="sc">/</span>n</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>speaker
 makkapakka  tombliboo  upsydaisy 
@@ -2702,10 +2657,10 @@ data set), 100% of the time it's a Tombliboo saying it.
 ### Low-level tabulation
 -->
 <!--- later mss dit eerst doen en dan zeggen waarom table nicer is, maar dan moet speaker eerst een factor zijn, en wat heeft dat allemaal voor gevolgen) xxx -->
-<p>One final function I want to mention is the <code>tabulate()</code> function, since this is actually the low-level function that does most of the hard work. It takes a numeric vector as input, and outputs frequencies as outputs:</p>
+<p>xxx nodig xxx One final function I want to mention is the <code>tabulate()</code> function, since this is actually the low-level function that does most of the hard work. It takes a numeric vector as input, and outputs frequencies as outputs:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb289"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb289-1"><a href="#cb289-1" aria-hidden="true" tabindex="-1"></a>some.data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">8</span>,<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">5</span>,<span class="dv">2</span>)</span>
-<span id="cb289-2"><a href="#cb289-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tabulate</span>(some.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb291"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb291-1"><a href="#cb291-1" aria-hidden="true" tabindex="-1"></a>some.data <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">8</span>,<span class="dv">3</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">5</span>,<span class="dv">2</span>)</span>
+<span id="cb291-2"><a href="#cb291-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tabulate</span>(some.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 6 5 4 1 1 0 0 1</code></pre>
 </div>
@@ -2721,8 +2676,8 @@ who #to use this, you need to install the lsr package. no worries if you dont kn
 <!--This is work in progress you won't need to study.-->
 <p>The <code>table()</code> function also works on a matrix, but I see limited use for this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb291"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb291-1"><a href="#cb291-1" aria-hidden="true" tabindex="-1"></a><span class="co">#as a reminder, let's have a look at the good ol' exptM again</span></span>
-<span id="cb291-2"><a href="#cb291-2" aria-hidden="true" tabindex="-1"></a>exptM</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb293"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb293-1"><a href="#cb293-1" aria-hidden="true" tabindex="-1"></a><span class="co">#as a reminder, let's have a look at the good ol' exptM again</span></span>
+<span id="cb293-2"><a href="#cb293-2" aria-hidden="true" tabindex="-1"></a>exptM</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      age  gender group.f score hoursslept collection.short
  [1,] "17" "1"    "1"     "12"  "6"        "win"           
@@ -2737,7 +2692,7 @@ who #to use this, you need to install the lsr package. no worries if you dont kn
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb293"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb293-1"><a href="#cb293-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(exptM)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb295"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb295-1"><a href="#cb295-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(exptM)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>exptM
   1  10  11  12  14  15  16  17  18  19   2  21  25  29   3  37   4  47   5   6 
@@ -2755,7 +2710,7 @@ who #to use this, you need to install the lsr package. no worries if you dont kn
 <p><strong>Exercise</strong>: Use the <code>table()</code> function to cross-tabulate all variables in the data frame <code>itng</code>.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb295"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb295-1"><a href="#cb295-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(itng)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb297"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb297-1"><a href="#cb297-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(itng)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            utterance
 speaker      ee onk oo pip
@@ -2766,7 +2721,7 @@ speaker      ee onk oo pip
 </div>
 <p>However, it’s often the case that you want to select particular variables from the data frame to tabulate. For example, it you want to cross-tabulate <code>speaker</code> and <code>utterance</code> in the <code>garden</code> data set, <code>table()</code> goes full TMI.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb297"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb297-1"><a href="#cb297-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(garden)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb299"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb299-1"><a href="#cb299-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(garden)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>, , mood = 1
 
@@ -2821,7 +2776,7 @@ Clearly, this is a totally unnecessary command in the context of the `itng` data
 <p>There are many situations when you’re analysing real data where this is actually extremely useful since your data set will almost certainly contain lots of variables and you’ll only want to tabulate a few of them at a time.</p>
 <p>For example, with the <code>garden</code> data, we can use</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb299"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb299-1"><a href="#cb299-1" aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>( <span class="at">formula =</span>  <span class="sc">~</span> speaker <span class="sc">+</span> utterance, <span class="at">data =</span> garden )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb301"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb301-1"><a href="#cb301-1" aria-hidden="true" tabindex="-1"></a><span class="fu">xtabs</span>( <span class="at">formula =</span>  <span class="sc">~</span> speaker <span class="sc">+</span> utterance, <span class="at">data =</span> garden )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            utterance
 speaker      ee onk oo pip
@@ -2865,8 +2820,8 @@ To see how this works:
 <p><strong>Exercise</strong>: Create the proportion table of <code>itng</code>, and assign it to a variable called <code>itng.table</code>. Display the table again, just as a reminder.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb301"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb301-1"><a href="#cb301-1" aria-hidden="true" tabindex="-1"></a>itng.table <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(itng))    <span class="co"># create the table, and assign it to a variable</span></span>
-<span id="cb301-2"><a href="#cb301-2" aria-hidden="true" tabindex="-1"></a>itng.table                   <span class="co"># display the table again, as a reminder</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb303"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb303-1"><a href="#cb303-1" aria-hidden="true" tabindex="-1"></a>itng.table <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">table</span>(itng))    <span class="co"># create the table, and assign it to a variable</span></span>
+<span id="cb303-2"><a href="#cb303-2" aria-hidden="true" tabindex="-1"></a>itng.table                   <span class="co"># display the table again, as a reminder</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            utterance
 speaker       ee onk  oo pip
@@ -2934,8 +2889,8 @@ speaker       ee onk  oo pip
 
 --> feeding a table into <code>prop.table()</code>. It works similarly from the <code>xtabs()</code> output:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb303"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb303-1"><a href="#cb303-1" aria-hidden="true" tabindex="-1"></a>garden.table <span class="ot">&lt;-</span> <span class="fu">xtabs</span>( <span class="at">formula =</span>  <span class="sc">~</span> speaker <span class="sc">+</span> utterance, <span class="at">data =</span> garden )</span>
-<span id="cb303-2"><a href="#cb303-2" aria-hidden="true" tabindex="-1"></a>garden.table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb305"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb305-1"><a href="#cb305-1" aria-hidden="true" tabindex="-1"></a>garden.table <span class="ot">&lt;-</span> <span class="fu">xtabs</span>( <span class="at">formula =</span>  <span class="sc">~</span> speaker <span class="sc">+</span> utterance, <span class="at">data =</span> garden )</span>
+<span id="cb305-2"><a href="#cb305-2" aria-hidden="true" tabindex="-1"></a>garden.table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            utterance
 speaker      ee onk oo pip
@@ -2943,7 +2898,7 @@ speaker      ee onk oo pip
   tombliboo   1   0  1   0
   upsydaisy   0   2  0   2</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb305"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb305-1"><a href="#cb305-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>( garden.table )  <span class="co"># express in proportions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb307"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb307-1"><a href="#cb307-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>( garden.table )  <span class="co"># express in proportions</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>            utterance
 speaker       ee onk  oo pip
@@ -3035,6 +2990,20 @@ data set), 100% of the time it's a Tombliboo saying it.
 <p>If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them.</p>
 
 
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
@@ -3045,6 +3014,17 @@ data set), 100% of the time it's a Tombliboo saying it.
 </section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../chapters";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -3447,8 +3427,8 @@ data set), 100% of the time it's a Tombliboo saying it.
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/05-rstudio.html" class="pagination-link" aria-label="Working in RStudio">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span>
+      <a href="../chapters/05-rstudio.html" class="pagination-link" aria-label="Working in RStudio WAAR MOET DIT KOMEN XXX">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

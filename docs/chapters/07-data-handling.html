@@ -82,7 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -110,12 +112,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
-<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -176,7 +179,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-rstudio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -232,52 +235,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#names" id="toc-names" class="nav-link active" data-scroll-target="#names"><span class="header-section-number">7.1</span> The naming game</a>
-  <ul class="collapse">
-  <li><a href="#naming-variables-in-a-vector" id="toc-naming-variables-in-a-vector" class="nav-link" data-scroll-target="#naming-variables-in-a-vector"><span class="header-section-number">7.1.1</span> Naming variables in a vector</a></li>
-  <li><a href="#naming-variables-in-a-matrix" id="toc-naming-variables-in-a-matrix" class="nav-link" data-scroll-target="#naming-variables-in-a-matrix"><span class="header-section-number">7.1.2</span> Naming variables in a matrix</a></li>
-  <li><a href="#naming-variables-in-a-data-frame" id="toc-naming-variables-in-a-data-frame" class="nav-link" data-scroll-target="#naming-variables-in-a-data-frame"><span class="header-section-number">7.1.3</span> Naming variables in a data frame</a></li>
-  </ul></li>
-  <li><a href="#vindexing" id="toc-vindexing" class="nav-link" data-scroll-target="#vindexing"><span class="header-section-number">7.2</span> Extracting a subset of a vector</a>
-  <ul class="collapse">
-  <li><a href="#using-numeric-indexing" id="toc-using-numeric-indexing" class="nav-link" data-scroll-target="#using-numeric-indexing"><span class="header-section-number">7.2.1</span> Using numeric indexing</a></li>
-  <li><a href="#using-names" id="toc-using-names" class="nav-link" data-scroll-target="#using-names"><span class="header-section-number">7.2.2</span> Using names</a></li>
-  <li><a href="#using-logical-indexing" id="toc-using-logical-indexing" class="nav-link" data-scroll-target="#using-logical-indexing"><span class="header-section-number">7.2.3</span> Using logical indexing</a></li>
-  <li><a href="#dropping-elements-from-a-vector-using-negative-indices" id="toc-dropping-elements-from-a-vector-using-negative-indices" class="nav-link" data-scroll-target="#dropping-elements-from-a-vector-using-negative-indices"><span class="header-section-number">7.2.4</span> Dropping elements from a vector using negative indices</a></li>
-  </ul></li>
-  <li><a href="#sec-mindexing" id="toc-sec-mindexing" class="nav-link" data-scroll-target="#sec-mindexing"><span class="header-section-number">7.3</span> Extracting a subset of a matrix</a>
-  <ul class="collapse">
-  <li><a href="#using-square-brackets-and-numeric-indexing" id="toc-using-square-brackets-and-numeric-indexing" class="nav-link" data-scroll-target="#using-square-brackets-and-numeric-indexing"><span class="header-section-number">7.3.1</span> Using square brackets and numeric indexing</a></li>
-  <li><a href="#using-square-brackets-and-names" id="toc-using-square-brackets-and-names" class="nav-link" data-scroll-target="#using-square-brackets-and-names"><span class="header-section-number">7.3.2</span> Using square brackets and names</a></li>
-  <li><a href="#using-square-brackets-and-logical-indexing" id="toc-using-square-brackets-and-logical-indexing" class="nav-link" data-scroll-target="#using-square-brackets-and-logical-indexing"><span class="header-section-number">7.3.3</span> Using square brackets and logical indexing</a></li>
-  <li><a href="#sec-mgobl" id="toc-sec-mgobl" class="nav-link" data-scroll-target="#sec-mgobl"><span class="header-section-number">7.3.4</span> Going blank</a></li>
-  <li><a href="#dropping-elements-from-a-matrix-using-negative-indices" id="toc-dropping-elements-from-a-matrix-using-negative-indices" class="nav-link" data-scroll-target="#dropping-elements-from-a-matrix-using-negative-indices"><span class="header-section-number">7.3.5</span> Dropping elements from a matrix using negative indices</a></li>
-  <li><a href="#smindexing" id="toc-smindexing" class="nav-link" data-scroll-target="#smindexing"><span class="header-section-number">7.3.6</span> FYI: Using a single index</a></li>
-  </ul></li>
-  <li><a href="#sec-subsetdataframe" id="toc-sec-subsetdataframe" class="nav-link" data-scroll-target="#sec-subsetdataframe"><span class="header-section-number">7.4</span> Extracting a subset of a data frame</a>
-  <ul class="collapse">
-  <li><a href="#using-square-brackets-and-numeric-indexing-1" id="toc-using-square-brackets-and-numeric-indexing-1" class="nav-link" data-scroll-target="#using-square-brackets-and-numeric-indexing-1"><span class="header-section-number">7.4.1</span> Using square brackets and numeric indexing</a></li>
-  <li><a href="#using-square-brackets-and-names-1" id="toc-using-square-brackets-and-names-1" class="nav-link" data-scroll-target="#using-square-brackets-and-names-1"><span class="header-section-number">7.4.2</span> Using square brackets and names</a></li>
-  <li><a href="#using-square-brackets-and-logical-indexing-1" id="toc-using-square-brackets-and-logical-indexing-1" class="nav-link" data-scroll-target="#using-square-brackets-and-logical-indexing-1"><span class="header-section-number">7.4.3</span> Using square brackets and logical indexing</a></li>
-  <li><a href="#going-blank" id="toc-going-blank" class="nav-link" data-scroll-target="#going-blank"><span class="header-section-number">7.4.4</span> Going blank</a></li>
-  <li><a href="#dropping-elements-from-a-data-frame-using-negative-indices" id="toc-dropping-elements-from-a-data-frame-using-negative-indices" class="nav-link" data-scroll-target="#dropping-elements-from-a-data-frame-using-negative-indices"><span class="header-section-number">7.4.5</span> Dropping elements from a data frame using negative indices</a></li>
-  <li><a href="#more-than-you-wished-you-knew-on-the-double-index-approach" id="toc-more-than-you-wished-you-knew-on-the-double-index-approach" class="nav-link" data-scroll-target="#more-than-you-wished-you-knew-on-the-double-index-approach"><span class="header-section-number">7.4.6</span> More than you wished you knew on the double index approach</a></li>
-  <li><a href="#fyi-using-a-single-index" id="toc-fyi-using-a-single-index" class="nav-link" data-scroll-target="#fyi-using-a-single-index"><span class="header-section-number">7.4.7</span> FYI: Using a single index</a></li>
-  </ul></li>
-  <li><a href="#using-the-subset-function" id="toc-using-the-subset-function" class="nav-link" data-scroll-target="#using-the-subset-function"><span class="header-section-number">7.5</span> Using the <code>subset()</code> function</a>
-  <ul class="collapse">
-  <li><a href="#subset-a-matrix" id="toc-subset-a-matrix" class="nav-link" data-scroll-target="#subset-a-matrix"><span class="header-section-number">7.5.1</span> subset() a matrix</a></li>
-  <li><a href="#subset-a-data-frame" id="toc-subset-a-data-frame" class="nav-link" data-scroll-target="#subset-a-data-frame"><span class="header-section-number">7.5.2</span> subset() a data frame</a></li>
-  </ul></li>
-  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">7.6</span> Go out and play</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -487,28 +445,174 @@ rownames(garden) <- c("case.1", "case.2", "case.3", "case.4", "case.5", "case.6"
 10 makkapakka       onk      3</code></pre>
 </div>
 </div>
-<section id="names" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="names"><span class="header-section-number">7.1</span> The naming game</h2>
+<section id="kim" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="kim"><span class="header-section-number">7.1</span> Knowing what you are dealing with</h2>
+<p>You want more structures? You got it! You want to identify and inspect a variable? You got it. Want to shapeshift variables? You got it!</p>
+<!-- later mss generic toch hier Want the learn the secret life of functions (in the light of the different kind of variables)? You got it. xxx-->
+<p>xxx</p>
+<p>xxx legnth van matrix, table, df, nog eens herhalen wat het voor vecote doewr</p>
+<p>Sometimes it will prove to be very handy to get some high-level information about the variables you are dealing with, without having to inspect them in detail. There are many functions that are helpful for this task. Here I demonstrate two, sharing the <strong><em>dim</em></strong>ensions of your R objects and the internal <strong><em>str</em></strong>ucture.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(exptM)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(expt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9 4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(exptM)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> num [1:9, 1:4] 17 19 21 37 18 19 47 18 19 1 ...
+ - attr(*, "dimnames")=List of 2
+  ..$ : NULL
+  ..$ : chr [1:4] "age" "gender" "group.f" "score"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(expt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   9 obs. of  4 variables:
+ $ age    : num  17 19 21 37 18 19 47 18 19
+ $ gender : Factor w/ 3 levels "male","female",..: 1 1 3 1 1 2 2 2 2
+ $ group.f: Factor w/ 3 levels "group 1","group 2",..: 1 1 1 2 2 2 3 3 3
+ $ score  : num  12 10 11 15 16 14 25 21 29</code></pre>
+</div>
+</div>
+<p>One problem that sometimes comes up in practice is that you forget what you called all your variables. Normally you might try to type <!--`objects()` or--> <code>ls()</code>, but <!--neither of those commands will--> this command will not tell you what the names are for those variables inside a data frame! One way is to ask R to tell you what the <em>names</em> of all the variables stored in the data frame are, which you can do using the <code>names()</code> function:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(expt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "age"     "gender"  "group.f" "score"  </code></pre>
+</div>
+</div>
+<p>Sadly, this doesn’t work for matrices:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(exptM)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>NULL</code></pre>
+</div>
+</div>
+<p>Computer says no.</p>
+<!--
+If you want to have a look at the names of both
+dimensions, rows and columns, that is, you would hope that would do the trick:
+
+::: {.cell}
+
+```{.xr .cell-code}
+#names(M) 
+```
+:::
+
+-->
+<p>You need <code>dimnames()</code> instead. Sigh. <!--Luckily, there is the `dimnames()` function for you.--></p>
+<!-- later todo ook colnames and rownames xxx --->
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(exptM) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1]]
+NULL
+
+[[2]]
+[1] "age"     "gender"  "group.f" "score"  </code></pre>
+</div>
+</div>
+<p>from which we learn that the rows have no name, and what the columnnames are.</p>
+<!--- later vecotr, maar we hebben nog geen names vector gezien -->
+<!--- later
+An alternative method is to use the `who()` function xxx, as long as you tell it to look at the variables inside data frames. If you set `expand = TRUE` then it will not only list the variables in the workspace, but it will "expand" any data frames that you've got in the workspace so that you can see what they look like. That is:
+
+
+::: {.cell}
+
+```{.r .cell-code}
+who(expand = TRUE)
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+   -- Name --          -- Class --   -- Size --
+   afl.finalists       factor        400       
+   afl.margins         numeric       176       
+   age                 numeric       9         
+   baby.sleep          numeric       100       
+   clin.trial          data.frame    18 x 3    
+    $drug              factor        18        
+    $therapy           factor        18        
+    $mood.gain         numeric       18        
+   dan.grump           numeric       100       
+   dan.sleep           numeric       100       
+   day                 numeric       100       
+   drug                factor        18        
+   expt                data.frame    9 x 4     
+    $age               numeric       9         
+    $gender            factor        9         
+    $group.f           factor        9         
+    $score             numeric       9         
+   exptM               matrix        9 x 4     
+   fnl                 character     400       
+   fnl1                character     130       
+   fnl2                character     270       
+   freq                integer       16        
+   garden              data.frame    10 x 3    
+    $speaker           character     10        
+    $utterance         character     10        
+    $mymood            numeric       10        
+   gender              factor        9         
+   group               factor        9         
+   group.f             factor        9         
+   itng                data.frame    10 x 2    
+    $speaker           character     10        
+    $utterance         character     10        
+   itngM               matrix        10 x 2    
+   missing_packages    character     0         
+   mood.gain           numeric       18        
+   parenthood          data.frame    100 x 4   
+    $dan.sleep         numeric       100       
+    $baby.sleep        numeric       100       
+    $dan.grump         numeric       100       
+    $day               numeric       100       
+   required_packages   character     11        
+   royalty             numeric       1         
+   sales               numeric       1         
+   sales.by.month      numeric       12        
+   score               numeric       9         
+   speaker             character     10        
+   teams               character     16        
+   therapy             factor        18        
+   utterance           character     10        
+```
+
+
+:::
+:::
+
+
+or, since `expand` is the first argument in the `who()` function you can just type `who(TRUE)`. I'll do that a lot in this book.
+-->
+</section>
+<section id="names" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="names"><span class="header-section-number">7.2</span> The naming game</h2>
 <p>Since having a proper name for things can dramatically simplify data handling, it is only fitting I start the data handling section with an explanation of how to name things. I generally prefer having meaningful names attached to my variables.</p>
 <!--
 ### Getting information about a data frame 
 -->
-<section id="naming-variables-in-a-vector" class="level3" data-number="7.1.1">
-<h3 data-number="7.1.1" class="anchored" data-anchor-id="naming-variables-in-a-vector"><span class="header-section-number">7.1.1</span> Naming variables in a vector</h3>
+<section id="naming-variables-in-a-vector" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="naming-variables-in-a-vector"><span class="header-section-number">7.2.1</span> Naming variables in a vector</h3>
 <p>We have briefly seen the <code>names()</code> function as a way to get R to show the names stored in a data frame. In true R fashion, it can do more than that: it can also be used for assigning names to, for example, vector elements.</p>
 <p>One thing that is sometimes a little unsatisfying about the way that R prints out a vector is that the elements come out unlabelled. Here’s what I mean. Suppose I’ve got data reporting the quarterly profits for some company. If I just create a no-frills vector, I have to rely on memory to know which element corresponds to which event. That is:</p>
 <!--- later doe dit for sales.by.month ipv profit en gebruik het dan in de using names section-->
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="fl">3.1</span>, <span class="fl">0.1</span>, <span class="sc">-</span><span class="fl">1.4</span>, <span class="fl">1.1</span> )</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="fl">3.1</span>, <span class="fl">0.1</span>, <span class="sc">-</span><span class="fl">1.4</span>, <span class="fl">1.1</span> )</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  3.1  0.1 -1.4  1.1</code></pre>
 </div>
 </div>
 <p>You can probably guess that the first element corresponds to the first quarter, the second element to the second quarter, and so on, but that’s only because I’ve told you the back story and because this happens to be a very simple example. In general, it can be quite difficult. This is where it can be helpful to assign <code>names</code> to each of the elements. Here’s how you do it:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(profit) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Q1"</span>,<span class="st">"Q2"</span>,<span class="st">"Q3"</span>,<span class="st">"Q4"</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(profit) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Q1"</span>,<span class="st">"Q2"</span>,<span class="st">"Q3"</span>,<span class="st">"Q4"</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Q1   Q2   Q3   Q4 
  3.1  0.1 -1.4  1.1 </code></pre>
@@ -517,8 +621,8 @@ rownames(garden) <- c("case.1", "case.2", "case.3", "case.4", "case.5", "case.6"
 <p>This is a slightly odd-looking command, admittedly, but it’s not too difficult to follow. All we’re doing is assigning a vector of labels (character strings) to <code>names(profit)</code>. <!--You can always delete the names again by using the command `names(profit) <- NULL`. --></p>
 <p>It’s also worth noting that you don’t have to do this as a two-stage process. You can get the same result with this command:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Q1"</span> <span class="ot">=</span> <span class="fl">3.1</span>, <span class="st">"Q2"</span> <span class="ot">=</span> <span class="fl">0.1</span>, <span class="st">"Q3"</span> <span class="ot">=</span> <span class="sc">-</span><span class="fl">1.4</span>, <span class="st">"Q4"</span> <span class="ot">=</span> <span class="fl">1.1</span> )</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Q1"</span> <span class="ot">=</span> <span class="fl">3.1</span>, <span class="st">"Q2"</span> <span class="ot">=</span> <span class="fl">0.1</span>, <span class="st">"Q3"</span> <span class="ot">=</span> <span class="sc">-</span><span class="fl">1.4</span>, <span class="st">"Q4"</span> <span class="ot">=</span> <span class="fl">1.1</span> )</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  Q1   Q2   Q3   Q4 
  3.1  0.1 -1.4  1.1 </code></pre>
@@ -527,25 +631,25 @@ rownames(garden) <- c("case.1", "case.2", "case.3", "case.4", "case.5", "case.6"
 <p>The important things to notice are that (a) this does make things much easier to read, but (b) the names at the top aren’t the “real” data. The <em>value</em> of <code>profit[1]</code> is still <code>3.1</code>; all I’ve done is added a <em>name</em> to <code>profit[1]</code> as well.</p>
 <p>We could delete these if we wanted by typing</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(profit)<span class="ot">&lt;-</span><span class="cn">NULL</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(profit)<span class="ot">&lt;-</span><span class="cn">NULL</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>profit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  3.1  0.1 -1.4  1.1</code></pre>
 </div>
 </div>
 <p>But let’s give them back, for future exercises:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Q1"</span> <span class="ot">=</span> <span class="fl">3.1</span>, <span class="st">"Q2"</span> <span class="ot">=</span> <span class="fl">0.1</span>, <span class="st">"Q3"</span> <span class="ot">=</span> <span class="sc">-</span><span class="fl">1.4</span>, <span class="st">"Q4"</span> <span class="ot">=</span> <span class="fl">1.1</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Q1"</span> <span class="ot">=</span> <span class="fl">3.1</span>, <span class="st">"Q2"</span> <span class="ot">=</span> <span class="fl">0.1</span>, <span class="st">"Q3"</span> <span class="ot">=</span> <span class="sc">-</span><span class="fl">1.4</span>, <span class="st">"Q4"</span> <span class="ot">=</span> <span class="fl">1.1</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="naming-variables-in-a-matrix" class="level3" data-number="7.1.2">
-<h3 data-number="7.1.2" class="anchored" data-anchor-id="naming-variables-in-a-matrix"><span class="header-section-number">7.1.2</span> Naming variables in a matrix</h3>
+<section id="naming-variables-in-a-matrix" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="naming-variables-in-a-matrix"><span class="header-section-number">7.2.2</span> Naming variables in a matrix</h3>
 <p>What about naming matrices, you ask? First, let’s create one</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>row<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">1</span> )         <span class="co"># create data for row 1</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>row<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span> )         <span class="co"># create data for row 2</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">rbind</span>( row<span class="fl">.1</span>, row<span class="fl">.2</span> )  <span class="co"># row bind them into a matrix</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>M                   <span class="co"># and print it out...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>row<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">1</span> )         <span class="co"># create data for row 1</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>row<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span> )         <span class="co"># create data for row 2</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">rbind</span>( row<span class="fl">.1</span>, row<span class="fl">.2</span> )  <span class="co"># row bind them into a matrix</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>M                   <span class="co"># and print it out...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      [,1] [,2] [,3]
 row.1    2    3    1
@@ -554,8 +658,8 @@ row.2    5    6    7</code></pre>
 </div>
 <p>Notice that, when we bound the two vectors together, R retained the names of the original variables as row names. In fact, let’s also add some highly unimaginative column names as well:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(M) <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"col.1"</span>, <span class="st">"col.2"</span>, <span class="st">"col.3"</span> )</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>M</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(M) <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"col.1"</span>, <span class="st">"col.2"</span>, <span class="st">"col.3"</span> )</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>M</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      col.1 col.2 col.3
 row.1     2     3     1
@@ -564,8 +668,8 @@ row.2     5     6     7</code></pre>
 </div>
 <p>If we want to change the row names, we could of course use something like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(M) <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"bettername.1"</span>, <span class="st">"bettername.2"</span>)</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(M)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(M) <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"bettername.1"</span>, <span class="st">"bettername.2"</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(M)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             col.1 col.2 col.3
 bettername.1     2     3     1
@@ -578,15 +682,15 @@ xxx and this time around I've used the `rownames()` function to attach slightly 
 <p>So, you can add names to a matrix by using the <code>rownames()</code> and <code>colnames()</code> functions.</p>
 <p>Let’s admire the result of our hard work:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(M) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(M) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "bettername.1" "bettername.2"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(M) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(M) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "col.1" "col.2" "col.3"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(M) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(M) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[1]]
 [1] "bettername.1" "bettername.2"
@@ -594,7 +698,7 @@ xxx and this time around I've used the `rownames()` function to attach slightly 
 [[2]]
 [1] "col.1" "col.2" "col.3"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(M) <span class="co">#doesn't work </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(M) <span class="co">#doesn't work </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>NULL</code></pre>
 </div>
@@ -602,26 +706,26 @@ xxx and this time around I've used the `rownames()` function to attach slightly 
 <!-- met wat df xxx later -->
 <!--### Naming variables in a vector-->
 </section>
-<section id="naming-variables-in-a-data-frame" class="level3" data-number="7.1.3">
-<h3 data-number="7.1.3" class="anchored" data-anchor-id="naming-variables-in-a-data-frame"><span class="header-section-number">7.1.3</span> Naming variables in a data frame</h3>
+<section id="naming-variables-in-a-data-frame" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="naming-variables-in-a-data-frame"><span class="header-section-number">7.2.3</span> Naming variables in a data frame</h3>
 <p>We can do just like with a matrix:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(garden) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"case.1"</span>, <span class="st">"case.2"</span>, <span class="st">"case.3"</span>, <span class="st">"case.4"</span>, <span class="st">"case.5"</span>, <span class="st">"case.6"</span>, <span class="st">"case.7"</span>, </span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"case.8"</span>, <span class="st">"case.9"</span>, <span class="st">"case.10"</span>)</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(garden)[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"mood"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(garden) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"case.1"</span>, <span class="st">"case.2"</span>, <span class="st">"case.3"</span>, <span class="st">"case.4"</span>, <span class="st">"case.5"</span>, <span class="st">"case.6"</span>, <span class="st">"case.7"</span>, </span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"case.8"</span>, <span class="st">"case.9"</span>, <span class="st">"case.10"</span>)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(garden)[<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="st">"mood"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Let’s check in awe:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(garden) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(garden) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "case.1"  "case.2"  "case.3"  "case.4"  "case.5"  "case.6"  "case.7" 
  [8] "case.8"  "case.9"  "case.10"</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(garden) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(garden) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "speaker"   "utterance" "mood"     </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(garden) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dimnames</span>(garden) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[1]]
  [1] "case.1"  "case.2"  "case.3"  "case.4"  "case.5"  "case.6"  "case.7" 
@@ -630,15 +734,15 @@ xxx and this time around I've used the `rownames()` function to attach slightly 
 [[2]]
 [1] "speaker"   "utterance" "mood"     </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(garden) <span class="co">#same as colnames </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(garden) <span class="co">#same as colnames </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "speaker"   "utterance" "mood"     </code></pre>
 </div>
 </div>
 </section>
 </section>
-<section id="vindexing" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="vindexing"><span class="header-section-number">7.2</span> Extracting a subset of a vector</h2>
+<section id="vindexing" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="vindexing"><span class="header-section-number">7.3</span> Extracting a subset of a vector</h2>
 <!--Indexing vectors-->
 <p>One very important kind of data handling is being able to extract a particular subset of the data. For instance, you might be interested only in analysing the data from one experimental condition, or you may want to look closely at the data from people over 50 years in age. To do this, the first step is getting R to extract the subset of the data corresponding to the observations that you’re interested in.</p>
 <!-- klopt dat later 
@@ -649,33 +753,33 @@ fine, but is rather limited. In this section, I'll show you some
 additional tricks for getting information of interest out of the vector.
 -->
 <!--One last thing to add before finishing up this chapter.-->
-<section id="using-numeric-indexing" class="level3" data-number="7.2.1">
-<h3 data-number="7.2.1" class="anchored" data-anchor-id="using-numeric-indexing"><span class="header-section-number">7.2.1</span> Using numeric indexing</h3>
+<section id="using-numeric-indexing" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="using-numeric-indexing"><span class="header-section-number">7.3.1</span> Using numeric indexing</h3>
 <!--
 ### Extracting multiple elements from a vector
 -->
 <p>One very useful thing we can do is pull out more than one element at a time. <!--In the previous example, we only used a single number (i.e., `4`)
 to indicate which element we wanted. Alternatively, we can use a vector.--> To refresh your memory, this is what the <code>sales.by.month</code> vector looks like:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>sales.by.month <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>sales.by.month <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>So, suppose I wanted the data for February, March and April. What I could do is use the vector <code>c(2,3,4)</code> to indicate which elements I want R to pull out. That is, I’d type this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 100 200  50</code></pre>
 </div>
 </div>
 <p>Notice that the order matters here. If I asked for the data in the reverse order (i.e., April first, then March, then February) by using the vector <code>c(4,3,2)</code>, then R outputs the data in the reverse order:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">2</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">2</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  50 200 100</code></pre>
 </div>
 </div>
 <p>A second thing to be reminded (see <a href="02-getting-started.html#sec-sh" class="quarto-xref"><span>Section 2.4.2.3</span></a>) of is that R provides you with handy shortcuts for very common situations. For instance, suppose that I wanted to extract everything from the 2nd month through to the 8th month. One way to do this is to do the same thing I did above, and use the vector <code>c(2,3,4,5,6,7,8)</code> to indicate the elements that I want.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">8</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">8</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 100 200  50   0   0   0   0</code></pre>
 </div>
@@ -700,18 +804,18 @@ to indicate which element we wanted. Alternatively, we can use a vector.--> To r
 
 --> Let’s check that we can use the <code>2:8</code> shorthand as a way to pull out the 2nd through 8th elements of <code>sales.by.month</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[<span class="dv">2</span><span class="sc">:</span><span class="dv">8</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[<span class="dv">2</span><span class="sc">:</span><span class="dv">8</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 100 200  50   0   0   0   0</code></pre>
 </div>
 </div>
 <p>So that’s kind of neat.</p>
 </section>
-<section id="using-names" class="level3" data-number="7.2.2">
-<h3 data-number="7.2.2" class="anchored" data-anchor-id="using-names"><span class="header-section-number">7.2.2</span> Using names</h3>
+<section id="using-names" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="using-names"><span class="header-section-number">7.3.2</span> Using names</h3>
 <p>Remember from Section @ref(xxx) how we added names to vector elements? Names aren’t purely cosmetic, since R allows you to pull out particular elements of the vector by referring to their names:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>profit[<span class="st">"Q1"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>profit[<span class="st">"Q1"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Q1 
 3.1 </code></pre>
@@ -719,7 +823,7 @@ to indicate which element we wanted. Alternatively, we can use a vector.--> To r
 </div>
 <p>Also note I (well, you; well, R) needs the quotation marks:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>profit[Q1]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>profit[Q1]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! object 'Q1' not found</code></pre>
@@ -729,32 +833,32 @@ to indicate which element we wanted. Alternatively, we can use a vector.--> To r
 <p><strong>Exercise</strong>: Pull out the names by typing the command <code>names(profit)</code>.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Q1"</span> <span class="ot">=</span> <span class="fl">3.1</span>, <span class="st">"Q2"</span> <span class="ot">=</span> <span class="fl">0.1</span>, <span class="st">"Q3"</span> <span class="ot">=</span> <span class="sc">-</span><span class="fl">1.4</span>, <span class="st">"Q4"</span> <span class="ot">=</span> <span class="fl">1.1</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>profit <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="st">"Q1"</span> <span class="ot">=</span> <span class="fl">3.1</span>, <span class="st">"Q2"</span> <span class="ot">=</span> <span class="fl">0.1</span>, <span class="st">"Q3"</span> <span class="ot">=</span> <span class="sc">-</span><span class="fl">1.4</span>, <span class="st">"Q4"</span> <span class="ot">=</span> <span class="fl">1.1</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Perhaps unsurprisingly, you can use names to extract multiple elements from a vector.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>profit[<span class="fu">c</span>(<span class="st">"Q1"</span>,<span class="st">"Q4"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>profit[<span class="fu">c</span>(<span class="st">"Q1"</span>,<span class="st">"Q4"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Q1  Q4 
 3.1 1.1 </code></pre>
 </div>
 </div>
 </section>
-<section id="using-logical-indexing" class="level3" data-number="7.2.3">
-<h3 data-number="7.2.3" class="anchored" data-anchor-id="using-logical-indexing"><span class="header-section-number">7.2.3</span> Using logical indexing</h3>
+<section id="using-logical-indexing" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="using-logical-indexing"><span class="header-section-number">7.3.3</span> Using logical indexing</h3>
 <p>At this point, I can introduce an extremely useful tool called <strong><em>logical indexing</em></strong>. What I’d like to do is to have R select the names of the <code>months</code> for which I sold any books. <!--One way to do is to the look at the `sales.by.month` variable, write down the positions of the elements which are not zero, and then xxx--> This is where logical indexing is handy. Here’s how it can be done.</p>
 <p>Remember that earlier on, I created a vector <code>sales.by.months</code> that contained the number of books I sold each month, and a vector <code>months</code> that contains the names of each of the months.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>sales.by.month <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>months <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"January"</span>, <span class="st">"February"</span>, <span class="st">"March"</span>, <span class="st">"April"</span>, <span class="st">"May"</span>, <span class="st">"June"</span>,</span>
-<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">"July"</span>, <span class="st">"August"</span>, <span class="st">"September"</span>, <span class="st">"October"</span>, <span class="st">"November"</span>, </span>
-<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">"December"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>sales.by.month <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">50</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>months <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"January"</span>, <span class="st">"February"</span>, <span class="st">"March"</span>, <span class="st">"April"</span>, <span class="st">"May"</span>, <span class="st">"June"</span>,</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>            <span class="st">"July"</span>, <span class="st">"August"</span>, <span class="st">"September"</span>, <span class="st">"October"</span>, <span class="st">"November"</span>, </span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">"December"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We will use these to answer my question.</p>
 <p>The first step is to create a logical vector <code>any.sales.this.month</code>, whose elements are <code>TRUE</code> for any month in which I sold at least one book, and <code>FALSE</code> for all the others. <!--However, that big long list of `TRUE`s and `FALSE`s is a little bit hard to read.--></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>any.sales.this.month <span class="ot">&lt;-</span> sales.by.month <span class="sc">&gt;</span> <span class="dv">0</span> </span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>any.sales.this.month</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>any.sales.this.month <span class="ot">&lt;-</span> sales.by.month <span class="sc">&gt;</span> <span class="dv">0</span> </span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>any.sales.this.month</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] FALSE  TRUE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</code></pre>
 </div>
@@ -763,7 +867,7 @@ to indicate which element we wanted. Alternatively, we can use a vector.--> To r
 <!--I can use that the create a vector telling me, for each month of the year, whether I actually sold a book in that month:-->
 <p>In the second step, I use the logical vector <code>any.sales.this.month</code> to selects those elements out of the <code>month</code> variable for which any sales were made. It looks like this: <!-- What I need to do is this:--></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>months[any.sales.this.month]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>months[any.sales.this.month]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "February" "March"    "April"   </code></pre>
 </div>
@@ -771,7 +875,7 @@ to indicate which element we wanted. Alternatively, we can use a vector.--> To r
 <p>To figure out which elements of <code>months</code> to include in the output, what R does is look to see if the corresponding element in <code>any.sales.this.month</code> is <code>TRUE</code>. Thus, since element 1 of <code>any.sales.this.month</code> is <code>FALSE</code>, R does not include <code>"January"</code> as part of the output; but since element 2 of <code>any.sales.this.month</code> is <code>TRUE</code>, R does include <code>"February"</code> in the output. So there you have it: the list of months in which I sold at least one book.</p>
 <p>I showed you how to do it step by step, but in fact, I could have just done this, using a single line, and would have gotten exactly the same result:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>months[sales.by.month <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>months[sales.by.month <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "February" "March"    "April"   </code></pre>
 </div>
@@ -779,16 +883,16 @@ to indicate which element we wanted. Alternatively, we can use a vector.--> To r
 <p>Note that the <code>sales.by.month &gt; 0</code> is the same logical expression that we used to create the <code>any.sales.this.month</code> vector. <!--in the last section xxx.--></p>
 <p>There’s no reason why I can’t use the same approach to find the actual sales numbers for those months. The command to do that would just be this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>sales.by.month [sales.by.month <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>sales.by.month [sales.by.month <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 100 200  50</code></pre>
 </div>
 </div>
 <p>In fact, we can take the same approach with text. Here’s an example. Suppose I want to know the months for which the bookshop was out of my book, I could apply the logical indexing approach, but with the character vector <code>stock.levels</code> we defined earlier. Let’s refresh first:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>stock.levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"low"</span>, <span class="st">"out"</span>, <span class="st">"out"</span>, <span class="st">"high"</span>,</span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>                <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>)</span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>stock.levels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>stock.levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"low"</span>, <span class="st">"out"</span>, <span class="st">"out"</span>, <span class="st">"high"</span>,</span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>                <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>, <span class="st">"high"</span>)</span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>stock.levels</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "high" "high" "low"  "out"  "out"  "high" "high" "high" "high" "high"
 [11] "high" "high"</code></pre>
@@ -796,40 +900,40 @@ to indicate which element we wanted. Alternatively, we can use a vector.--> To r
 </div>
 <p>It could look something like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>out.of.stock <span class="ot">&lt;-</span> stock.levels <span class="sc">==</span> <span class="st">"out"</span></span>
-<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>out.of.stock</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>out.of.stock <span class="ot">&lt;-</span> stock.levels <span class="sc">==</span> <span class="st">"out"</span></span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a>out.of.stock</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] FALSE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>months[out.of.stock]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>months[out.of.stock]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "April" "May"  </code></pre>
 </div>
 </div>
 <p>or, if you want to do everything in one go:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">==</span> <span class="st">"out"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">==</span> <span class="st">"out"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "April" "May"  </code></pre>
 </div>
 </div>
 <p>Alternatively, if I want to know when the bookshop was <em>either</em> low on copies <em>or</em> out of copies, I could do this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">==</span> <span class="st">"out"</span> <span class="sc">|</span> stock.levels <span class="sc">==</span> <span class="st">"low"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">==</span> <span class="st">"out"</span> <span class="sc">|</span> stock.levels <span class="sc">==</span> <span class="st">"low"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "March" "April" "May"  </code></pre>
 </div>
 </div>
 <p>or, equivalently,</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">!=</span> <span class="st">"high"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">!=</span> <span class="st">"high"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "March" "April" "May"  </code></pre>
 </div>
 </div>
 <p>or, equivalently,</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"out"</span>,<span class="st">"low"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>months[stock.levels <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"out"</span>,<span class="st">"low"</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "March" "April" "May"  </code></pre>
 </div>
@@ -936,26 +1040,26 @@ We'll talk a lot more about how to manipulate data in Chapter @sec-datahandling,
 <p>It does take a bit of practice to become completely comfortable using logical indexing.</p>
 <p>One final thing to note is how <code>NA</code> (see Section XXX) works when indexing:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">NA</span>)</span>
-<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>x[q]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">NA</span>)</span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>x[q]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  1 NA</code></pre>
 </div>
 </div>
 </section>
-<section id="dropping-elements-from-a-vector-using-negative-indices" class="level3" data-number="7.2.4">
-<h3 data-number="7.2.4" class="anchored" data-anchor-id="dropping-elements-from-a-vector-using-negative-indices"><span class="header-section-number">7.2.4</span> Dropping elements from a vector using negative indices</h3>
+<section id="dropping-elements-from-a-vector-using-negative-indices" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="dropping-elements-from-a-vector-using-negative-indices"><span class="header-section-number">7.3.4</span> Dropping elements from a vector using negative indices</h3>
 <p>Before moving on, there’s a nice trick worth mentioning: to <!--couple of other tricks worth mentioning. The first of these is to--> use negative values as indices. <!--Recall from Section @ref(indexing) that--> As explained above, we can use a vector of numbers to extract a set of elements that we would like to keep. For instance, suppose I want to keep only elements 2 and 3 from <code>sales.by.month</code>. I could do so like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 100 200</code></pre>
 </div>
 </div>
 <p>But suppose, on the other hand, that I have discovered that observations 2 and 3 are untrustworthy, and I want to keep everything <em>except</em> those two elements. To that end, R lets you use negative numbers to remove specific values, like so:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="sc">-</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ <span class="sc">-</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1]  0 50  0  0  0  0  0  0  0  0</code></pre>
 </div>
@@ -967,7 +1071,7 @@ We'll talk a lot more about how to manipulate data in Chapter @sec-datahandling,
 
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>profit[ <span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>profit[ <span class="sc">-</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Q2  Q4 
 0.1 1.1 </code></pre>
@@ -976,14 +1080,14 @@ We'll talk a lot more about how to manipulate data in Chapter @sec-datahandling,
 <!-- laterxxx also using names todo-->
 <p>Of course, you can also drop elements using logical indexing. For example, if you only want to see the sales which were non-zero, you can drop the depressing zeros as follows:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ sales.by.month <span class="sc">!=</span> <span class="dv">0</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>sales.by.month[ sales.by.month <span class="sc">!=</span> <span class="dv">0</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 100 200  50</code></pre>
 </div>
 </div>
 <p>Can you use names for that? You wish</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>profit[ <span class="sc">-</span><span class="fu">c</span>(<span class="st">"Q1"</span>,<span class="st">"Q3"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>profit[ <span class="sc">-</span><span class="fu">c</span>(<span class="st">"Q1"</span>,<span class="st">"Q3"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `-c("Q1", "Q3")`:
 ! invalid argument to unary operator</code></pre>
@@ -991,7 +1095,7 @@ We'll talk a lot more about how to manipulate data in Chapter @sec-datahandling,
 </div>
 <p>If you want to use names to drop elements from a vector, you need to do something nifty like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>profit[ <span class="sc">!</span><span class="fu">names</span>(profit) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Q1"</span>, <span class="st">"Q3"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>profit[ <span class="sc">!</span><span class="fu">names</span>(profit) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Q1"</span>, <span class="st">"Q3"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> Q2  Q4 
 0.1 1.1 </code></pre>
@@ -999,8 +1103,8 @@ We'll talk a lot more about how to manipulate data in Chapter @sec-datahandling,
 </div>
 </section>
 </section>
-<section id="sec-mindexing" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="sec-mindexing"><span class="header-section-number">7.3</span> Extracting a subset of a matrix</h2>
+<section id="sec-mindexing" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-mindexing"><span class="header-section-number">7.4</span> Extracting a subset of a matrix</h2>
 <!-- laterxxx use names as well todo xxx
 
 xxx zoals bij vector xxx todo xxx
@@ -1011,8 +1115,8 @@ M[2,3]
 
 M[c(2,3), 3]
 -->
-<section id="using-square-brackets-and-numeric-indexing" class="level3" data-number="7.3.1">
-<h3 data-number="7.3.1" class="anchored" data-anchor-id="using-square-brackets-and-numeric-indexing"><span class="header-section-number">7.3.1</span> Using square brackets and numeric indexing</h3>
+<section id="using-square-brackets-and-numeric-indexing" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="using-square-brackets-and-numeric-indexing"><span class="header-section-number">7.4.1</span> Using square brackets and numeric indexing</h3>
 <!--: I. Rows and columns-->
 <p>So far, whenever I’ve been subsetting a vector, I’ve tended to use the square brackets <code>[]</code> to do so. <!--Given there are similarities between data frames and matrices, you--> You might be wondering whether it is possible to use the square brackets to subset a matrix. The answer, of course, is yes. Not only <em>can</em> you use square brackets for this purpose, as you become more familiar with R you’ll find that this is actually very useful.</p>
 <p>Let’s assume that what we want to do is to pick out rows 2, 6 and 9 and columns 1 and 2 (variables <code>age</code> and <code>gender</code>) from the <code>exptM</code> matrix. How shall we do this? Since a matrix is basically a table, every element in the matrix has a row number and a column number. So, if we want to pick out a single element, we have to specify the row number <em>and</em> a column number within the square brackets. By convention, the row number comes first.</p>
@@ -1067,7 +1171,7 @@ M[c(2,3), 3]
 </div>
 <p>Let’s now aim to pull out three rows (2, 6 and 9) and two columns (age and gender). This is fairly simple to do since R allows us to specify multiple rows and multiple columns.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age gender
 [1,]  19      1
@@ -1077,18 +1181,18 @@ M[c(2,3), 3]
 </div>
 <p>Note that if I only select one column R will not print is as a column anymore:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="dv">2</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="dv">2</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1 2 2</code></pre>
 </div>
 </div>
 <p>R has printed the results horizontally, not vertically. The reason for this relates to how matrices <!--(and arrays generally; see below)--> are implemented. The original matrix <code>exptM</code> is treated as a two-dimensional object, containing 2 rows and 3 columns. However, whenever you pull out a single row or a single column, the result is considered to be one-dimensional. As far as R is concerned there’s no real reason to distinguish between a one-dimensional object printed vertically (a column) and a one-dimensional object printed horizontally (a row), and it prints them all out horizontally.<!--[^20]--></p>
 </section>
-<section id="using-square-brackets-and-names" class="level3" data-number="7.3.2">
-<h3 data-number="7.3.2" class="anchored" data-anchor-id="using-square-brackets-and-names"><span class="header-section-number">7.3.2</span> Using square brackets and names</h3>
+<section id="using-square-brackets-and-names" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="using-square-brackets-and-names"><span class="header-section-number">7.4.2</span> Using square brackets and names</h3>
 <p>A second way to do the same thing is to use the names of the rows and columns. That is, instead of using the row numbers and column numbers, you use the character strings that are used as the labels for the rows and columns. To apply this idea to our <code>exptM</code> data frame, we would use a command like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"gender"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"gender"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age gender
 [1,]  19      1
@@ -1099,14 +1203,14 @@ M[c(2,3), 3]
 <p>Once again, this produces exactly the same output. Note that, although this version is more annoying to <em>type</em> than the previous version, it’s a bit easier to <em>read</em>, because it’s often more meaningful to refer to the elements by their names rather than their numbers. If we had assigned names to our rows, we could have used those as well.</p>
 <p>Also note I (well, you; well, R) needs the quotation marks:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="st">"age"</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), <span class="st">"age"</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 19 19 19</code></pre>
 </div>
 </div>
 <p>select the columns called age, whereas this does not</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), age ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>,<span class="dv">9</span>), age ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error in `exptM[c(2, 6, 9), age]`:
 ! subscript out of bounds</code></pre>
@@ -1114,20 +1218,20 @@ M[c(2,3), 3]
 </div>
 <p>The reason is that in the second case, R is looking for (and when found, using) the <em>object</em> called <code>age</code>, whereas in the first it knows it just needs to look for the <em>name</em> <code>age</code>.</p>
 </section>
-<section id="using-square-brackets-and-logical-indexing" class="level3" data-number="7.3.3">
-<h3 data-number="7.3.3" class="anchored" data-anchor-id="using-square-brackets-and-logical-indexing"><span class="header-section-number">7.3.3</span> Using square brackets and logical indexing</h3>
+<section id="using-square-brackets-and-logical-indexing" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="using-square-brackets-and-logical-indexing"><span class="header-section-number">7.4.3</span> Using square brackets and logical indexing</h3>
 <p>Finally, both the rows and columns can be indexed using logical vectors as well. For example, although I <em>claimed</em> earlier that my goal was to extract rows 2, 6 and 9, what I really wanted to do was select the 19 year olds. So what I could have done is create a logical vector that indicates which rows correspond to 19yos:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>is<span class="fl">.19</span>yo <span class="ot">&lt;-</span> exptM[,<span class="dv">1</span>]<span class="sc">==</span><span class="dv">19</span> </span>
-<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>is<span class="fl">.19</span>yo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>is<span class="fl">.19</span>yo <span class="ot">&lt;-</span> exptM[,<span class="dv">1</span>]<span class="sc">==</span><span class="dv">19</span> </span>
+<span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a>is<span class="fl">.19</span>yo</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] FALSE  TRUE FALSE FALSE FALSE  TRUE FALSE FALSE  TRUE</code></pre>
 </div>
 </div>
-<p>Okay, I must admit I have lost some sleep over this. To understand what is going on, you actually should have read <a href="#sec-mgobl" class="quarto-xref"><span>Section 7.3.4</span></a> first. But moving the current section after that section kind of break the elegance of the composition. So I am leaving it here, but you might want to revisit it after having read <a href="#sec-mgobl" class="quarto-xref"><span>Section 7.3.4</span></a>.</p>
+<p>Okay, I must admit I have lost some sleep over this. To understand what is going on, you actually should have read <a href="#sec-mgobl" class="quarto-xref"><span>Section 7.4.4</span></a> first. But moving the current section after that section kind of break the elegance of the composition. So I am leaving it here, but you might want to revisit it after having read <a href="#sec-mgobl" class="quarto-xref"><span>Section 7.4.4</span></a>.</p>
 <p>As you can see, the 2nd, 6th and 9th elements of this vector are <code>TRUE</code> while the others are <code>FALSE</code>. Now that I’ve constructed this “indicator” variable, what I can do is use this vector to select the rows that I want to keep:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>exptM[ is<span class="fl">.19</span>yo, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"gender"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>exptM[ is<span class="fl">.19</span>yo, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"gender"</span>) ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age gender
 [1,]  19      1
@@ -1140,8 +1244,8 @@ M[c(2,3), 3]
 ### Using square brackets: II. Some elaborations
 -->
 </section>
-<section id="sec-mgobl" class="level3" data-number="7.3.4">
-<h3 data-number="7.3.4" class="anchored" data-anchor-id="sec-mgobl"><span class="header-section-number">7.3.4</span> Going blank</h3>
+<section id="sec-mgobl" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="sec-mgobl"><span class="header-section-number">7.4.4</span> Going blank</h3>
 <p>What if you want to keep all of the rows, or all of the columns? This is a prime example of less is more: By giving less numbers as input, you get more output. To do this, all we have to do is leave the corresponding entry blank, but it is crucial to remember to <em>keep the comma</em>! In particular, <code>exptM[2,]</code> pulls out the entire 2nd row, and <code>exptM[,3]</code> pulls out the entire 3rd column. Just watch.</p>
 <!--For instance,
 suppose I want to keep all the rows in the `exptM` data, but I only
@@ -1149,21 +1253,21 @@ want to retain the first two columns. The easiest way to do this is to
 use a command like this 
 -->
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="dv">2</span> ,  ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="dv">2</span> ,  ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>    age  gender group.f   score 
      19       1       1      10 </code></pre>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>exptM[ , <span class="dv">3</span>  ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>exptM[ , <span class="dv">3</span>  ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1 1 1 2 2 2 3 3 3</code></pre>
 </div>
 </div>
 <p>You can pull out more than a single column or row at once:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>exptM[ , <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>exptM[ , <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      age gender
  [1,]  17      1
@@ -1180,7 +1284,7 @@ use a command like this
 <p>Alternatively, if I want to keep all the columns but only want the last two rows, I use the same trick, but this time I leave the second index blank.</p>
 <p>For example, to select the 5th and 6th row of <code>exptM</code>, while keeping all the columns, you could do as follows</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>exptM[<span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a>exptM[<span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age gender group.f score
 [1,]  18      1       2    16
@@ -1210,11 +1314,11 @@ xxx  `exptM[, c(1,3)]` gives the 1st and 3rd column and `exptM[c(1,3), ]`-->
 <!--Note that I still consider this to be an example of the double index approach, since both elements (one before the comma and one after the comma) are relevant here.-->
 <p>Don’t be mistaken: the fact that one element is empty does not mean it does not do anything. Quite to the contrary: it does a lot, by signaling a whole row or column is selected.</p>
 </section>
-<section id="dropping-elements-from-a-matrix-using-negative-indices" class="level3" data-number="7.3.5">
-<h3 data-number="7.3.5" class="anchored" data-anchor-id="dropping-elements-from-a-matrix-using-negative-indices"><span class="header-section-number">7.3.5</span> Dropping elements from a matrix using negative indices</h3>
+<section id="dropping-elements-from-a-matrix-using-negative-indices" class="level3" data-number="7.4.5">
+<h3 data-number="7.4.5" class="anchored" data-anchor-id="dropping-elements-from-a-matrix-using-negative-indices"><span class="header-section-number">7.4.5</span> Dropping elements from a matrix using negative indices</h3>
 <p>I feel I should note is that it’s still okay to use negative indexes as a way of telling R to delete certain rows or columns, just like I told you when discussing subsetting vectors. For instance, if I want to delete the 3rd column, then I use this command:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>exptM[ , <span class="sc">-</span><span class="dv">3</span> ] </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb134"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1" aria-hidden="true" tabindex="-1"></a>exptM[ , <span class="sc">-</span><span class="dv">3</span> ] </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      age gender score
  [1,]  17      1    12
@@ -1230,7 +1334,7 @@ xxx  `exptM[, c(1,3)]` gives the 1st and 3rd column and `exptM[c(1,3), ]`-->
 </div>
 <p>whereas if I want to delete the 3rd and 5th row, then I’d use this one:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="sc">-</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>),  ] </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>exptM[ <span class="sc">-</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>),  ] </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age gender group.f score
 [1,]  17      1       1    12
@@ -1270,8 +1374,8 @@ xxx  `exptM[, c(1,3)]` gives the 1st and 3rd column and `exptM[c(1,3), ]`-->
     help documentation.
 -->
 </section>
-<section id="smindexing" class="level3" data-number="7.3.6">
-<h3 data-number="7.3.6" class="anchored" data-anchor-id="smindexing"><span class="header-section-number">7.3.6</span> FYI: Using a single index</h3>
+<section id="smindexing" class="level3" data-number="7.4.6">
+<h3 data-number="7.4.6" class="anchored" data-anchor-id="smindexing"><span class="header-section-number">7.4.6</span> FYI: Using a single index</h3>
 <p>Above, we always have been using tow indexes, one for the column and one for the row (and even if we did not, we left one of them empty). For completeness (but this is not for studying), I have to mention that there is also a way of using only a single index to extract an element from a matrix. <!-- xxx, but due to the internal structure to how R defines a matrix, it works very differently to what we saw previously xxx with data frames.--> The single-index approach is illustrated in <a href="#tbl-matrixindex" class="quarto-xref">Table&nbsp;<span>7.1</span></a>. The value of each cell is its index. <!--but I don't really want to focus on it since we'll never really need it for this book, and matrices don't play anywhere near as large a role in this book as data frames do.--></p>
 <div class="cell">
 <div id="tbl-matrixindex" class="cell quarto-float quarto-figure quarto-figure-center anchored">
@@ -1312,12 +1416,12 @@ Table&nbsp;7.1: The single-index version
 </div>
 <p>Confirm that <code>exptM[2,4]</code> (using the double index approach) is identical to <code>exptM[29]</code> (using the single index approach).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>exptM[<span class="dv">2</span>,<span class="dv">4</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a>exptM[<span class="dv">2</span>,<span class="dv">4</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>score 
    10 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>exptM[<span class="dv">29</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a>exptM[<span class="dv">29</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 10</code></pre>
 </div>
@@ -1325,22 +1429,22 @@ Table&nbsp;7.1: The single-index version
 <p>You don’t need to study this. I just tell you this because I want to to avoid questioning your sanity if you would ever come across a matrix indexed by a single number.</p>
 </section>
 </section>
-<section id="sec-subsetdataframe" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="sec-subsetdataframe"><span class="header-section-number">7.4</span> Extracting a subset of a data frame</h2>
+<section id="sec-subsetdataframe" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-subsetdataframe"><span class="header-section-number">7.5</span> Extracting a subset of a data frame</h2>
 <!-- laterxxx use names as well todo xxx-->
 <!--
 Subsetting as it applies to vectors, has already been discussed in Chapters @sec-introR-->
 <!--and @ref(mechanics) xxx. In @sec-subsetdataframe I'll go on to talk about how this discussion extends to data frames.-->
 <p>In this section, we turn to the question of how to subset a data frame rather than a vector or matrix. To that end, the first thing I should point out is that, if all you want to do is subset <em>one</em> of the variables inside the data frame, then, as per Section XXX, the <code>$</code> operator is your friend (as long as you are after a column, which is the common way to store variables). For instance, suppose I’m working with the <code>itng</code> data frame, I can restrict myself to just the utterances as follows:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>itng<span class="sc">$</span>utterance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a>itng<span class="sc">$</span>utterance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "pip" "pip" "onk" "onk" "ee"  "oo"  "pip" "pip" "onk" "onk"</code></pre>
 </div>
 </div>
 <p>It is possible, but unneeded, and therefor seldom used, to do this</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>itng<span class="sc">$</span><span class="st">"utterance"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb144"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb144-1"><a href="#cb144-1" aria-hidden="true" tabindex="-1"></a>itng<span class="sc">$</span><span class="st">"utterance"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "pip" "pip" "onk" "onk" "ee"  "oo"  "pip" "pip" "onk" "onk"</code></pre>
 </div>
@@ -1424,8 +1528,8 @@ class(xx) #
 -->
 <!--### Using square brackets: Double index-->
 <p>Apart from that, things are pretty similar to how we dealt with matrices (see Section XXX), although there are some differences, as you will discover below. <!-- tot specifically highlight the differences--></p>
-<section id="using-square-brackets-and-numeric-indexing-1" class="level3" data-number="7.4.1">
-<h3 data-number="7.4.1" class="anchored" data-anchor-id="using-square-brackets-and-numeric-indexing-1"><span class="header-section-number">7.4.1</span> Using square brackets and numeric indexing</h3>
+<section id="using-square-brackets-and-numeric-indexing-1" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="using-square-brackets-and-numeric-indexing-1"><span class="header-section-number">7.5.1</span> Using square brackets and numeric indexing</h3>
 <!--: I. Rows and columns-->
 <p>So far, whenever I’ve been subsetting a vector or matrix I’ve tended to use the square brackets <code>[]</code> to do so. <!--But in the previous
 section when I started talking about subsetting a data frame I used the
@@ -1510,10 +1614,10 @@ R does under those circumstances (see @sec-dropping). Instead,-->
 <p><strong>Exercise</strong>: Pull out two rows (5 and 6) and two columns (1 and 2) from the data frame <code>garden</code>. You can use <code>print()</code> to make it look nice.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The `:` operator can be used to select more than one element.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb146"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The `:` operator can be used to select more than one element.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb147"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb147-1"><a href="#cb147-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         speaker utterance
 case.5 tombliboo        ee
@@ -1522,7 +1626,7 @@ case.6 tombliboo        oo</code></pre>
 </div>
 <p>Clearly, that’s exactly what we asked for: the output here is a data frame containing two variables and two cases. Note that I could have gotten the same answer if I’d used the <code>c()</code> function to produce my vectors rather than the <code>:</code> operator. That is, the following command is equivalent to the last one:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">6</span>), <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">6</span>), <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         speaker utterance
 case.5 tombliboo        ee
@@ -1531,11 +1635,11 @@ case.6 tombliboo        oo</code></pre>
 </div>
 <p>It’s just not as pretty. However, if the columns and rows that you want to keep don’t happen to be next to each other in the original data frame, then you might find that you have to resort to using commands like <code>garden[ c(2,4,5), c(1,3) ]</code> to extract them.</p>
 </section>
-<section id="using-square-brackets-and-names-1" class="level3" data-number="7.4.2">
-<h3 data-number="7.4.2" class="anchored" data-anchor-id="using-square-brackets-and-names-1"><span class="header-section-number">7.4.2</span> Using square brackets and names</h3>
+<section id="using-square-brackets-and-names-1" class="level3" data-number="7.5.2">
+<h3 data-number="7.5.2" class="anchored" data-anchor-id="using-square-brackets-and-names-1"><span class="header-section-number">7.5.2</span> Using square brackets and names</h3>
 <p>A second way to do the same thing is to use the names of the rows and columns. That is, instead of using the row numbers and column numbers, you use the character strings that are used as the labels for the rows and columns. To apply this idea to our <code>garden</code> data frame, we would use a command like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="fu">c</span>(<span class="st">"case.5"</span>, <span class="st">"case.6"</span>), <span class="fu">c</span>(<span class="st">"speaker"</span>, <span class="st">"utterance"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb151"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb151-1"><a href="#cb151-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="fu">c</span>(<span class="st">"case.5"</span>, <span class="st">"case.6"</span>), <span class="fu">c</span>(<span class="st">"speaker"</span>, <span class="st">"utterance"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         speaker utterance
 case.5 tombliboo        ee
@@ -1548,7 +1652,7 @@ case.6 tombliboo        oo</code></pre>
 <p><strong>Exercise</strong>: Pull out two rows (5 and 6) and two columns (<code>speaker</code> and <code>utterance</code>) from the data frame <code>garden</code>, using the variable names for the columns and referring to the rows by number.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, <span class="fu">c</span>(<span class="st">"speaker"</span>, <span class="st">"utterance"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb153"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb153-1"><a href="#cb153-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, <span class="fu">c</span>(<span class="st">"speaker"</span>, <span class="st">"utterance"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         speaker utterance
 case.5 tombliboo        ee
@@ -1558,7 +1662,7 @@ case.6 tombliboo        oo</code></pre>
 <p>Again, the output is identical.</p>
 <p>Like with matrices quotation marks are strictly needed:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb141"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb141-1"><a href="#cb141-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="st">"case.7"</span>, <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb155"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb155-1"><a href="#cb155-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="st">"case.7"</span>, <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>          speaker utterance
 case.7 makkapakka       pip</code></pre>
@@ -1566,7 +1670,7 @@ case.7 makkapakka       pip</code></pre>
 </div>
 <p>vs</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb143"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ case<span class="fl">.7</span>, <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb157"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb157-1"><a href="#cb157-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ case<span class="fl">.7</span>, <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! object 'case.7' not found</code></pre>
@@ -1584,19 +1688,19 @@ expt[,"zzz"]
 
 -->
 </section>
-<section id="using-square-brackets-and-logical-indexing-1" class="level3" data-number="7.4.3">
-<h3 data-number="7.4.3" class="anchored" data-anchor-id="using-square-brackets-and-logical-indexing-1"><span class="header-section-number">7.4.3</span> Using square brackets and logical indexing</h3>
+<section id="using-square-brackets-and-logical-indexing-1" class="level3" data-number="7.5.3">
+<h3 data-number="7.5.3" class="anchored" data-anchor-id="using-square-brackets-and-logical-indexing-1"><span class="header-section-number">7.5.3</span> Using square brackets and logical indexing</h3>
 <p>Finally, both the rows and columns can be indexed using logical vectors as well. For example, although I <em>claimed</em> earlier that my goal was to extract cases 5 and 6, it’s pretty obvious that what I really wanted to do was select the cases where Tombliboo is speaking. So what I could have done is create a logical vector that indicates which cases correspond to Tombliboo speaking:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb145"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a>is.TB.speaking <span class="ot">&lt;-</span> garden<span class="sc">$</span>speaker <span class="sc">==</span> <span class="st">"tombliboo"</span></span>
-<span id="cb145-2"><a href="#cb145-2" aria-hidden="true" tabindex="-1"></a>is.TB.speaking</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb159"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb159-1"><a href="#cb159-1" aria-hidden="true" tabindex="-1"></a>is.TB.speaking <span class="ot">&lt;-</span> garden<span class="sc">$</span>speaker <span class="sc">==</span> <span class="st">"tombliboo"</span></span>
+<span id="cb159-2"><a href="#cb159-2" aria-hidden="true" tabindex="-1"></a>is.TB.speaking</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] FALSE FALSE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE</code></pre>
 </div>
 </div>
 <p>As you can see, the 5th and 6th elements of this vector are <code>TRUE</code> while the others are <code>FALSE</code>. Now that I’ve constructed this “indicator” variable, what I can do is use this vector to select the rows that I want to keep:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb147"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb147-1"><a href="#cb147-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ is.TB.speaking, <span class="fu">c</span>(<span class="st">"speaker"</span>, <span class="st">"utterance"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb161"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb161-1"><a href="#cb161-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ is.TB.speaking, <span class="fu">c</span>(<span class="st">"speaker"</span>, <span class="st">"utterance"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         speaker utterance
 case.5 tombliboo        ee
@@ -1608,13 +1712,13 @@ case.6 tombliboo        oo</code></pre>
 ### Using square brackets: II. Some elaborations
 -->
 </section>
-<section id="going-blank" class="level3" data-number="7.4.4">
-<h3 data-number="7.4.4" class="anchored" data-anchor-id="going-blank"><span class="header-section-number">7.4.4</span> Going blank</h3>
+<section id="going-blank" class="level3" data-number="7.5.4">
+<h3 data-number="7.5.4" class="anchored" data-anchor-id="going-blank"><span class="header-section-number">7.5.4</span> Going blank</h3>
 <!--xxx selecting full rows and columns xxx-->
 <p>What if you want to keep all of the rows, or all of the columns? If you have been paying attention when we were using matrices, you know exactly what to do. To do this, all we have to do is leave the corresponding entry blank, but it is crucial to remember to <em>keep the comma</em>! For instance, suppose I want to keep all the rows in the <code>garden</code> data, but I only want to retain the first two columns. The easiest way to do this is to use a command like this <!-- (note that print isn't necessarily needed, but
 makes the output looks nice, in this learnr environment) --> <!--later say this generally)-->:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ , <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb163"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb163-1"><a href="#cb163-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ , <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           speaker utterance
 case.1   upsydaisy       pip
@@ -1634,7 +1738,7 @@ case.10 makkapakka       onk</code></pre>
 <p><strong>Exercise</strong>: Select the 5th and 6th row of <code>garden</code>, while keeping all the columns.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb151"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb151-1"><a href="#cb151-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[<span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb165"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb165-1"><a href="#cb165-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[<span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         speaker utterance mood
 case.5 tombliboo        ee    2
@@ -1643,7 +1747,7 @@ case.6 tombliboo        oo    2</code></pre>
 </div>
 <p>Of course, you can also use name. For example</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb153"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb153-1"><a href="#cb153-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[, <span class="fu">c</span>(<span class="st">"speaker"</span>,<span class="st">"mood"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb167"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb167-1"><a href="#cb167-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[, <span class="fu">c</span>(<span class="st">"speaker"</span>,<span class="st">"mood"</span>) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           speaker mood
 case.1   upsydaisy    2
@@ -1660,19 +1764,19 @@ case.10 makkapakka    3</code></pre>
 </div>
 <p>Note again that this doesn’t work:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb155"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb155-1"><a href="#cb155-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[, <span class="fu">c</span>(speaker,mood) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb169"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb169-1"><a href="#cb169-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[, <span class="fu">c</span>(speaker,mood) ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <pre><code>Error:
 ! object 'mood' not found</code></pre>
 </div>
 </div>
 </section>
-<section id="dropping-elements-from-a-data-frame-using-negative-indices" class="level3" data-number="7.4.5">
-<h3 data-number="7.4.5" class="anchored" data-anchor-id="dropping-elements-from-a-data-frame-using-negative-indices"><span class="header-section-number">7.4.5</span> Dropping elements from a data frame using negative indices</h3>
+<section id="dropping-elements-from-a-data-frame-using-negative-indices" class="level3" data-number="7.5.5">
+<h3 data-number="7.5.5" class="anchored" data-anchor-id="dropping-elements-from-a-data-frame-using-negative-indices"><span class="header-section-number">7.5.5</span> Dropping elements from a data frame using negative indices</h3>
 <!--The second elaboration-->
 <p>I feel I should note is that it’s still okay to use negative indexes as a way of telling R to delete certain rows or columns, just like I told you when discussing subsetting vectors and matrices. For instance, if I want to delete the 3rd column, then I use this command:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb157"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb157-1"><a href="#cb157-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ , <span class="sc">-</span><span class="dv">3</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb171"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb171-1"><a href="#cb171-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ , <span class="sc">-</span><span class="dv">3</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           speaker utterance
 case.1   upsydaisy       pip
@@ -1689,7 +1793,7 @@ case.10 makkapakka       onk</code></pre>
 </div>
 <p>whereas if I want to delete the 3rd and 5th row, then I’d use this one:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb159"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb159-1"><a href="#cb159-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="sc">-</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>),  ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb173"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb173-1"><a href="#cb173-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="sc">-</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">5</span>),  ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           speaker utterance mood
 case.1   upsydaisy       pip    2
@@ -1707,13 +1811,13 @@ case.10 makkapakka       onk    3</code></pre>
 ### Using square brackets: III. Understanding "dropping" {#sec-dropping}
 -->
 </section>
-<section id="more-than-you-wished-you-knew-on-the-double-index-approach" class="level3" data-number="7.4.6">
-<h3 data-number="7.4.6" class="anchored" data-anchor-id="more-than-you-wished-you-knew-on-the-double-index-approach"><span class="header-section-number">7.4.6</span> More than you wished you knew on the double index approach</h3>
+<section id="more-than-you-wished-you-knew-on-the-double-index-approach" class="level3" data-number="7.5.6">
+<h3 data-number="7.5.6" class="anchored" data-anchor-id="more-than-you-wished-you-knew-on-the-double-index-approach"><span class="header-section-number">7.5.6</span> More than you wished you knew on the double index approach</h3>
 <p>The “double index” approach, where you specify (or leave blank) what you want for the row and for the column, is fairly straightforward. Or so you think. There is a <!--two--> fairly useful elaboration on this double index approach that I should point out: <!-- going blank , being negative and--> something called dropping.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a><br>
 <!-- The last one is rather subtle, so warrants its own subsection XXX.--> <!--### More than you wish to know on the double index approach--> <!--Third, let's talk about the dropping.--> At this point, some of you might be wondering why I’ve been so terribly careful to choose my examples in such a way as to ensure that the output always has multiple rows and multiple columns. The reason for this is that I’ve been trying to hide the somewhat curious “dropping” behaviour that R produces when the output only has a single column. I’ll start by showing you what happens, and then I’ll try to explain it.</p>
 <p>Firstly, let’s have a look at what happens when the output contains only a single <em>row</em>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb161"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb161-1"><a href="#cb161-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ <span class="dv">5</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb175"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb175-1"><a href="#cb175-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ <span class="dv">5</span>, ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         speaker utterance mood
 case.5 tombliboo        ee    2</code></pre>
@@ -1721,7 +1825,7 @@ case.5 tombliboo        ee    2</code></pre>
 </div>
 <p>This is exactly what you’d expect to see: a data frame containing three variables, and only one case per variable. Okay, no problems so far. What happens when you ask for a single <em>column</em>? Suppose, for instance, I try this as a command:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb163"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb163-1"><a href="#cb163-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ , <span class="dv">3</span> ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb177"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb177-1"><a href="#cb177-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ , <span class="dv">3</span> ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Please, R? Are you being serious right now? You cold-hearted manipulative little liar. Based on everything that I’ve shown you so far, you would be well within your rights to expect to see R produce a data frame containing a single variable (i.e., <code>mood</code>) and ten cases. After all, that <!--*is* what the
 `subset()` command does in this situation, and it's--> is pretty consistent with everything else that I’ve shown you so far about how square brackets work. In other words, you should expect to see this:</p>
@@ -1741,7 +1845,7 @@ case.10   3</code></pre>
 <p><strong>Exercise</strong>: See what you get when selecting the 3rd column of <code>garden</code>.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb165"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb165-1"><a href="#cb165-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ , <span class="dv">3</span> ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb179"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb179-1"><a href="#cb179-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ , <span class="dv">3</span> ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 2 1 1 3 2 2 1 1 2 3</code></pre>
 </div>
@@ -1754,7 +1858,7 @@ helpful, sweetie!--> Now, R has “noticed” that the output that we’ve asked
 bake are more than a convenience!) -- --> and I suppose that’s the real reason why R does this – but there’s no escaping the fact that it is <em>deeply</em> confusing to novices.</p>
 <p>It’s especially confusing because the behaviour appears only for a very specific case: (a) it only works for columns and not for rows (because the columns correspond to variables and the rows do not), and (b) it only applies to the “double index” version of the square brackets we have been using so far, and not to the <code>subset()</code> function we will discuss in Section XXX,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> or to the “single index” use of the square brackets (as we will discover in Section XXX). As I say, it’s very confusing when you’re just starting out. For what it’s worth, you can suppress this behaviour if you want, by setting <code>drop = FALSE</code> when you construct your bracketed expression. That is, you could do something like this:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb167"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb167-1"><a href="#cb167-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ , <span class="dv">3</span>, <span class="at">drop =</span> <span class="cn">FALSE</span> ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb181"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb181-1"><a href="#cb181-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(garden[ , <span class="dv">3</span>, <span class="at">drop =</span> <span class="cn">FALSE</span> ])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        mood
 case.1     2
@@ -1833,12 +1937,12 @@ garden[ "case.5", "speaker" ]
 
 -->
 </section>
-<section id="fyi-using-a-single-index" class="level3" data-number="7.4.7">
-<h3 data-number="7.4.7" class="anchored" data-anchor-id="fyi-using-a-single-index"><span class="header-section-number">7.4.7</span> FYI: Using a single index</h3>
+<section id="fyi-using-a-single-index" class="level3" data-number="7.5.7">
+<h3 data-number="7.5.7" class="anchored" data-anchor-id="fyi-using-a-single-index"><span class="header-section-number">7.5.7</span> FYI: Using a single index</h3>
 <p>Again, I will mention the single index approach, just to prepare you for what you might encounter in the wild one day, but for the purposes of this course, you can forget about it.</p>
 <p>Like with matrices, you can also use a single index instead of a double index (so not even a blank space). In fact, there are <em>two</em> ways of doing it. One is with a single pair of square brackets <code>[]</code> and one is with a double pair <code>[[ ]]</code>.</p>
-<section id="using-a-single-index-with-a-single-pair-of-brackets" class="level4" data-number="7.4.7.1">
-<h4 data-number="7.4.7.1" class="anchored" data-anchor-id="using-a-single-index-with-a-single-pair-of-brackets"><span class="header-section-number">7.4.7.1</span> Using a single index with a single pair of brackets</h4>
+<section id="using-a-single-index-with-a-single-pair-of-brackets" class="level4" data-number="7.5.7.1">
+<h4 data-number="7.5.7.1" class="anchored" data-anchor-id="using-a-single-index-with-a-single-pair-of-brackets"><span class="header-section-number">7.5.7.1</span> Using a single index with a single pair of brackets</h4>
 <!--Columns only-->
 <!--
 As if the weird "dropping" behaviour wasn't annoying enough, R actually
@@ -1849,7 +1953,7 @@ even a blank space).
 <p>What happens if you use a single index and a single pair of brackets?</p>
 <p>Well, R will assume you want the corresponding columns, not the rows. Do not be fooled by the fact that this second method also uses square brackets: it behaves differently to the rather straightforward “double index” method that I’ve discussed in the last few sections. Again, what I’ll do is show you <em>what</em> happens first, and then I’ll try to explain <em>why</em> it happens afterwards. To that end, let’s start with the following command:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb169"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb169-1"><a href="#cb169-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb183"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb183-1"><a href="#cb183-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[ <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span> ] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>           speaker utterance
 case.1   upsydaisy       pip
@@ -1867,7 +1971,7 @@ case.10 makkapakka       onk</code></pre>
 <p>As you can see, the output gives me the first two columns, much as if I’d typed <code>garden[,1:2]</code> using the double-index approach. It doesn’t give me the first two rows, which is what I’d have gotten if I’d used a command like <code>garden[1:2,]</code>. So it seems that <code>garden[ 1:2 ]</code> could be treated as a (potentially handy) shorthand for <code>garden[, 1:2 ]</code>. <!--- later xxx not what happens with matrix --></p>
 <p>Building off that insight, you might expect that <code>garden[ 3 ]</code> is a shorthand for <code>garden[, 3]</code>. Well, in the spirit of keeping things more complicated than needed, it is not. Let’s see what happens if I ask for a <em>single</em> column:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb171"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb171-1"><a href="#cb171-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[<span class="dv">3</span>] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb185"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb185-1"><a href="#cb185-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[<span class="dv">3</span>] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>        mood
 case.1     2
@@ -1884,15 +1988,15 @@ case.10    3</code></pre>
 </div>
 <p>and compare it to</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb173"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb173-1"><a href="#cb173-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[, <span class="dv">3</span>] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb187"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb187-1"><a href="#cb187-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[, <span class="dv">3</span>] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 2 1 1 3 2 2 1 1 2 3</code></pre>
 </div>
 </div>
 <p>Unlike what happens when I type <code>garden[, 3]</code> R does <em>not</em> drop the output. This is entirely consistent with what I said earlier: the <em>only</em> case where dropping occurs by default is when you use the double index version of the square brackets, and the output happens to correspond to a single column.</p>
 </section>
-<section id="using-a-single-index-with-a-double-pair-of-brackets" class="level4" data-number="7.4.7.2">
-<h4 data-number="7.4.7.2" class="anchored" data-anchor-id="using-a-single-index-with-a-double-pair-of-brackets"><span class="header-section-number">7.4.7.2</span> Using a single index with a double pair of brackets</h4>
+<section id="using-a-single-index-with-a-double-pair-of-brackets" class="level4" data-number="7.5.7.2">
+<h4 data-number="7.5.7.2" class="anchored" data-anchor-id="using-a-single-index-with-a-double-pair-of-brackets"><span class="header-section-number">7.5.7.2</span> Using a single index with a double pair of brackets</h4>
 <p>Wait, you must be thinking, there must be more to this? It should be possible to make things even more complicated? Good thinking! There is something like single index “double brackets” notation: <code>[[ ]]</code>. Let’s find out what it does, shall we?</p>
 <!--
 <div class = "question"> </ul> 
@@ -1924,7 +2028,7 @@ print( garden[[3]] )
 
 -->
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb175"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb175-1"><a href="#cb175-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[[<span class="dv">3</span>]] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb189"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb189-1"><a href="#cb189-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( garden[[<span class="dv">3</span>]] )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] 2 1 1 3 2 2 1 1 2 3</code></pre>
 </div>
@@ -2050,8 +2154,8 @@ And now let us never speak of this again.
 </section>
 </section>
 </section>
-<section id="using-the-subset-function" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="using-the-subset-function"><span class="header-section-number">7.5</span> Using the <code>subset()</code> function</h2>
+<section id="using-the-subset-function" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="using-the-subset-function"><span class="header-section-number">7.6</span> Using the <code>subset()</code> function</h2>
 <p>Using smart indexing is a useful way of getting info from a vector, matrix or data frame. However, it can become clunky sometimes. There are several different ways to subset a data frame in R, some easier than others. I’ll only discuss the <code>subset()</code> function, which is probably the conceptually simplest way to do it. For our purposes there are three different arguments that you’ll be most interested in:</p>
 <ul>
 <li><code>x</code>. The matrix or data frame that you want to subset.</li>
@@ -2059,11 +2163,11 @@ And now let us never speak of this again.
 <li><code>select</code>. This argument indicates which variables (columns) in the matrix or data frame you want to keep. This can either be a list of variable names, or a logical vector indicating which ones to keep, or even just a numeric vector containing the relevant column numbers. By default, all variables will be retained.</li>
 </ul>
 <p>Note that the <em>function</em> called <code>subset()</code> has an <em>argument</em> called <code>subset</code>. This is quite unusual, but nothing to frown upon.</p>
-<section id="subset-a-matrix" class="level3" data-number="7.5.1">
-<h3 data-number="7.5.1" class="anchored" data-anchor-id="subset-a-matrix"><span class="header-section-number">7.5.1</span> subset() a matrix</h3>
+<section id="subset-a-matrix" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="subset-a-matrix"><span class="header-section-number">7.6.1</span> subset() a matrix</h3>
 <p>Let’s start with an example <!--: in which I use all three of these arguments--></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb177"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb177-1"><a href="#cb177-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(<span class="at">x=</span>exptM, <span class="at">subset=</span>age<span class="sc">&gt;</span><span class="dv">18</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb191"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb191-1"><a href="#cb191-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(<span class="at">x=</span>exptM, <span class="at">subset=</span>age<span class="sc">&gt;</span><span class="dv">18</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age gender group.f score
 [1,]  19      1       1    10
@@ -2073,13 +2177,13 @@ And now let us never speak of this again.
 [5,]  47      2       3    25
 [6,]  19      2       3    29</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb179"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb179-1"><a href="#cb179-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(<span class="at">x=</span>exptM, <span class="at">subset=</span>age<span class="sc">&gt;</span><span class="dv">18</span> <span class="sc">&amp;</span> score<span class="sc">&gt;</span><span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb193"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb193-1"><a href="#cb193-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(<span class="at">x=</span>exptM, <span class="at">subset=</span>age<span class="sc">&gt;</span><span class="dv">18</span> <span class="sc">&amp;</span> score<span class="sc">&gt;</span><span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age gender group.f score
 [1,]  47      2       3    25
 [2,]  19      2       3    29</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb181"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb181-1"><a href="#cb181-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(<span class="at">x=</span>exptM, <span class="at">subset=</span>age<span class="sc">&gt;</span><span class="dv">18</span> <span class="sc">&amp;</span> score<span class="sc">&gt;</span><span class="dv">20</span>, <span class="at">select =</span> <span class="fu">c</span>(age, score))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb195"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb195-1"><a href="#cb195-1" aria-hidden="true" tabindex="-1"></a><span class="fu">subset</span>(<span class="at">x=</span>exptM, <span class="at">subset=</span>age<span class="sc">&gt;</span><span class="dv">18</span> <span class="sc">&amp;</span> score<span class="sc">&gt;</span><span class="dv">20</span>, <span class="at">select =</span> <span class="fu">c</span>(age, score))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     age score
 [1,]  47    25
@@ -2088,20 +2192,20 @@ And now let us never speak of this again.
 </div>
 <p>It’s pretty self-explanatory. The only thing pointing your attention to is that the output is still a matrix. Matrix in, matrix out.</p>
 </section>
-<section id="subset-a-data-frame" class="level3" data-number="7.5.2">
-<h3 data-number="7.5.2" class="anchored" data-anchor-id="subset-a-data-frame"><span class="header-section-number">7.5.2</span> subset() a data frame</h3>
+<section id="subset-a-data-frame" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="subset-a-data-frame"><span class="header-section-number">7.6.2</span> subset() a data frame</h3>
 <p>Suppose that I want to subset the <code>itng</code> data frame, keeping only the utterances made by Makka-Pakka. What that means is that I need to use the <code>select</code> argument to pick out the <code>utterance</code> variable, and I also need to use the <code>subset</code> variable, to pick out the cases when Makka-Pakka is speaking (i.e., <code>speaker == "makkapakka"</code>). <!--Therefore, the command I need to use is this:--></p>
 <div class="question">
 <p><strong>Exercise</strong>: Subset the <code>itng</code> data frame using the <code>subset()</code> function, keeping only Makka-Pakka’s utterances. Specify the <code>x</code>, <code>subset</code>, and <code>select</code> arguments. Assign the result to a variable named <code>df</code>. Print the result.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb183"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb183-1"><a href="#cb183-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the text above the exercise again, to know what to assign to which argument of the subset() function.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb197"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb197-1"><a href="#cb197-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the text above the exercise again, to know what to assign to which argument of the subset() function.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb184"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb184-1"><a href="#cb184-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng,                            <span class="co"># data frame is itng</span></span>
-<span id="cb184-2"><a href="#cb184-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">subset =</span> speaker <span class="sc">==</span> <span class="st">"makkapakka"</span>,   <span class="co"># keep only Makka-Pakkas speech</span></span>
-<span id="cb184-3"><a href="#cb184-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">select =</span> utterance )                 <span class="co"># keep only the utterance variable</span></span>
-<span id="cb184-4"><a href="#cb184-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( df )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb198"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb198-1"><a href="#cb198-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng,                            <span class="co"># data frame is itng</span></span>
+<span id="cb198-2"><a href="#cb198-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">subset =</span> speaker <span class="sc">==</span> <span class="st">"makkapakka"</span>,   <span class="co"># keep only Makka-Pakkas speech</span></span>
+<span id="cb198-3"><a href="#cb198-3" aria-hidden="true" tabindex="-1"></a>              <span class="at">select =</span> utterance )                 <span class="co"># keep only the utterance variable</span></span>
+<span id="cb198-4"><a href="#cb198-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>( df )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   utterance
 7        pip
@@ -2117,9 +2221,9 @@ And now let us never speak of this again.
 <p><strong>Exercise</strong>: Again, subset the <code>itng</code> data frame, keeping only Makka-Pakka’s utterances, but do <em>not</em> specify the <code>select()</code> argument.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb186"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb186-1"><a href="#cb186-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng,</span>
-<span id="cb186-2"><a href="#cb186-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">subset =</span> speaker <span class="sc">==</span> <span class="st">"makkapakka"</span> )</span>
-<span id="cb186-3"><a href="#cb186-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb200"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb200-1"><a href="#cb200-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng,</span>
+<span id="cb200-2"><a href="#cb200-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">subset =</span> speaker <span class="sc">==</span> <span class="st">"makkapakka"</span> )</span>
+<span id="cb200-3"><a href="#cb200-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      speaker utterance
 7  makkapakka       pip
@@ -2131,9 +2235,9 @@ And now let us never speak of this again.
 <p>Not surprisingly, R has kept the same cases from the original data set (i.e., rows 7 through 10), but this time it has kept all of the variables from the data frame.</p>
 <p>Further, note that we could use the variable names out of the data frame directly</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb188"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb188-1"><a href="#cb188-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng,</span>
-<span id="cb188-2"><a href="#cb188-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">subset =</span> itng<span class="sc">$</span>speaker <span class="sc">==</span> <span class="st">"makkapakka"</span> )</span>
-<span id="cb188-3"><a href="#cb188-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb202"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb202-1"><a href="#cb202-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng,</span>
+<span id="cb202-2"><a href="#cb202-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">subset =</span> itng<span class="sc">$</span>speaker <span class="sc">==</span> <span class="st">"makkapakka"</span> )</span>
+<span id="cb202-3"><a href="#cb202-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(df2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      speaker utterance
 7  makkapakka       pip
@@ -2147,9 +2251,9 @@ And now let us never speak of this again.
 <p><strong>Exercise</strong>: What if you don’t specify the <code>subset</code> argument?</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb190"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb190-1"><a href="#cb190-1" aria-hidden="true" tabindex="-1"></a>df3 <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng, </span>
-<span id="cb190-2"><a href="#cb190-2" aria-hidden="true" tabindex="-1"></a>         <span class="at">select =</span> utterance )</span>
-<span id="cb190-3"><a href="#cb190-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(df3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb204"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb204-1"><a href="#cb204-1" aria-hidden="true" tabindex="-1"></a>df3 <span class="ot">&lt;-</span> <span class="fu">subset</span>( <span class="at">x =</span> itng, </span>
+<span id="cb204-2"><a href="#cb204-2" aria-hidden="true" tabindex="-1"></a>         <span class="at">select =</span> utterance )</span>
+<span id="cb204-3"><a href="#cb204-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(df3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   utterance
 1        pip
@@ -2175,11 +2279,25 @@ al gezien xxx bij matrix en df
 <!--- later todo hier al iets zeggen over subsetting  a table --->
 </section>
 </section>
-<section id="go-out-and-play" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="go-out-and-play"><span class="header-section-number">7.6</span> Go out and play</h2>
+<section id="go-out-and-play" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="go-out-and-play"><span class="header-section-number">7.7</span> Go out and play</h2>
 <p>If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them.</p>
 
 
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
@@ -2192,6 +2310,17 @@ al gezien xxx bij matrix en df
 </section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../chapters";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

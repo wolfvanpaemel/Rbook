@@ -343,6 +343,8 @@ xxx nodig xxx
 
 ### Introducing matrices
 
+xxx 
+
 <!--todo later add txt-->
 
 ```{=html}
@@ -538,7 +540,7 @@ cake.mat6
 
 <!--### Indexing a matrix-->
 
-R can be annoying sometimes, so to restore <a href="https://www.youtube.com/watch?v=HRRLlXl4Pyc&list=PLMQRjg3FWnu2adIU0wWsm2XYRE0xUzqaQ&index=4" target="_blank">karma</a>, you can annoy the R once in a while. This is such a moment. Let's ask R to put the 10 values about our cakes in a ---insert diabolical laughter--- matrix with 3 columns! You might even understand how he escapes our trap: It creates a matrix with 12 empty spots, of which it can easily fill the spots with the 10 cake values we provide. For the remaining 2 spots, it just starts over, and takes the first 2 values of the set of 10 we provided. Yep, that's the recycling rule (see @sec-recycling). 
+R can be annoying sometimes, so to restore [karma](https://www.youtube.com/watch?v=HRRLlXl4Pyc&list=PLMQRjg3FWnu2adIU0wWsm2XYRE0xUzqaQ&index=4), you can annoy R once in a while. This is such a moment. Let's ask R to put the 10 values about our cakes in a ---insert diabolical laughter--- matrix with 3 columns! You might even understand how he escapes our trap: It creates a matrix with 12 empty spots, of which it can easily fill the spots with the 10 cake values we provide. For the remaining 2 spots, it just starts over, and takes the first 2 values of the set of 10 we provided. Yep, that's the recycling rule (see @sec-recycling). 
 
 ```{r mbind10}
 cake.matHAHAHA <- matrix(c(cake.1, cake.2), ncol = 3, byrow = TRUE)
@@ -1055,7 +1057,7 @@ RT + 1000
 
 And to a lesser extent, the "numeric" class is okay for interval scale
 data.
-<!--, as long as we remember that multiplication and division aren't terribly interesting for these sorts of variables. That is, if my IQ score is 110 and yours is 120, it's perfectly okay to say that you're 10 IQ points smarter than me^[Taking all the usual caveats that attach to IQ measurement as a given, of course.], but it's not okay to say that I'm only 92% as smart as you are, because intelligence doesn't have a natural zero.^[Or, more precisely, we don't know how to measure it. Arguably, a rock has zero intelligence. But it doesn't make sense to say that the IQ of a rock is 0 in the same way that we can say that the average human has an IQ of 100. And without knowing what the IQ value is that corresponds to a literal absence of any capacity to think, reason or learn, then we really can't multiply or divide IQ scores and expect a meaningful answer.] We might even be willing to tolerate the use of numeric variables to represent ordinal scale variables, such as those that you typically get when you ask people to rank order items (e.g., like we do in Australian elections), though as we will see R actually has a built-in tool for representing ordinal data (see @sec-orderedfactors). later -->
+<!--, as long as we remember that multiplication and division aren't terribly interesting for these sorts of variables. That is, if my IQ score is 110 and yours is 120, it's perfectly okay to say that you're 10 IQ points smarter than me^[Taking all the usual caveats that attach to IQ measurement as a given, of course.], but it's not okay to say that I'm only 92% as smart as you are, because intelligence doesn't have a natural zero.^[Or, more precisely, we don't know how to measure it. Arguably, a rock has zero intelligence. But it doesn't make sense to say that the IQ of a rock is 0 in the same way that we can say that the average human has an IQ of 100. And without knowing what the IQ value is that corresponds to a literal absence of any capacity to think, reason or learn, then we really can't multiply or divide IQ scores and expect a meaningful answer.] We might even be willing to tolerate the use of numeric variables to represent ordinal scale variables, such as those that you typically get when you ask people to rank order items (e.g., like we do in Australian elections), though as we will see R actually has a built-in tool for representing ordinal data (see xxxsec-orderedfactors). later -->
 
 However. When it comes to nominal scale data, it becomes completely
 unacceptable, because almost all of the "usual" rules for what you're
@@ -1314,7 +1316,7 @@ Factors are very useful things
 <!--, and we'll use them a lot in this book later -->: they're *the*
 main way to represent a nominal scale variable. And there are lots of
 nominal scale variables out there. I'll talk more about factors in
-@sec-orderedfactors xxx ja??? xxx, but for now, you know enough to be able
+xxx sec-orderedfactors xxx ja??? xxx, but for now, you know enough to be able
 to get started.
 
 ## Data frames {#sec-dataframes}
@@ -2013,6 +2015,13 @@ A very common task when analysing data is the construction of frequency tables o
 To illustrate what this is all about, I will make use of the
 <!--`nightgarden.Rdata`--> `speaker` vector from the nightgarden data set.
 <!--If you're reading this whole chapter in one sitting, then you should already have this data set loaded. If not, don't forget to use the `load("nightgarden.Rdata")` command. For this section, let's ignore the `itng` data frame that we created earlier, and focus instead on the two vectors `speaker` and `utterance` (see @sec-freqtables if you've forgotten what those vectors look like).-->
+
+
+```{r}
+speaker
+```
+
+
 With these as my data, one task I might find myself needing to do is
 construct a frequency count of the number of words each character speaks
 during the show. The `table()` function provides a simple way to do to
@@ -2165,7 +2174,7 @@ data set), 100% of the time it's a Tombliboo saying it.
 ```
 <!--- later mss dit eerst doen en dan zeggen waarom table nicer is, maar dan moet speaker eerst een factor zijn, en wat heeft dat allemaal voor gevolgen) xxx -->
 
-One final function I want to mention is the `tabulate()` function, since
+xxx nodig xxx One final function I want to mention is the `tabulate()` function, since
 this is actually the low-level function that does most of the hard work.
 It takes a numeric vector as input, and outputs frequencies as outputs:
 

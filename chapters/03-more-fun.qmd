@@ -12,60 +12,6 @@ xxx I will be talking a little bit about the help documentation in R as well as 
 -->
 ```
 
-## Errors and warnings {#sec-erwar}
-
-Before discussing any of the more complicated R stuff, I want to talk a bit about errors and warnings that R, sometimes helpfully, sometimes spitefully, throws at you. We've come across some of these already, but I feel I should give it a bit more attention, as they are cries for helps, and as a good psychologist, you should be trained to recognize and act upon cries for help. 
-
-Both errors and warnings signal that something is off. The difference is that, when R throws an error, it means you are done for. R couldn't do what you asked it to do, so it stopped, producing no output. With a warning, in contrast, it powered through and produced output, but it thinks something could be off, so you should look at the code and the output with extra care.
-
-It would be equal measure impossible and maddening to explain all the errors and warning messages R produces. My general advice is to read them carefully, as they sometimes make sense. In the other cases where they don't, the warning or error message at least gives you something you could use when looking for help.
-
-Just to get an idea, here are a few:
-
-```{r, error=TRUE, warning=TRUE}
-#example 1
-y <- z + 2
-```
-
-
-```{r, error=TRUE, warning=TRUE}
-#example 2
-sqrt(225))
-```
-
-
-```{r, error=TRUE, warning=TRUE}
-#example 3
-sqrt{225}
-```
-
-
-```{r, error=TRUE, warning=TRUE}
-#example 4
-skwairroet(225)
-```
-
-
-```{r, error=TRUE, warning=TRUE}
-#example 5
-1:5 + 1:6   
-```
-
-<!--
-#example 2
-#x <- c(2,3)
-#x[3] <- c(8,9)
-vec <- c("50", "200", "1,000", "10", "1200", "2,100")
-as.numeric(vec)
--->
-
-
-<!--- mss later xxx
-## Deleting stuff {#del}
-
-#rm() xxx
--->
-
 ## Text data {#sec-text}
 
 A lot of the time your data will be numeric in nature, but not always.
@@ -128,7 +74,7 @@ far as R is concerned, `greeting` consist of a single element only.
 You see that if you actually ask R to find the first element of
 `greeting`, by typing `greeting[1]`, it prints the whole string.
 
-### Storing text data (vector) {#stosimpletext2}
+### Storing text data (vector) {#sec-stosimpletext2}
 
 Of course, there's no reason why I can't create a vector of character
 strings, just like you can create a vector of numerical elements. For
@@ -338,7 +284,7 @@ That's probably for the best.
 ### Storing logical data (single element) {#stosimplelog}
 
 Up to this point, I've introduced *numeric data* (in Sections
-@sec-assign and @sec-vectors) and *character data* (in Section
+@sec-svariables and @sec-vectors) and *character data* (in Section
 @sec-text). So you might not be surprised to discover that these
 `TRUE` and `FALSE` values that R has been producing are actually a third
 kind of data, called *logical data*. That is, when I asked R if
@@ -393,7 +339,7 @@ thought to be a design flaw in R.
 
 The next thing to mention is that you can store vectors of logical
 values in exactly the same way that you can store vectors of numbers
-(@sec-vectors) and vectors of text data (@sec-text).
+(@sec-vectors) and vectors of text data (@sec-stosimpletext2).
 Again, we can define them directly via the `c()` function, like this:
 
 ```{r}
@@ -495,7 +441,7 @@ no.sales.this.month <- sales.by.month == 0
 
 ```
 
-Every TRUE plays the role of a 1, and every FALSE plays the role of a 0.
+Every `TRUE` plays the role of a `1`, and every `FALSE` plays the role of a `0`.
 
 ````{=html}
 <!--- later
@@ -927,6 +873,61 @@ formula4 <-  ~ var1 + var2         # a 'one-sided' formula
 and there are many more variants besides. Formulas are pretty flexible
 things, and so different functions will make use of different formats,
 depending on what the function is intended to do. We will encounter formulas later. <!-- later when we  xxx-->. 
+
+## Errors and warnings {#sec-erwar}
+
+Before discussing any of the more complicated R stuff, I want to talk a bit about errors and warnings that R, sometimes helpfully, sometimes spitefully, throws at you. We've come across some of these already, but I feel I should give it a bit more attention, as they are cries for helps, and as a good psychologist, you should be trained to recognize and act upon cries for help. 
+
+Both errors and warnings signal that something is off. The difference is that, when R throws an error, it means you are done for. R couldn't do what you asked it to do, so it stopped, producing no output. With a warning, in contrast, it powered through and produced output, but it thinks something could be off, so you should look at the code and the output with extra care.
+
+It would be equal measure impossible and maddening to explain all the errors and warning messages R produces. My general advice is to read them carefully, as they sometimes make sense. In the other cases where they don't, the warning or error message at least gives you something you could use when looking for help.
+
+Just to get an idea, here are a few:
+
+```{r, error=TRUE, warning=TRUE}
+#example 1
+y <- z + 2
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 2
+sqrt(225))
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 3
+sqrt{225}
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 4
+skwairroet(225)
+```
+
+
+```{r, error=TRUE, warning=TRUE}
+#example 5
+1:5 + 1:6   
+```
+
+<!--
+#example 2
+#x <- c(2,3)
+#x[3] <- c(8,9)
+vec <- c("50", "200", "1,000", "10", "1200", "2,100")
+as.numeric(vec)
+-->
+
+
+<!--- mss later xxx
+## Deleting stuff {#del}
+
+#rm() xxx
+-->
+
 
 ## Getting help {#sec-help}
 

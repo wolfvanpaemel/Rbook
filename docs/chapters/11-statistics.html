@@ -82,7 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -110,6 +112,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -141,10 +145,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -205,7 +208,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-rstudio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -261,23 +264,7 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#FNM" id="toc-FNM" class="nav-link active" data-scroll-target="#FNM"><span class="header-section-number">11.1</span> Fooled by easiness</a></li>
-  <li><a href="#real" id="toc-real" class="nav-link" data-scroll-target="#real"><span class="header-section-number">11.2</span> Keeping it real</a></li>
-  <li><a href="#eye" id="toc-eye" class="nav-link" data-scroll-target="#eye"><span class="header-section-number">11.3</span> There’s more than meets the eye</a></li>
-  <li><a href="#atonce" id="toc-atonce" class="nav-link" data-scroll-target="#atonce"><span class="header-section-number">11.4</span> Doing Everything Everywhere All at Once</a>
-  <ul class="collapse">
-  <li><a href="#summarising-a-data-frame" id="toc-summarising-a-data-frame" class="nav-link" data-scroll-target="#summarising-a-data-frame"><span class="header-section-number">11.4.1</span> “Summarising” a data frame</a></li>
-  <li><a href="#groupdescriptives" id="toc-groupdescriptives" class="nav-link" data-scroll-target="#groupdescriptives"><span class="header-section-number">11.4.2</span> Descriptive statistics separately for each group</a></li>
-  </ul></li>
-  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">11.5</span> Go out and play</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -488,7 +475,7 @@ Of course, if you want to do it hard way, you can: You can use the `rank()` func
 <h2 data-number="11.4" class="anchored" data-anchor-id="atonce"><span class="header-section-number">11.4</span> Doing Everything Everywhere All at Once</h2>
 <p>Up to this point in the chapter, I’ve mentioned several different summary statistics that are commonly used when analysing data, along with specific functions that you can use in R to calculate each one. However, it’s kind of annoying to have to separately calculate means, medians, standard deviations, <!--skews--> etc. Wouldn’t it be nice if R had some helpful functions that would do all these tedious calculations at once? Something like <code>summary()</code>, <!--or `describe()`,--> perhaps? Well yes, yes it would. So much so that <!--both of these functions exist--> this function exists. The <code>summary()</code> function is in the <code>base</code> package, which means that it comes with every installation of R. <!--The `describe()` function is part of the `psych` package, which we loaded earlier in the chapter.--></p>
 <!--### "Summarising" a variable-->
-<p>The <code>summary()</code> function is an easy thing to use, but a tricky thing to understand in full, since it’s a generic function (see Section <a href="08-more-data-handling.html#sec-generics" class="quarto-xref"><span>Section 8.9.1</span></a>), meaning that its behaviour changes depending on what kind of input you give it. The basic idea behind the <code>summary()</code> function is that it prints out some useful information about whatever object (i.e., a variable, as far as we’re concerned) you specify as the <code>object</code> argument. As a consequence, the behaviour of the <code>summary()</code> function differs quite dramatically depending on the class of the object that you give it. Which is a feature not a bug, since what is interesting or even relevant about you isn’t necessarily interesting or relevant about me.</p>
+<p>The <code>summary()</code> function is an easy thing to use, but a tricky thing to understand in full, since it’s a generic function (see Section <a href="08-more-data-handling.html#sec-generics" class="quarto-xref"><span>Section 8.8.1</span></a>), meaning that its behaviour changes depending on what kind of input you give it. The basic idea behind the <code>summary()</code> function is that it prints out some useful information about whatever object (i.e., a variable, as far as we’re concerned) you specify as the <code>object</code> argument. As a consequence, the behaviour of the <code>summary()</code> function differs quite dramatically depending on the class of the object that you give it. Which is a feature not a bug, since what is interesting or even relevant about you isn’t necessarily interesting or relevant about me.</p>
 <p>Let’s start by giving it a <em>numeric</em> object.</p>
 <div class="question">
 <p><strong>Exercise</strong>: Summarize the numeric object <code>afl.margins</code> using the <code>summary()</code> function.</p>
@@ -537,7 +524,7 @@ logical     132      44 </code></pre>
 </div>
 <p>For factors, we get a frequency table, just like we got when we used the <code>table()</code> function.</p>
 <div class="question">
-<p><strong>Exercise</strong>: Interestingly, however, if we convert this to a character vector using the <code>as.character()</code> function (see <a href="08-more-data-handling.html#sec-coercion" class="quarto-xref"><span>Section 8.2.5</span></a>, we don’t get the same results. Do try.</p>
+<p><strong>Exercise</strong>: Interestingly, however, if we convert this to a character vector using the <code>as.character()</code> function (see <a href="08-more-data-handling.html#sec-coercion" class="quarto-xref"><span>Section 8.1.5</span></a>, we don’t get the same results. Do try.</p>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>f2 <span class="ot">&lt;-</span> <span class="fu">as.character</span>( afl.finalists )</span>
@@ -994,6 +981,20 @@ todo later
 <p>If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. Since you now know how to work in RStudio, why not go there to make them.</p>
 
 
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
@@ -1003,6 +1004,17 @@ todo later
 </section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../chapters";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

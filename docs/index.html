@@ -47,7 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -75,12 +77,13 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
-<link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -141,7 +144,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapters/05-rstudio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -197,23 +200,7 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#about-this-book" id="toc-about-this-book" class="nav-link active" data-scroll-target="#about-this-book"><span class="header-section-number">1</span> About this book</a>
-  <ul class="collapse">
-  <li><a href="#goal" id="toc-goal" class="nav-link" data-scroll-target="#goal"><span class="header-section-number">1.1</span> Goal and scope</a></li>
-  <li><a href="#format" id="toc-format" class="nav-link" data-scroll-target="#format"><span class="header-section-number">1.2</span> Format</a></li>
-  <li><a href="#caveats" id="toc-caveats" class="nav-link" data-scroll-target="#caveats"><span class="header-section-number">1.3</span> Caveats</a></li>
-  <li><a href="#typos" id="toc-typos" class="nav-link" data-scroll-target="#typos"><span class="header-section-number">1.4</span> Typos</a></li>
-  <li><a href="#cred" id="toc-cred" class="nav-link" data-scroll-target="#cred"><span class="header-section-number">1.5</span> Credit and license</a></li>
-  <li><a href="#start-reading" id="toc-start-reading" class="nav-link" data-scroll-target="#start-reading"><span class="header-section-number">1.6</span> Start reading</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -260,7 +247,7 @@ how to use R to do statistics.--> <!--As we go through the book we'll run into a
 You'll see there are quite a few things that I need to talk about before
 doing statistics, otherwise, we'll run into problems when we start
 trying to work with data and do statistics. So that's the goal in these
-chapters:--> <!--to build on the introductory content from the last chapter,--> <!--get you to the point that we can start using R for statistics.--> <a href="chapters/11-statistics.html" class="quarto-xref"><span>Chapter 11</span></a> and <a href="chapters/12-inferential-statistics.html" class="quarto-xref"><span>Chapter 12</span></a> cover some statistical <!--and psychometric xxx--> concepts. The goal here is to show you how to compute those in R. I will not be explaining why these computations are interesting, what they mean, and how they should be interpreted. To learn about this stuff, you should go elsewhere.</p>
+chapters:--> <!--to build on the introductory content from the last chapter,--> <!--get you to the point that we can start using R for statistics.--> <a href="chapters/10-drawing-graphs.html" class="quarto-xref"><span>Chapter 10</span></a>, <a href="chapters/11-statistics.html" class="quarto-xref"><span>Chapter 11</span></a> and <a href="chapters/12-inferential-statistics.html" class="quarto-xref"><span>Chapter 12</span></a> cover the statistical <!--and psychometric xxx--> concepts already discussed in Statistiek 1 and Statistiek 2. The goal here is to show you how to compute those in R. I will not be explaining why these computations are interesting, what they mean, and how they should be interpreted. To learn about this stuff, you should consult the materials and instructors of Statistiek 1 and 2.</p>
 <p>The list of topics that these chapters cover is pretty broad, and there’s a <em>lot</em> of content there. Even though this is quite long, <!--one of the longest and hardest chapters in the book,--> I’m really only scratching the surface of several fairly different and important topics. My advice is to read through the chapter once and try to follow as much of it as you can. Don’t worry too much if you can’t grasp it all at once. <!--, especially the later sections.--> <!--The rest of the book is only lightly reliant on this chapter, so you can get away with just understanding the basics.--> However, what you’ll probably find is that later on, you’ll need to flick back to earlier chapters in order to understand some of the concepts that I refer to there. In general, I’m not trying to be comprehensive in these chapters, I’m trying to make sure that you’ve got the basic foundations needed to tackle the content that comes later in the book. This means that some of the topics are revisited in more detail later. For example, I will talk about data frames in Sections XXX, XXX and XXX. This makes this book annoying as a <em>reference book</em> — not everything you need to know about a data frame is collected at the same spot — but I hope it makes the book a good <em>textbook</em> providing useful as study material, where you are taken by the hand to do everything step by step. It is a thin line to walk, though, and I do hope I have succeeded.</p>
 <!--
 Although I tried my very best, there's not always a strong coherence to each chapter. Sometimes, it's just a grab bag of related topics and tricks that can be handy to know about.-->
@@ -287,7 +274,7 @@ Although I tried my very best, there's not always a strong coherence to each cha
 </section>
 <section id="caveats" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="caveats"><span class="header-section-number">1.3</span> Caveats</h2>
-<p>This work is neither complete, nor perfect, and is a work in progress. One thing that is surely broken is the internal referencing system (to figures, tables, sections). So that means that if I say I will talk about it in Section 8.4, there is only a 70% probability the correct section is 8.4. At other times, I gave up and didn’t even say 8.4 but use XXX as a placeholder. Or the system broke, which leads to ??. I plan to fix it, but ran out of time and energy. While ugly and mildly annoying, I don’t expect this to slow down your learning curve.</p>
+<p>This work is neither complete, nor perfect, and is a work in progress. One thing that is surely broken is the internal referencing system (to figures, tables, sections). So that means that if I say I will talk about it in Section 8.4, there is only a 70% probability the correct section is 8.4. At other times, I gave up and didn’t even say 8.4 but use XXX as a placeholder. I plan to fix it, but ran out of time and energy. While ugly and mildly annoying, I don’t expect this to slow down your learning curve. Sometimes, you will read something along the lines of “to be added later”. It depends on whether you are a half-full or half-empty kind of person whether you find this annoying or instead a gift from the gods that there is less content for you to study.</p>
 <p>Further, it makes sense to view R from the perspective of a language. Which makes sense, given that it <em>is</em> a language. That means that there are many ways you can do things wrong. But, at the same time, there are many ways to do things right too! Just like with language, different people have different styles, and the same holds for R. That means that whatever code I write is most emphatically not the only way this code could or should be written. It reflects my own personal code writing style, while of course respecting the rule of grammar.</p>
 </section>
 <section id="typos" class="level2" data-number="1.4">
@@ -305,10 +292,35 @@ Although I tried my very best, there's not always a strong coherence to each cha
 <p>Continue to <a href="./chapters/02-getting-started.html">Getting started with R</a> to, well, get started with R.</p>
 
 
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
 </section>
 </section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

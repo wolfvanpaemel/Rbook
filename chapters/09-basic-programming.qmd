@@ -684,9 +684,7 @@ for ( dude_can_you_play_a_song_with_a_flipping_beat in c(2,4,6)) {
 }
 ```
 
-The `i`, which is often used in a `for` loop,  is just a dumb letter.
-
-Note how on the above example, we asked R to do a computation for every `i` or <a href="https://youtu.be/hyr4HDOeC9k?si=xZT3FLR5Xjj9Ockt&t=153" target="_blank">`dude_can_you_play_a_song_with_a_flipping_beat`</a>, and we asked to print the result. However, if we would like to store that result, we would not want to copy and paste the output from the console, which can be fun in its on way, but not recommend. So let's see how we can change the `for` loop to make it store stuff.
+The `i`, which is often used in a `for` loop,  is just a dumb letter. Note how, in the example above, we asked R to do a computation for every `i`, or [dude_can_you_play_a_song_with_a_flipping_beat](https://youtu.be/hyr4HDOeC9k?si=xZT3FLR5Xjj9Ockt&t=153), and we asked to print the result. However, if we would like to store that result, we would not want to copy and paste the output from the console, which can be fun in its on way, but not recommend. So let's see how we can change the `for` loop to make it store stuff.
 
 ```{r}
 for ( i in c(2,4,6)) {

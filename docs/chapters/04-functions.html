@@ -82,7 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -110,6 +112,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -141,10 +145,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -205,7 +208,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-rstudio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -261,51 +264,13 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#args" id="toc-args" class="nav-link active" data-scroll-target="#args"><span class="header-section-number">4.1</span> Function arguments</a>
-  <ul class="collapse">
-  <li><a href="#functionarguments" id="toc-functionarguments" class="nav-link" data-scroll-target="#functionarguments"><span class="header-section-number">4.1.1</span> Argument names</a></li>
-  <li><a href="#functionargumentsB" id="toc-functionargumentsB" class="nav-link" data-scroll-target="#functionargumentsB"><span class="header-section-number">4.1.2</span> Argument defaults</a></li>
-  <li><a href="#morenames" id="toc-morenames" class="nav-link" data-scroll-target="#morenames"><span class="header-section-number">4.1.3</span> More about argument names</a></li>
-  <li><a href="#pipes" id="toc-pipes" class="nav-link" data-scroll-target="#pipes"><span class="header-section-number">4.1.4</span> Pipes</a></li>
-  </ul></li>
-  <li><a href="#mathfunc" id="toc-mathfunc" class="nav-link" data-scroll-target="#mathfunc"><span class="header-section-number">4.2</span> A few more mathematical functions</a>
-  <ul class="collapse">
-  <li><a href="#rrround" id="toc-rrround" class="nav-link" data-scroll-target="#rrround"><span class="header-section-number">4.2.1</span> Rounding a number</a></li>
-  <li><a href="#logarithms-and-exponentials" id="toc-logarithms-and-exponentials" class="nav-link" data-scroll-target="#logarithms-and-exponentials"><span class="header-section-number">4.2.2</span> Logarithms and exponentials</a></li>
-  <li><a href="#the-sum-the-mean-and-the-cumsum" id="toc-the-sum-the-mean-and-the-cumsum" class="nav-link" data-scroll-target="#the-sum-the-mean-and-the-cumsum"><span class="header-section-number">4.2.3</span> The <code>sum()</code>, the <code>mean()</code>, and the <code>cumsum()</code></a></li>
-  <li><a href="#sum-and-mean-with-logical-data" id="toc-sum-and-mean-with-logical-data" class="nav-link" data-scroll-target="#sum-and-mean-with-logical-data"><span class="header-section-number">4.2.4</span> <code>sum()</code> and <code>mean()</code> with logical data</a></li>
-  </ul></li>
-  <li><a href="#genfun" id="toc-genfun" class="nav-link" data-scroll-target="#genfun"><span class="header-section-number">4.3</span> A few more general functions</a>
-  <ul class="collapse">
-  <li><a href="#rep-and-seq" id="toc-rep-and-seq" class="nav-link" data-scroll-target="#rep-and-seq"><span class="header-section-number">4.3.1</span> <code>rep()</code> and <code>seq()</code></a></li>
-  <li><a href="#head-and-tail" id="toc-head-and-tail" class="nav-link" data-scroll-target="#head-and-tail"><span class="header-section-number">4.3.2</span> <code>head()</code> and <code>tail()</code></a></li>
-  <li><a href="#diff" id="toc-diff" class="nav-link" data-scroll-target="#diff"><span class="header-section-number">4.3.3</span> <code>diff()</code></a></li>
-  <li><a href="#max-and-min" id="toc-max-and-min" class="nav-link" data-scroll-target="#max-and-min"><span class="header-section-number">4.3.4</span> <code>max()</code> and <code>min()</code></a></li>
-  <li><a href="#which-and-which.max" id="toc-which-and-which.max" class="nav-link" data-scroll-target="#which-and-which.max"><span class="header-section-number">4.3.5</span> <code>which()</code> and <code>which.max()</code></a></li>
-  <li><a href="#unique" id="toc-unique" class="nav-link" data-scroll-target="#unique"><span class="header-section-number">4.3.6</span> <code>unique()</code></a></li>
-  <li><a href="#toupper" id="toc-toupper" class="nav-link" data-scroll-target="#toupper"><span class="header-section-number">4.3.7</span> <code>toupper()</code></a></li>
-  <li><a href="#startswith-and-endswith" id="toc-startswith-and-endswith" class="nav-link" data-scroll-target="#startswith-and-endswith"><span class="header-section-number">4.3.8</span> <code>startsWith()</code> and <code>endsWith()</code></a></li>
-  <li><a href="#paste-and-paste0-for-pasting-strings-together" id="toc-paste-and-paste0-for-pasting-strings-together" class="nav-link" data-scroll-target="#paste-and-paste0-for-pasting-strings-together"><span class="header-section-number">4.3.9</span> <code>paste()</code> and <code>paste0()</code> for pasting strings together</a></li>
-  <li><a href="#the-any-function" id="toc-the-any-function" class="nav-link" data-scroll-target="#the-any-function"><span class="header-section-number">4.3.10</span> The <code>any()</code> function</a></li>
-  <li><a href="#the-all-function" id="toc-the-all-function" class="nav-link" data-scroll-target="#the-all-function"><span class="header-section-number">4.3.11</span> The <code>all()</code> function</a></li>
-  <li><a href="#the-all.equal-function-aka-the-problem-with-floating-point-arithmetic" id="toc-the-all.equal-function-aka-the-problem-with-floating-point-arithmetic" class="nav-link" data-scroll-target="#the-all.equal-function-aka-the-problem-with-floating-point-arithmetic"><span class="header-section-number">4.3.12</span> The <code>all.equal()</code> function aka the problem with floating-point arithmetic</a></li>
-  <li><a href="#the-print-function" id="toc-the-print-function" class="nav-link" data-scroll-target="#the-print-function"><span class="header-section-number">4.3.13</span> the <code>print()</code> function</a></li>
-  </ul></li>
-  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">4.4</span> Go out and play</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="moronfun" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on functions in R</span></span></h1>
+<h1 class="title"><span id="sec-moronfun" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">More on functions in R</span></span></h1>
 </div>
 
 
@@ -541,16 +506,21 @@ window.Quarto = {
 <h2 data-number="4.2" class="anchored" data-anchor-id="mathfunc"><span class="header-section-number">4.2</span> A few more mathematical functions</h2>
 <!--In Section @ref(transform) xxx I discussed the ideas behind variable transformations and showed-->
 <p>As I’ve mentioned earlier, R has an incredible range of mathematical functions built into it, and there really wouldn’t be much point in trying to describe or even list all of them. <!--For the most part, I've focused--> I will focus only on those functions that are strictly necessary for this book. When doing statistics, you will find that you will be doing a lot of transformations. Also, you will find that a lot of the transformations that you might want to apply to your data are based on fairly simple mathematical functions and operations. <!--, of the kind that we discussed in
-Chapter \@ref(introR).--> In this section, I want to return to that discussion, and mention several other mathematical functions and arithmetic operations that I didn’t bother to mention when introducing you to R, but are actually quite useful for a lot of real-world data analysis. Table @ref(tab:mathfunctab) gives a brief overview of the various mathematical functions I want to talk about (and some that I already have talked about). Obviously, this doesn’t even come close to cataloguing the range of possibilities available in R, but it does cover a very wide range of functions that are used in day to day data analysis.</p>
+Chapter \@ref(introR).--> In this section, I want to return to that discussion, and mention several other mathematical functions and arithmetic operations that I didn’t bother to mention when introducing you to R, but are actually quite useful for a lot of real-world data analysis. <a href="#tbl-mathfunctab" class="quarto-xref">Table&nbsp;<span>4.1</span></a> gives a brief overview of the various mathematical functions I want to talk about (and some that I already have talked about). Obviously, this doesn’t even come close to cataloguing the range of possibilities available in R, but it does cover a very wide range of functions that are used in day to day data analysis.</p>
 <div class="cell">
+<div id="tbl-mathfunctab" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mathfunctab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4.1: Some of the mathematical functions available in R.
+</figcaption>
+<div aria-describedby="tbl-mathfunctab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Some of the mathematical functions available in R.</caption>
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;">mathematical.function</th>
-<th style="text-align: left;">R.function</th>
-<th style="text-align: left;">example.input</th>
+<th style="text-align: left;">mathematical function</th>
+<th style="text-align: left;">R function</th>
+<th style="text-align: left;">example input</th>
 <th style="text-align: left;">answer</th>
 </tr>
 </thead>
@@ -623,6 +593,9 @@ Chapter \@ref(introR).--> In this section, I want to return to that discussion, 
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <section id="rrround" class="level3" data-number="4.2.1">
@@ -1728,6 +1701,20 @@ xxx todo
 <!--# The R sphere {#REnv}-->
 
 
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
@@ -1743,6 +1730,17 @@ xxx todo
 </section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../chapters";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -2150,8 +2148,8 @@ xxx todo
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/05-rstudio.html" class="pagination-link" aria-label="Working in RStudio">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/05-rstudio.html" class="pagination-link" aria-label="Working in RStudio WAAR MOET DIT KOMEN XXX">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

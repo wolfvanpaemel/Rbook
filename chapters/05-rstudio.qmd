@@ -2,7 +2,7 @@
 source("../R/setup.R")
 ```
 
-# Working in RStudio {#sec-RStudio}
+# Working in RStudio WAAR MOET DIT KOMEN XXX {#sec-RStudio}
 
 Up till now, you have been working with R in a browser. This was, so I hope, useful for learning R. But once you will start using R, *you will no longer work in this nifty browser environment.* This setup was only used because I hope it facilitates providing exercises and solutions. Once you start using R instead of learning R, *you will use R not in a browser*. Rather, you will use it in, for example, RStudio. 
 
@@ -1320,8 +1320,7 @@ There's more, much more, but you will find it out when you need it.
 
 As with any software tool, there are many ways in which you can adjust RStudio to your own needs and likes. Most of that can be done by choosing Tools from the RStudio menu and choosing Global Options. There is a lot you can do (like changing the font size under Appearance) and I will let you find out for yourself. 
 
-There is one exception, though, because it is really cool (but also just fyi). If you Go to Tools/Global Options, click Code, open the Display tab and check “Rainbow parentheses”, nothing less than sheer rainbow joy happens after you clicked OK. Parentheses (), brackets [], and braces {} will now be color-matched by nesting level, which makes complex code way easier to read.
-It is strongly recommended, but it is entirely up to you to decide how much <a href="https://www.youtube.com/watch?v=PV8rL-slXio&list=RDPV8rL-slXio&start_radio=1" target="_blank">rainbow fun</a> you want in your life. 
+There is one exception, though, because it is really cool (but also just fyi). If you Go to Tools/Global Options, click Code, open the Display tab and check “Rainbow parentheses”, nothing less than sheer rainbow joy happens after you clicked OK. Parentheses (), brackets [], and braces {} will now be color-matched by nesting level, which makes complex code way easier to read. It is strongly recommended, but it is entirely up to you to decide how much [rainbow fun](https://www.youtube.com/watch?v=PV8rL-slXio&list=RDPV8rL-slXio&start_radio=1) you want in your life.
 
 ## Quitting R(Studio)
 

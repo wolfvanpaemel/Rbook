@@ -30,7 +30,7 @@ trying to work with data and do statistics. So that's the goal in these
 chapters:-->
 <!--to build on the introductory content from the last chapter,--> 
 <!--get you to the point that we can start using R for statistics.-->
-@sec-stats and @sec-infstats cover some statistical <!--and psychometric xxx--> concepts. The goal here is to show you how to compute those in R. I will not be explaining why these computations are interesting, what they mean, and how they should be interpreted. To learn about this stuff, you should go elsewhere.
+@sec-graphics, @sec-stats and @sec-infstats cover the statistical <!--and psychometric xxx--> concepts already discussed in Statistiek 1 and Statistiek 2. The goal here is to show you how to compute those in R. I will not be explaining why these computations are interesting, what they mean, and how they should be interpreted. To learn about this stuff, you should consult the materials and instructors of Statistiek 1 and 2.
 
 The list of topics that these chapters cover is pretty broad, and
 there's a *lot* of content there. Even though this is quite long,
@@ -91,9 +91,8 @@ thing that is surely broken is the internal referencing system (to
 figures, tables, sections). So that means that if I say I will talk
 about it in Section 8.4, there is only a 70% probability the correct
 section is 8.4. At other times, I gave up and didn't even say 8.4 but use
-XXX as a placeholder. Or the system broke, which leads to ??. I plan to
-fix it, but ran out of time and energy. While ugly and mildly
-annoying, I don't expect this to slow down your learning curve.
+XXX as a placeholder. I plan to fix it, but ran out of time and energy. While ugly and mildly
+annoying, I don't expect this to slow down your learning curve. Sometimes, you will read something along the lines of "to be added later". It depends on whether you are a half-full or half-empty kind of person whether you find this annoying or instead a gift from the gods that there is less content for you to study. 
 
 Further, it makes sense to view R from the perspective of a language. Which makes sense, given that it *is* a language. That means that there are many ways you can do things wrong. But, at the same time, there are many ways to do things right too! Just like with language, different people have different styles, and the same holds for R. That means that whatever code I write is most emphatically not the only way this code could or should be written. It reflects my own personal code writing style, while of course respecting the rule of grammar. 
 

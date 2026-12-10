@@ -2,7 +2,7 @@
 source("../R/setup.R")
 ```
 
-# More on functions in R {#moronfun}
+# More on functions in R {#sec-moronfun}
 
 <!-- later xxx-->
 
@@ -260,14 +260,18 @@ Chapter \@ref(introR).--> In this section, I want to return to that
 discussion, and mention several other mathematical functions and
 arithmetic operations that I didn't bother to mention when introducing
 you to R, but are actually quite useful for a lot of real-world data
-analysis. Table \@ref(tab:mathfunctab) gives a brief overview of the
+analysis. @tbl-mathfunctab gives a brief overview of the
 various mathematical functions I want to talk about (and some that I
 already have talked about). Obviously, this doesn't even come close to
 cataloguing the range of possibilities available in R, but it does cover
 a very wide range of functions that are used in day to day data
 analysis.
 
-```{r mathfunctab, echo=FALSE}
+```{r}
+#| label: tbl-mathfunctab
+#| tbl-cap: "Some of the mathematical functions available in R."
+#| echo: false
+
 knitr::kable(data.frame(stringsAsFactors=FALSE,
 `mathematical function` = c("square root", 
                             "absolute value", 
@@ -283,7 +287,8 @@ knitr::kable(data.frame(stringsAsFactors=FALSE,
                            ),
 `R function` = c("sqrt()", "abs()", "round()", "floor()", "ceiling()", "log10()", "log()", "exp()",  "sum()",  "mean()", "cumsum()"),
 `example input` = c("sqrt(25)", "abs(-23)", "round(1.32)", "floor(1.32)", "ceiling(1.32)", "log10(1000)", "log(1000)", "exp(6.908)", "sum(c(2,1,6))", "mean(c(2,1,6))", "cumsum(c(2,1,6))"),
-answer = c("5", "23", "1", "1", "2", "3",  "6.908",  "1000.245", "9", "3", "2 3 9")), caption = "Some of the mathematical functions available in R.")
+answer = c("5", "23", "1", "1", "2", "3",  "6.908",  "1000.245", "9", "3", "2 3 9"),
+    check.names = FALSE))
 ```
 
 ### Rounding a number{#rrround}

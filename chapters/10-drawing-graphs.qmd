@@ -1898,7 +1898,7 @@ Of course, given that the command is that long, you might have guessed that I di
 ## `curve()`
 
 <!--The `curve()` function is a bit of a special creature, -->
-The `curve()` function is part of a set of special creatures with some <a href=" https://youtu.be/vDuBWmYBCwE?si=WgIKb6r_J2Y-3rZE&t=122" target="_blank"> unprepossessing features </a>, and part of me would like to just ignore it and keep it in its cage. (Toss, toss!) Another part of me, however, is eager to show you, and that part has two reasons: one is that is shows that R can be messy sometimes, which should help you appreciate the countless other times it behaves actually like you as a naive user would expect. And two: it is a very useful function to know about. So here goes (and comes trouble):
+The `curve()` function is part of a set of special creatures with some [unprepossessing features](https://youtu.be/vDuBWmYBCwE?si=WgIKb6r_J2Y-3rZE&t=122), and part of me would like to just ignore it and keep it in its cage. (Toss, toss!) Another part of me, however, is eager to show you, and that part has two reasons: one is that is shows that R can be messy sometimes, which should help you appreciate the countless other times it behaves actually like you as a naive user would expect. And two: it is a very useful function to know about. So here goes (and comes trouble):
 
 ```{r, warning=F}
 #rm(x) #let's be sure we don't have an x stored somewhere

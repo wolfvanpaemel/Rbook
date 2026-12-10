@@ -82,7 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -110,12 +112,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
-<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -176,7 +179,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/05-rstudio.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Working in RStudio WAAR MOET DIT KOMEN XXX</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -232,44 +235,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#sec-introplotting" id="toc-sec-introplotting" class="nav-link active" data-scroll-target="#sec-introplotting"><span class="header-section-number">10.1</span> Basic plotting</a>
-  <ul class="collapse">
-  <li><a href="#changing-the-plot-type" id="toc-changing-the-plot-type" class="nav-link" data-scroll-target="#changing-the-plot-type"><span class="header-section-number">10.1.1</span> Changing the plot type</a></li>
-  </ul></li>
-  <li><a href="#customizing-graphs" id="toc-customizing-graphs" class="nav-link" data-scroll-target="#customizing-graphs"><span class="header-section-number">10.2</span> Customizing graphs</a>
-  <ul class="collapse">
-  <li><a href="#sec-figtitles" id="toc-sec-figtitles" class="nav-link" data-scroll-target="#sec-figtitles"><span class="header-section-number">10.2.1</span> Customising the title, the axis labels and the limits</a></li>
-  <li><a href="#changing-other-features-of-the-appearance-of-the-plot" id="toc-changing-other-features-of-the-appearance-of-the-plot" class="nav-link" data-scroll-target="#changing-other-features-of-the-appearance-of-the-plot"><span class="header-section-number">10.2.2</span> Changing other features of the appearance of the plot</a></li>
-  <li><a href="#changing-the-appearance-of-the-axes" id="toc-changing-the-appearance-of-the-axes" class="nav-link" data-scroll-target="#changing-the-appearance-of-the-axes"><span class="header-section-number">10.2.3</span> Changing the appearance of the axes</a></li>
-  <li><a href="#more" id="toc-more" class="nav-link" data-scroll-target="#more"><span class="header-section-number">10.2.4</span> More!</a></li>
-  </ul></li>
-  <li><a href="#scatterplots" id="toc-scatterplots" class="nav-link" data-scroll-target="#scatterplots"><span class="header-section-number">10.3</span> Scatterplots</a></li>
-  <li><a href="#adding-stuff-to-a-plot" id="toc-adding-stuff-to-a-plot" class="nav-link" data-scroll-target="#adding-stuff-to-a-plot"><span class="header-section-number">10.4</span> Adding stuff to a plot</a></li>
-  <li><a href="#pie" id="toc-pie" class="nav-link" data-scroll-target="#pie"><span class="header-section-number">10.5</span> Pie charts</a></li>
-  <li><a href="#bargraph" id="toc-bargraph" class="nav-link" data-scroll-target="#bargraph"><span class="header-section-number">10.6</span> Bar graphs</a></li>
-  <li><a href="#sec-hist" id="toc-sec-hist" class="nav-link" data-scroll-target="#sec-hist"><span class="header-section-number">10.7</span> Histograms</a>
-  <ul class="collapse">
-  <li><a href="#adding-stuff" id="toc-adding-stuff" class="nav-link" data-scroll-target="#adding-stuff"><span class="header-section-number">10.7.1</span> Adding stuff</a></li>
-  <li><a href="#visual-style-of-your-histogram" id="toc-visual-style-of-your-histogram" class="nav-link" data-scroll-target="#visual-style-of-your-histogram"><span class="header-section-number">10.7.2</span> Visual style of your histogram</a></li>
-  <li><a href="#a-histogram-is-more-than-just-a-plot." id="toc-a-histogram-is-more-than-just-a-plot." class="nav-link" data-scroll-target="#a-histogram-is-more-than-just-a-plot."><span class="header-section-number">10.7.3</span> A histogram is more than just a plot.</a></li>
-  <li><a href="#two-types-of-histograms" id="toc-two-types-of-histograms" class="nav-link" data-scroll-target="#two-types-of-histograms"><span class="header-section-number">10.7.4</span> Two types of histograms</a></li>
-  </ul></li>
-  <li><a href="#stem" id="toc-stem" class="nav-link" data-scroll-target="#stem"><span class="header-section-number">10.8</span> Stem and leaf plots</a></li>
-  <li><a href="#boxplots" id="toc-boxplots" class="nav-link" data-scroll-target="#boxplots"><span class="header-section-number">10.9</span> Boxplots</a>
-  <ul class="collapse">
-  <li><a href="#visual-style-of-your-boxplot" id="toc-visual-style-of-your-boxplot" class="nav-link" data-scroll-target="#visual-style-of-your-boxplot"><span class="header-section-number">10.9.1</span> Visual style of your boxplot</a></li>
-  </ul></li>
-  <li><a href="#curve" id="toc-curve" class="nav-link" data-scroll-target="#curve"><span class="header-section-number">10.10</span> <code>curve()</code></a></li>
-  <li><a href="#using-more-specialized-functions" id="toc-using-more-specialized-functions" class="nav-link" data-scroll-target="#using-more-specialized-functions"><span class="header-section-number">10.11</span> Using more specialized functions</a></li>
-  <li><a href="#onwards" id="toc-onwards" class="nav-link" data-scroll-target="#onwards"><span class="header-section-number">10.12</span> Moving on</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -1964,7 +1930,7 @@ Of course, given that the command is that long, you might have guessed that I di
 <section id="curve" class="level2" data-number="10.10">
 <h2 data-number="10.10" class="anchored" data-anchor-id="curve"><span class="header-section-number">10.10</span> <code>curve()</code></h2>
 <!--The `curve()` function is a bit of a special creature, -->
-<p>The <code>curve()</code> function is part of a set of special creatures with some <a href=" https://youtu.be/vDuBWmYBCwE?si=WgIKb6r_J2Y-3rZE&amp;t=122" target="_blank"> unprepossessing features </a>, and part of me would like to just ignore it and keep it in its cage. (Toss, toss!) Another part of me, however, is eager to show you, and that part has two reasons: one is that is shows that R can be messy sometimes, which should help you appreciate the countless other times it behaves actually like you as a naive user would expect. And two: it is a very useful function to know about. So here goes (and comes trouble):</p>
+<p>The <code>curve()</code> function is part of a set of special creatures with some <a href="https://youtu.be/vDuBWmYBCwE?si=WgIKb6r_J2Y-3rZE&amp;t=122">unprepossessing features</a>, and part of me would like to just ignore it and keep it in its cage. (Toss, toss!) Another part of me, however, is eager to show you, and that part has two reasons: one is that is shows that R can be messy sometimes, which should help you appreciate the countless other times it behaves actually like you as a naive user would expect. And two: it is a very useful function to know about. So here goes (and comes trouble):</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co">#rm(x) #let's be sure we don't have an x stored somewhere</span></span>
 <span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(x<span class="sc">^</span><span class="dv">2</span>, <span class="at">from =</span> <span class="sc">-</span><span class="dv">10</span>, <span class="at">to =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2128,6 +2094,20 @@ If you have done and understood all of this, you can find some additional exerci
 -->
 
 
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+W10=
+</script>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
@@ -2141,6 +2121,17 @@ If you have done and understood all of this, you can find some additional exerci
 </section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W119
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../chapters";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

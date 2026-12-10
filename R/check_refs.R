@@ -1,460 +1,396 @@
-chapter_files <- list.files(
-  "chapters",
-  pattern = "\\.qmd$",
-  full.names = TRUE
+# ============================================================
+# CHECK QUARTO CROSS-REFERENCES
+# Introduction to R: Basics
+#
+# Read-only: no files are modified.
+# Run from the Quarto project root.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. Find project files
+# ------------------------------------------------------------
+
+files <- c(
+  "index.qmd",
+  list.files(
+    "chapters",
+    pattern = "\\.qmd$",
+    full.names = TRUE
+  )
 )
 
-find_old_refs <- function(file) {
-  lines <- readLines(
-    file,
-    encoding = "UTF-8",
-    warn = FALSE
+if (!all(file.exists(files))) {
+  stop(
+    "Some files were not found. ",
+    "Make sure your working directory is the Quarto project root."
+  )
+}
+
+contents <- lapply(
+  files,
+  readLines,
+  encoding = "UTF-8",
+  warn = FALSE
+)
+
+names(contents) <- files
+
+
+# ------------------------------------------------------------
+# 2. Helper functions
+# ------------------------------------------------------------
+
+extract_matches <- function(text, pattern) {
+  
+  matches <- gregexpr(
+    pattern,
+    text,
+    perl = TRUE
   )
   
-  hits <- grep(
-    "@ref\\(",
-    lines,
-    fixed = FALSE
-  )
+  result <- regmatches(text, matches)
   
-  if (length(hits) == 0) {
-    return(NULL)
-  }
+  unlist(result, use.names = FALSE)
+}
+
+
+find_lines <- function(pattern) {
   
-  refs <- regmatches(
-    lines[hits],
-    regexpr(
-      "@ref\\([^)]+\\)",
-      lines[hits]
+  results <- list()
+  
+  for (file in names(contents)) {
+    
+    text <- contents[[file]]
+    
+    hits <- grep(
+      pattern,
+      text,
+      perl = TRUE
     )
-  )
-  
-  data.frame(
-    file = basename(file),
-    line = hits,
-    reference = refs,
-    text = trimws(lines[hits]),
-    row.names = NULL
-  )
-}
-
-ref_report <- do.call(
-  rbind,
-  lapply(chapter_files, find_old_refs)
-)
-
-if (is.null(ref_report)) {
-  cat("Geen oude bookdown-verwijzingen gevonden.\n")
-} else {
-  cat("Totaal gevonden:", nrow(ref_report), "\n\n")
-  
-  print(
-    aggregate(
-      line ~ file,
-      data = ref_report,
-      FUN = length
-    ),
-    row.names = FALSE
-  )
-}
-
-
-ref_report$label <- sub(
-  "^.*@ref\\(([^)]+)\\).*$",
-  "\\1",
-  ref_report$reference
-)
-
-ref_report$type <- ifelse(
-  grepl("^fig:", ref_report$label),
-  "figure",
-  ifelse(
-    grepl("^tab:", ref_report$label),
-    "table",
-    "section_or_other"
-  )
-)
-
-ref_types <- aggregate(
-  line ~ type,
-  data = ref_report,
-  FUN = length
-)
-
-names(ref_types)[2] <- "count"
-
-print(ref_types, row.names = FALSE)
-
-
-
-figure_refs <- ref_report[
-  ref_report$type == "figure",
-]
-
-figure_labels <- sort(
-  unique(figure_refs$label)
-)
-
-cat(
-  "Aantal unieke figuurlabels:",
-  length(figure_labels),
-  "\n\n"
-)
-
-print(figure_labels)
-
-
-find_figure_chunks <- function(file) {
-  lines <- readLines(
-    file,
-    encoding = "UTF-8",
-    warn = FALSE
-  )
-  
-  # Zoek actieve R-chunkheaders met fig.cap
-  hits <- grep(
-    "^```\\{r[^}]*fig\\.cap\\s*=",
-    lines
-  )
-  
-  if (length(hits) == 0) {
-    return(NULL)
+    
+    if (length(hits) > 0) {
+      
+      results[[file]] <- data.frame(
+        file = file,
+        line = hits,
+        text = trimws(text[hits]),
+        stringsAsFactors = FALSE
+      )
+      
+    }
   }
   
-  # Haal het chunklabel uit bijvoorbeeld:
-  # ```{r RStudiotab, fig.cap="..."}
-  labels <- sub(
-    "^```\\{r\\s*([^, }]+).*$",
-    "\\1",
-    trimws(lines[hits])
-  )
-  
-  data.frame(
-    file = basename(file),
-    line = hits,
-    label = labels,
-    header = trimws(lines[hits]),
-    row.names = NULL
-  )
-}
-
-figure_definitions <- do.call(
-  rbind,
-  lapply(chapter_files, find_figure_chunks)
-)
-
-if (is.null(figure_definitions)) {
-  cat("Geen figuurchunks met fig.cap gevonden.\n")
-} else {
-  cat(
-    "Aantal figuurchunks met fig.cap:",
-    nrow(figure_definitions),
-    "\n\n"
-  )
-  
-  print(
-    figure_definitions[, c("file", "line", "label")],
-    row.names = FALSE
-  )
-}
-
-referenced_labels <- sub("^fig:", "", figure_labels)
-defined_labels <- figure_definitions$label
-
-setdiff(referenced_labels, defined_labels)
-
-
-
-
-table_refs <- ref_report[
-  ref_report$type == "table",
-]
-
-table_labels <- sort(
-  unique(table_refs$label)
-)
-
-cat(
-  "Aantal tabelverwijzingen:",
-  nrow(table_refs),
-  "\n"
-)
-
-cat(
-  "Aantal unieke tabellabels:",
-  length(table_labels),
-  "\n\n"
-)
-
-print(table_labels)
-
-
-
-find_table_definitions <- function(file) {
-  lines <- readLines(
-    file,
-    encoding = "UTF-8",
-    warn = FALSE
-  )
-  
-  hits <- grep(
-    "tab\\.cap|kable\\(|kbl\\(",
-    lines
-  )
-  
-  if (length(hits) == 0) {
-    return(NULL)
+  if (length(results) == 0) {
+    return(data.frame(
+      file = character(),
+      line = integer(),
+      text = character()
+    ))
   }
   
-  data.frame(
-    file = basename(file),
-    line = hits,
-    text = trimws(lines[hits]),
-    row.names = NULL
-  )
-}
-
-table_definitions <- do.call(
-  rbind,
-  lapply(chapter_files, find_table_definitions)
-)
-
-print(
-  table_definitions,
-  row.names = FALSE
-)
-
-
-
-for (i in seq_len(nrow(table_refs))) {
-  file <- file.path("chapters", table_refs$file[i])
-  
-  lines <- readLines(
-    file,
-    encoding = "UTF-8",
-    warn = FALSE
-  )
-  
-  line_number <- table_refs$line[i]
-  from <- max(1, line_number - 2)
-  to <- min(length(lines), line_number + 2)
-  
-  cat(
-    "\n---",
-    table_refs$file[i],
-    "regel",
-    line_number,
-    "---\n"
-  )
-  
-  cat(
-    sprintf(
-      "%d: %s\n",
-      from:to,
-      lines[from:to]
-    )
-  )
+  do.call(rbind, results)
 }
 
 
-target_tables <- data.frame(
-  file = c(
-    "02-getting-started.qmd",
-    "03-more-fun.qmd",
-    "03-more-fun.qmd",
-    "03-more-fun.qmd",
-    "04-functions.qmd",
-    "07-data-handling.qmd",
-    "08-more-data-handling.qmd"
+# ------------------------------------------------------------
+# 3. Old Bookdown references
+# ------------------------------------------------------------
+
+old_refs <- find_lines(
+  "@ref\\([^)]+\\)"
+)
+
+
+# ------------------------------------------------------------
+# 4. Collect Quarto references
+# ------------------------------------------------------------
+
+references <- unlist(
+  lapply(
+    contents,
+    extract_matches,
+    pattern = "@(sec|fig|tbl)-[A-Za-z0-9._-]+"
   ),
-  kable_line = c(
-    256,
-    553,
-    613,
-    849,
-    273,
-    949,
-    1528
-  ),
-  expected_label = c(
-    "arithmetic1",
-    "logicals",
-    "logicals2",
-    "asciiorder",
-    "mathfunctab",
-    "matrixindex",
-    "textescape"
-  )
+  use.names = FALSE
 )
 
-for (i in seq_len(nrow(target_tables))) {
-  file <- file.path("chapters", target_tables$file[i])
-  
-  lines <- readLines(
-    file,
-    encoding = "UTF-8",
-    warn = FALSE
-  )
-  
-  kable_line <- target_tables$kable_line[i]
-  
-  opening_candidates <- which(
-    seq_along(lines) <= kable_line &
-      grepl("^```\\{r", trimws(lines))
-  )
-  
-  opening <- max(opening_candidates)
-  
-  closing_candidates <- which(
-    seq_along(lines) > kable_line &
-      trimws(lines) == "```"
-  )
-  
-  closing <- min(closing_candidates)
-  
-  cat(
-    "\n---",
-    target_tables$expected_label[i],
-    "|",
-    target_tables$file[i],
-    "| regels",
-    opening,
-    "tot",
-    closing,
-    "---\n"
-  )
-  
-  cat(
-    sprintf(
-      "%d: %s\n",
-      opening:closing,
-      lines[opening:closing]
-    )
-  )
-}
-
-
-section_refs <- ref_report[
-  ref_report$type == "section_or_other",
-]
-
-section_labels <- sort(
-  unique(section_refs$label)
-)
-
-cat(
-  "Aantal sectieverwijzingen:",
-  nrow(section_refs),
-  "\n"
-)
-
-cat(
-  "Aantal unieke sectielabels:",
-  length(section_labels),
-  "\n\n"
-)
-
-print(section_labels)
-
-
-
-find_section_definitions <- function(file) {
-  lines <- readLines(
-    file,
-    encoding = "UTF-8",
-    warn = FALSE
-  )
-  
-  hits <- grep(
-    "^#{1,6}[[:space:]].*\\{#[A-Za-z0-9._-]+\\}[[:space:]]*$",
-    lines
-  )
-  
-  if (length(hits) == 0) {
-    return(NULL)
-  }
-  
-  labels <- sub(
-    "^.*\\{#([A-Za-z0-9._-]+)\\}[[:space:]]*$",
-    "\\1",
-    lines[hits]
-  )
-  
-  titles <- sub(
-    "[[:space:]]*\\{#[A-Za-z0-9._-]+\\}[[:space:]]*$",
-    "",
-    lines[hits]
-  )
-  
-  titles <- sub(
-    "^#{1,6}[[:space:]]+",
-    "",
-    titles
-  )
-  
-  data.frame(
-    file = basename(file),
-    line = hits,
-    label = labels,
-    title = titles,
-    row.names = NULL
-  )
-}
-
-section_definitions <- do.call(
-  rbind,
-  lapply(chapter_files, find_section_definitions)
-)
-
-cat(
-  "Aantal gedefinieerde sectielabels:",
-  nrow(section_definitions),
-  "\n"
-)
-
-referenced_section_labels <- sub(
-  "^#",
+references <- sub(
+  "^@",
   "",
-  section_labels
+  references
 )
 
-missing_section_labels <- setdiff(
-  referenced_section_labels,
-  section_definitions$label
-)
-
-cat(
-  "Aantal aangehaalde labels zonder definitie:",
-  length(missing_section_labels),
-  "\n\n"
-)
-
-print(missing_section_labels)
+references <- unique(references)
 
 
+# ------------------------------------------------------------
+# 5. Collect section definitions
+# ------------------------------------------------------------
 
-unresolved_refs <- section_refs[
-  sub("^#", "", section_refs$label) %in% missing_section_labels,
-]
+section_definitions <- character()
 
-unresolved_counts <- as.data.frame(
-  table(sub("^#", "", unresolved_refs$label)),
-  stringsAsFactors = FALSE
-)
+for (text in contents) {
+  
+  heading_lines <- grep(
+    "^#{1,6}[[:space:]].*\\{#sec-[A-Za-z0-9._-]+",
+    text,
+    value = TRUE
+  )
+  
+  if (length(heading_lines) > 0) {
+    
+    labels <- extract_matches(
+      heading_lines,
+      "sec-[A-Za-z0-9._-]+"
+    )
+    
+    section_definitions <- c(
+      section_definitions,
+      labels
+    )
+  }
+}
 
-names(unresolved_counts) <- c("label", "count")
 
-unresolved_counts <- unresolved_counts[
-  order(-unresolved_counts$count, unresolved_counts$label),
-]
+# ------------------------------------------------------------
+# 6. Collect figure and table chunk definitions
+# ------------------------------------------------------------
 
-print(
-  unresolved_counts,
-  row.names = FALSE
-)
+# ------------------------------------------------------------
+# 6. Collect figure and table chunk definitions
+# ------------------------------------------------------------
 
-cat(
-  "\nTotaal aantal onopgeloste verwijzingen:",
-  sum(unresolved_counts$count),
-  "\n"
-)
+chunk_definitions <- character()
+
+for (text in contents) {
+  
+  # Find R chunk headers
+  chunk_headers <- grep(
+    "^```\\{r ",
+    text,
+    value = TRUE
+  )
+  
+  if (length(chunk_headers) > 0) {
+    
+    # Extract the first word after {r
+    labels <- sub(
+      "^```\\{r +([^, }]+).*$",
+      "\\1",
+      chunk_headers
+    )
+    
+    # Keep only figure and table labels
+    labels <- labels[
+      grepl("^(fig|tbl)-", labels)
+    ]
+    
+    chunk_definitions <- c(
+      chunk_definitions,
+      labels
+    )
+  }
+  
+  # Find Quarto cell labels
+  option_lines <- grep(
+    "^#\\|[[:space:]]*label:",
+    trimws(text),
+    value = TRUE
+  )
+  
+  if (length(option_lines) > 0) {
+    
+    labels <- sub(
+      "^#\\|[[:space:]]*label:[[:space:]]*",
+      "",
+      option_lines
+    )
+    
+    labels <- labels[
+      grepl("^(fig|tbl)-", labels)
+    ]
+    
+    chunk_definitions <- c(
+      chunk_definitions,
+      labels
+    )
+  }
+}  
+  
+  # ------------------------------------------------------------
+  # 7. Combine all definitions
+  # ------------------------------------------------------------
+  
+  definitions <- c(
+    section_definitions,
+    chunk_definitions
+  )
+  
+  unique_definitions <- unique(definitions)
+  
+  
+  # ------------------------------------------------------------
+  # 8. Find missing definitions
+  # ------------------------------------------------------------
+  
+  missing_definitions <- setdiff(
+    references,
+    unique_definitions
+  )
+  
+  
+  # ------------------------------------------------------------
+  # 9. Find duplicate definitions
+  # ------------------------------------------------------------
+  
+  duplicate_definitions <- unique(
+    definitions[duplicated(definitions)]
+  )
+  
+  
+  # ------------------------------------------------------------
+  # 10. Find possible double prefixes
+  # ------------------------------------------------------------
+  
+  double_prefixes <- find_lines(
+    "\\b(Figure|Table|Section|Chapter)[[:space:]]+@(fig|tbl|sec)-"
+  )
+  
+  
+  # ------------------------------------------------------------
+  # 11. Find XXX placeholders
+  # ------------------------------------------------------------
+  
+  placeholders <- find_lines(
+    "\\b[Xx][Xx][Xx]\\b"
+  )
+  
+  
+  # ------------------------------------------------------------
+  # 12. Print summary
+  # ------------------------------------------------------------
+  
+  cat("\n")
+  cat("========================================\n")
+  cat(" QUARTO CROSS-REFERENCE REPORT\n")
+  cat("========================================\n\n")
+  
+  cat(
+    "Files checked:             ",
+    length(files),
+    "\n"
+  )
+  
+  cat(
+    "Old Bookdown references:   ",
+    nrow(old_refs),
+    "\n"
+  )
+  
+  cat(
+    "Unique Quarto references:  ",
+    length(references),
+    "\n"
+  )
+  
+  cat(
+    "Defined labels:            ",
+    length(unique_definitions),
+    "\n"
+  )
+  
+  cat(
+    "Missing definitions:       ",
+    length(missing_definitions),
+    "\n"
+  )
+  
+  cat(
+    "Duplicate definitions:     ",
+    length(duplicate_definitions),
+    "\n"
+  )
+  
+  cat(
+    "Possible double prefixes:  ",
+    nrow(double_prefixes),
+    "\n"
+  )
+  
+  cat(
+    "XXX placeholder lines:     ",
+    nrow(placeholders),
+    "\n"
+  )
+  
+  
+  # ------------------------------------------------------------
+  # 13. Detailed results
+  # ------------------------------------------------------------
+  
+  cat("\n")
+  cat("========================================\n")
+  cat(" MISSING DEFINITIONS\n")
+  cat("========================================\n")
+  
+  if (length(missing_definitions) == 0) {
+    cat("None found.\n")
+  } else {
+    print(missing_definitions)
+  }
+  
+  
+  cat("\n")
+  cat("========================================\n")
+  cat(" DUPLICATE DEFINITIONS\n")
+  cat("========================================\n")
+  
+  if (length(duplicate_definitions) == 0) {
+    cat("None found.\n")
+  } else {
+    print(duplicate_definitions)
+  }
+  
+  
+  cat("\n")
+  cat("========================================\n")
+  cat(" OLD BOOKDOWN REFERENCES\n")
+  cat("========================================\n")
+  
+  if (nrow(old_refs) == 0) {
+    cat("None found.\n")
+  } else {
+    print(old_refs, row.names = FALSE)
+  }
+  
+  
+  cat("\n")
+  cat("========================================\n")
+  cat(" POSSIBLE DOUBLE PREFIXES\n")
+  cat("========================================\n")
+  
+  if (nrow(double_prefixes) == 0) {
+    cat("None found.\n")
+  } else {
+    print(double_prefixes, row.names = FALSE)
+  }
+  
+  
+  cat("\n")
+  cat("========================================\n")
+  cat(" XXX PLACEHOLDERS\n")
+  cat("========================================\n")
+  
+  if (nrow(placeholders) == 0) {
+    cat("None found.\n")
+  } else {
+    print(placeholders, row.names = FALSE)
+  }
+  
+  
+  cat("\n")
+  cat("========================================\n")
+  cat(" CHECK COMPLETE\n")
+  cat("========================================\n")
+  
