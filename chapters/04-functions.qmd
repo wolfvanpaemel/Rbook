@@ -37,7 +37,8 @@ value to the nearest whole number.
 </ul>
 :::
 
-```{r round, exercise = TRUE}
+```{webr}
+#| exercise: round
 
 ```
 
@@ -337,13 +338,18 @@ arguments `x` and `digits`.
 </ul>
 :::
 
-```{r round2, exercise=TRUE}
+```{webr}
+#| exercise: round2
 
 ```
 
-```{r round2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 round( x = 0.0123, digits = 2 )
 ```
+
+:::
 
 ````{=html}
 <!--
@@ -353,13 +359,18 @@ The only subtlety that you need to keep in mind is that sometimes what you want 
 **Exercise**: Round the value 0.0123 to 2 significant digits. Again, specify the arguments `x` and `digits`.
 </ul> </div>
 
-```{r round3, exercise=TRUE}
+```{webr}
+#| exercise: round3
 
 ```
 
-```{r round3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 signif( x = 0.0123, digits = 2 )
 ```
+
+:::
 
 This time around, we get an answer of 0.012 because the zeros don't count as significant digits. Quite often scientific journals will ask you to report numbers to two or three significant digits, so it's useful to remember the distinction.
 
@@ -418,13 +429,18 @@ $$
 </ul>
 :::
 
-```{r log, exercise=TRUE}
+```{webr}
+#| exercise: log
 
 ```
 
-```{r log-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 log10(1000)
 ```
+
+:::
 
 Obviously, since you already know that $10^3 = 1000$ there's really no
 point in getting R to tell you that the base-10 logarithm of 1000 is 3.
@@ -494,13 +510,18 @@ but it's much easier to do the same thing using the `exp()` function.
 </ul>
 :::
 
-```{r exp, exercise=TRUE}
+```{webr}
+#| exercise: exp
 
 ```
 
-```{r exp-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 exp(3)
 ```
+
+:::
 
 Anyway, because the number $e$ crops up so often in statistics, the
 natural logarithm (i.e., logarithm in base $e$) also tends to turn up.
@@ -547,13 +568,18 @@ Okay, that's easy enough. What about the **_modulus_**? Basically, a modulus is 
 **Exercise**: Obtain the modulus after buying four overpriced \$10 sandwiches with \$42.
 </ul> </div>
 
-```{r modulus, exercise=TRUE}
+```{webr}
+#| exercise: modulus
 
 ```
 
-```{r modulus-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 42 %% 10
 ```
+
+:::
 
 The answer, as both R and common sense tells us, is \$2. So that's also pretty easy. There is, however, one subtlety that I need to mention, and this relates to how negative numbers are handled. Firstly, what would happen if I tried to do an integer division with a negative number? Let's have a look:
 
@@ -611,12 +637,25 @@ calculate the mean just by typing it in as if R were a calculator.
 </ul>
 :::
 
-```{r AFLsumX, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLsumX
+
+load("data/webr-data.RData")
 ```
 
-```{r AFLsumX-solution}
+```{webr}
+#| exercise: AFLsumX
+
+```
+
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 (56 + 31 + 56 + 8 + 32) / 5
 ```
+
+:::
 
 ... in which case R outputs the answer 36.6, just as if it were a
 calculator.
@@ -653,13 +692,25 @@ sum( afl.margins )
 </ul>
 :::
 
-```{r AFLsum2v, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLsum2v
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLsum2v
 
 ```
 
-```{r AFLsum2v-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 sum( afl.margins[1:5] )
 ```
+
+:::
 
 ::: question
 </ul>
@@ -671,13 +722,25 @@ function.
 </ul>
 :::
 
-```{r AFLsum3v, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLsum3v
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLsum3v
 
 ```
 
-```{r AFLsum3v-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 sum( afl.margins[1:5] ) / 5
 ```
+
+:::
 
 Although it's pretty easy to calculate the mean using the `sum()`
 function, we can do it in an even easier way, since R also provides us
@@ -692,13 +755,25 @@ function. <!--Specify the `x` argument.-->
 </ul>
 :::
 
-```{r AFLmeanZ, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLmeanZ
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLmeanZ
 
 ```
 
-```{r AFLmeanZ-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 mean( afl.margins )
 ```
+
+:::
 
 <!--However, since `x` is the first argument to the function, I could have
 omitted the argument name. In any case, just--> Just to show you that there's
@@ -983,16 +1058,28 @@ input a vector of logicals and outputs the indices of the `TRUE` cases.
 </ul>
 :::
 
-```{r ARLlarger, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: ARLlarger
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: ARLlarger
 
 ```
 
-```{r ARLlarger-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 which( afl.margins > 100 )
 # Or:
 large.cases <- afl.margins > 100
 which( large.cases )
 ```
+
+:::
 
 What this has done is shown us that the large cases correspond to games
 12, 46, 157, and 163. 
@@ -1009,7 +1096,15 @@ games:
 </ul>
 :::
 
-```{r ARLindex, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: ARLindex
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: ARLindex
 
 ```
 
@@ -1075,17 +1170,25 @@ text <- c( "lIfe", "Impact" )
 **Exercise**: Convert the text in `text` to lower case. 
 </ul> </div>
 
-```{r lowercase}
-text <- c( "lIfe", "Impact" )
+```{webr}
+#| setup: true
+#| exercise: tolower
+
+load("data/webr-data.RData")
 ```
 
-```{r tolower, exercise=TRUE, exercise.setup="lowercase"}
+```{webr}
+#| exercise: tolower
 
 ```
 
-```{r tolower-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 tolower( x = text )
 ```
+
+:::
 
 <!--
 ### `cat()`
@@ -1169,13 +1272,18 @@ example. First, let's try to paste two words together.
 </ul>
 :::
 
-```{r pasteX, exercise=TRUE}
+```{webr}
+#| exercise: pasteX
 
 ```
 
-```{r pasteX-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 paste( "hello", "world" )
 ```
+
+:::
 
 Notice that R has inserted a space between the `"hello"` and `"world"`.
 Suppose that's not what I wanted. Instead, I might want to use `.` as
@@ -1236,13 +1344,25 @@ hw <- c( "hello", "world" )
 ng <- c( "nasty", "government" )
 ```
 
-```{r paste2X, exercise=TRUE, exercise.setup="pasteVecX"}
+```{webr}
+#| setup: true
+#| exercise: paste2X
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: paste2X
 
 ```
 
-```{r paste2X-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 paste( hw, ng )
 ```
+
+:::
 
 By default, the `paste()` function assumes that you want to do an
 element-wise paste. However, there's nothing stopping you from
@@ -1261,13 +1381,25 @@ for the argument `sep` and `":::"` for the argument `collapse`.
 </ul>
 :::
 
-```{r paste3X, exercise=TRUE, exercise.setup="pasteVecX"}
+```{webr}
+#| setup: true
+#| exercise: paste3X
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: paste3X
 
 ```
 
-```{r paste3X-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 paste( hw, ng, sep = ".", collapse = ":::")
 ```
+
+:::
 
 -->
 
@@ -1527,7 +1659,8 @@ xxx todo
 
 If you have done and understood all of this, you can find some additional exercises in the RIntroExercises document. You can use this box to make the exercises for Chapter 4.  Note that there are two documents: one with only the questions, and one with the questions as well as some suggested solutions.
 
-```{r play4, exercise=TRUE}
+```{webr}
+#| exercise: play4
 
 ```
 

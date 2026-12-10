@@ -1,7 +1,8 @@
 # Inventory solution chunks
 # Read-only: no files are modified
 
-file <- "chapters/03-more-fun.qmd"
+#file <- "chapters/03-more-fun.qmd"
+file <- "chapters/04-functions.qmd"
 
 lines <- readLines(
   file,
@@ -12,6 +13,12 @@ lines <- readLines(
 fence <- strrep(intToUtf8(96), 3)
 
 # Find R chunks whose labels end in -solution
+#pattern <- paste0(
+#  "^",
+#  fence,
+#  "[{]r[[:space:]]+[^, }]+-solution"
+#)
+
 pattern <- paste0(
   "^",
   fence,
@@ -44,3 +51,42 @@ report <- data.frame(
 print(report, row.names = FALSE)
 
 cat("\nAantal oplossingen:", nrow(report), "\n")
+
+# Generate converted solutions in memory only
+
+converted_lines <- lines
+
+for (i in rev(seq_along(starts))) {
+  
+  start <- starts[i]
+  end <- ends[i]
+  
+  # Preserve the original R code
+  code <- lines[seq.int(start + 1, end - 1)]
+  
+  new_block <- c(
+    '::: {.callout-tip title="Show solution" collapse="true"}',
+    "",
+    paste0(fence, "r"),
+    code,
+    fence,
+    "",
+    ":::"
+  )
+  
+  # Replace the complete old chunk
+  converted_lines <- append(
+    converted_lines[-seq.int(start, end)],
+    new_block,
+    after = start - 1
+  )
+}
+
+cat("Oorspronkelijke regels:", length(lines), "\n")
+cat("Geconverteerde regels:", length(converted_lines), "\n")
+
+cat(
+  "Resterende oude oplossingschunks:",
+  sum(grepl("-solution}", converted_lines, fixed = TRUE)),
+  "\n"
+)

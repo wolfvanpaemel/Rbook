@@ -23,9 +23,11 @@ webr_objects <- c(
   "greeting",
   "months",
   "no.sales.this.month",
-  "stock.levels"
+  "stock.levels",
+  "text",
+  "hw",
+  "ng"
 )
-
 stopifnot(
   all(vapply(
     webr_objects,

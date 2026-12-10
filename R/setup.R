@@ -185,3 +185,11 @@ stock.levels <- c(
   "high", "high", "low", "out", "out", "high",
   "high", "high", "high", "high", "high", "high"
 )
+
+# Shared objects for exercises in Functions
+
+text <- c("lIfe", "Impact")
+
+hw <- c("hello", "world")
+
+ng <- c("nasty", "government")
