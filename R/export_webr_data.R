@@ -1,0 +1,39 @@
+# Export datasets for WebR
+# Run from the Quarto project root
+
+data_env <- new.env(parent = globalenv())
+
+source(
+  "R/setup.R",
+  local = data_env
+)
+
+dir.create(
+  "data",
+  showWarnings = FALSE
+)
+
+webr_objects <- c(
+  "afl.margins",
+  "sales.by.month",
+  "parenthood",
+  "clin.trial"
+)
+
+stopifnot(
+  all(vapply(
+    webr_objects,
+    exists,
+    logical(1),
+    envir = data_env,
+    inherits = FALSE
+  ))
+)
+
+save(
+  list = webr_objects,
+  file = "data/webr-data.RData",
+  envir = data_env
+)
+
+message("WebR data exported successfully.")

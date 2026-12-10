@@ -1,6 +1,6 @@
 ---
 resources:
-  - ../data/webr-afl.RData
+  - ../data/webr-data.RData
 ---
 
 {{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
@@ -786,7 +786,7 @@ So, in sum, what I mean is that in some cases, we can use `mean()` to compute a 
 #| setup: true
 #| exercise: propmean
 
-load("data/webr-afl.RData")
+load("data/webr-data.RData")
 ```
 
 ```{webr}

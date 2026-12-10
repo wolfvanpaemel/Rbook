@@ -1,6 +1,7 @@
 project:
   type: book
   output-dir: docs
+  pre-render: R/export_webr_data.R
 
 book:
   title: "Introduction to R: Basics"
