@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -116,9 +116,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -235,7 +236,53 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#kim" id="toc-kim" class="nav-link active" data-scroll-target="#kim"><span class="header-section-number">7.1</span> Knowing what you are dealing with</a></li>
+  <li><a href="#names" id="toc-names" class="nav-link" data-scroll-target="#names"><span class="header-section-number">7.2</span> The naming game</a>
+  <ul class="collapse">
+  <li><a href="#naming-variables-in-a-vector" id="toc-naming-variables-in-a-vector" class="nav-link" data-scroll-target="#naming-variables-in-a-vector"><span class="header-section-number">7.2.1</span> Naming variables in a vector</a></li>
+  <li><a href="#naming-variables-in-a-matrix" id="toc-naming-variables-in-a-matrix" class="nav-link" data-scroll-target="#naming-variables-in-a-matrix"><span class="header-section-number">7.2.2</span> Naming variables in a matrix</a></li>
+  <li><a href="#naming-variables-in-a-data-frame" id="toc-naming-variables-in-a-data-frame" class="nav-link" data-scroll-target="#naming-variables-in-a-data-frame"><span class="header-section-number">7.2.3</span> Naming variables in a data frame</a></li>
+  </ul></li>
+  <li><a href="#vindexing" id="toc-vindexing" class="nav-link" data-scroll-target="#vindexing"><span class="header-section-number">7.3</span> Extracting a subset of a vector</a>
+  <ul class="collapse">
+  <li><a href="#using-numeric-indexing" id="toc-using-numeric-indexing" class="nav-link" data-scroll-target="#using-numeric-indexing"><span class="header-section-number">7.3.1</span> Using numeric indexing</a></li>
+  <li><a href="#using-names" id="toc-using-names" class="nav-link" data-scroll-target="#using-names"><span class="header-section-number">7.3.2</span> Using names</a></li>
+  <li><a href="#using-logical-indexing" id="toc-using-logical-indexing" class="nav-link" data-scroll-target="#using-logical-indexing"><span class="header-section-number">7.3.3</span> Using logical indexing</a></li>
+  <li><a href="#dropping-elements-from-a-vector-using-negative-indices" id="toc-dropping-elements-from-a-vector-using-negative-indices" class="nav-link" data-scroll-target="#dropping-elements-from-a-vector-using-negative-indices"><span class="header-section-number">7.3.4</span> Dropping elements from a vector using negative indices</a></li>
+  </ul></li>
+  <li><a href="#sec-mindexing" id="toc-sec-mindexing" class="nav-link" data-scroll-target="#sec-mindexing"><span class="header-section-number">7.4</span> Extracting a subset of a matrix</a>
+  <ul class="collapse">
+  <li><a href="#using-square-brackets-and-numeric-indexing" id="toc-using-square-brackets-and-numeric-indexing" class="nav-link" data-scroll-target="#using-square-brackets-and-numeric-indexing"><span class="header-section-number">7.4.1</span> Using square brackets and numeric indexing</a></li>
+  <li><a href="#using-square-brackets-and-names" id="toc-using-square-brackets-and-names" class="nav-link" data-scroll-target="#using-square-brackets-and-names"><span class="header-section-number">7.4.2</span> Using square brackets and names</a></li>
+  <li><a href="#using-square-brackets-and-logical-indexing" id="toc-using-square-brackets-and-logical-indexing" class="nav-link" data-scroll-target="#using-square-brackets-and-logical-indexing"><span class="header-section-number">7.4.3</span> Using square brackets and logical indexing</a></li>
+  <li><a href="#sec-mgobl" id="toc-sec-mgobl" class="nav-link" data-scroll-target="#sec-mgobl"><span class="header-section-number">7.4.4</span> Going blank</a></li>
+  <li><a href="#dropping-elements-from-a-matrix-using-negative-indices" id="toc-dropping-elements-from-a-matrix-using-negative-indices" class="nav-link" data-scroll-target="#dropping-elements-from-a-matrix-using-negative-indices"><span class="header-section-number">7.4.5</span> Dropping elements from a matrix using negative indices</a></li>
+  <li><a href="#smindexing" id="toc-smindexing" class="nav-link" data-scroll-target="#smindexing"><span class="header-section-number">7.4.6</span> FYI: Using a single index</a></li>
+  </ul></li>
+  <li><a href="#sec-subsetdataframe" id="toc-sec-subsetdataframe" class="nav-link" data-scroll-target="#sec-subsetdataframe"><span class="header-section-number">7.5</span> Extracting a subset of a data frame</a>
+  <ul class="collapse">
+  <li><a href="#using-square-brackets-and-numeric-indexing-1" id="toc-using-square-brackets-and-numeric-indexing-1" class="nav-link" data-scroll-target="#using-square-brackets-and-numeric-indexing-1"><span class="header-section-number">7.5.1</span> Using square brackets and numeric indexing</a></li>
+  <li><a href="#using-square-brackets-and-names-1" id="toc-using-square-brackets-and-names-1" class="nav-link" data-scroll-target="#using-square-brackets-and-names-1"><span class="header-section-number">7.5.2</span> Using square brackets and names</a></li>
+  <li><a href="#using-square-brackets-and-logical-indexing-1" id="toc-using-square-brackets-and-logical-indexing-1" class="nav-link" data-scroll-target="#using-square-brackets-and-logical-indexing-1"><span class="header-section-number">7.5.3</span> Using square brackets and logical indexing</a></li>
+  <li><a href="#going-blank" id="toc-going-blank" class="nav-link" data-scroll-target="#going-blank"><span class="header-section-number">7.5.4</span> Going blank</a></li>
+  <li><a href="#dropping-elements-from-a-data-frame-using-negative-indices" id="toc-dropping-elements-from-a-data-frame-using-negative-indices" class="nav-link" data-scroll-target="#dropping-elements-from-a-data-frame-using-negative-indices"><span class="header-section-number">7.5.5</span> Dropping elements from a data frame using negative indices</a></li>
+  <li><a href="#more-than-you-wished-you-knew-on-the-double-index-approach" id="toc-more-than-you-wished-you-knew-on-the-double-index-approach" class="nav-link" data-scroll-target="#more-than-you-wished-you-knew-on-the-double-index-approach"><span class="header-section-number">7.5.6</span> More than you wished you knew on the double index approach</a></li>
+  <li><a href="#fyi-using-a-single-index" id="toc-fyi-using-a-single-index" class="nav-link" data-scroll-target="#fyi-using-a-single-index"><span class="header-section-number">7.5.7</span> FYI: Using a single index</a></li>
+  </ul></li>
+  <li><a href="#using-the-subset-function" id="toc-using-the-subset-function" class="nav-link" data-scroll-target="#using-the-subset-function"><span class="header-section-number">7.6</span> Using the <code>subset()</code> function</a>
+  <ul class="collapse">
+  <li><a href="#subset-a-matrix" id="toc-subset-a-matrix" class="nav-link" data-scroll-target="#subset-a-matrix"><span class="header-section-number">7.6.1</span> subset() a matrix</a></li>
+  <li><a href="#subset-a-data-frame" id="toc-subset-a-data-frame" class="nav-link" data-scroll-target="#subset-a-data-frame"><span class="header-section-number">7.6.2</span> subset() a data frame</a></li>
+  </ul></li>
+  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">7.7</span> Go out and play</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 

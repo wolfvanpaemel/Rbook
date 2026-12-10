@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -145,9 +145,10 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -264,7 +265,52 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-firstcommand" id="toc-sec-firstcommand" class="nav-link active" data-scroll-target="#sec-firstcommand"><span class="header-section-number">2.1</span> Typing commands</a>
+  <ul class="collapse">
+  <li><a href="#be-very-careful-to-avoid-typos" id="toc-be-very-careful-to-avoid-typos" class="nav-link" data-scroll-target="#be-very-careful-to-avoid-typos"><span class="header-section-number">2.1.1</span> Be very careful to avoid typos</a></li>
+  <li><a href="#r-is-a-bit-flexible-with-spacing" id="toc-r-is-a-bit-flexible-with-spacing" class="nav-link" data-scroll-target="#r-is-a-bit-flexible-with-spacing"><span class="header-section-number">2.1.2</span> R is (a bit) flexible with spacing</a></li>
+  </ul></li>
+  <li><a href="#arithmetic" id="toc-arithmetic" class="nav-link" data-scroll-target="#arithmetic"><span class="header-section-number">2.2</span> Doing calculations with numbers</a>
+  <ul class="collapse">
+  <li><a href="#adding-subtracting-multiplying-and-dividing" id="toc-adding-subtracting-multiplying-and-dividing" class="nav-link" data-scroll-target="#adding-subtracting-multiplying-and-dividing"><span class="header-section-number">2.2.1</span> Adding, subtracting, multiplying and dividing</a></li>
+  <li><a href="#taking-powers" id="toc-taking-powers" class="nav-link" data-scroll-target="#taking-powers"><span class="header-section-number">2.2.2</span> Taking powers</a></li>
+  <li><a href="#bedmas" id="toc-bedmas" class="nav-link" data-scroll-target="#bedmas"><span class="header-section-number">2.2.3</span> Doing calculations in the right order</a></li>
+  </ul></li>
+  <li><a href="#sec-svariables" id="toc-sec-svariables" class="nav-link" data-scroll-target="#sec-svariables"><span class="header-section-number">2.3</span> Variables: Single element variables</a>
+  <ul class="collapse">
+  <li><a href="#sec-assign" id="toc-sec-assign" class="nav-link" data-scroll-target="#sec-assign"><span class="header-section-number">2.3.1</span> Storing a number as a single element variable</a></li>
+  <li><a href="#worvary" id="toc-worvary" class="nav-link" data-scroll-target="#worvary"><span class="header-section-number">2.3.2</span> Working with single element variables</a></li>
+  <li><a href="#calvary" id="toc-calvary" class="nav-link" data-scroll-target="#calvary"><span class="header-section-number">2.3.3</span> Doing calculations with single element variables</a></li>
+  </ul></li>
+  <li><a href="#sec-vectors" id="toc-sec-vectors" class="nav-link" data-scroll-target="#sec-vectors"><span class="header-section-number">2.4</span> Variables: Vectors</a>
+  <ul class="collapse">
+  <li><a href="#sec-stovectors" id="toc-sec-stovectors" class="nav-link" data-scroll-target="#sec-stovectors"><span class="header-section-number">2.4.1</span> Storing many numbers as a vector</a></li>
+  <li><a href="#vectorw" id="toc-vectorw" class="nav-link" data-scroll-target="#vectorw"><span class="header-section-number">2.4.2</span> Working with vectors</a></li>
+  <li><a href="#docal" id="toc-docal" class="nav-link" data-scroll-target="#docal"><span class="header-section-number">2.4.3</span> Doing calculations with vectors</a></li>
+  </ul></li>
+  <li><a href="#sec-usingfunctions" id="toc-sec-usingfunctions" class="nav-link" data-scroll-target="#sec-usingfunctions"><span class="header-section-number">2.5</span> Using functions to do calculations</a>
+  <ul class="collapse">
+  <li><a href="#on-a-number" id="toc-on-a-number" class="nav-link" data-scroll-target="#on-a-number"><span class="header-section-number">2.5.1</span> On a number</a></li>
+  <li><a href="#on-a-single-element-variable" id="toc-on-a-single-element-variable" class="nav-link" data-scroll-target="#on-a-single-element-variable"><span class="header-section-number">2.5.2</span> On a single element variable</a></li>
+  <li><a href="#on-a-vector" id="toc-on-a-vector" class="nav-link" data-scroll-target="#on-a-vector"><span class="header-section-number">2.5.3</span> On a vector</a></li>
+  <li><a href="#combining-stuff" id="toc-combining-stuff" class="nav-link" data-scroll-target="#combining-stuff"><span class="header-section-number">2.5.4</span> Combining stuff</a></li>
+  </ul></li>
+  <li><a href="#some-tips-and-caveats" id="toc-some-tips-and-caveats" class="nav-link" data-scroll-target="#some-tips-and-caveats"><span class="header-section-number">2.6</span> Some tips and caveats</a>
+  <ul class="collapse">
+  <li><a href="#know-you-functions-the-length-example" id="toc-know-you-functions-the-length-example" class="nav-link" data-scroll-target="#know-you-functions-the-length-example"><span class="header-section-number">2.6.1</span> Know you functions: the <code>length()</code> example</a></li>
+  <li><a href="#the-work-from-within-rule" id="toc-the-work-from-within-rule" class="nav-link" data-scroll-target="#the-work-from-within-rule"><span class="header-section-number">2.6.2</span> The work-from-within-rule</a></li>
+  <li><a href="#brackets" id="toc-brackets" class="nav-link" data-scroll-target="#brackets"><span class="header-section-number">2.6.3</span> Brackets</a></li>
+  </ul></li>
+  <li><a href="#sec-comments" id="toc-sec-comments" class="nav-link" data-scroll-target="#sec-comments"><span class="header-section-number">2.7</span> Using comments</a></li>
+  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">2.8</span> Go out and play</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 

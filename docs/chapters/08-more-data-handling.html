@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -145,9 +145,10 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -264,7 +265,46 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-mode" id="toc-sec-mode" class="nav-link active" data-scroll-target="#sec-mode"><span class="header-section-number">8.1</span> Modes, classes and what not</a>
+  <ul class="collapse">
+  <li><a href="#the-kind-of-data" id="toc-the-kind-of-data" class="nav-link" data-scroll-target="#the-kind-of-data"><span class="header-section-number">8.1.1</span> The kind of data</a></li>
+  <li><a href="#coercing-across-data-kinds" id="toc-coercing-across-data-kinds" class="nav-link" data-scroll-target="#coercing-across-data-kinds"><span class="header-section-number">8.1.2</span> Coercing across data kinds</a></li>
+  <li><a href="#sec-classes" id="toc-sec-classes" class="nav-link" data-scroll-target="#sec-classes"><span class="header-section-number">8.1.3</span> The structure of the data/Data structures</a></li>
+  <li><a href="#class" id="toc-class" class="nav-link" data-scroll-target="#class"><span class="header-section-number">8.1.4</span> Class</a></li>
+  <li><a href="#sec-coercion" id="toc-sec-coercion" class="nav-link" data-scroll-target="#sec-coercion"><span class="header-section-number">8.1.5</span> Coercing data from one class to another</a></li>
+  </ul></li>
+  <li><a href="#sec-transform" id="toc-sec-transform" class="nav-link" data-scroll-target="#sec-transform"><span class="header-section-number">8.2</span> Transforming a variable</a></li>
+  <li><a href="#split" id="toc-split" class="nav-link" data-scroll-target="#split"><span class="header-section-number">8.3</span> Splitting a variable by group</a></li>
+  <li><a href="#cutting" id="toc-cutting" class="nav-link" data-scroll-target="#cutting"><span class="header-section-number">8.4</span> Cutting a variable into categories</a>
+  <ul class="collapse">
+  <li><a href="#leadR" id="toc-leadR" class="nav-link" data-scroll-target="#leadR"><span class="header-section-number">8.4.1</span> Letting R take the lead</a></li>
+  </ul></li>
+  <li><a href="#sec-sort" id="toc-sec-sort" class="nav-link" data-scroll-target="#sec-sort"><span class="header-section-number">8.5</span> Sorting data</a>
+  <ul class="collapse">
+  <li><a href="#sorting-a-numeric-vector" id="toc-sorting-a-numeric-vector" class="nav-link" data-scroll-target="#sorting-a-numeric-vector"><span class="header-section-number">8.5.1</span> Sorting a numeric vector</a></li>
+  <li><a href="#sorting-a-character-vector" id="toc-sorting-a-character-vector" class="nav-link" data-scroll-target="#sorting-a-character-vector"><span class="header-section-number">8.5.2</span> Sorting a character vector</a></li>
+  <li><a href="#sorting-a-factor" id="toc-sorting-a-factor" class="nav-link" data-scroll-target="#sorting-a-factor"><span class="header-section-number">8.5.3</span> Sorting a factor</a></li>
+  <li><a href="#sortframe" id="toc-sortframe" class="nav-link" data-scroll-target="#sortframe"><span class="header-section-number">8.5.4</span> Sorting a data frame</a></li>
+  </ul></li>
+  <li><a href="#grouplevel" id="toc-grouplevel" class="nav-link" data-scroll-target="#grouplevel"><span class="header-section-number">8.6</span> Using functions by group</a>
+  <ul class="collapse">
+  <li><a href="#one-group" id="toc-one-group" class="nav-link" data-scroll-target="#one-group"><span class="header-section-number">8.6.1</span> One group</a></li>
+  <li><a href="#several-groups" id="toc-several-groups" class="nav-link" data-scroll-target="#several-groups"><span class="header-section-number">8.6.2</span> Several groups</a></li>
+  </ul></li>
+  <li><a href="#merging" id="toc-merging" class="nav-link" data-scroll-target="#merging"><span class="header-section-number">8.7</span> Merging</a></li>
+  <li><a href="#a-bit-more-on-functions" id="toc-a-bit-more-on-functions" class="nav-link" data-scroll-target="#a-bit-more-on-functions"><span class="header-section-number">8.8</span> A bit more on functions</a>
+  <ul class="collapse">
+  <li><a href="#sec-generics" id="toc-sec-generics" class="nav-link" data-scroll-target="#sec-generics"><span class="header-section-number">8.8.1</span> Generic functions</a></li>
+  </ul></li>
+  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">8.9</span> Go out and play</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 

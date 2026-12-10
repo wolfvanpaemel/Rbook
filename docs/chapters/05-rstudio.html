@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -145,9 +145,10 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -264,7 +265,53 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#using-the-console-panel-for-running-r-commands" id="toc-using-the-console-panel-for-running-r-commands" class="nav-link active" data-scroll-target="#using-the-console-panel-for-running-r-commands"><span class="header-section-number">5.1</span> Using the Console panel for running R commands</a>
+  <ul class="collapse">
+  <li><a href="#r-can-sometimes-tell-that-youre-not-finished-yet-but-not-often" id="toc-r-can-sometimes-tell-that-youre-not-finished-yet-but-not-often" class="nav-link" data-scroll-target="#r-can-sometimes-tell-that-youre-not-finished-yet-but-not-often"><span class="header-section-number">5.1.1</span> R can sometimes tell that you’re not finished yet (but not often)</a></li>
+  <li><a href="#autocomplete-using-tab" id="toc-autocomplete-using-tab" class="nav-link" data-scroll-target="#autocomplete-using-tab"><span class="header-section-number">5.1.2</span> Autocomplete using “tab”</a></li>
+  <li><a href="#browsing-your-command-history" id="toc-browsing-your-command-history" class="nav-link" data-scroll-target="#browsing-your-command-history"><span class="header-section-number">5.1.3</span> Browsing your command history</a></li>
+  </ul></li>
+  <li><a href="#using-the-history-panel-for-accessing-your-command-history" id="toc-using-the-history-panel-for-accessing-your-command-history" class="nav-link" data-scroll-target="#using-the-history-panel-for-accessing-your-command-history"><span class="header-section-number">5.2</span> Using the History panel for accessing your command history</a></li>
+  <li><a href="#sec-workspace" id="toc-sec-workspace" class="nav-link" data-scroll-target="#sec-workspace"><span class="header-section-number">5.3</span> Using the Environment panel for managing the workspace</a>
+  <ul class="collapse">
+  <li><a href="#listing-the-content-of-the-workspace" id="toc-listing-the-content-of-the-workspace" class="nav-link" data-scroll-target="#listing-the-content-of-the-workspace"><span class="header-section-number">5.3.1</span> Listing the content of the workspace</a></li>
+  <li><a href="#removing-variables-from-the-workspace" id="toc-removing-variables-from-the-workspace" class="nav-link" data-scroll-target="#removing-variables-from-the-workspace"><span class="header-section-number">5.3.2</span> Removing variables from the workspace</a></li>
+  </ul></li>
+  <li><a href="#helpwell" id="toc-helpwell" class="nav-link" data-scroll-target="#helpwell"><span class="header-section-number">5.4</span> Using the Help panel for, well, getting help</a></li>
+  <li><a href="#using-mostly-the-packages-panel-for-dealing-with-r-packages" id="toc-using-mostly-the-packages-panel-for-dealing-with-r-packages" class="nav-link" data-scroll-target="#using-mostly-the-packages-panel-for-dealing-with-r-packages"><span class="header-section-number">5.5</span> Using (mostly) the Packages panel for dealing with R packages</a>
+  <ul class="collapse">
+  <li><a href="#installing-new-r-packages" id="toc-installing-new-r-packages" class="nav-link" data-scroll-target="#installing-new-r-packages"><span class="header-section-number">5.5.1</span> Installing new R packages</a></li>
+  <li><a href="#sec-packageload" id="toc-sec-packageload" class="nav-link" data-scroll-target="#sec-packageload"><span class="header-section-number">5.5.2</span> Loading R packages</a></li>
+  <li><a href="#packageinspect" id="toc-packageinspect" class="nav-link" data-scroll-target="#packageinspect"><span class="header-section-number">5.5.3</span> Inspecting a package</a></li>
+  <li><a href="#packageunload" id="toc-packageunload" class="nav-link" data-scroll-target="#packageunload"><span class="header-section-number">5.5.4</span> Unloading a package</a></li>
+  <li><a href="#updating-r-packages" id="toc-updating-r-packages" class="nav-link" data-scroll-target="#updating-r-packages"><span class="header-section-number">5.5.5</span> Updating R packages</a></li>
+  <li><a href="#masking" id="toc-masking" class="nav-link" data-scroll-target="#masking"><span class="header-section-number">5.5.6</span> Masking</a></li>
+  </ul></li>
+  <li><a href="#using-the-plots-panel" id="toc-using-the-plots-panel" class="nav-link" data-scroll-target="#using-the-plots-panel"><span class="header-section-number">5.6</span> Using the Plots panel</a></li>
+  <li><a href="#sec-navigation" id="toc-sec-navigation" class="nav-link" data-scroll-target="#sec-navigation"><span class="header-section-number">5.7</span> Using the Files panel for managing the file system</a>
+  <ul class="collapse">
+  <li><a href="#sec-nav3" id="toc-sec-nav3" class="nav-link" data-scroll-target="#sec-nav3"><span class="header-section-number">5.7.1</span> Displaying files, navigating the file system, and more</a></li>
+  <li><a href="#setting-the-working-directory" id="toc-setting-the-working-directory" class="nav-link" data-scroll-target="#setting-the-working-directory"><span class="header-section-number">5.7.2</span> Setting the working directory</a></li>
+  </ul></li>
+  <li><a href="#sec-load" id="toc-sec-load" class="nav-link" data-scroll-target="#sec-load"><span class="header-section-number">5.8</span> Importing data files using the Files or Environment panels</a></li>
+  <li><a href="#sec-scripts" id="toc-sec-scripts" class="nav-link" data-scroll-target="#sec-scripts"><span class="header-section-number">5.9</span> Using scripts in the Source panel</a>
+  <ul class="collapse">
+  <li><a href="#why-use-scripts" id="toc-why-use-scripts" class="nav-link" data-scroll-target="#why-use-scripts"><span class="header-section-number">5.9.1</span> Why use scripts?</a></li>
+  <li><a href="#writing-our-first-script" id="toc-writing-our-first-script" class="nav-link" data-scroll-target="#writing-our-first-script"><span class="header-section-number">5.9.2</span> Writing our first script</a></li>
+  <li><a href="#running-our-first-script" id="toc-running-our-first-script" class="nav-link" data-scroll-target="#running-our-first-script"><span class="header-section-number">5.9.3</span> Running our first script</a></li>
+  <li><a href="#commenting-your-script" id="toc-commenting-your-script" class="nav-link" data-scroll-target="#commenting-your-script"><span class="header-section-number">5.9.4</span> Commenting your script</a></li>
+  </ul></li>
+  <li><a href="#sec-menu" id="toc-sec-menu" class="nav-link" data-scroll-target="#sec-menu"><span class="header-section-number">5.10</span> Using the RStudio menu</a></li>
+  <li><a href="#pimping-rstudio" id="toc-pimping-rstudio" class="nav-link" data-scroll-target="#pimping-rstudio"><span class="header-section-number">5.11</span> Pimping RStudio</a></li>
+  <li><a href="#quitting-rstudio" id="toc-quitting-rstudio" class="nav-link" data-scroll-target="#quitting-rstudio"><span class="header-section-number">5.12</span> Quitting R(Studio)</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 

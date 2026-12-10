@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -145,9 +145,10 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -264,7 +265,64 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#useful" id="toc-useful" class="nav-link active" data-scroll-target="#useful"><span class="header-section-number">6.1</span> Useful things to know about variables</a>
+  <ul class="collapse">
+  <li><a href="#rules-and-conventions-for-naming-variables" id="toc-rules-and-conventions-for-naming-variables" class="nav-link" data-scroll-target="#rules-and-conventions-for-naming-variables"><span class="header-section-number">6.1.1</span> Rules and conventions for naming variables</a></li>
+  <li><a href="#sec-specials" id="toc-sec-specials" class="nav-link" data-scroll-target="#sec-specials"><span class="header-section-number">6.1.2</span> Special values</a></li>
+  <li><a href="#treating-special-values" id="toc-treating-special-values" class="nav-link" data-scroll-target="#treating-special-values"><span class="header-section-number">6.1.3</span> Treating special values</a></li>
+  </ul></li>
+  <li><a href="#sec-matrix" id="toc-sec-matrix" class="nav-link" data-scroll-target="#sec-matrix"><span class="header-section-number">6.2</span> Matrices</a>
+  <ul class="collapse">
+  <li><a href="#introducing-matrices" id="toc-introducing-matrices" class="nav-link" data-scroll-target="#introducing-matrices"><span class="header-section-number">6.2.1</span> Introducing matrices</a></li>
+  <li><a href="#creating-a-matrix-using-rbind-and-cbind" id="toc-creating-a-matrix-using-rbind-and-cbind" class="nav-link" data-scroll-target="#creating-a-matrix-using-rbind-and-cbind"><span class="header-section-number">6.2.2</span> Creating a matrix using <code>rbind()</code> and <code>cbind()</code></a></li>
+  <li><a href="#creating-a-matrix-using-matrix" id="toc-creating-a-matrix-using-matrix" class="nav-link" data-scroll-target="#creating-a-matrix-using-matrix"><span class="header-section-number">6.2.3</span> Creating a matrix using <code>matrix()</code></a></li>
+  <li><a href="#matrixwork" id="toc-matrixwork" class="nav-link" data-scroll-target="#matrixwork"><span class="header-section-number">6.2.4</span> Working with matrices</a></li>
+  <li><a href="#docalmat" id="toc-docalmat" class="nav-link" data-scroll-target="#docalmat"><span class="header-section-number">6.2.5</span> Doing calculations using matrices</a></li>
+  </ul></li>
+  <li><a href="#sec-factors" id="toc-sec-factors" class="nav-link" data-scroll-target="#sec-factors"><span class="header-section-number">6.3</span> Factors</a>
+  <ul class="collapse">
+  <li><a href="#introducing-factors" id="toc-introducing-factors" class="nav-link" data-scroll-target="#introducing-factors"><span class="header-section-number">6.3.1</span> Introducing factors</a></li>
+  <li><a href="#introfactor" id="toc-introfactor" class="nav-link" data-scroll-target="#introfactor"><span class="header-section-number">6.3.2</span> Creating a factor</a></li>
+  <li><a href="#factorwork" id="toc-factorwork" class="nav-link" data-scroll-target="#factorwork"><span class="header-section-number">6.3.3</span> Working with factors</a></li>
+  <li><a href="#factorcalc" id="toc-factorcalc" class="nav-link" data-scroll-target="#factorcalc"><span class="header-section-number">6.3.4</span> Doing calculations using a factor</a></li>
+  <li><a href="#labelling-the-factor-levels" id="toc-labelling-the-factor-levels" class="nav-link" data-scroll-target="#labelling-the-factor-levels"><span class="header-section-number">6.3.5</span> Labelling the factor levels</a></li>
+  <li><a href="#moving-on" id="toc-moving-on" class="nav-link" data-scroll-target="#moving-on"><span class="header-section-number">6.3.6</span> Moving on…</a></li>
+  </ul></li>
+  <li><a href="#sec-dataframes" id="toc-sec-dataframes" class="nav-link" data-scroll-target="#sec-dataframes"><span class="header-section-number">6.4</span> Data frames</a>
+  <ul class="collapse">
+  <li><a href="#sec-introdf" id="toc-sec-introdf" class="nav-link" data-scroll-target="#sec-introdf"><span class="header-section-number">6.4.1</span> Introducing data frames</a></li>
+  <li><a href="#createdf" id="toc-createdf" class="nav-link" data-scroll-target="#createdf"><span class="header-section-number">6.4.2</span> Creating a data frame</a></li>
+  <li><a href="#working-with-data-frames" id="toc-working-with-data-frames" class="nav-link" data-scroll-target="#working-with-data-frames"><span class="header-section-number">6.4.3</span> Working with data frames</a></li>
+  <li><a href="#docaldf" id="toc-docaldf" class="nav-link" data-scroll-target="#docaldf"><span class="header-section-number">6.4.4</span> Doing calculations using data frames</a></li>
+  </ul></li>
+  <li><a href="#data-frames-vs-matrices" id="toc-data-frames-vs-matrices" class="nav-link" data-scroll-target="#data-frames-vs-matrices"><span class="header-section-number">6.5</span> Data frames vs matrices</a>
+  <ul class="collapse">
+  <li><a href="#looking-for-more-on-data-frames" id="toc-looking-for-more-on-data-frames" class="nav-link" data-scroll-target="#looking-for-more-on-data-frames"><span class="header-section-number">6.5.1</span> Looking for more on data frames?</a></li>
+  </ul></li>
+  <li><a href="#sec-lists" id="toc-sec-lists" class="nav-link" data-scroll-target="#sec-lists"><span class="header-section-number">6.6</span> Lists</a>
+  <ul class="collapse">
+  <li><a href="#introducing-lists" id="toc-introducing-lists" class="nav-link" data-scroll-target="#introducing-lists"><span class="header-section-number">6.6.1</span> Introducing lists</a></li>
+  <li><a href="#introlist" id="toc-introlist" class="nav-link" data-scroll-target="#introlist"><span class="header-section-number">6.6.2</span> Creating lists</a></li>
+  <li><a href="#data-frames-as-lists" id="toc-data-frames-as-lists" class="nav-link" data-scroll-target="#data-frames-as-lists"><span class="header-section-number">6.6.3</span> Data frames as lists</a></li>
+  </ul></li>
+  <li><a href="#sec-freqtables" id="toc-sec-freqtables" class="nav-link" data-scroll-target="#sec-freqtables"><span class="header-section-number">6.7</span> Tables/Tabulating data xxx</a>
+  <ul class="collapse">
+  <li><a href="#introducing-tables" id="toc-introducing-tables" class="nav-link" data-scroll-target="#introducing-tables"><span class="header-section-number">6.7.1</span> Introducing tables</a></li>
+  <li><a href="#creating-a-table-from-a-vector" id="toc-creating-a-table-from-a-vector" class="nav-link" data-scroll-target="#creating-a-table-from-a-vector"><span class="header-section-number">6.7.2</span> Creating a table from a vector</a></li>
+  <li><a href="#freqtablesM" id="toc-freqtablesM" class="nav-link" data-scroll-target="#freqtablesM"><span class="header-section-number">6.7.3</span> Creating a table from a matrix</a></li>
+  <li><a href="#freqtablesZ" id="toc-freqtablesZ" class="nav-link" data-scroll-target="#freqtablesZ"><span class="header-section-number">6.7.4</span> Creating a table from a data frame</a></li>
+  <li><a href="#working-with-tables" id="toc-working-with-tables" class="nav-link" data-scroll-target="#working-with-tables"><span class="header-section-number">6.7.5</span> Working with tables</a></li>
+  <li><a href="#doing-calculations-with-tables" id="toc-doing-calculations-with-tables" class="nav-link" data-scroll-target="#doing-calculations-with-tables"><span class="header-section-number">6.7.6</span> Doing calculations with tables</a></li>
+  </ul></li>
+  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">6.8</span> Go out and play</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -1270,7 +1328,7 @@ Hopefully, this output is fairly straightforward: because R can't print out text
 <pre><code>[1] 1342 1401 1590 1391 1554</code></pre>
 </div>
 </div>
-<p>And to a lesser extent, the “numeric” class is okay for interval scale data. <!--, as long as we remember that multiplication and division aren't terribly interesting for these sorts of variables. That is, if my IQ score is 110 and yours is 120, it's perfectly okay to say that you're 10 IQ points smarter than me^[Taking all the usual caveats that attach to IQ measurement as a given, of course.], but it's not okay to say that I'm only 92% as smart as you are, because intelligence doesn't have a natural zero.^[Or, more precisely, we don't know how to measure it. Arguably, a rock has zero intelligence. But it doesn't make sense to say that the IQ of a rock is 0 in the same way that we can say that the average human has an IQ of 100. And without knowing what the IQ value is that corresponds to a literal absence of any capacity to think, reason or learn, then we really can't multiply or divide IQ scores and expect a meaningful answer.] We might even be willing to tolerate the use of numeric variables to represent ordinal scale variables, such as those that you typically get when you ask people to rank order items (e.g., like we do in Australian elections), though as we will see R actually has a built-in tool for representing ordinal data (see @sec-orderedfactors). later --></p>
+<p>And to a lesser extent, the “numeric” class is okay for interval scale data. <!--, as long as we remember that multiplication and division aren't terribly interesting for these sorts of variables. That is, if my IQ score is 110 and yours is 120, it's perfectly okay to say that you're 10 IQ points smarter than me^[Taking all the usual caveats that attach to IQ measurement as a given, of course.], but it's not okay to say that I'm only 92% as smart as you are, because intelligence doesn't have a natural zero.^[Or, more precisely, we don't know how to measure it. Arguably, a rock has zero intelligence. But it doesn't make sense to say that the IQ of a rock is 0 in the same way that we can say that the average human has an IQ of 100. And without knowing what the IQ value is that corresponds to a literal absence of any capacity to think, reason or learn, then we really can't multiply or divide IQ scores and expect a meaningful answer.] We might even be willing to tolerate the use of numeric variables to represent ordinal scale variables, such as those that you typically get when you ask people to rank order items (e.g., like we do in Australian elections), though as we will see R actually has a built-in tool for representing ordinal data (see xxxsec-orderedfactors). later --></p>
 <p>However. When it comes to nominal scale data, it becomes completely unacceptable, because almost all of the “usual” rules for what you’re allowed to do with numbers don’t apply to nominal scale data. If your data set about soccer contains three forwards and one winger, what’s the mean position? Indeed. It is for this reason that R has <strong><em>factors</em></strong>.</p>
 <section id="introducing-factors" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="introducing-factors"><span class="header-section-number">6.3.1</span> Introducing factors</h3>
@@ -1486,7 +1544,7 @@ Levels: male X female</code></pre>
 </section>
 <section id="moving-on" class="level3" data-number="6.3.6">
 <h3 data-number="6.3.6" class="anchored" data-anchor-id="moving-on"><span class="header-section-number">6.3.6</span> Moving on…</h3>
-<p>Factors are very useful things <!--, and we'll use them a lot in this book later -->: they’re <em>the</em> main way to represent a nominal scale variable. And there are lots of nominal scale variables out there. I’ll talk more about factors in <span class="quarto-unresolved-ref">?sec-orderedfactors</span> xxx ja??? xxx, but for now, you know enough to be able to get started.</p>
+<p>Factors are very useful things <!--, and we'll use them a lot in this book later -->: they’re <em>the</em> main way to represent a nominal scale variable. And there are lots of nominal scale variables out there. I’ll talk more about factors in xxx sec-orderedfactors xxx ja??? xxx, but for now, you know enough to be able to get started.</p>
 </section>
 </section>
 <section id="sec-dataframes" class="level2" data-number="6.4">

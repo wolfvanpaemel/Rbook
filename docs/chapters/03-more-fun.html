@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -145,9 +145,10 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -264,7 +265,35 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-text" id="toc-sec-text" class="nav-link active" data-scroll-target="#sec-text"><span class="header-section-number">3.1</span> Text data</a>
+  <ul class="collapse">
+  <li><a href="#stosimpletext" id="toc-stosimpletext" class="nav-link" data-scroll-target="#stosimpletext"><span class="header-section-number">3.1.1</span> Storing text data (single element)</a></li>
+  <li><a href="#sec-stosimpletext2" id="toc-sec-stosimpletext2" class="nav-link" data-scroll-target="#sec-stosimpletext2"><span class="header-section-number">3.1.2</span> Storing text data (vector)</a></li>
+  <li><a href="#sec-simpletext" id="toc-sec-simpletext" class="nav-link" data-scroll-target="#sec-simpletext"><span class="header-section-number">3.1.3</span> Working with text data</a></li>
+  </ul></li>
+  <li><a href="#sec-logicals" id="toc-sec-logicals" class="nav-link" data-scroll-target="#sec-logicals"><span class="header-section-number">3.2</span> Logical data aka “true” or “false” data</a>
+  <ul class="collapse">
+  <li><a href="#assessing-mathematical-truths" id="toc-assessing-mathematical-truths" class="nav-link" data-scroll-target="#assessing-mathematical-truths"><span class="header-section-number">3.2.1</span> Assessing mathematical truths</a></li>
+  <li><a href="#stosimplelog" id="toc-stosimplelog" class="nav-link" data-scroll-target="#stosimplelog"><span class="header-section-number">3.2.2</span> Storing logical data (single element)</a></li>
+  <li><a href="#stosimplelog2" id="toc-stosimplelog2" class="nav-link" data-scroll-target="#stosimplelog2"><span class="header-section-number">3.2.3</span> Storing logical data (vector)</a></li>
+  <li><a href="#sec-WWLD" id="toc-sec-WWLD" class="nav-link" data-scroll-target="#sec-WWLD"><span class="header-section-number">3.2.4</span> Working with logical data</a></li>
+  <li><a href="#more-logical-operations" id="toc-more-logical-operations" class="nav-link" data-scroll-target="#more-logical-operations"><span class="header-section-number">3.2.5</span> More logical operations</a></li>
+  <li><a href="#even-more-logical-operations" id="toc-even-more-logical-operations" class="nav-link" data-scroll-target="#even-more-logical-operations"><span class="header-section-number">3.2.6</span> Even more logical operations</a></li>
+  <li><a href="#the-order-of-logical-operators" id="toc-the-order-of-logical-operators" class="nav-link" data-scroll-target="#the-order-of-logical-operators"><span class="header-section-number">3.2.7</span> The order of logical operators</a></li>
+  </ul></li>
+  <li><a href="#formulas" id="toc-formulas" class="nav-link" data-scroll-target="#formulas"><span class="header-section-number">3.3</span> Formulas</a></li>
+  <li><a href="#sec-erwar" id="toc-sec-erwar" class="nav-link" data-scroll-target="#sec-erwar"><span class="header-section-number">3.4</span> Errors and warnings</a></li>
+  <li><a href="#sec-help" id="toc-sec-help" class="nav-link" data-scroll-target="#sec-help"><span class="header-section-number">3.5</span> Getting help</a></li>
+  <li><a href="#sec-packages" id="toc-sec-packages" class="nav-link" data-scroll-target="#sec-packages"><span class="header-section-number">3.6</span> Packages</a></li>
+  <li><a href="#go-out-and-play" id="toc-go-out-and-play" class="nav-link" data-scroll-target="#go-out-and-play"><span class="header-section-number">3.7</span> Go out and play</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -1212,7 +1241,7 @@ To that end, let’s look at the help documentation for the `load()` function.--
 Regardless, at some point you’ll ﬁnd yourself looking at an actual help ﬁle. And when you do, you’ll see there’s a quite a lot of stuff written down there, and it comes in a pretty standardised format. So let’s go through it slowly, using the "`load`" topic as our example. Firstly, at the very top we see some stuff.
 -->
 <!--
-```qypyehwt type='rmdnote'
+```bacjgrld type='rmdnote'
 
 <table class="caption-top" data-quarto-postprocess="true" width="100%" data-summary="page for load {base}">
 <tbody>

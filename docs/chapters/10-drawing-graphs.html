@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c574c73dd0d0ff61020859ffc61752ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5630e6732664d48c7cde3b526013eeb9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -116,9 +116,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -235,7 +236,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-introplotting" id="toc-sec-introplotting" class="nav-link active" data-scroll-target="#sec-introplotting"><span class="header-section-number">10.1</span> Basic plotting</a>
+  <ul class="collapse">
+  <li><a href="#changing-the-plot-type" id="toc-changing-the-plot-type" class="nav-link" data-scroll-target="#changing-the-plot-type"><span class="header-section-number">10.1.1</span> Changing the plot type</a></li>
+  </ul></li>
+  <li><a href="#customizing-graphs" id="toc-customizing-graphs" class="nav-link" data-scroll-target="#customizing-graphs"><span class="header-section-number">10.2</span> Customizing graphs</a>
+  <ul class="collapse">
+  <li><a href="#sec-figtitles" id="toc-sec-figtitles" class="nav-link" data-scroll-target="#sec-figtitles"><span class="header-section-number">10.2.1</span> Customising the title, the axis labels and the limits</a></li>
+  <li><a href="#changing-other-features-of-the-appearance-of-the-plot" id="toc-changing-other-features-of-the-appearance-of-the-plot" class="nav-link" data-scroll-target="#changing-other-features-of-the-appearance-of-the-plot"><span class="header-section-number">10.2.2</span> Changing other features of the appearance of the plot</a></li>
+  <li><a href="#changing-the-appearance-of-the-axes" id="toc-changing-the-appearance-of-the-axes" class="nav-link" data-scroll-target="#changing-the-appearance-of-the-axes"><span class="header-section-number">10.2.3</span> Changing the appearance of the axes</a></li>
+  <li><a href="#more" id="toc-more" class="nav-link" data-scroll-target="#more"><span class="header-section-number">10.2.4</span> More!</a></li>
+  </ul></li>
+  <li><a href="#scatterplots" id="toc-scatterplots" class="nav-link" data-scroll-target="#scatterplots"><span class="header-section-number">10.3</span> Scatterplots</a></li>
+  <li><a href="#adding-stuff-to-a-plot" id="toc-adding-stuff-to-a-plot" class="nav-link" data-scroll-target="#adding-stuff-to-a-plot"><span class="header-section-number">10.4</span> Adding stuff to a plot</a></li>
+  <li><a href="#pie" id="toc-pie" class="nav-link" data-scroll-target="#pie"><span class="header-section-number">10.5</span> Pie charts</a></li>
+  <li><a href="#bargraph" id="toc-bargraph" class="nav-link" data-scroll-target="#bargraph"><span class="header-section-number">10.6</span> Bar graphs</a></li>
+  <li><a href="#sec-hist" id="toc-sec-hist" class="nav-link" data-scroll-target="#sec-hist"><span class="header-section-number">10.7</span> Histograms</a>
+  <ul class="collapse">
+  <li><a href="#adding-stuff" id="toc-adding-stuff" class="nav-link" data-scroll-target="#adding-stuff"><span class="header-section-number">10.7.1</span> Adding stuff</a></li>
+  <li><a href="#visual-style-of-your-histogram" id="toc-visual-style-of-your-histogram" class="nav-link" data-scroll-target="#visual-style-of-your-histogram"><span class="header-section-number">10.7.2</span> Visual style of your histogram</a></li>
+  <li><a href="#a-histogram-is-more-than-just-a-plot." id="toc-a-histogram-is-more-than-just-a-plot." class="nav-link" data-scroll-target="#a-histogram-is-more-than-just-a-plot."><span class="header-section-number">10.7.3</span> A histogram is more than just a plot.</a></li>
+  <li><a href="#two-types-of-histograms" id="toc-two-types-of-histograms" class="nav-link" data-scroll-target="#two-types-of-histograms"><span class="header-section-number">10.7.4</span> Two types of histograms</a></li>
+  </ul></li>
+  <li><a href="#stem" id="toc-stem" class="nav-link" data-scroll-target="#stem"><span class="header-section-number">10.8</span> Stem and leaf plots</a></li>
+  <li><a href="#boxplots" id="toc-boxplots" class="nav-link" data-scroll-target="#boxplots"><span class="header-section-number">10.9</span> Boxplots</a>
+  <ul class="collapse">
+  <li><a href="#visual-style-of-your-boxplot" id="toc-visual-style-of-your-boxplot" class="nav-link" data-scroll-target="#visual-style-of-your-boxplot"><span class="header-section-number">10.9.1</span> Visual style of your boxplot</a></li>
+  </ul></li>
+  <li><a href="#curve" id="toc-curve" class="nav-link" data-scroll-target="#curve"><span class="header-section-number">10.10</span> <code>curve()</code></a></li>
+  <li><a href="#using-more-specialized-functions" id="toc-using-more-specialized-functions" class="nav-link" data-scroll-target="#using-more-specialized-functions"><span class="header-section-number">10.11</span> Using more specialized functions</a></li>
+  <li><a href="#onwards" id="toc-onwards" class="nav-link" data-scroll-target="#onwards"><span class="header-section-number">10.12</span> Moving on</a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 

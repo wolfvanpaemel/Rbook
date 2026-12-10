@@ -21,17 +21,15 @@ book:
     - chapters/13-goodbye.qmd
   
 format:
-  html:
+  typst:
+    toc: true
+  live-html:
     theme: cosmo
     toc: true
     number-sections: true
     code-copy: true
     css: css/style.css
-  typst:
-    toc: true
-  live-html:
-    toc: false
-
+    
 execute:
    warning: false
    message: false
