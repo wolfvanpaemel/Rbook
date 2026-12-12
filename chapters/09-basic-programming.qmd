@@ -1,6 +1,14 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
+
 
 # Basic programming {#sec-scripting}
 
@@ -112,7 +120,8 @@ quadruple <- function(x) {
 
 :::
 
-```{r functionF, exercise = TRUE}
+```{webr}
+#| exercise: functionF
 quadruple <- function(x) {
   y <- x*4
   return(y)
@@ -130,13 +139,28 @@ the `class()` function.
 
 :::
 
-```{r function2, exercise = TRUE, exercise.setup = "functionF"}
+```{webr}
+#| setup: true
+#| exercise: function2
+
+quadruple <- function(x) {
+  y <- x*4
+  return(y)
+} 
+```
+
+```{webr}
+#| exercise: function2
 
 ```
 
-```{r function2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 class(quadruple)
 ```
+
+:::
 
 It tells us that it is a function.
 
@@ -188,7 +212,18 @@ name of the function **without** the parentheses.
 
 :::
 
-```{r function4, exercise = TRUE, exercise.setup = "functionF"}
+```{webr}
+#| setup: true
+#| exercise: function4
+
+quadruple <- function(x) {
+  y <- x*4
+  return(y)
+} 
+```
+
+```{webr}
+#| exercise: function4
 
 ```
 
@@ -383,7 +418,19 @@ However, since I didn't specify any default value for `x` when I defined the `po
 :::
 
 
-```{r function5r, exercise = TRUE, exercise.setup = "powfun"}
+```{webr}
+#| setup: true
+#| exercise: function5r
+
+ ## --- functionexample2.R
+pow <- function( x, y = 1) {
+  out <- x^y  # raise x to the power y
+  return( out )
+}
+```
+
+```{webr}
+#| exercise: function5r
 
 ```
 
@@ -441,7 +488,20 @@ to see what it does.
 
 :::
 
-```{r function5, exercise = TRUE, exercise.setup = "dM"}
+```{webr}
+#| setup: true
+#| exercise: function5
+
+ ## --- functionexample3.R
+doubleMax <- function( ... ) {  
+  max.val <- max( ... )   # find the largest value in ... 
+  out <- 2 * max.val      # double it
+  return( out )
+}
+```
+
+```{webr}
+#| exercise: function5
 
 ```
 
@@ -565,7 +625,8 @@ of `x` on screen, and then halts.
 
 :::
 
-```{r whileLoop, exercise = TRUE}
+```{webr}
+#| exercise: whileLoop
 x <- 0
 while ( x < 1000 ) {
   x <- x + 17
@@ -619,7 +680,18 @@ all. Not surprisingly, here's what happens when we run it.
 
 :::
 
-```{r forLoop, exercise = TRUE, exercise.setup = "ph"}
+```{webr}
+#| setup: true
+#| exercise: forLoop
+
+ #used as exercise.setup
+ # specify path to root folder in platform independent way.
+ # later on, use: file.path(projecthome,"subfolder","filename")
+ #projecthome <- getwd()
+```
+
+```{webr}
+#| exercise: forLoop
 for ( i in 1:3 ) {
   print( "hello" )
 }
@@ -653,7 +725,18 @@ for ( w in words ) {
 
 :::
 
-```{r forLoop2, exercise = TRUE, exercise.setup = "ph"}
+```{webr}
+#| setup: true
+#| exercise: forLoop2
+
+ #used as exercise.setup
+ # specify path to root folder in platform independent way.
+ # later on, use: file.path(projecthome,"subfolder","filename")
+ #projecthome <- getwd()
+```
+
+```{webr}
+#| exercise: forLoop2
  #the words
 words <- c("it","was","the","dirty","end","of","winter")
  #loop over the words_
@@ -736,7 +819,8 @@ to 6, printing the square of each number using the `print()` function.
 
 :::
 
-```{r forLoop3, exercise = TRUE}
+```{webr}
+#| exercise: forLoop3
 
 ```
 
@@ -754,11 +838,15 @@ for (i in 1:6) {
  # Remember how to calculate the square of a number in R? How do we generalise this for all iterations inside the loop?
 ```
 
-```{r forLoop3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 for (i in 1:6) {
   print(i^2)
 }
 ```
+
+:::
 
 We will be doing a lot more of these `for` loops when we are doing simulations.
 
@@ -877,7 +965,8 @@ Now that I've explained everything in the code in tedious detail...
 
 :::
 
-```{r forLoop4, exercise = TRUE}
+```{webr}
+#| exercise: forLoop4
  # set up
 month <- 0        # count the number of months
 balance <- 300000 # initial mortgage balance

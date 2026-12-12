@@ -26,8 +26,32 @@ webr_objects <- c(
   "stock.levels",
   "text",
   "hw",
-  "ng"
+  "ng",
+  "speaker",
+  "utterance",
+  "itng",
+  "group.numeric",
+  "cake.1",
+  "cake.2",
+  "Mr",
+  "M",
+  "cake.mat1",
+  "cake.mat2",
+  "partial",
+  "group.f",
+  "age",
+  "score",
+  "group.df",
+  "gender",
+  "expt",
+  "garden",
+  "Fibonacci",
+  "afl.finalists",
+  "freq",
+  "teams"
 )
+
+
 stopifnot(
   all(vapply(
     webr_objects,

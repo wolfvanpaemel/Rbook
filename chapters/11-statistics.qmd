@@ -1,6 +1,14 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
+
 
 # Hey, R! Let me do some statistics {#sec-stats}
 
@@ -160,14 +168,26 @@ providing the whole data set as input to the `cor()` function.
 
 :::
 
-```{r PAcor2, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: PAcor2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: PAcor2
 
 
 ```
 
-```{r PAcor2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 cor( parenthood )  
 ```
+
+:::
 
 As another example, it doesn't just compute the Pearson correlation ---
 i.e., that stuff we have been calling correlation, colloquially. For
@@ -240,13 +260,25 @@ Let's start by giving it a *numeric* object.
 
 :::
 
-```{r AFLsummarize, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLsummarize
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLsummarize
  
 ```
 
-```{r AFLsummarize-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 summary( afl.margins ) 
 ```
+
+:::
 
 For numeric variables, we get a whole bunch of useful descriptive
 statistics. It gives us the minimum and maximum values (i.e., the
@@ -290,13 +322,25 @@ Next, let's try to give it a factor. If you recall, I've defined the
 
 :::
 
-```{r AFLsummarize2, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLsummarize2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLsummarize2
 
 ```
 
-```{r AFLsummarize2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 summary( afl.finalists )
 ```
+
+:::
 
 For factors, we get a frequency table, just like we got when we used the
 `table()` function.
@@ -309,14 +353,26 @@ we don't get the same results. Do try.
 
 :::
 
-```{r AFLsummarize2C, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLsummarize2C
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLsummarize2C
 
 ```
 
-```{r AFLsummarize2C-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 f2 <- as.character( afl.finalists )
 summary( f2 )
 ```
+
+:::
 
 <!-- later This is one of those situations I was referring to in @sec-factors, in which it is helpful to declare your nominal scale variable as a factor rather than a character vector. xxx did i--->
 
@@ -364,13 +420,25 @@ light on this situation.
 
 :::
 
-```{r CTsummarize, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: CTsummarize
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: CTsummarize
 
 ```
 
-```{r CTsummarize-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 summary( clin.trial )
 ```
+
+:::
 
 Evidently, there were three drugs: a placebo, something called
 "anxifree" and something called "joyzepam"; and there were 6 people

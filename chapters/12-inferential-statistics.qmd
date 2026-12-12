@@ -1,6 +1,14 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
+
 
 # Inferential statistics {#sec-infstats}
 

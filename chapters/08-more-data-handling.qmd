@@ -1,3 +1,10 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
@@ -25,15 +32,20 @@ numerical information in them, then it's okay to multiply them together.
 
 :::
 
-```{r multiply, exercise = TRUE}
-    
+```{webr}
+#| exercise: multiply
+
 ```
 
-```{r, multiply-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 x <- 5   # x is numeric
 y <- 4   # y is numeric
 x * y
 ```
+
+:::
 
 But if they contain character data, multiplication makes no sense
 whatsoever, and R will complain if you try to do it.
@@ -45,16 +57,21 @@ whatsoever, and R will complain if you try to do it.
 
 :::
 
-```{r multiply2, exercise = TRUE}
-          
+```{webr}
+#| exercise: multiply2
+
 ```
 
-```{r, multiply2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 #| error: true
 x <- "apples"   # x is character
 y <- "oranges"  # y is character
 x * y 
 ```
+
+:::
 
 Even R is smart enough to know you can't multiply `"apples"` by
 `"oranges"`. It knows this because the quote marks are indicators that
@@ -125,8 +142,17 @@ y <- TRUE
 z <- 100     
 ```
 
-```{r class_ex, exercise = TRUE, exercise.setup = "class"}
+```{webr}
+#| setup: true
+#| exercise: class_ex
 
+x <- "hello world"     
+y <- TRUE    
+z <- 100     
+```
+
+```{webr}
+#| exercise: class_ex
 
 ```
 
@@ -187,15 +213,27 @@ whether a simple calculation with `x` works without R complaining.
 x <- "100"  # the variable 
 ```
 
-```{r as_numeric, exercise=TRUE, exercise.setup="textToNum"}
+```{webr}
+#| setup: true
+#| exercise: as_numeric
+
+x <- "100"  # the variable 
+```
+
+```{webr}
+#| exercise: as_numeric
 
 ```
 
-```{r as_numeric-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 x <- as.numeric(x)  # coerce the variable
 mode(x)            # what mode is it?
 x + 1               # hey, addition works!
 ```
+
+:::
 
 Not surprisingly, we can also convert it back again if we need to. The
 function that we use to do this is the `as.character()` function:
@@ -274,8 +312,17 @@ y <- TRUE
 z <- 100     
 ```
 
-```{r class_exm, exercise = TRUE, exercise.setup = "classm"}
+```{webr}
+#| setup: true
+#| exercise: class_exm
 
+x <- "hello world"     
+y <- TRUE    
+z <- 100     
+```
+
+```{webr}
+#| exercise: class_exm
 
 ```
 
@@ -488,14 +535,26 @@ the result.
 likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
 ```
 
-```{r transform, exercise = TRUE, exercise.setup="transformVar"}
+```{webr}
+#| setup: true
+#| exercise: transform
+
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+```
+
+```{webr}
+#| exercise: transform
 
 ```
 
-```{r transform-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 likert.centred <- likert.raw - 4
 likert.centred
 ```
+
+:::
 
 One reason why it might be useful to have the data in this format is
 that there are a lot of situations where you might prefer to analyse the
@@ -520,14 +579,27 @@ likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
 likert.centred <- likert.raw - 4
 ```
 
-```{r transform2, exercise = TRUE, exercise.setup="transformVar2"}
+```{webr}
+#| setup: true
+#| exercise: transform2
+
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+likert.centred <- likert.raw - 4
+```
+
+```{webr}
+#| exercise: transform2
 
 ```
 
-```{r transform2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 opinion.strength <- abs( likert.centred )
 opinion.strength
 ```
+
+:::
 
 Secondly, to compute a variable that contains only the direction of the
 opinion and ignores the strength, we can use the `sign()` function to do
@@ -549,14 +621,28 @@ likert.centred <- likert.raw - 4
 opinion.strength <- abs( likert.centred )
 ```
 
-```{r transform3, exercise=TRUE, exercise.setup="transformVar3"}
+```{webr}
+#| setup: true
+#| exercise: transform3
+
+likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
+likert.centred <- likert.raw - 4
+opinion.strength <- abs( likert.centred )
+```
+
+```{webr}
+#| exercise: transform3
 
 ```
 
-```{r transform3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 opinion.dir <- sign( likert.centred )
 opinion.dir
 ```
+
+:::
 
 And we're done. We now have three shiny new variables, all of which are
 useful transformations of the original `likert.raw` data. All of this
@@ -644,14 +730,26 @@ function. Print the result.
 
 :::
 
-```{r split, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: split
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: split
 
 ```
 
-```{r split-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 speech.by.char <- split( x = utterance, f = speaker )
 speech.by.char
 ```
+
+:::
 
 Once you're starting to become comfortable working with lists and data
 frames, this output is all you need, since you can work with this list
@@ -808,16 +906,30 @@ age.breaks <- seq( from = 0, to = 60, by = 20 )
 age.labels <- c( "young", "adult", "older" )
 ```
 
-```{r cut, exercise=TRUE, exercise.setup="cutting"}
+```{webr}
+#| setup: true
+#| exercise: cut
+
+age <- c( 60,58,24,26,34,42,31,30,33,2,9 )
+age.breaks <- seq( from = 0, to = 60, by = 20 )
+age.labels <- c( "young", "adult", "older" )
+```
+
+```{webr}
+#| exercise: cut
 
 ```
 
-```{r cut-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 age.group <- cut(x = age,                # the variable to be categorised
                  breaks = age.breaks,    # the edges of the categories
                  labels = age.labels)    # the labels for the categories
 age.group
 ```
+
+:::
 
 ```{r echo=FALSE}
 age.group <- cut(x = age,                # the variable to be categorised
@@ -960,13 +1072,25 @@ numbers <- c(2,4,3)
 numbers <- c(2,4,3)
 ```
 
-```{r sort, exercise=TRUE, exercise.setup="numbers"}
+```{webr}
+#| setup: true
+#| exercise: sort
+
+numbers <- c(2,4,3)
+```
+
+```{webr}
+#| exercise: sort
 
 ```
 
-```{r, sort-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 sort( numbers )
 ```
+
+:::
 
 ::: question
 
@@ -977,13 +1101,25 @@ than increasing, by including the argument `decreasing = TRUE`.
 
 You can ask for R to sort in decreasing order rather than increasing:
 
-```{r sort2, exercise=TRUE, exercise.setup="numbers"}
+```{webr}
+#| setup: true
+#| exercise: sort2
+
+numbers <- c(2,4,3)
+```
+
+```{webr}
+#| exercise: sort2
 
 ```
 
-```{r sort2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 sort( numbers, decreasing = TRUE )
 ```
+
+:::
 
 ### Sorting a character vector
 
@@ -1070,13 +1206,28 @@ text <- c("aardvark", "zebra", "swing", "aardvark", "zebra", "swing", "swing")
 fac <- factor( text, levels = c("zebra","swing","aardvark") )
 ```
 
-```{r sort3, exercise=TRUE, exercise.setup="fac"}
+```{webr}
+#| setup: true
+#| exercise: sort3
+
+#text <- c("aardvark", "zebra", "swing")
+#fac <- factor( text )
+text <- c("aardvark", "zebra", "swing", "aardvark", "zebra", "swing", "swing")
+fac <- factor( text, levels = c("zebra","swing","aardvark") )
+```
+
+```{webr}
+#| exercise: sort3
 
 ```
 
-```{r sort3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 sort(fac)
 ```
+
+:::
 
 It didn't sort the data (which is the text) in the order of the alphabet! What it does do is sort the data (which is the text) into the numerical order implied by the factor levels,
 not the alphabetical order implied by the labels attached to those

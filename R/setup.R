@@ -193,3 +193,60 @@ text <- c("lIfe", "Impact")
 hw <- c("hello", "world")
 
 ng <- c("nasty", "government")
+
+# Numeric version for the factor exercises
+group.numeric <- c(1, 1, 1, 2, 2, 2, 3, 3, 3)
+
+# Shared matrix objects for exercises in Variables
+
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+
+Mr <- rbind(cake.1, cake.2)
+
+M <- matrix(
+  c(cake.1, cake.2),
+  nrow = 2,
+  byrow = TRUE
+)
+
+cake.mat1 <- cbind(cake.1, cake.2)
+cake.mat2 <- rbind(cake.1, cake.2)
+
+# Shared data for exercises with missing values
+partial <- c(10, 20, NA, 30)
+
+# Factor for exercises in Variables
+group.f <- factor(c(1,1,1,2,2,2,3,3,3))
+
+# Dataframe for exercises in Variables
+
+age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
+score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
+
+group.df <- factor(
+  rep(c("group 1", "group 2", "group 3"), each = 3),
+  levels = c("group 1", "group 2", "group 3")
+)
+
+gender <- factor(
+  c("male", "male", "male", "other", "male",
+    "female", "female", "female", "female"),
+  levels = c("male", "other", "female")
+)
+
+expt <- data.frame(
+  age,
+  gender,
+  group.f = group.df,
+  score
+)
+
+
+# Data for chapter 7: Data handling
+
+garden <- itng
+garden$mymood <- c(2, 1, 1, 3, 2, 2, 1, 1, 2, 3)
+
+# Fibonacci data for chapter 10
+Fibonacci <- c(1, 1, 2, 3, 5, 8, 13)

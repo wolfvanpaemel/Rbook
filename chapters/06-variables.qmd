@@ -1,3 +1,10 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
@@ -109,7 +116,8 @@ important to understand what they mean.
 
 :::
 
-```{r inf, exercise = TRUE}
+```{webr}
+#| exercise: inf
 
 ```
 
@@ -130,7 +138,8 @@ you'll never have to see them.
 
 :::
 
-```{r nan, exercise = TRUE}
+```{webr}
+#| exercise: nan
 
 ```
 
@@ -237,13 +246,25 @@ anything about the missing value).
 
 :::
 
-```{r partialmean, exercise=TRUE, exercise.setup="par"}
+```{webr}
+#| setup: true
+#| exercise: partialmean
+
+partial <- c(10, 20, NA, 30)
+```
+
+```{webr}
+#| exercise: partialmean
 
 ```
 
-```{r partialmean-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 mean(partial)
 ```
+
+:::
 
 Technically correct, but deeply unhelpful.
 
@@ -276,13 +297,25 @@ output will itself be a missing value.
 
 :::
 
-```{r partialmean2, exercise=TRUE, exercise.setup="par"}
+```{webr}
+#| setup: true
+#| exercise: partialmean2
+
+partial <- c(10, 20, NA, 30)
+```
+
+```{webr}
+#| exercise: partialmean2
 
 ```
 
-```{r partialmean2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 mean(partial, na.rm=TRUE)
 ```
+
+:::
 
 Notice that the mean is `20` (i.e., `60 / 3`) and *not* `15` (i.e.,
 `60 / 4`). When R ignores a `NA` value, it genuinely ignores it. In
@@ -322,14 +355,26 @@ The reason is that, with `which(q)`, we are literally asking R to tell us which 
 
 :::
 
-```{r partialmean2p, exercise=TRUE, exercise.setup="par"}
+```{webr}
+#| setup: true
+#| exercise: partialmean2p
+
+partial <- c(10, 20, NA, 30)
+```
+
+```{webr}
+#| exercise: partialmean2p
 
 ```
 
-```{r partialmean2p-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 sum(partial <= 20)
 sum(partial <= 20, na.rm = TRUE)
 ```
+
+:::
 
 <!--
 #### Handling other special values {#otherspecial}
@@ -407,7 +452,23 @@ using the `class()` function.
 
 :::
 
-```{r manclass, exercise = TRUE, exercise.setup="mtjeX"}
+```{webr}
+#| setup: true
+#| exercise: manclass
+
+#row.1 <- c( 2,3,1 )         # create data for row 1
+#row.2 <- c( 5,6,7 )         # create data for row 2
+#M <- rbind( row.1, row.2 )  # row bind them into a matrix 
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+Mr <- rbind( cake.1, cake.2 )  # row bind them into a matrix 
+Mr                           # and print it out...
+M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+M
+```
+
+```{webr}
+#| exercise: manclass
 
 ```
 
@@ -565,7 +626,23 @@ pulls out the entry in the 2nd row and 3rd column of the matrix (i.e.,
 
 :::
 
-```{r man, exercise = TRUE, exercise.setup="mtjeX"}
+```{webr}
+#| setup: true
+#| exercise: man
+
+#row.1 <- c( 2,3,1 )         # create data for row 1
+#row.2 <- c( 5,6,7 )         # create data for row 2
+#M <- rbind( row.1, row.2 )  # row bind them into a matrix 
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+Mr <- rbind( cake.1, cake.2 )  # row bind them into a matrix 
+Mr                           # and print it out...
+M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+M
+```
+
+```{webr}
+#| exercise: man
 
 ```
 
@@ -626,13 +703,31 @@ M[1,2] <- 50
 
 <!--#colnames(M) <- c( "col.1", "col.2", "col.3" )-->
 
-```{r classMatrix, exercise=TRUE, exercise.setup="M"}
+```{webr}
+#| setup: true
+#| exercise: classMatrix
+
+#row.1 <- c( 2,3,1 )         # create data for row 1
+#row.2 <- c( 5,6,7 )         # create data for row 2
+#M <- rbind( row.1, row.2 )  # row bind them into a matrix
+cake.1 <- c(100, 80, 0, 0, 0)
+cake.2 <- c(100, 100, 90, 30, 10)
+M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+M[1,2] <- 50
+```
+
+```{webr}
+#| exercise: classMatrix
 
 ```
 
-```{r classMatrix-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 class( M[1,2] )
 ```
+
+:::
 
 You can't type `class(M)`, because all that will happen is R will tell
 you that `M` is a matrix: we're not interested in the class of the
@@ -1093,13 +1188,25 @@ me because it doesn't know any better.
 
 :::
 
-```{r fact, exercise = TRUE, exercise.setup="grp"}
+```{webr}
+#| setup: true
+#| exercise: fact
+
+group <- c(1,1,1,2,2,2,3,3,3)
+```
+
+```{webr}
+#| exercise: fact
 
 ```
 
-```{r fact-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 group + 2
 ```
+
+:::
 
 Apparently, R seems to think that it's allowed to invent "group 4" and
 "group 5", even though they didn't actually exist. Unfortunately, R is
@@ -1144,13 +1251,30 @@ it has done what we asked.
 
 :::
 
-```{r fact2, exercise = TRUE, exercise.setup="grpf"}
+```{webr}
+#| setup: true
+#| exercise: fact2
+
+group <- c(1,1,1,2,2,2,3,3,3)
+group.f <- factor(group)
+group.f
+#or in one go:
+group.f <- factor(c(1,1,1,2,2,2,3,3,3))
+group.f
+```
+
+```{webr}
+#| exercise: fact2
 
 ```
 
-```{r fact2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 class(group.f)
 ```
+
+:::
 
 Neat.
 
@@ -1194,13 +1318,30 @@ Now that we've converted `group` to a factor, look what happens when you try to 
 
 :::
 
-```{r fact3, exercise = TRUE, exercise.setup="grpf"}
+```{webr}
+#| setup: true
+#| exercise: fact3
+
+group <- c(1,1,1,2,2,2,3,3,3)
+group.f <- factor(group)
+group.f
+#or in one go:
+group.f <- factor(c(1,1,1,2,2,2,3,3,3))
+group.f
+```
+
+```{webr}
+#| exercise: fact3
 
 ```
 
-```{r fact3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 group.f + 2
 ```
+
+:::
 
 This time even R is smart enough to know that I'm being an idiot, so it
 tells me off and then produces a vector of missing values (i.e., `NA`:
@@ -1439,15 +1580,34 @@ expt <- data.frame ( age, gender, group.f, score )
 
 :::
 
-```{r dataframe, exercise = TRUE, exercise.setup = "df"}
+```{webr}
+#| setup: true
+#| exercise: dataframe
+
+age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
+score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
+#and just as a reminder, we have
+group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
+group.f
+gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
+gender
+expt <- data.frame ( age, gender, group.f, score )
+```
+
+```{webr}
+#| exercise: dataframe
 
 ```
 
-```{r dataframe-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 expt <- data.frame ( age, gender, group.f, score ) 
 print(expt)
 expt
 ```
+
+:::
 
 <!--First a note. We will be creating data frames, and give it names like `expt`.--> XXX NOG NODIG IN QUARTO XXX Here is a brief note I wish I didn't have to write. You might be wondering why I asked you to run `print(expt)` instead of just `expt`. When working in R(Studio), just typing `expt` would have been more than enough to have R print the data frame out for you. But for some reason I don't (care to) comprehend, in the `learnr` environment this document is made in (so that you can make this exercises in the browser environment), just typing `expt` works, in the sense that R will print `expt` for you, but it looks ugly. There's enough ugly in this world, and maybe I can not provide a lot of beauty, but at least let me not generate more ugliness. To make things look nice, I have used and will use the command `print(expt)` if I want to inspect `expt`, and probably you should do too! This is only needed for data frames. You can have a beautiful printing out of vectors or matrices without using `print()` but just typing the name of the variable.
 
@@ -1457,14 +1617,33 @@ was constructed. Because this is such an important point, I want you so
 see it for yourself: make a change to `age`, and check the `expt`
 variable.
 
-```{r dataframe2, exercise = TRUE, exercise.setup = "df"}
+```{webr}
+#| setup: true
+#| exercise: dataframe2
+
+age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
+score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
+#and just as a reminder, we have
+group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
+group.f
+gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
+gender
+expt <- data.frame ( age, gender, group.f, score )
+```
+
+```{webr}
+#| exercise: dataframe2
 
 ```
 
-```{r dataframe2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 age[5] <- 19 #for example. make any changes to the age variable you like 
 print(expt)
 ```
+
+:::
 
 You will see that if we make changes to the original `age` variable, it
 will *not* lead to any changes to the age data stored in `expt`. This is
@@ -2071,13 +2250,25 @@ cross-tabulation.
 
 :::
 
-```{r table, exercise = TRUE, exercise.setup = "alldata"}
+```{webr}
+#| setup: true
+#| exercise: table
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: table
 
 ```
 
-```{r table-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 table(speaker, utterance)
 ```
+
+:::
 
 When interpreting this table, remember that these are counts: so the
 fact that the first row and second column corresponds to a value of 2
@@ -2226,13 +2417,25 @@ it's really easy, as you can just use the `table()` function.
 
 :::
 
-```{r dataframe_table2, exercise = TRUE, exercise.setup = "alldata"}
+```{webr}
+#| setup: true
+#| exercise: dataframe_table2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: dataframe_table2
 
 ```
 
-```{r dataframe_table2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 table(itng)
 ```
+
+:::
 
 However, it's often the case that you want to select particular
 variables from the data frame to tabulate. For example, it you want to cross-tabulate `speaker` and `utterance` in the `garden` data set, `table()` goes full TMI.
@@ -2261,7 +2464,7 @@ Notice how the left hand side of the formula has been left empty.
 
 <!-- later todo nosig?
 ```{r}
-xtabs( formula =  mood ~ speaker + utterance, data = garden )
+xtabs( formula =  mymood ~ speaker + utterance, data = garden )
 ```
 -->
 
@@ -2283,14 +2486,26 @@ To see how this works:
 
 :::
 
-```{r proptable, exercise = TRUE, exercise.setup = "alldata"}
+```{webr}
+#| setup: true
+#| exercise: proptable
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: proptable
 
 ```
 
-```{r proptable-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```{r}
 itng.table <- prop.table(table(itng))    # create the table, and assign it to a variable
 itng.table                   # display the table again, as a reminder
 ```
+
+:::
 
 ```{r include = FALSE}
 itng.table <- prop.table(table(itng))

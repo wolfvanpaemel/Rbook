@@ -1,3 +1,10 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
@@ -519,7 +526,13 @@ profit[Q1]
 profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
 ```
 
-```{r names, exercise = TRUE, exercise.setup = "names_profit"}
+```{webr}
+#| setup: true
+#| exercise: names
+profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
+```
+```{webr}
+#| exercise: names
 
 ```
 
@@ -734,13 +747,23 @@ a few cases, this is a very handy convention.
 **Exercise**: Remove the 1st and 3th element of the vector `profit`. Print the complete `profit` vector as well to check your answer.
 </ul> </div>
 
-```{r negIndices, exercise=TRUE, exercise.setup="names_profit"}
+```{webr}
+#| setup: true
+#| exercise: negIndices
+profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
+```
+```{webr}
+#| exercise: negIndices
 
 ```
 
-```{r negIndices-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 profit[ -c(1,3) ]
 ```
+
+:::
 
 <!-- laterxxx also using names todo-->
 
@@ -1146,7 +1169,13 @@ the data frame `garden`. You can use `print()` to make it look nice.
 
 :::
 
-```{r squareBrackets, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: squareBrackets
+load("data/webr-data.RData")
+```
+```{webr}
+#| exercise: squareBrackets
 
 ```
 
@@ -1154,9 +1183,13 @@ the data frame `garden`. You can use `print()` to make it look nice.
 # The `:` operator can be used to select more than one element.
 ```
 
-```{r squareBrackets-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 print( garden[ 5:6, 1:2 ] )
 ```
+
+:::
 
 Clearly, that's exactly what we asked for: the output here is a data
 frame containing two variables and two cases. Note that I could have
@@ -1206,13 +1239,23 @@ the columns and referring to the rows by number.
 
 :::
 
-```{r squareBrackets2, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: squareBrackets2
+load("data/webr-data.RData")
+```
+```{webr}
+#| exercise: squareBrackets2
 
 ```
 
-```{r squareBrackets2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 print( garden[ 5:6, c("speaker", "utterance") ] )
 ```
+
+:::
 
 Again, the output is identical.
 
@@ -1288,13 +1331,23 @@ the columns.
 
 :::
 
-```{r, squareBrackets3, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: squareBrackets3
+load("data/webr-data.RData")
+```
+```{webr}
+#| exercise: squareBrackets3
 
 ```
 
-```{r squareBrackets3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 print( garden[5:6, ] )
 ```
+
+:::
 
 Of course, you can also use name. For example
 ```{r}
@@ -1390,13 +1443,23 @@ However, that is emphatically not what happens.
 
 :::
 
-```{r squareBrackets4, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: squareBrackets4
+load("data/webr-data.RData")
+```
+```{webr}
+#| exercise: squareBrackets4
 
 ```
 
-```{r squareBrackets4-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 print(garden[ , 3 ])
 ```
+
+:::
 
 That output is *not a data frame* at all! That's just an ordinary, plain
 old numeric vector containing 10 elements. Before you start thinking that R can't love anyone, cause that would mean it'd have a heart, let us hear his take on the story. As any person with a narcissistic personality will tell, R would probably tell you that although it does not look like it, what's going on here is that R is trying to be smart and helpful. <!--If you have kids or nieces or
@@ -1661,7 +1724,13 @@ function, keeping only Makka-Pakka's utterances. Specify the `x`,
 
 :::
 
-```{r subset, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: subset
+load("data/webr-data.RData")
+```
+```{webr}
+#| exercise: subset
 
 ```
 
@@ -1669,12 +1738,16 @@ function, keeping only Makka-Pakka's utterances. Specify the `x`,
 # Read the text above the exercise again, to know what to assign to which argument of the subset() function.
 ```
 
-```{r subset-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 df <- subset( x = itng,                            # data frame is itng
               subset = speaker == "makkapakka",   # keep only Makka-Pakkas speech
               select = utterance )                 # keep only the utterance variable
 print( df )
 ```
+
+:::
 
 The variable `df` here is still a data frame, but it only contains one
 variable (called `utterance`) and four cases. Notice that the row
@@ -1705,15 +1778,25 @@ Makka-Pakka's utterances, but do *not* specify the `select()` argument.
 
 :::
 
-```{r subset2, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: subset2
+load("data/webr-data.RData")
+```
+```{webr}
+#| exercise: subset2
 
 ```
 
-```{r subset2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 df2 <- subset( x = itng,
         subset = speaker == "makkapakka" )
 print(df2)
 ```
+
+:::
 
 Not surprisingly, R has kept the same cases from the original data set
 (i.e., rows 7 through 10), but this time it has kept all of the
@@ -1735,15 +1818,25 @@ but, `speaker` is enough, since, by account of the `x = itng` addition, the `sub
 
 :::
 
-```{r subset3, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: subset3
+load("data/webr-data.RData")
+```
+```{webr}
+#| exercise: subset3
 
 ```
 
-```{r subset3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 df3 <- subset( x = itng, 
          select = utterance )
 print(df3)
 ```
+
+:::
 
 Equally unsurprisingly, if we don't specify the `subset` argument, what
 we find is that R keeps all of the cases. Again, it's important to note

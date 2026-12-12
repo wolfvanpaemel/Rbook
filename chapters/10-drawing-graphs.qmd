@@ -1,3 +1,10 @@
+---
+resources:
+  - ../data/webr-data.RData
+---
+
+{{< include ../_extensions/r-wasm/live/_knitr.qmd >}}
+
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
 ```
@@ -137,13 +144,25 @@ data set to the function `plot()`.
 Fibonacci <- c(1,1,2,3,5,8,13)
 ```
 
-```{r plot1, exercise=TRUE, exercise.setup="fibonacci"}
+```{webr}
+#| setup: true
+#| exercise: plot1
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: plot1
 
 ```
 
-```{r plot1-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 plot(Fibonacci)
 ```
+
+:::
 
 As you can see, what R has done is plot the *values* stored in the
 `Fibonacci` variable on the vertical axis (y-axis) and the corresponding
@@ -252,7 +271,15 @@ these arguments. Here's the command.
 
 :::
 
-```{r plot2, exercise=TRUE, exercise.setup="fibonacci"}
+```{webr}
+#| setup: true
+#| exercise: plot2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: plot2
 plot(x = Fibonacci,
 	   main = "You specify title using the 'main' argument",
 	   sub = "The subtitle appears here! (Use the 'sub' argument for this)",
@@ -280,7 +307,15 @@ the plot to run from 0 to 100, then I'd set `ylim = c(0, 100)`.
 
 :::
 
-```{r plot5X, exercise=TRUE, exercise.setup="fibonacci"}
+```{webr}
+#| setup: true
+#| exercise: plot5X
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: plot5X
 plot(x = Fibonacci,       # the data
 	   main = "You specify title using the 'main' argument",
 	   sub = "The subtitle appears here! (Use the 'sub' argument for this)",
@@ -392,7 +427,15 @@ parameters, let's try the following command.
 
 :::
 
-```{r plot4, exercise=TRUE, exercise.setup="fibonacci"}
+```{webr}
+#| setup: true
+#| exercise: plot4
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: plot4
 plot(x = Fibonacci,
 		 type = "b",
      col = "blue",
@@ -462,7 +505,15 @@ parameters, let's try the following command.
 
 :::
 
-```{r plot5, exercise=TRUE, exercise.setup="fibonacci"}
+```{webr}
+#| setup: true
+#| exercise: plot5
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: plot5
 plot(x = Fibonacci,       # the data
      ann = FALSE,         # delete all annotations
      axes = FALSE,        # delete the axes
@@ -734,15 +785,27 @@ amount of sleep that Dan's gets and how grumpy he is the next day. Plot
 
 :::
 
-```{r PAscatter, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: PAscatter
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: PAscatter
 
 ```
 
-```{r PAscatter-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 plot( x = parenthood$dan.sleep,   # data on the x-axis
       y = parenthood$dan.grump    # data on the y-axis
  ) 
 ```
+
+:::
 
 ```{=html}
 <!-- later
@@ -771,7 +834,15 @@ in real life).
 
 :::
 
-```{r PAscatter2, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: PAscatter2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: PAscatter2
 plot( x = parenthood$dan.sleep,          # data on the x-axis
        y = parenthood$dan.grump,         # data on the y-axis
        xlab = "My sleep (hours)",        # x-axis label
@@ -1005,13 +1076,25 @@ variable.--> frequencies.
 
 :::
 
-```{r AFLbar, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLbar
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLbar
 
 ```
 
-```{r AFLbar-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 barplot( tabulate(afl.finalists) )
 ```
+
+:::
 
 As you can see, R has drawn a pretty minimal plot. It doesn't have any
 labels, obviously, because we didn't actually tell the `barplot()`
@@ -1032,14 +1115,26 @@ and print the result.
 
 :::
 
-```{r AFLlevel, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLlevel
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLlevel
 
 ```
 
-```{r AFLlevel-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 teams <- levels( afl.finalists )
 teams 
 ```
+
+:::
 
 Okay, so now that we have the information we need, let's draw our bar
 graph again.
@@ -1051,13 +1146,25 @@ previous exercise, to indicate the labels of the bar graph.
 
 :::
 
-```{r AFLbar2, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLbar2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLbar2
 
 ```
 
-```{r AFLbar2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 barplot( tabulate(afl.finalists), names.arg = teams)
 ```
+
+:::
 
 We could have saved ourselves some effort and just done this, using
 `table()` instead of `tabulate()`:
@@ -1085,15 +1192,27 @@ to the axes. This can be done with `las = 2`.
 
 :::
 
-```{r AFLbar3, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLbar3
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLbar3
 
 ```
 
-```{r AFLbar3-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 barplot( table(afl.finalists),      # the frequencies
         names.arg = teams,  # the labels 
         las = 2)   # rotate the labels
 ```
+
+:::
 
 We've fixed the problem, but we've created a new one: the axis labels
 don't quite fit anymore. To fix this, we have to be a bit cleverer
@@ -1170,13 +1289,25 @@ function.
 
 :::
 
-```{r hist1, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: hist1
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: hist1
 
 ```
 
-```{r hist1-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 hist( x = afl.margins )
 ```
+
+:::
 
 Although this image would need a lot of cleaning up in order to make a
 good presentation graphic (i.e., one you'd include in a report), it
@@ -1428,13 +1559,25 @@ the `stem()` function.
 
 :::
 
-```{r stem1, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: stem1
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: stem1
 
 ```
 
-```{r stem1-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 stem( afl.margins )
 ```
+
+:::
 
 The values to the left of the `|` are called ***stems*** and the values
 to the right are called ***leaves***. If you just look at the shape that
@@ -1475,13 +1618,25 @@ command: `stem( x = afl.margins / 1000 )`
 
 :::
 
-```{r STLplotX, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: STLplotX
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: STLplotX
 
 ```
 
-```{r STLplotX-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 stem( x = afl.margins / 1000 )
 ```
+
+:::
 
 The stem and leaf plot itself looks identical to the original one we
 drew, except for the fact that R tells you that the decimal point has
@@ -1570,13 +1725,25 @@ function, and specify `range = 100`.
 
 :::
 
-```{r AFLboxplot, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLboxplot
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLboxplot
 
 ```
 
-```{r AFLboxplot-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 boxplot( x = afl.margins, range = 100 )
 ```
+
+:::
 
 What R draws is the most basic boxplot possible. When you look at this plot, this is how you should interpret it: the thick line in the middle of the box is the median; the box itself spans the range from the 25th percentile to the 75th percentile; and the "whiskers" cover the full range from the minimum value to the maximum value. <!--This is summarised in the annotated plot in @fig-boxplot1a.-->
 
@@ -1596,13 +1763,25 @@ function, and use the default value for range, which is 1.5.
 
 :::
 
-```{r AFLboxplot2, exercise=TRUE, exercise.setup="alldata"}
+```{webr}
+#| setup: true
+#| exercise: AFLboxplot2
+
+load("data/webr-data.RData")
+```
+
+```{webr}
+#| exercise: AFLboxplot2
 
 ```
 
-```{r AFLboxplot2-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 boxplot( afl.margins ) #I don't need to specify range if I want to use its default value
 ```
+
+:::
 
 For our AFL margins data, there is one observation (a game with a margin
 of 116 points) that falls outside this range. As a consequence, the
