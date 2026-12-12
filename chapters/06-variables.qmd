@@ -7,6 +7,7 @@ resources:
 
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 # More on variables {#sec-mova}
@@ -93,6 +94,7 @@ ignore them, but it's generally a good idea to follow them when you can:
     `myNewSalary` as the variable name. I don't think there's any strong
     reason to prefer one over the other, but it's always nice to be
     consistent.
+
 
 ### Special values {#sec-specials}
 
@@ -220,12 +222,8 @@ trying to <!--calculate descriptive statistics for--> work with a single variabl
 -->
 ````
 
-```{r par}
-partial <- c(10, 20, NA, 30)
-```
 
-```{r, include=T}
-partial <- c(10, 20, NA, 30)
+```{r, code = grep("^partial <-", readLines("../R/setup.R"), value = TRUE), eval = FALSE}
 ```
 
 Let's assume that you want to calculate the mean of this variable. By
@@ -249,8 +247,7 @@ anything about the missing value).
 ```{webr}
 #| setup: true
 #| exercise: partialmean
-
-partial <- c(10, 20, NA, 30)
+load("data/webr-data.RData")
 ```
 
 ```{webr}
@@ -300,8 +297,7 @@ output will itself be a missing value.
 ```{webr}
 #| setup: true
 #| exercise: partialmean2
-
-partial <- c(10, 20, NA, 30)
+load("data/webr-data.RData")
 ```
 
 ```{webr}
@@ -358,8 +354,7 @@ The reason is that, with `which(q)`, we are literally asking R to tell us which 
 ```{webr}
 #| setup: true
 #| exercise: partialmean2p
-
-partial <- c(10, 20, NA, 30)
+load("data/webr-data.RData")
 ```
 
 ```{webr}
@@ -407,9 +402,7 @@ discuss data frames as another in @sec-dataframes). A matrix is basically a big 
 
 Let's suppose we have the following two numeric vectors:
 
-```{r}
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
+```{r, code = grep("^cake[.][12] <-", readLines("../R/setup.R"), value = TRUE), eval = FALSE}
 ```
 
 The numbers here might represent the amount of each of the two cakes
@@ -435,8 +428,6 @@ Mr                           # and print it out...
 #row.1 <- c( 2,3,1 )         # create data for row 1
 #row.2 <- c( 5,6,7 )         # create data for row 2
 #M <- rbind( row.1, row.2 )  # row bind them into a matrix 
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
 Mr <- rbind( cake.1, cake.2 )  # row bind them into a matrix 
 Mr                           # and print it out...
 M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
@@ -455,16 +446,7 @@ using the `class()` function.
 ```{webr}
 #| setup: true
 #| exercise: manclass
-
-#row.1 <- c( 2,3,1 )         # create data for row 1
-#row.2 <- c( 5,6,7 )         # create data for row 2
-#M <- rbind( row.1, row.2 )  # row bind them into a matrix 
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
-Mr <- rbind( cake.1, cake.2 )  # row bind them into a matrix 
-Mr                           # and print it out...
-M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
-M
+load("data/webr-data.RData")
 ```
 
 ```{webr}
@@ -629,16 +611,7 @@ pulls out the entry in the 2nd row and 3rd column of the matrix (i.e.,
 ```{webr}
 #| setup: true
 #| exercise: man
-
-#row.1 <- c( 2,3,1 )         # create data for row 1
-#row.2 <- c( 5,6,7 )         # create data for row 2
-#M <- rbind( row.1, row.2 )  # row bind them into a matrix 
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
-Mr <- rbind( cake.1, cake.2 )  # row bind them into a matrix 
-Mr                           # and print it out...
-M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
-M
+load("data/webr-data.RData")
 ```
 
 ```{webr}
@@ -695,8 +668,6 @@ the first observation.
 #row.1 <- c( 2,3,1 )         # create data for row 1
 #row.2 <- c( 5,6,7 )         # create data for row 2
 #M <- rbind( row.1, row.2 )  # row bind them into a matrix
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
 M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
 M[1,2] <- 50
 ```
@@ -706,13 +677,7 @@ M[1,2] <- 50
 ```{webr}
 #| setup: true
 #| exercise: classMatrix
-
-#row.1 <- c( 2,3,1 )         # create data for row 1
-#row.2 <- c( 5,6,7 )         # create data for row 2
-#M <- rbind( row.1, row.2 )  # row bind them into a matrix
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
-M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
+load("data/webr-data.RData")
 M[1,2] <- 50
 ```
 
@@ -776,8 +741,6 @@ the majority culture (being characters in this case).
 Let's first define `M` again, like in the old days.
 
 ```{r}
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
 M <- matrix(c(cake.1, cake.2), nrow = 2, byrow = TRUE)
 M
 ```
@@ -1013,15 +976,11 @@ Why not transpose `cake.mat1`? And just to make sure you believe me that this is
 ````
 
 ```{r cakie}
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
 cake.mat1 <- cbind( cake.1, cake.2 )
 cake.mat2 <- rbind( cake.1, cake.2 )
 ```
 
 ```{r include=F}
-cake.1 <- c(100, 80, 0, 0, 0)
-cake.2 <- c(100, 100, 90, 30, 10)
 cake.mat1 <- cbind( cake.1, cake.2 )
 cake.mat2 <- rbind( cake.1, cake.2 )
 ```
@@ -1254,13 +1213,7 @@ it has done what we asked.
 ```{webr}
 #| setup: true
 #| exercise: fact2
-
-group <- c(1,1,1,2,2,2,3,3,3)
-group.f <- factor(group)
-group.f
-#or in one go:
-group.f <- factor(c(1,1,1,2,2,2,3,3,3))
-group.f
+load("data/webr-data.RData")
 ```
 
 ```{webr}
@@ -1321,13 +1274,8 @@ Now that we've converted `group` to a factor, look what happens when you try to 
 ```{webr}
 #| setup: true
 #| exercise: fact3
-
-group <- c(1,1,1,2,2,2,3,3,3)
-group.f <- factor(group)
-group.f
-#or in one go:
-group.f <- factor(c(1,1,1,2,2,2,3,3,3))
-group.f
+#| warning: true
+load("data/webr-data.RData")
 ```
 
 ```{webr}
@@ -1488,29 +1436,14 @@ for all 9 participants in my study. Let's also suppose I recorded their
 `age`s and their `score` on "My Terribly Exciting Psychological
 Test":
 
+```{r, code = show_setup_code(c("age", "score", "group.df", "gender")), eval = FALSE}
+```
+
 ```{r}
-age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
-score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
-#and just as a reminder, we have
-group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
+group.f <- group.df
 group.f
-gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
 gender
 ```
-
-```{r, include = F}
-#age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
-#score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
-#gender<-as.factor(c(1, 1 ,3, 1 ,1, 2 ,2, 2 , 2))
-#group <- as.factor(c(1,1,1,2,2,2,3,3,3))
-#group.f<-as.factor(group)
-#levels(group.f) <- c("group 1", "group 2", "group 3")
-#levels(gender) <- c("male", "female","other")
-#gender<-factor(c(1, 1 ,1, 3 ,1, 2, 2, 2, 2), levels = #c("male", "other", "female"))
-#gender
-#expt <- data.frame ( age, gender, group.f, score ) 
-```
-
 
 
 ````{=html}
@@ -1552,31 +1485,14 @@ command can be used to make a matrix. So, if I want to have different variables 
 dataFrame <- data.frame ( variable1, variable2, variable3, variable4 ) 
 ```
 
-```{r df}
-age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
-score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
-#and just as a reminder, we have
-group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
-group.f
-gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
-gender
-expt <- data.frame ( age, gender, group.f, score )
-```
 
 ```{r}
-age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
-score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
-#and just as a reminder, we have
-group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
-group.f
-gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
-gender
-expt <- data.frame ( age, gender, group.f, score )
+expt <- data.frame(age, gender, group.f, score)
 ```
 
 ::: question
 
-**Exercise**: Store all four variables from the experiment (`age`, `gender`, `group.f`, `score`) in a data frame called `expt`. You look at what you created by typing `print(expt)` on the next line.
+**Exercise**: Store all four variables from the experiment (`age`, `gender`, `group.f`, `score`) in a data frame called `expt`. You look at what you created by typing `expt` on the next line.
 
 :::
 
@@ -1584,14 +1500,8 @@ expt <- data.frame ( age, gender, group.f, score )
 #| setup: true
 #| exercise: dataframe
 
-age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
-score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
-#and just as a reminder, we have
-group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
-group.f
-gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
-gender
-expt <- data.frame ( age, gender, group.f, score )
+load("data/webr-data.RData")
+group.f <- group.df
 ```
 
 ```{webr}
@@ -1603,7 +1513,6 @@ expt <- data.frame ( age, gender, group.f, score )
 
 ```{r}
 expt <- data.frame ( age, gender, group.f, score ) 
-print(expt)
 expt
 ```
 
@@ -1621,14 +1530,8 @@ variable.
 #| setup: true
 #| exercise: dataframe2
 
-age <- c(17, 19, 21, 37, 18, 19, 47, 18, 19)
-score <- c(12, 10, 11, 15, 16, 14, 25, 21, 29)
-#and just as a reminder, we have
-group.f <- factor(c("group 1","group 1","group 1","group 2","group 2","group 2","group 3","group 3","group 3"), levels = c("group 1", "group 2", "group 3"))
-group.f
-gender<-factor(c("male", "male" ,"male", "other" ,"male", "female", "female", "female", "female"), levels = c("male", "other", "female"))
-gender
-expt <- data.frame ( age, gender, group.f, score )
+load("data/webr-data.RData")
+group.f <- group.df
 ```
 
 ```{webr}
@@ -2464,7 +2367,7 @@ Notice how the left hand side of the formula has been left empty.
 
 <!-- later todo nosig?
 ```{r}
-xtabs( formula =  mymood ~ speaker + utterance, data = garden )
+#xtabs( formula =  mymood ~ speaker + utterance, data = garden )
 ```
 -->
 
