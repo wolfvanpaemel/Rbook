@@ -7,6 +7,7 @@ resources:
 
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 # More on functions in R {#sec-moronfun}
@@ -1339,10 +1340,6 @@ collapse everything into one big string
 </ul>
 :::
 
-```{r pasteVecX}
-hw <- c( "hello", "world" )
-ng <- c( "nasty", "government" )
-```
 
 ```{webr}
 #| setup: true

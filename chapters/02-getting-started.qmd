@@ -7,6 +7,7 @@ resources:
 
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 # Getting started with R {#sec-introR}
@@ -478,10 +479,6 @@ You don't believe me? Good for you. But you can check that this has happened by 
 
 :::
 
-```{r sales}
-sales <- 350
-royalty <- 7
-```
 
 ```{webr}
 #| setup: true
@@ -594,9 +591,7 @@ create a variable called `royalty`, indicating how much money I get per
 copy. Let's say that my royalties are about \$7 per book:
 <!---later notice how i redefined sales to be 350 again-->
 
-```{r}
-sales <- 350
-royalty <- 7
+```{r, code = show_setup_code(c("sales", "royalty")), eval = FALSE}
 ```
 
 The nice thing about variables (in fact, the whole point of having
@@ -693,15 +688,13 @@ The simplest way to do this in R is to use the ***combine*** function, `c()`.[^3
 
 [^3]: Don't get thrown off by the use of the term function. We'll get into functions quite soon, and it will all start to make sense. Talking about great prospects!
 
+```{r, code = show_setup_code("sales.by.month"), eval = FALSE}
+```
+
 ```{r}
-sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
 sales.by.month
 ```
 
-```{r sbm}
-sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
-sales.by.month
-```
 
 To use the correct terminology here, we have a single variable here
 called `sales.by.month`: this variable is a vector that consists of 12
@@ -920,7 +913,11 @@ So you want 4 numbers to be replaced and you only provide 2? The reason this doe
 Because we will use it later, I will restore the OG `sales.by.month`
 
 ```{r}
-sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
+sales.by.month <- local({
+  e <- new.env()
+  load("../data/webr-data.RData", envir = e)
+  e$sales.by.month
+})
 ```
 
 <!--### xxx Useful things to know about vectors{#veclength}-->

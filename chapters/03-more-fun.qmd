@@ -7,6 +7,7 @@ resources:
 
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 # More fun with R {#morefun}
@@ -31,10 +32,6 @@ To address this, we need to consider the situation where our variables
 store text. To create a variable that stores the word "hello", we can
 type this:
 
-```{r greet}
-greeting <- "hello"
-greeting
-```
 
 ```{r}
 greeting <- "hello"
@@ -425,9 +422,6 @@ no.sales.this.month <- sales.by.month == 0
 no.sales.this.month
 ```
 
-```{r nsms, include=F}
-no.sales.this.month <- sales.by.month == 0
-```
 
 In other words, `no.sales.this.month` is a logical vector whose elements
 are `TRUE` only if the corresponding element of `sales.by.month` is
@@ -446,10 +440,6 @@ stock.levels <- c("high", "high", "low", "out", "out", "high",
 stock.levels
 ```
 
-```{r stl}
-stock.levels <- c("high", "high", "low", "out", "out", "high",
-                "high", "high", "high", "high", "high", "high")
-```
 
 
 If I want to know whether or not book is out of stock, I can ask R as follows:
@@ -481,10 +471,6 @@ you find out how it works?
 
 :::
 
-```{r nsm}
-sales.by.month <- c(0, 100, 200, 50, 0, 0, 0, 0, 0, 0, 0, 0)
-no.sales.this.month <- sales.by.month == 0
-```
 
 ```{webr}
 #| setup: true

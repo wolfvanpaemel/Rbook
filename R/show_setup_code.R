@@ -1,7 +1,12 @@
 show_setup_code <- function(variables) {
   
-  expr <- parse("../R/setup.R")
+  setup_file <- if (file.exists("R/setup.R")) {
+    "R/setup.R"
+  } else {
+    "../R/setup.R"
+  }
   
+  expr <- parse(setup_file)  
   get_definition <- function(name) {
     
     matches <- Filter(
