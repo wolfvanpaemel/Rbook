@@ -24,6 +24,7 @@ webr_objects <- c(
   "months",
   "no.sales.this.month",
   "stock.levels",
+ "profit",
   "text",
   "hw",
   "ng",

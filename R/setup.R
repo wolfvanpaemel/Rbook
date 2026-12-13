@@ -196,3 +196,11 @@ garden$mymood <- c(2, 1, 1, 3, 2, 2, 1, 1, 2, 3)
 
 # Fibonacci data for chapter 10
 Fibonacci <- c(1, 1, 2, 3, 5, 8, 13)
+
+# Named quarterly profit data
+profit <- c(
+  "Q1" = 3.1,
+  "Q2" = 0.1,
+  "Q3" = -1.4,
+  "Q4" = 1.1
+)

@@ -7,6 +7,7 @@ resources:
 
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 # Data handling {#sec-datahandling}
@@ -495,15 +496,8 @@ aren't purely cosmetic, since R allows you to pull out particular
 elements of the vector by referring to their names:
 
 ```{r, include=F}
-stock.levels <- c("high", "high", "low", "out", "out", "high",
-                "high", "high", "high", "high", "high", "high")
-
 profit <- c( 3.1, 0.1, -1.4, 1.1 )
 names(profit) <- c("Q1","Q2","Q3","Q4")
-months <- c("January", "February", "March", "April", "May", "June",
-            "July", "August", "September", "October", "November", 
-            "December")
-
 ```
 
 ```{r}
@@ -522,14 +516,11 @@ profit[Q1]
 
 :::
 
-```{r names_profit}
-profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
-```
 
 ```{webr}
 #| setup: true
 #| exercise: names
-profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
+load("data/webr-data.RData")
 ```
 ```{webr}
 #| exercise: names
@@ -750,7 +741,7 @@ a few cases, this is a very handy convention.
 ```{webr}
 #| setup: true
 #| exercise: negIndices
-profit <- c( "Q1" = 3.1, "Q2" = 0.1, "Q3" = -1.4, "Q4" = 1.1 )
+load("data/webr-data.RData")
 ```
 ```{webr}
 #| exercise: negIndices
