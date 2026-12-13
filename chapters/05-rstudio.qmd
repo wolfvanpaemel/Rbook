@@ -1,5 +1,6 @@
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 # Working in RStudio WAAR MOET DIT KOMEN XXX {#sec-RStudio}

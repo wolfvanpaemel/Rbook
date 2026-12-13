@@ -7,6 +7,7 @@ resources:
 
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 

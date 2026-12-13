@@ -537,11 +537,11 @@ Figure&nbsp;5.5: The RStudio Environment panel shows you the contents of the wor
 [31] "lover"               "M"                   "missing_packages"   
 [34] "months"              "mood.gain"           "Mr"                 
 [37] "ng"                  "no.sales.this.month" "parenthood"         
-[40] "partial"             "required_packages"   "royalty"            
-[43] "sales"               "sales.by.month"      "score"              
-[46] "seeker"              "speaker"             "stock.levels"       
-[49] "teams"               "text"                "therapy"            
-[52] "utterance"          </code></pre>
+[40] "partial"             "profit"              "required_packages"  
+[43] "royalty"             "sales"               "sales.by.month"     
+[46] "score"               "seeker"              "show_setup_code"    
+[49] "speaker"             "stock.levels"        "teams"              
+[52] "text"                "therapy"             "utterance"          </code></pre>
 </div>
 </div>
 <!--(Ignore the "dput_to_string", this is not a variable we created but it is apparently necessary for making this document in this format).-->
@@ -612,12 +612,14 @@ who()
    no.sales.this.month   logical       12        
    parenthood            data.frame    100 x 4   
    partial               numeric       4         
+   profit                numeric       4         
    required_packages     character     11        
    royalty               numeric       1         
    sales                 numeric       1         
    sales.by.month        numeric       12        
    score                 numeric       9         
    seeker                numeric       1         
+   show_setup_code       function                
    speaker               character     10        
    stock.levels          character     12        
    teams                 character     16        
@@ -667,11 +669,11 @@ But for the purposes of writing a textbook, I found it handy to have a nice text
 [31] "lover"               "M"                   "missing_packages"   
 [34] "months"              "mood.gain"           "Mr"                 
 [37] "ng"                  "no.sales.this.month" "parenthood"         
-[40] "partial"             "required_packages"   "royalty"            
-[43] "sales"               "sales.by.month"      "score"              
-[46] "seeker"              "speaker"             "stock.levels"       
-[49] "teams"               "text"                "therapy"            
-[52] "utterance"          </code></pre>
+[40] "partial"             "profit"              "required_packages"  
+[43] "royalty"             "sales"               "sales.by.month"     
+[46] "score"               "seeker"              "show_setup_code"    
+[49] "speaker"             "stock.levels"        "teams"              
+[52] "text"                "therapy"             "utterance"          </code></pre>
 </div>
 </div>
 <p>I see that there’s only the <code>keeper</code> variable left. As you can see, <code>#rm()</code> can be very handy for keeping the workspace tidy. If you want to clear the entire workspace, the following command can be used:</p>
