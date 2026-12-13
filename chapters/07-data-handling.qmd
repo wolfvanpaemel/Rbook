@@ -521,7 +521,13 @@ profit[Q1]
 #| setup: true
 #| exercise: names
 load("data/webr-data.RData")
+#profit <- local({
+#  e <- new.env()
+#  load("data/webr-data.RData", envir = e)
+#  e$profit
+#})
 ```
+
 ```{webr}
 #| exercise: names
 
@@ -742,7 +748,13 @@ a few cases, this is a very handy convention.
 #| setup: true
 #| exercise: negIndices
 load("data/webr-data.RData")
+#profit <- local({
+#  e <- new.env()
+#  load("data/webr-data.RData", envir = e)
+#  e$profit
+#})
 ```
+
 ```{webr}
 #| exercise: negIndices
 

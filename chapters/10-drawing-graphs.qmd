@@ -7,6 +7,7 @@ resources:
 
 ```{r shared-setup, include=FALSE}
 source("../R/setup.R")
+source("../R/show_setup_code.R")
 ```
 
 # Drawing basic graphs {#sec-graphics}
@@ -236,7 +237,6 @@ scatterplot does not.-->
 
 ```{r fig-simpleplots, echo=FALSE, fig.cap="Changing the `type` of the plot."}
 tp<-c("p","h", "s","S","b","o","l","c")
-Fibonacci <- c( 1,1,2,3,5,8,13 )
 par(mfrow=c(2,4), mar=c(1,1,2,1), mai=c(0.2,0.1,0.3,0.1))
 for(i in tp){
 plot(Fibonacci, type = i, col=4, lwd=2, main = paste0("type = '",i,"'"), axes = FALSE,  frame.plot = TRUE, xlab = "",   ylab="")
@@ -1031,10 +1031,6 @@ function.
     `barplot( afl.finalists )`. xxx waarom dan niet gewoon met plot xxx
 -->
 
-```{r, include=F}
-teams <- levels( afl.finalists )
-freq <- tabulate( afl.finalists )
-```
 
 <!--
 ::: question
