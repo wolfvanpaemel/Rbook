@@ -137,12 +137,6 @@ y <- TRUE
 z <- 100     
 ```
 
-```{r class}
-x <- "hello world"     
-y <- TRUE    
-z <- 100     
-```
-
 ```{webr}
 #| setup: true
 #| exercise: class_ex
@@ -157,9 +151,13 @@ z <- 100
 
 ```
 
-```{r class_ex-hint-1}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 mode(x)
 ```
+
+:::
 
 Exciting, no?
 
@@ -209,10 +207,6 @@ save the result again in `x`. Next, check the mode of `x` and see
 whether a simple calculation with `x` works without R complaining.
 
 :::
-
-```{r textToNum}
-x <- "100"  # the variable 
-```
 
 ```{webr}
 #| setup: true
@@ -307,12 +301,6 @@ y <- TRUE
 z <- 100     
 ```
 
-```{r classm}
-x <- "hello world"     
-y <- TRUE    
-z <- 100     
-```
-
 ```{webr}
 #| setup: true
 #| exercise: class_exm
@@ -327,9 +315,13 @@ z <- 100
 
 ```
 
-```{r class_exm-hint-1}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 class(x)
 ```
+
+:::
 
 You might have expected that R would have returned vector in all the previous exercises. It did not, despite `x`, `y` and `z` being, well,  vectors. But alas. There sure is a good reason for this quirky behavior, but I am not going down that rabbit hole. <!--xxx matrix and array and factor and data frame and list xxx are classes but vector is not a class. if you ask the class of a vercotre, it will give you more characitert, logical, numeric. it doesnt do that woth matrix of charactetrs xxx-->
 
@@ -531,10 +523,6 @@ raw scores, and assign it to a variable called `likert.centred`. Print
 the result.
 
 :::
-
-```{r transformVar}
-likert.raw <- c(1, 7, 3, 4, 4, 4, 2, 6, 5, 5)
-```
 
 ```{webr}
 #| setup: true
@@ -1068,10 +1056,6 @@ numbers <- c(2,4,3)
 **Exercise**: Sort the variable `numbers` using the `sort()` function.
 
 :::
-
-```{r numbers}
-numbers <- c(2,4,3)
-```
 
 ```{webr}
 #| setup: true
