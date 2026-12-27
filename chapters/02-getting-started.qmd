@@ -283,9 +283,13 @@ on.
 
 ```
 
-```{r multiplication-solution}
+::: {.callout-tip title="Show solution" collapse="true"}
+
+```r
 57 * 61
 ```
+
+:::
 
 So that's handy.
 

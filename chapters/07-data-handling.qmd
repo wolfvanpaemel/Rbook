@@ -740,9 +740,11 @@ The output here corresponds to element 1 of the original vector,
 followed by elements 4, 5, and so on. When all you want to do is remove
 a few cases, this is a very handy convention.
 
-<div class = "question"> </ul> 
+::: question
+
 **Exercise**: Remove the 1st and 3th element of the vector `profit`. Print the complete `profit` vector as well to check your answer.
-</ul> </div>
+
+:::
 
 ```{webr}
 #| setup: true
@@ -1182,9 +1184,11 @@ load("data/webr-data.RData")
 
 ```
 
-```{r squareBrackets-hint-1}
-# The `:` operator can be used to select more than one element.
-```
+::: {.callout-tip title="Hint" collapse="true"}
+
+The `:` operator can be used to select more than one element.
+
+:::
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
@@ -1737,9 +1741,11 @@ load("data/webr-data.RData")
 
 ```
 
-```{r subset-hint-1}
-# Read the text above the exercise again, to know what to assign to which argument of the subset() function.
-```
+::: {.callout-tip title="Hint" collapse="true"}
+
+Read the text above the exercise again, to know what to assign to which argument of the subset() function.
+
+:::
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 

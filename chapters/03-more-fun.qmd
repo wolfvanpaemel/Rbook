@@ -131,9 +131,11 @@ load("data/webr-data.RData")
 
 ```
 
-```{r month_ex-hint-1}
-# selecting the ith element can be done using [i]
-```
+::: {.callout-tip title="Hint" collapse="true"}
+
+selecting the ith element can be done using [i]
+
+:::
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
@@ -162,9 +164,11 @@ load("data/webr-data.RData")
 
 ```
 
-```{r month_ex-hint-12}
-# counting the number of elements can be done using length()
-```
+::: {.callout-tip title="Hint" collapse="true"}
+
+counting the number of elements can be done using length()
+
+:::
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
@@ -1027,9 +1031,11 @@ help("startsWith")
 
 When I do that, R goes looking for the help ﬁle for the "startsWith" topic. 
 
-<div class = "question"> </ul> 
+::: question
+
 **Exercise**: You can also use the `help()` function in this document, look up the help documentation for the `startsWith()` function.
-</ul> </div>
+
+:::
 
 ```{webr}
 #| exercise: help

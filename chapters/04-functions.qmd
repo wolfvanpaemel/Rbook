@@ -1167,9 +1167,11 @@ A task that comes up quite often is making transformations to text. A simple exa
 text <- c( "lIfe", "Impact" )
 ```
 
-<div class = "question"> </ul> 
+::: question
+
 **Exercise**: Convert the text in `text` to lower case. 
-</ul> </div>
+
+:::
 
 ```{webr}
 #| setup: true
