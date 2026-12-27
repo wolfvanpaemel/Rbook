@@ -1522,7 +1522,7 @@ expt
 
 Note that `expt` is a completely self-contained variable. Once you've
 created it, it no longer depends on the original variables from which it
-was constructed. Because this is such an important point, I want you so
+was constructed. Because this is such an important point, I want you to
 see it for yourself: make a change to `age`, and check the `expt`
 variable.
 

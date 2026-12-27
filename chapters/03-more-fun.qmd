@@ -903,6 +903,8 @@ xxx but this time at least you can see how those concepts are related to data an
 ```
 
 
+xxx nodig xxx
+
 ```{webr}
 #| exercise: play3
 
