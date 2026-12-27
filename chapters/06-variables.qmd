@@ -257,7 +257,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 mean(partial)
 ```
 
@@ -307,7 +307,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 mean(partial, na.rm=TRUE)
 ```
 
@@ -364,7 +364,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 sum(partial <= 20)
 sum(partial <= 20, na.rm = TRUE)
 ```
@@ -688,7 +688,7 @@ M[1,2] <- 50
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 class( M[1,2] )
 ```
 
@@ -1161,7 +1161,7 @@ group <- c(1,1,1,2,2,2,3,3,3)
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 group + 2
 ```
 
@@ -1223,7 +1223,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 class(group.f)
 ```
 
@@ -1285,7 +1285,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 group.f + 2
 ```
 
@@ -1511,7 +1511,7 @@ group.f <- group.df
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 expt <- data.frame ( age, gender, group.f, score ) 
 expt
 ```
@@ -1541,7 +1541,7 @@ group.f <- group.df
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 age[5] <- 19 #for example. make any changes to the age variable you like 
 print(expt)
 ```
@@ -2167,7 +2167,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 table(speaker, utterance)
 ```
 
@@ -2334,7 +2334,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 table(itng)
 ```
 
@@ -2403,7 +2403,7 @@ load("data/webr-data.RData")
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
-```{r}
+```r
 itng.table <- prop.table(table(itng))    # create the table, and assign it to a variable
 itng.table                   # display the table again, as a reminder
 ```
