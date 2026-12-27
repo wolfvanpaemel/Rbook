@@ -382,15 +382,6 @@ pow <- function( x, y = 1) {
 }
 ```
 
-```{r, include=T}
-## --- functionexample2.R
-pow <- function( x, y = 1) {
-  out <- x^y  # raise x to the power y
-  return( out )
-}
-```
-
-
 As you can see from looking at the code for this function, it has two
 arguments `x` and `y`, and all it does is raise `x` to the power of `y`.
 For instance, this command
@@ -469,15 +460,6 @@ doubleMax <- function( ... ) {
 }
 ```
 
-```{r dM, exercise = F}
- ## --- functionexample3.R
-doubleMax <- function( ... ) {  
-  max.val <- max( ... )   # find the largest value in ... 
-  out <- 2 * max.val      # double it
-  return( out )
-}
-```
-
 You can type in as many inputs as you like. The `doubleMax()` function
 identifies the largest value in the inputs, by passing all the user
 inputs to the `max()` function, and then doubles it.
@@ -506,10 +488,14 @@ doubleMax <- function( ... ) {
 
 ```
 
-```{r function5-hint-1}
+::: {.callout-tip title="Show example" collapse="true"}
+
+```r
  # for example:
 doubleMax(1, 2, 5)
 ```
+
+:::
 
 ### 2many exes
 
@@ -825,19 +811,27 @@ to 6, printing the square of each number using the `print()` function.
 
 ```
 
-```{r forLoop3-hint-1}
- # Start by merely writing the framework of the for loop, before moving on to the calculation that will be done inside the loop
-```
+::: {.callout-tip title="Hint 1" collapse="true"}
 
-```{r forLoop3-hint-2}
+Start by merely writing the framework of the for loop, before moving on to the calculation that will be done inside the loop
+
+:::
+
+::: {.callout-tip title="Hint 2" collapse="true"}
+
+```r
 for (i in 1:6) {
   
 }
 ```
 
-```{r forLoop3-hint-3}
- # Remember how to calculate the square of a number in R? How do we generalise this for all iterations inside the loop?
-```
+:::
+
+::: {.callout-tip title="Hint 3" collapse="true"}
+
+Remember how to calculate the square of a number in R? How do we generalise this for all iterations inside the loop?
+
+:::
 
 ::: {.callout-tip title="Show solution" collapse="true"}
 
