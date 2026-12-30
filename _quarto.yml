@@ -8,7 +8,7 @@ webr:
     - psych
 
 book:
-  title: "Introduction to R: Basics"
+  title: "An introduction to R"
   author: "Wolf Vanpaemel"
   chapters:
     - index.qmd

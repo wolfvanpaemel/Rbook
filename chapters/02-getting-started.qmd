@@ -41,9 +41,9 @@ One of the easiest things you can do with R is to use it as a simple calculator,
 
 ```
 
-Congrats! When you have done this, you've entered a ***command***, and R will "execute" that command. 
+Congrats! When you have done this, you've entered a **command**, and R will **execute** that command. 
 
-Not a lot of surprises in this extract. But there are a few things worth talking about, even with such a simple example. 
+There are not a lot of surprises in this output. But there are a few things worth talking about, even with such a simple example. 
 
 Firstly, it's important that you understand how to read the extract. In this example, what *you*
 typed was the `10 + 20` part. You didn't type the `[1] 30` part. That's
